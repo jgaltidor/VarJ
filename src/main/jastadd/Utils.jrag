@@ -28,6 +28,7 @@ aspect Utils
 	syn lazy String Variable.fullName();
 	
 	eq FieldDeclarator.fullName() = hostType().fullName() + '.' + name();
+	eq EnumConstant.fullName() = hostType().fullName() + '.' + name();
 	
 	eq ParameterDeclaration.fullName() =
 		enclosingBodyDecl().fullName() + '.' + name();
@@ -102,8 +103,8 @@ aspect Utils
 	syn boolean TypeDecl.containsMethodTypeVariable() = false;
 	
 	eq ParTypeDecl.containsMethodTypeVariable() {
-		for(int i = 0; i < getNumArgument(); i++) {
-			if(getArgument(i).type().containsMethodTypeVariable())
+		for(int i = 0; i < numTypeArgs(); i++) {
+			if(typeArg(i).containsMethodTypeVariable())
 				return true;
 		}
 		return false;

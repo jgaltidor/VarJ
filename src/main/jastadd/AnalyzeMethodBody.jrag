@@ -73,6 +73,11 @@ aspect AnalyzeMethodBody
 	eq BodyDecl.varBounds(TypeVariable tv, MethodBodyAnalysis strategy) =
 		varBounds(tv, (OnlySigAnalysis) strategy);
 
+	// Same as the TypeDecl equation; JastAdd 2.3 needs it repeated because
+	// GenericTypeDecl extends TypeContainer.
+	eq GenericTypeDecl.varBounds(TypeVariable tv, MethodBodyAnalysis strategy) =
+		varBounds(tv, (OnlySigAnalysis) strategy);
+
 	eq MethodDecl.varBounds(TypeVariable tv, MethodBodyAnalysis strategy) {
 		if(!isFromSource()) {
 			return varBounds(tv, (OnlySigAnalysis) strategy);
@@ -120,8 +125,8 @@ aspect AnalyzeMethodBody
 	{
 		GenericTypeDecl gtd = (GenericTypeDecl) sourceTypeDecl();
 		VExpr result = null;
-		for(int i = 0; i < getNumArgument(); i++) {
-			TypeDecl typeArg = getArgument(i).type();
+		for(int i = 0; i < numTypeArgs(); i++) {
+			TypeDecl typeArg = typeArg(i);
 			if(typeArg.structurallyContains(tv)) {
 				DVar defSiteVar = gtd.getDVar(i);
 				Value specifiedUseSite;
@@ -214,7 +219,7 @@ aspect AnalyzeMethodBody
 
 	eq VarAccess.getMemberAccesses(UVar uvar) {
 		ParameterDeclaration param = uvar.getParam();
-		Variable v = (Variable) decl().sourceDecl();
+		Variable v = decl().sourceVariableDecl();
 		if(immediatelyQualifiedBy(param)) {
 			if(v.isInstanceVariable()) {
 				FieldDeclarator field = (FieldDeclarator) v;

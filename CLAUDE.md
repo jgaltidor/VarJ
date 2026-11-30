@@ -12,7 +12,7 @@ VarJ code is in the standard Gradle layout:
 - `src/main/scala/`: Scala `ui/` code, until Phase 4 rewrites it in Java
 - `src/test/resources/unittests/`: test inputs
 
-`extendj/` is the ExtendJ Java compiler, a git submodule pinned to one commit; VarJ's aspects are woven into it. `src/JastAddJ_R9401/` (the old JastAddJ compiler) and `src/jcommander-master/` (CLI parsing) are vendored third-party code. Don't modify any of these three. `src/VarJFrontend/` holds only the legacy Ant build and scripts (see its README). `analyzed_libs/` holds the third-party libraries analyzed in the paper (inputs, not code to edit).
+`extendj/` is the ExtendJ Java compiler, a git submodule pinned to one commit; VarJ's aspects are woven into it. `src/jcommander-master/` (CLI parsing) is vendored third-party code. Don't modify either. Replacements for JastAddJ R9401 APIs that ExtendJ removed go in `src/main/jastadd/ExtendJCompat.jrag`. `src/VarJFrontend/` holds only the legacy Ant build and scripts (see its README). `analyzed_libs/` holds the third-party libraries analyzed in the paper (inputs, not code to edit).
 
 ## Setup
 
@@ -29,7 +29,9 @@ Legacy build only (use the `VarJ-pre-modernization` tag):
 
 Gradle, from the repo root:
 - `./gradlew generateAst`: weave the aspects into ExtendJ `java11`. Generated Java goes to `build/generated-src/`.
-- `./gradlew compileJava`: compile. **It currently fails with 72 known javac errors** until Phase 3 (see `docs/phase1-extendj-spike.md`).
+- `./gradlew compileJava`: compile.
+- `tools/compare-baseline/compare.sh [unittests|jpaul|apache|all]`: temporary (until Phases 4 and 6). It runs the rewrite analysis and diffs it against `experiments/baseline-legacy/`; see `docs/phase3-port-results.md`. The Scala CLI in `ui/` isn't built until Phase 4.
+- Results depend on the analyzed JDK class library. The baseline used JDK 7's `rt.jar`, so pass it with `-j -bootclasspath -j <rt.jar>` when comparing.
 
 Legacy Ant build: these commands **only work at the `VarJ-pre-modernization` tag**, where everything lived in `src/VarJFrontend/`. Run them from that directory, since the scripts use relative paths. On `main` they are kept only as reference for porting.
 
@@ -45,7 +47,7 @@ Common CLI flags (`ui/BaseCLParser.java`): `--bodies` (analyze method bodies, no
 
 ## Architecture
 
-VarJ is a set of **JastAdd aspects** (`.jrag`/`.jadd`/`.ast`) woven into a Java compiler's AST at build time: ExtendJ's `java11` frontend now (package `org.extendj.ast`), and JastAddJ R9401's Java 1.4+1.5 frontend in the legacy build (package `AST`). Never edit the generated Java; change the aspect sources instead. Attributes are declared with `syn`/`inh`/`eq`, and the solver relies on JastAdd **circular attributes** for fixpoint computation.
+VarJ is a set of **JastAdd aspects** (`.jrag`/`.jadd`/`.ast`) woven into a Java compiler's AST at build time: ExtendJ's `java11` frontend now (package `org.extendj.ast`), and JastAddJ R9401's Java 1.4+1.5 frontend in the legacy build at the tags (package `AST`). Two ExtendJ/JastAdd 2.3 pitfalls: `ASTNode.toString()` is debug-only (use `prettyPrint()` for source text), and circular attributes compare values with `Object.equals`. Never edit the generated Java; change the aspect sources instead. Attributes are declared with `syn`/`inh`/`eq`, and the solver relies on JastAdd **circular attributes** for fixpoint computation.
 
 Pipeline:
 1. **Variance expressions** — `VExpr.ast`/`VExpr.jrag` define a small expression language (`Transform`, `Join`, `Meet`, `Value`) over the variance lattice `backend.Val` (`+`, `-`, `*` bivariant, `o` invariant). `VExprJ.ast` adds variables: `DVar` (definition-site variance of a type parameter) and `UVar` (use-site annotation on a method parameter's type argument, a candidate for wildcard relaxation).

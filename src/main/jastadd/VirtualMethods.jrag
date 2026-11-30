@@ -8,8 +8,7 @@ aspect VirtualMethods
 		java.util.List<TypeDecl> subtypes = program().findSubtypes(hostType());
 		java.util.List<MethodDecl> oms = ASTUtils.createList();
 		for(TypeDecl st : subtypes) {
-			for(Iterator lmIt = st.localMethodsIterator(); lmIt.hasNext(); ) {
-				MethodDecl localMd = (MethodDecl) lmIt.next();
+			for (MethodDecl localMd : st.localMethods()) {
 				if(localMd.overrides(this)) {
 					oms.add(localMd);
 				}
@@ -99,6 +98,10 @@ aspect VirtualMethods
 	eq BasicCatch.getParameter().hierarchyParams() =
 		Collections.singletonList(getParameter());
 
+	// Java 8 lambda parameters (new in ExtendJ): no overriding, like catch parameters.
+	eq DeclaredLambdaParameters.getParameter(int i).hierarchyParams() =
+		Collections.singletonList(getParameter(i));
+
 	syn lazy boolean MethodDecl.isOverriden() {
 		for(MethodDecl meth : overridingMethods()) {
 			if(meth != this)
@@ -126,6 +129,10 @@ aspect VirtualMethods
 	
 	eq BasicCatch.getParameter().overridingParams() =
 		Collections.singletonList(getParameter());
+
+	// Java 8 lambda parameters (new in ExtendJ): no overriding, like catch parameters.
+	eq DeclaredLambdaParameters.getParameter(int i).overridingParams() =
+		Collections.singletonList(getParameter(i));
 
 
 	// Method for Testing

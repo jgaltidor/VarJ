@@ -11,8 +11,7 @@ aspect TypeStructure
 			TypeDecl s = superclass();
 			superTypes.add(s);
 		}
-		for ( Iterator ifIt = interfacesIterator(); ifIt.hasNext(); ) {
-			TypeDecl iface = (TypeDecl) ifIt.next();
+		for (InterfaceDecl iface : superInterfaces()) {
 			superTypes.add(iface);
 		}
 		return superTypes;
@@ -20,8 +19,7 @@ aspect TypeStructure
 
 	eq InterfaceDecl.superTypes() {
 		java.util.List<TypeDecl> superTypes = ASTUtils.createList();
-		for ( Iterator ifIt = superinterfacesIterator(); ifIt.hasNext(); ) {
-			TypeDecl iface = (TypeDecl) ifIt.next();
+		for (InterfaceDecl iface : superInterfaces()) {
 			superTypes.add(iface);
 		}
 		return superTypes;
@@ -42,8 +40,8 @@ aspect TypeStructure
 
 	eq ParTypeDecl.structurallyContains(TypeDecl t) {
 		if(super.structurallyContains(t)) return true;
-		for(int i=0; i<getNumArgument(); i++) {
-			if(getArgument(i).type().structurallyContains(t))
+		for(int i=0; i<numTypeArgs(); i++) {
+			if(typeArg(i).structurallyContains(t))
 				return true;
 		}
 		return false;
@@ -51,8 +49,13 @@ aspect TypeStructure
 
 	syn lazy boolean BodyDecl.structurallyContains(TypeDecl t) = false;
 
-	eq FieldDecl.structurallyContains(TypeDecl t) =
-		getTypeAccess().type().structurallyContains(t);
+	// Per declarator: "T a, b[];" declares variables of different types.
+	eq FieldDecl.structurallyContains(TypeDecl t) {
+		for (FieldDeclarator d : getDeclaratorList()) {
+			if (d.type().structurallyContains(t)) return true;
+		}
+		return false;
+	}
 
 	eq MethodDecl.structurallyContains(TypeDecl t) {
 		if(type().structurallyContains(t)) return true;
@@ -101,8 +104,8 @@ aspect TypeStructure
 	
 	eq ParTypeDecl.typedefClosure() {
 		Set<TypeDecl> set = ASTUtils.createSet();
-		for (int i = 0; i<getNumArgument(); i++) {
-			set.addAll(getArgument(i).type().typedefClosure());
+		for (int i = 0; i<numTypeArgs(); i++) {
+			set.addAll(typeArg(i).typedefClosure());
 		}
 		return set;
 	}
@@ -119,7 +122,13 @@ aspect TypeStructure
 	syn Set<TypeDecl> BodyDecl.typedefClosure() circular [Collections.emptySet()] =
 		Collections.emptySet();
 	
-	eq FieldDecl.typedefClosure() = getTypeAccess().type().typedefClosure();
+	eq FieldDecl.typedefClosure() {
+		Set<TypeDecl> set = ASTUtils.createSet();
+		for (FieldDeclarator d : getDeclaratorList()) {
+			set.addAll(d.type().typedefClosure());
+		}
+		return set;
+	}
 	
 	eq MethodDecl.typedefClosure() {
 		Set<TypeDecl> set = ASTUtils.createSet();
@@ -140,8 +149,7 @@ aspect TypeStructure
 
 	syn lazy boolean BodyDecl.passesToGeneric(TypeVariable tv) = false;
 	
-	eq FieldDecl.passesToGeneric(TypeVariable tv) =
-		getTypeAccess().type().structurallyContains(tv);
+	eq FieldDecl.passesToGeneric(TypeVariable tv) = structurallyContains(tv);
 
 	eq MethodDecl.passesToGeneric(TypeVariable tv) {
 		if(type().structurallyContains(tv)) return true;

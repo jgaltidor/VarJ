@@ -1,6 +1,6 @@
 # VarJ Roadmap: ExtendJ Modernization → JDT Core → IDE Plugins
 
-Status: **Phase 2 done (2026-11-30, branch `gradle-build`): Gradle build and standard layout; weaving passes, javac has 72 errors. Next is Repo 1 Phase 3 (port the aspects).**
+Status: **Phase 3 done (2026-11-30, branch `port-aspects`): VarJ builds and runs on ExtendJ, and its rewrites match the legacy baseline (unittests and jpaul exactly; Apache within 7 lines). Next is Repo 1 Phase 4 (dependencies: Scala → Java, JCommander).**
 
 ## Overview
 
@@ -72,12 +72,16 @@ Phase 0 was done in PR #1 and Phase 1 on the `extendj-port` branch. Each later p
 - The legacy Ant build and scripts stay in `src/VarJFrontend/` as reference, but they no longer work on `main` (see its README). Build the legacy version from the `VarJ-pre-modernization` tag.
 - Still to do: delete `src/JastAddJ_R9401/` once the Gradle build compiles (Phase 3).
 
-**Phase 3: Port the aspects.**
-- Fix the 72 javac errors listed in `docs/phase1-extendj-spike.md` (`./gradlew compileJava`).
-- Fix `FieldDecl.isPrivateThis()`, which a spike patch broke (risk 1 in the report), and review the other `FieldDecl`/`FieldDeclarator` equations the same way.
-- Delete `src/JastAddJ_R9401/` once the build compiles.
-- Watch the three files that use circular attributes (`ConstraintSystem.jrag`, `InfluenceAnalysis.jrag`, `TypeStructure.jrag`). JastAdd 2.3.0 switched circular equality to `Object.equals`, so check `equals`/`hashCode` on `Value`, `VExpr`, and the set results.
-- Make `VarFrontend` work with ExtendJ's frontend and driver API.
+**Phase 3: Port the aspects.** **Done 2026-11-30** (branch `port-aspects`). See `docs/phase3-port-results.md`.
+- The 72 javac errors are fixed (replacements for removed R9401 APIs are in `ExtendJCompat.jrag`), and `VarFrontend` runs on ExtendJ's `Frontend.run`.
+- Three bugs the compiler didn't catch were fixed:
+  - `ASTNode.toString()` no longer pretty-prints, so the rewrite text uses `prettyPrint()`.
+  - `Value` lacked `equals(Object)`, so `VVar.eval()` never converged under JastAdd 2.3.
+  - Field checks are now per declarator; this fixes the broken spike patch for `isPrivateThis`.
+- Lambda parameters, multi-catch, and enum constants have equations, and a Java 8 smoke test passes.
+- `src/JastAddJ_R9401/` is deleted.
+- Rewrites match `experiments/baseline-legacy/`: identical on unittests and jpaul, 4/3 lines different on Apache (sig/bodies), at raw-type sites where ExtendJ's type checker differs. **This requires analyzing against JDK 7's `rt.jar`.** On JDK 8's library, `Iterable` gets a different variance (it gained `forEach`/`spliterator`).
+- `tools/compare-baseline/compare.sh` reruns the comparison. It's temporary: Phases 4 and 6 replace it.
 
 **Phase 4: Dependencies.**
 - **Rewrite `ui/*.scala` (about 1.4k lines) in Java and drop Scala** (decided over Scala 2.13 or 3). This removes a second toolchain, and the stats and reporting code can then be carried into `wildj` almost unchanged. Use a maintained JSON library (e.g., Jackson or Gson).
@@ -86,7 +90,7 @@ Phase 0 was done in PR #1 and Phase 1 on the `extendj-port` branch. Each later p
 
 **Phase 5: Devcontainer.**
 - `.devcontainer/Dockerfile` based on `mcr.microsoft.com/devcontainers/java`, with JDK 8 (ExtendJ's toolchain) plus a newer JDK if useful, and `python3` (the scripts use `realpath.py` and `pathlist_recursive.py`).
-- Check whether ExtendJ can read a JDK 9+ class library. Without `-bootclasspath` it falls back to the running JVM's system class loader, so running on JDK 8 may be enough. If it can't, copy a pre-Java-9 `rt.jar` into the image and pass it with `-bootclasspath`.
+- **The class library changes results** (Phase 3: JDK 8's `Iterable` gets a different variance than JDK 7's). Without `-bootclasspath`, ExtendJ reads the running JVM's classes. To reproduce the paper, ship or document a JDK 7 (or 6) `rt.jar` and pass it with `-bootclasspath`. Also check whether ExtendJ can read a JDK 9+ class library (`jrt:`) for analyzing newer code.
 - Decide how to handle the non-redistributable JDK 1.6.0_06 source used for the "Java" analysis: a bind mount or a documented manual step.
 - `devcontainer.json`: Java and Gradle extensions, `postCreateCommand: ./gradlew build`, and a Gradle cache volume.
 
@@ -215,5 +219,5 @@ IntelliJ uses its own Java model (PSI), not JDT. Later options: run repo 2's CLI
 ---
 
 ## Next steps
-1. Repo 1 Phase 3 (fix the javac errors, port the driver) on a new branch off `main`.
-2. Run the jpaul analysis early and diff it against `experiments/baseline-legacy/`.
+1. Repo 1 Phase 4 (rewrite the Scala `ui/` in Java, JCommander from Maven) on a new branch off `main`.
+2. The experiment harness (Phase 6) must record which class library was analyzed, and explain the remaining Apache differences.
