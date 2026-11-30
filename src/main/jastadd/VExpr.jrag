@@ -11,6 +11,15 @@ aspect VExpr
 	
 	syn boolean Value.equals(Value other) =
 		getVal().equals(other.getVal());
+
+	// JastAdd 2.3 detects the fixpoint of circular attributes such as
+	// VVar.eval() with Object.equals, and transform/meet/join return new
+	// Value objects, so Value needs value equality (R9401's JastAdd did not).
+	public boolean Value.equals(Object other) {
+		return other instanceof Value && equals((Value) other);
+	}
+
+	public int Value.hashCode() { return getVal().hashCode(); }
 	
 	syn boolean Value.gt(Value other) =
 		getVal().gt(other.getVal());
