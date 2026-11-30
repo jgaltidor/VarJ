@@ -2,6 +2,8 @@
 
 Date: 2026-11-30. Branch: `extendj-port`. Recommendation: **go** (see the end).
 
+> **Update (Phase 2):** `spike/` has been deleted. Its patches were applied to `src/main/jastadd/` in commit `5faedd9`, and the root build reproduces the results below: from the repo root, `./gradlew generateAst` passes and `./gradlew compileJava` reports the same 72 errors. Paths under `spike/` below are historical.
+
 ## Setup
 
 - ExtendJ: git submodule `extendj/`, pinned at `18cb131` (2026-11-13, master).

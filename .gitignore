@@ -7,3 +7,6 @@ analyzed_libs/jdk1.6.0_06_src/
 src/VarJFrontend/AST/
 src/VarJFrontend/VarJ.jar
 *.class
+# Gradle
+.gradle/
+build/

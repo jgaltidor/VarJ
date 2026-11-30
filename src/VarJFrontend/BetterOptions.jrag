@@ -1,3 +1,0 @@
-aspect BetterOptions {
-	public Map Options.options () { return options; }
-}

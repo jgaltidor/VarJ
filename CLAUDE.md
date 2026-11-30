@@ -6,10 +6,20 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 VarJ: the research artifact for the OOPSLA 2014 paper *Refactoring Java Generics by Inferring Wildcards, In Practice*. It infers definition-site variance of Java generic type parameters and rewrites Java sources to add (or generalize) use-site wildcards (`? extends`/`? super`). Full usage instructions are in `artifact_overview.pdf`.
 
-All VarJ code lives in `src/VarJFrontend/`. `src/JastAddJ_R9401/` (the JastAddJ Java compiler, extended by VarJ) and `src/jcommander-master/` (CLI parsing) are vendored third-party code — avoid modifying them. `analyzed_libs/` holds the third-party libraries analyzed in the paper (inputs, not code to edit).
+VarJ code is in the standard Gradle layout:
+- `src/main/jastadd/`: the aspects
+- `src/main/java/`: `backend/` and `ui/*.java`
+- `src/main/scala/`: Scala `ui/` code, until Phase 4 rewrites it in Java
+- `src/test/resources/unittests/`: test inputs
+
+`extendj/` is the ExtendJ Java compiler, a git submodule pinned to one commit; VarJ's aspects are woven into it. `src/JastAddJ_R9401/` (the old JastAddJ compiler) and `src/jcommander-master/` (CLI parsing) are vendored third-party code. Don't modify any of these three. `src/VarJFrontend/` holds only the legacy Ant build and scripts (see its README). `analyzed_libs/` holds the third-party libraries analyzed in the paper (inputs, not code to edit).
 
 ## Setup
 
+- `git submodule update --init` (fetches ExtendJ).
+- Gradle runs on JDK 21 (Gradle 8.14 can't run on JDK 25+) and compiles with a JDK 8 toolchain, which Gradle finds itself (e.g., through SDKMAN).
+
+Legacy build only (use the `VarJ-pre-modernization` tag):
 - Run `src/3rd_party_libs/fetch-deps.sh` to download Scala 2.9.2 jars (into `src/3rd_party_libs/scala-2.9.3/lib/` — the dir name is historical).
 - JDK 1.6.0_06 source is not redistributable; to reproduce the "Java" analysis, place it in `analyzed_libs/jdk1.6.0_06_src/`.
 - For Guava analysis, set `JAVA5_CLASSES` to a Java 5/6 `rt.jar`/`classes.jar`.
@@ -17,7 +27,11 @@ All VarJ code lives in `src/VarJFrontend/`. `src/JastAddJ_R9401/` (the JastAddJ 
 
 ## Commands
 
-All commands run from `src/VarJFrontend/` (scripts use relative paths).
+Gradle, from the repo root:
+- `./gradlew generateAst`: weave the aspects into ExtendJ `java11`. Generated Java goes to `build/generated-src/`.
+- `./gradlew compileJava`: compile. **It currently fails with 72 known javac errors** until Phase 3 (see `docs/phase1-extendj-spike.md`).
+
+Legacy Ant build: these commands **only work at the `VarJ-pre-modernization` tag**, where everything lived in `src/VarJFrontend/`. Run them from that directory, since the scripts use relative paths. On `main` they are kept only as reference for porting.
 
 - `ant` — generate scanner/parser/AST (JFlex, Beaver, JastAdd) into `AST/`, `scanner/`, `parser/`, `beaver/`, then compile Java + Scala in place.
 - `ant jar` — build `VarJ.jar` (main class `ui.RewriteAllSources`). Most scripts expect `VarJ.jar`.
@@ -31,7 +45,7 @@ Common CLI flags (`ui/BaseCLParser.java`): `--bodies` (analyze method bodies, no
 
 ## Architecture
 
-VarJ is a set of **JastAdd aspects** (`.jrag`/`.jadd`/`.ast`) woven into the JastAddJ Java 1.4+1.5 frontend AST at build time. Generated Java (in `AST/`) must never be edited — change the aspect sources instead. Attributes are declared with `syn`/`inh`/`eq`, and the solver relies on JastAdd **circular attributes** for fixpoint computation.
+VarJ is a set of **JastAdd aspects** (`.jrag`/`.jadd`/`.ast`) woven into a Java compiler's AST at build time: ExtendJ's `java11` frontend now (package `org.extendj.ast`), and JastAddJ R9401's Java 1.4+1.5 frontend in the legacy build (package `AST`). Never edit the generated Java; change the aspect sources instead. Attributes are declared with `syn`/`inh`/`eq`, and the solver relies on JastAdd **circular attributes** for fixpoint computation.
 
 Pipeline:
 1. **Variance expressions** — `VExpr.ast`/`VExpr.jrag` define a small expression language (`Transform`, `Join`, `Meet`, `Value`) over the variance lattice `backend.Val` (`+`, `-`, `*` bivariant, `o` invariant). `VExprJ.ast` adds variables: `DVar` (definition-site variance of a type parameter) and `UVar` (use-site annotation on a method parameter's type argument, a candidate for wildcard relaxation).
@@ -41,7 +55,7 @@ Pipeline:
 5. **Rewriting** — `RewriteWildcardsBase.jadd` (`RewriteStrategy`) and `RewritesSelected.jadd` produce new type text; `backend/txtreplace/` applies the edits textually to copies of source files in the output dir (`-d`), with a modification log (`-m`).
 6. **Stats/reporting** — `Stats.jrag`, `ui/InferStats.scala`, `ui/VarStats.scala`, `ui/TexTable.scala` produce JSON and LaTeX tables (`testtex/`) for the paper.
 
-`VarFrontendMain.jrag` defines `AnalysisSettings` (global, accessed via `ASTNode.settings()`, including the chosen `analysisStrategy`) and `VarFrontend`, which extends JastAddJ's `Frontend` to parse inputs. `ui/` holds the CLI entry points (Java and Scala), all built on `BaseCLParser`.
+`VarFrontendMain.jrag` defines `AnalysisSettings` (global, accessed via `ASTNode.settings()`, including the chosen `analysisStrategy`) and `VarFrontend`, which extends the compiler's `Frontend` to parse inputs. `ui/` holds the CLI entry points (Java and Scala), all built on `BaseCLParser`.
 
 ## Modernization in progress
 
@@ -50,7 +64,7 @@ Pipeline:
 - reimplement on Eclipse JDT as a new repo, `wildj`
 - build IDE plugins in a new repo, `wildj-ide`
 
-Read it before starting modernization work, and update its status when a phase finishes. The commands above describe the legacy Ant build, which stays until the ExtendJ port replaces it.
+Read it before starting modernization work, and update its status when a phase finishes. Each phase gets its own branch off `main` and its own PR.
 
 - Tags: `VarJ-oopsla14-aec` is the 2014 artifact-evaluation version; `VarJ-pre-modernization` is the last commit before modernization.
 - `docker/legacy/run-baseline.sh` rebuilds the legacy VarJ from a git ref in a JDK 7 container (amd64, emulated on Apple silicon) and runs `test.sh` plus the jpaul/Apache analyses.
