@@ -1,0 +1,22 @@
+{
+  "comment": [
+    "Explained differences between the current tools and experiments/baseline-legacy/test/ (the legacy test.sh outputs).",
+    "Each entry overrides a value in the baseline's stats JSON before the tests compare. See experiments/explained-differences.md."
+  ],
+  "stats": {
+    "sig": {
+      "reason": "Each declaration is counted once (Stats.jrag, Phase 6): Seller<P> owner in the member type Seller.Inventory was counted in both Seller and Seller.Inventory.",
+      "clsStats": {
+        "totalPDecls": 66, "totalRewritablePDecls": 65, "totalRewritten": 23,
+        "totalVDecls": 24, "totalRewritableVDecls": 23, "totalRewrittenVDecls": 23
+      }
+    },
+    "bodies": {
+      "reason": "Same as sig.",
+      "clsStats": {
+        "totalPDecls": 66, "totalRewritablePDecls": 65, "totalRewritten": 34,
+        "totalVDecls": 24, "totalRewritableVDecls": 23, "totalRewrittenVDecls": 23
+      }
+    }
+  }
+}
