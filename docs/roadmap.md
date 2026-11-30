@@ -147,7 +147,8 @@ Pieces:
   - each constraint says a variable must be at most (⊑) a variance expression, and the operators only ever move values in one direction
   - constraints whose inputs changed are re-evaluated until nothing changes
   - the lattice has 3 levels, so each variable changes at most twice and the loop always terminates
-  - optionally process strongly connected components so mutually recursive generic types are solved together Only the constraint-generation module talks to JDT, behind a narrow interface, so a javac or IntelliJ PSI frontend could be added later.
+  - optionally process strongly connected components so mutually recursive generic types are solved together
+- **Only constraint generation talks to JDT**, behind a narrow interface, so a javac or IntelliJ PSI frontend could be added later.
 - **OSGi-friendly packaging.** Eclipse and jdt.ls load code as OSGi bundles. Produce bundle manifests (e.g., with the bnd Gradle plugin) and declare JDT as an imported dependency rather than shading it. Inside an IDE, the core must use the IDE's JDT, not a second copy.
 - **Whole-program analysis.** Influence analysis spreads changes across files, so the API works on a set of compilation units with an optional "focus" (a method, class, or package), not a single file.
 
@@ -209,4 +210,4 @@ IntelliJ uses its own Java model (PSI), not JDT. Later options: run repo 2's CLI
 ---
 
 ## Next steps
-1. Start Repo 1 Phase 0 (baseline), then Phase 1 (ExtendJ spike).
+1. Start Repo 1 Phase 1 (ExtendJ spike) on a new branch off `main` (e.g., `extendj-port`).
