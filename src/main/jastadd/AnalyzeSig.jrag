@@ -142,9 +142,16 @@ aspect AnalyzeSig
 	eq BodyDecl.varBounds(TypeVariable tv, OnlySigAnalysis strategy) =
 		Collections.emptyList();
 
+	// R9401 split "T a, b;" into one field declaration per variable; ExtendJ
+	// keeps one FieldDecl with several declarators, so the per-variable checks
+	// (here: private-this) are done per declarator.
 	eq FieldDecl.varBounds(TypeVariable tv, OnlySigAnalysis strategy) {
 		java.util.List<VExpr> all = ASTUtils.createList();
-		for (FieldDeclarator d : getDeclaratorList()) all.addAll(d.varBounds(tv, strategy));
+		for (FieldDeclarator d : getDeclaratorList()) {
+			if (!d.isPrivateThis()) {
+				all.addAll(d.varBounds(tv, strategy));
+			}
+		}
 		return all;
 	}
 
@@ -261,14 +268,15 @@ aspect AnalyzeSig
 
 	syn lazy boolean MemberDecl.isPrivateThis() = false;
 	
-	eq FieldDecl.isPrivateThis() =
+	// Checked per declarator in FieldDecl.varBounds.
+	syn lazy boolean FieldDeclarator.isPrivateThis() =
 		isPrivate() && !hostType().quantifiesWithNonThis(this);
 
 	eq MethodDecl.isPrivateThis() =
 		isPrivate() && !hostType().quantifiesWithNonThis(this);
 
 
-	syn lazy boolean ASTNode.quantifiesWithNonThis(MemberDecl member) {
+	syn lazy boolean ASTNode.quantifiesWithNonThis(ASTNode member) {
     for(int i = 0; i < getNumChild(); i++) {
     	if(getChild(i).quantifiesWithNonThis(member))
     		return true;
@@ -276,12 +284,12 @@ aspect AnalyzeSig
     return false;
 	}
 	
-	eq VarAccess.quantifiesWithNonThis(MemberDecl member) =
+	eq VarAccess.quantifiesWithNonThis(ASTNode member) =
 		decl().sourceVariableDecl() == member && isQualified() && !qualifier().isThisAccess() ?
 			true :
 			super.quantifiesWithNonThis(member);
 
-	eq MethodAccess.quantifiesWithNonThis(MemberDecl member) =
+	eq MethodAccess.quantifiesWithNonThis(ASTNode member) =
 		decl().sourceMethodDecl() == member && isQualified() && !qualifier().isThisAccess() ?
 			true :
 			super.quantifiesWithNonThis(member);
