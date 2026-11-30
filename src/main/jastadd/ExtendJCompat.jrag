@@ -81,4 +81,22 @@ aspect ExtendJCompat
 			? Collections.<InfluenceNode>emptySet()
 			: Collections.singleton(node);
 	}
+
+
+	// GenericTypeDecl is package-private in ExtendJ (R9401's was public), so
+	// the ui/ tools reach generic types through these TypeDecl methods.
+
+	/** The definition-site variance variables of a generic type's
+	 *  parameters, in order; empty for other types. */
+	syn java.util.List<DVar> TypeDecl.typeParamDVars() =
+		Collections.<DVar>emptyList();
+	eq GenericClassDecl.typeParamDVars() = getDVars();
+	eq GenericInterfaceDecl.typeParamDVars() = getDVars();
+
+	/** Prints the inferred variances of a generic type; no-op otherwise. */
+	public void TypeDecl.printGenericInfo() {
+		if (this instanceof GenericTypeDecl) {
+			VarFrontend.printGenericInfo((GenericTypeDecl) this);
+		}
+	}
 }

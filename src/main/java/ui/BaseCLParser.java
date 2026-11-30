@@ -4,7 +4,7 @@ import com.beust.jcommander.JCommander;
 import com.beust.jcommander.Parameter;
 import com.beust.jcommander.ParameterException;
 
-import AST.AnalysisSettings;
+import org.extendj.ast.AnalysisSettings;
 
 import java.util.List;
 
@@ -35,7 +35,7 @@ public class BaseCLParser
   protected boolean analyzeBodies = false;
   
   @Parameter(names = {"-j", "--jastaddj"}, description = "Argument to pass to JastAddJ")
-  protected List<String> jastaddjArgs = AST.ASTUtils.createList();
+  protected List<String> jastaddjArgs = new java.util.ArrayList<>();
 
   private JCommander jcommander;
   
@@ -74,7 +74,7 @@ public class BaseCLParser
   
   protected void printUsage() {
   	getJCommander().usage();
-  	AST.VarFrontend.printJastAddUsage();
+  	org.extendj.ast.VarFrontend.printJastAddUsage();
   }
   
   public AnalysisSettings buildAnalysisSettings(List<String> sourcePaths)
@@ -90,7 +90,7 @@ public class BaseCLParser
 		     .colorLogMessages(!nologcolor)
 		     .build();
 		}
-  	catch(AST.VarAnalysisException e) {
+  	catch(org.extendj.ast.VarAnalysisException e) {
   		System.err.println(e.getMessage());
   		printUsage();
   		System.exit(1);

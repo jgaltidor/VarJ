@@ -8,11 +8,10 @@ VarJ: the research artifact for the OOPSLA 2014 paper *Refactoring Java Generics
 
 VarJ code is in the standard Gradle layout:
 - `src/main/jastadd/`: the aspects
-- `src/main/java/`: `backend/` and `ui/*.java`
-- `src/main/scala/`: Scala `ui/` code, until Phase 4 rewrites it in Java
+- `src/main/java/`: `backend/` (text replacement) and `ui/` (the command-line tools)
 - `src/test/resources/unittests/`: test inputs
 
-`extendj/` is the ExtendJ Java compiler, a git submodule pinned to one commit; VarJ's aspects are woven into it. `src/jcommander-master/` (CLI parsing) is vendored third-party code. Don't modify either. Replacements for JastAddJ R9401 APIs that ExtendJ removed go in `src/main/jastadd/ExtendJCompat.jrag`. `src/VarJFrontend/` holds only the legacy Ant build and scripts (see its README). `analyzed_libs/` holds the third-party libraries analyzed in the paper (inputs, not code to edit).
+`extendj/` is the ExtendJ Java compiler, a git submodule pinned to one commit; VarJ's aspects are woven into it. JCommander and Gson come from Maven. Don't modify `extendj/`. Replacements for JastAddJ R9401 APIs that ExtendJ removed go in `src/main/jastadd/ExtendJCompat.jrag`. `src/VarJFrontend/` holds only the legacy Ant build and scripts (see its README). `analyzed_libs/` holds the third-party libraries analyzed in the paper (inputs, not code to edit).
 
 ## Setup
 
@@ -30,7 +29,8 @@ Legacy build only (use the `VarJ-pre-modernization` tag):
 Gradle, from the repo root:
 - `./gradlew generateAst`: weave the aspects into ExtendJ `java11`. Generated Java goes to `build/generated-src/`.
 - `./gradlew compileJava`: compile.
-- `tools/compare-baseline/compare.sh [unittests|jpaul|apache|all]`: temporary (until Phases 4 and 6). It runs the rewrite analysis and diffs it against `experiments/baseline-legacy/`; see `docs/phase3-port-results.md`. The Scala CLI in `ui/` isn't built until Phase 4.
+- `./gradlew installDist`: puts a launcher for `ui.RewriteAllSources` in `build/install/varj/bin/varj`, and the jars in `build/install/varj/lib/`. Run the other tools with `java -cp 'build/install/varj/lib/*' ui.<Tool> ...` (`FilesCLParser`, `LookupVar`, `AnalyzeType`, `InferStats`, `TexTable`, `RewriteClasses`, `RewriteSelected`, `PrintFBoundInfo`). They run on JDK 8 through 21.
+- `tools/compare-baseline/compare.sh [unittests|jpaul|apache|all]`: temporary (until Phase 6). It runs the tools as the legacy `test.sh` and baseline script did, and diffs the outputs against `experiments/baseline-legacy/`; see `docs/phase4-java-cli.md`.
 - Results depend on the analyzed JDK class library. The baseline used JDK 7's `rt.jar`, so pass it with `-j -bootclasspath -j <rt.jar>` when comparing.
 
 Legacy Ant build: these commands **only work at the `VarJ-pre-modernization` tag**, where everything lived in `src/VarJFrontend/`. Run them from that directory, since the scripts use relative paths. On `main` they are kept only as reference for porting.
@@ -55,9 +55,9 @@ Pipeline:
 3. **Solving** — `ConstraintSystem.jrag`: `VVar.eval()` is a circular attribute starting at bivariant and meeting all bounds to a fixpoint.
 4. **Influence analysis** — `InfluenceAnalysis.jrag` builds a type-influence graph so that generalizing one declaration's type propagates to dependent declarations (needed for rewritten code to type-check).
 5. **Rewriting** — `RewriteWildcardsBase.jadd` (`RewriteStrategy`) and `RewritesSelected.jadd` produce new type text; `backend/txtreplace/` applies the edits textually to copies of source files in the output dir (`-d`), with a modification log (`-m`).
-6. **Stats/reporting** — `Stats.jrag`, `ui/InferStats.scala`, `ui/VarStats.scala`, `ui/TexTable.scala` produce JSON and LaTeX tables (`testtex/`) for the paper.
+6. **Stats/reporting** — `Stats.jrag`, `ui/InferStats.java`, `ui/VarStats.java` (with `LibStats`/`AllStats`), `ui/TexTable.java` produce JSON and LaTeX tables (`testtex/`) for the paper.
 
-`VarFrontendMain.jrag` defines `AnalysisSettings` (global, accessed via `ASTNode.settings()`, including the chosen `analysisStrategy`) and `VarFrontend`, which extends the compiler's `Frontend` to parse inputs. `ui/` holds the CLI entry points (Java and Scala), all built on `BaseCLParser`.
+`VarFrontendMain.jrag` defines `AnalysisSettings` (global, accessed via `ASTNode.settings()`, including the chosen `analysisStrategy`) and `VarFrontend`, which extends the compiler's `Frontend` to parse inputs. `ui/` holds the CLI entry points, all built on `BaseCLParser`; the three rewriting tools share `RewriteCLParser`. `GenericTypeDecl` is package-private in ExtendJ, so `ui/` code uses `TypeDecl.typeParamDVars()` and `TypeDecl.printGenericInfo()` (in `ExtendJCompat.jrag`).
 
 ## Modernization in progress
 

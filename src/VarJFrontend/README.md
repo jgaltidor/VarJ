@@ -6,7 +6,7 @@ The VarJ sources moved to the standard Gradle layout in Phase 2 (see `docs/roadm
 |---|---|
 | `src/VarJFrontend/*.jrag`, `*.jadd`, `*.ast` | `src/main/jastadd/` |
 | `src/VarJFrontend/backend/`, `ui/*.java` | `src/main/java/` |
-| `src/VarJFrontend/ui/*.scala` | `src/main/scala/` (rewritten in Java in Phase 4) |
+| `src/VarJFrontend/ui/*.scala` | rewritten in Java in Phase 4, in `src/main/java/ui/` |
 | `src/VarJFrontend/unittests/` | `src/test/resources/unittests/` |
 
 What's left here is the legacy Ant build and its scripts: `build.xml`, `build.sh`, `varj.sh`, `test.sh`, `clean_generated.sh`, `scripts/`, `testtex/`. They no longer work on `main` and are kept only as reference:
