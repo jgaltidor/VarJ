@@ -217,7 +217,7 @@ aspect AnalyzeMethodBody
 		Variable v = (Variable) decl().sourceDecl();
 		if(immediatelyQualifiedBy(param)) {
 			if(v.isInstanceVariable()) {
-				FieldDeclaration field = (FieldDeclaration) v;
+				FieldDeclarator field = (FieldDeclarator) v;
 				FieldAccess access = new FieldAccess(uvar, field, isDest());
 				return Collections.<MemberAccess>singletonList(access);
 			}
@@ -320,12 +320,12 @@ aspect AnalyzeMethodBody
 
 
 	public class FieldAccess extends MemberAccess {
-		public final FieldDeclaration field;
+		public final FieldDeclarator field;
 		boolean isTargetOfWrite;
-		public FieldAccess(UVar uvar, FieldDeclaration field, boolean isTargetOfWrite)
+		public FieldAccess(UVar uvar, FieldDeclarator field, boolean isTargetOfWrite)
 		{
 			super(uvar);
-			this.field = (FieldDeclaration) field.sourceDecl();
+			this.field = (FieldDeclarator) field.sourceDecl();
 			this.isTargetOfWrite = isTargetOfWrite;
 		}
 		

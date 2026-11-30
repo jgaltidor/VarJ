@@ -94,10 +94,10 @@ aspect RewriteWildcardsBase
 	
 	syn lazy boolean InfluenceNode.rewriteCheck(RewriteStrategy strategy);
 	
-	eq VariableDeclaration.rewriteCheck(RewriteStrategy strategy)
+	eq VariableDeclarator.rewriteCheck(RewriteStrategy strategy)
 		= minimalRewriteCheck(this);
 	
-	eq FieldDeclaration.rewriteCheck(RewriteStrategy strategy)
+	eq FieldDeclarator.rewriteCheck(RewriteStrategy strategy)
 		= minimalRewriteCheck(this);
 	
 	/** Checking if return type is a type variable

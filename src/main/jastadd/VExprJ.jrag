@@ -146,7 +146,7 @@ aspect VExprJ
 			return COVARIANT;
 		else if(typeArg.isWildcardSuper())
 			return CONTRAVARIANT;
-		else if(typeArg.isWildcard())
+		else if(typeArg.isUnboundedWildcard())
 			return BIVARIANT;
 		else
 			return INVARIANT;

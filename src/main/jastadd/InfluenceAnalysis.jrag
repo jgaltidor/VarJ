@@ -18,16 +18,15 @@ aspect InfluenceAnalysis
 
 	MethodDecl implements InfluenceNode; // Represents really the return type of a method
 
-	Variable extends InfluenceNode;
+	VariableDeclarator  implements InfluenceNode;
+	FieldDeclarator     implements InfluenceNode;
+	ParameterDeclaration implements InfluenceNode;
 	// Bug w/ JastAdd forcing me to specify implicit implements
 	// declarations.
 	// Although next 3 classes implement Variable,
 	// have to add these implements declarations
 	// to avoid having to repeat method definitions
 	// from InfluenceNode in classes implementing Variable
-	VariableDeclaration  implements InfluenceNode;
-	FieldDeclaration     implements InfluenceNode;
-	ParameterDeclaration implements InfluenceNode;
 
 
 	inh lazy InfluenceNode Expr.destinationNode();
@@ -41,9 +40,9 @@ aspect InfluenceAnalysis
 
 	eq AssignExpr.getSource().destinationNode() = getDest().destDecl();
 
-	eq VariableDeclaration.getInit().destinationNode() = this;
+	eq VariableDeclarator.getInit().destinationNode() = this;
 
-	eq FieldDeclaration.getInit().destinationNode() = this;
+	eq FieldDeclarator.getInit().destinationNode() = this;
 
 	eq ReturnStmt.getResult().destinationNode() =
 		enclosingBodyDecl().isMethodDecl() ?
@@ -54,7 +53,7 @@ aspect InfluenceAnalysis
 
 	syn lazy Variable Expr.destDecl() = varDecl();
 
-	eq AbstractDot.destDecl() =
+	eq Dot.destDecl() =
 		isArrayAccess() ? getLeft().destDecl() : super.destDecl();
 
 	syn lazy boolean Expr.hasDestinationNode() = (destinationNode() != null);
@@ -164,7 +163,7 @@ aspect InfluenceAnalysis
 
 	inh InfluenceNode Expr.qualifierDecl();
 	eq ASTNode.getChild().qualifierDecl() = null;
-	eq AbstractDot.getRight().qualifierDecl() = getLeft().referredDecl();
+	eq Dot.getRight().qualifierDecl() = getLeft().referredDecl();
 
 	syn InfluenceNode Expr.referredDecl() = varDecl();
 	eq MethodAccess.referredDecl() = decl();
@@ -189,9 +188,9 @@ aspect InfluenceAnalysis
 	  */
 	syn lazy boolean InfluenceNode.isUseful();
 	
-	eq VariableDeclaration.isUseful() = mayPromoteWildcard();
+	eq VariableDeclarator.isUseful() = mayPromoteWildcard();
 	
-	eq FieldDeclaration.isUseful() = mayPromoteWildcard();
+	eq FieldDeclarator.isUseful() = mayPromoteWildcard();
 
 	eq ParameterDeclaration.isUseful() {
 		TypeDecl type = sourceDecl().type();
@@ -286,7 +285,9 @@ aspect InfluenceAnalysis
 
 	// sourceDecl
 
-	eq Variable.sourceDecl() = sourceVariableDecl();
+	eq VariableDeclarator.sourceDecl() = sourceVariableDecl();
+	eq FieldDeclarator.sourceDecl() = sourceVariableDecl();
+	eq ParameterDeclaration.sourceDecl() = sourceVariableDecl();
 	eq MethodDecl.sourceDecl() = sourceMethodDecl();
 
 	syn List<ParameterDeclaration> MethodAccess.formalParameterList() =
@@ -365,8 +366,8 @@ aspect InfluenceAnalysis
 		return decls;
 	}
 
-	eq VariableDeclaration.succ() = assignedTo();
-	eq FieldDeclaration.succ() = assignedTo();
+	eq VariableDeclarator.succ() = assignedTo();
+	eq FieldDeclarator.succ() = assignedTo();
 	
 	eq ParameterDeclaration.succ() {
 		Set<InfluenceNode> nodes = ASTUtils.createSet();
@@ -412,11 +413,13 @@ aspect InfluenceAnalysis
 	
 	syn lazy boolean Variable.isFromSource();
 
-	eq FieldDeclaration.isFromSource() = super.isFromSource();
+	eq FieldDeclarator.isFromSource() = hostType().compilationUnit().fromSource();
+	eq CatchParameterDeclaration.isFromSource() = enclosingBodyDecl().isFromSource();
+	eq InferredParameterDeclaration.isFromSource() = enclosingBodyDecl().isFromSource();
 
 	eq ParameterDeclaration.isFromSource() = enclosingBodyDecl().isFromSource();
 	
-	eq VariableDeclaration.isFromSource() = enclosingBodyDecl().isFromSource();
+	eq VariableDeclarator.isFromSource() = enclosingBodyDecl().isFromSource();
 
 
 	public static Collection<InfluenceNode>

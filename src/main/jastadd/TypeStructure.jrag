@@ -51,8 +51,8 @@ aspect TypeStructure
 
 	syn lazy boolean BodyDecl.structurallyContains(TypeDecl t) = false;
 
-	eq FieldDeclaration.structurallyContains(TypeDecl t) =
-		type().structurallyContains(t);
+	eq FieldDecl.structurallyContains(TypeDecl t) =
+		getTypeAccess().type().structurallyContains(t);
 
 	eq MethodDecl.structurallyContains(TypeDecl t) {
 		if(type().structurallyContains(t)) return true;
@@ -119,7 +119,7 @@ aspect TypeStructure
 	syn Set<TypeDecl> BodyDecl.typedefClosure() circular [Collections.emptySet()] =
 		Collections.emptySet();
 	
-	eq FieldDeclaration.typedefClosure() = type().typedefClosure();
+	eq FieldDecl.typedefClosure() = getTypeAccess().type().typedefClosure();
 	
 	eq MethodDecl.typedefClosure() {
 		Set<TypeDecl> set = ASTUtils.createSet();
@@ -140,8 +140,8 @@ aspect TypeStructure
 
 	syn lazy boolean BodyDecl.passesToGeneric(TypeVariable tv) = false;
 	
-	eq FieldDeclaration.passesToGeneric(TypeVariable tv) =
-		type().structurallyContains(tv);
+	eq FieldDecl.passesToGeneric(TypeVariable tv) =
+		getTypeAccess().type().structurallyContains(tv);
 
 	eq MethodDecl.passesToGeneric(TypeVariable tv) {
 		if(type().structurallyContains(tv)) return true;

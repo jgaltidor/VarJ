@@ -5,8 +5,6 @@ import java.util.Set;
   */
 aspect Utils
 {
-	inh Program ASTNode.program();
-	eq Program.getChild().program() = this;
 	
 	public class VarAnalysisException extends RuntimeException {
 		public VarAnalysisException() { super(); }
@@ -29,13 +27,15 @@ aspect Utils
 	
 	syn lazy String Variable.fullName();
 	
-	eq FieldDeclaration.fullName() = hostType().fullName() + '.' + name();
+	eq FieldDeclarator.fullName() = hostType().fullName() + '.' + name();
 	
 	eq ParameterDeclaration.fullName() =
 		enclosingBodyDecl().fullName() + '.' + name();
 	
-	eq VariableDeclaration.fullName() =
+	eq VariableDeclarator.fullName() =
 		enclosingBodyDecl().fullName() + '.' + name();
+	eq CatchParameterDeclaration.fullName() = enclosingBodyDecl().fullName() + '.' + name();
+	eq InferredParameterDeclaration.fullName() = enclosingBodyDecl().fullName() + '.' + name();
 	
 	// Avoid having to use more time expensive instanceof operation
 	
@@ -57,14 +57,14 @@ aspect Utils
 	syn lazy boolean Access.isWildcardSuper() = false;
 	eq WildcardSuper.isWildcardSuper() = true;
 
-	syn lazy boolean Access.isWildcard() = false;
-	eq Wildcard.isWildcard() = true;
+	syn lazy boolean Access.isUnboundedWildcard() = false;
+	eq Wildcard.isUnboundedWildcard() = true;
 
 	syn lazy boolean Access.isParTypeAccess() = false;
 	eq ParTypeAccess.isParTypeAccess() = true;
 
 	syn lazy boolean BodyDecl.isFieldDeclaration() = false;
-	eq FieldDeclaration.isFieldDeclaration() = true;
+	eq FieldDecl.isFieldDeclaration() = true;
 
 	syn lazy boolean BodyDecl.isMethodDecl() = false;
 	eq MethodDecl.isMethodDecl() = true;

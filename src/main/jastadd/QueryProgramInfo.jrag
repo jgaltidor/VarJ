@@ -1,5 +1,5 @@
 import java.util.*;
-import static AST.ASTNode.*;
+import static org.extendj.ast.ASTNode.*;
 
 aspect QueryProgramInfo
 {

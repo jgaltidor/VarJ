@@ -142,7 +142,13 @@ aspect AnalyzeSig
 	eq BodyDecl.varBounds(TypeVariable tv, OnlySigAnalysis strategy) =
 		Collections.emptyList();
 
-	eq FieldDeclaration.varBounds(TypeVariable tv, OnlySigAnalysis strategy)
+	eq FieldDecl.varBounds(TypeVariable tv, OnlySigAnalysis strategy) {
+		java.util.List<VExpr> all = ASTUtils.createList();
+		for (FieldDeclarator d : getDeclaratorList()) all.addAll(d.varBounds(tv, strategy));
+		return all;
+	}
+
+	syn lazy java.util.List<VExpr> FieldDeclarator.varBounds(TypeVariable tv, OnlySigAnalysis strategy)
 	{
 		// field type
 		TypeDecl t = type();
@@ -255,7 +261,7 @@ aspect AnalyzeSig
 
 	syn lazy boolean MemberDecl.isPrivateThis() = false;
 	
-	eq FieldDeclaration.isPrivateThis() =
+	eq FieldDecl.isPrivateThis() =
 		isPrivate() && !hostType().quantifiesWithNonThis(this);
 
 	eq MethodDecl.isPrivateThis() =
@@ -301,7 +307,7 @@ aspect AnalyzeSig
 				innerAccess = ((WildcardExtends) oldArg).getAccess();
 			else if(oldArg.isWildcardSuper())
 				innerAccess = ((WildcardSuper) oldArg).getAccess();
-			else if(oldArg.isWildcard())
+			else if(oldArg.isUnboundedWildcard())
 				innerAccess = null;
 			else
 				innerAccess = oldArg;
