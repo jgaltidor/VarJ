@@ -1,0 +1,5 @@
+unittests/PaperExample.java|14|14|14|20|List<E>|List<? extends E>
+unittests/PaperExample.java|19|28|19|38|Iterator<T>|Iterator<? extends T>
+unittests/PaperExample.java|19|45|19|51|List<T>|List<? super T>
+unittests/PaperExample.java|27|21|27|33|WList<String>|WList<? super String>
+unittests/PaperExample.java|-1|-1|-1|-1| | 

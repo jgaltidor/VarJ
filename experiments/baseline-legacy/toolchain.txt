@@ -1,0 +1,2 @@
+openjdk version "1.7.0_352"
+Apache Ant(TM) version 1.9.16 compiled on July 10 2021

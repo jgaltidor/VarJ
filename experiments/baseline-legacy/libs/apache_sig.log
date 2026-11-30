@@ -1,0 +1,10 @@
+Errors:
+../../analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/functors/SwitchTransformer.java:71:
+  Semantic Error: return value must be an instance of org.apache.commons.collections15.Transformer<org.apache.commons.collections15.functors.I, org.apache.commons.collections15.functors.O> which org.apache.commons.collections15.Transformer<wildcards.? super org.apache.commons.collections15.functors.I, wildcards.? extends org.apache.commons.collections15.functors.O> is not
+../../analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/functors/SwitchTransformer.java:108:
+  Semantic Error: return value must be an instance of org.apache.commons.collections15.Transformer<org.apache.commons.collections15.functors.I, org.apache.commons.collections15.functors.O> which org.apache.commons.collections15.Transformer<wildcards.? super org.apache.commons.collections15.functors.I, wildcards.? extends org.apache.commons.collections15.functors.O> is not
+Analyzing library Apache in path ../../analyzed_libs/collections-generic-4.01/src/java
+Completed analysis of: Apache
+Writing out Tex Table to file: /out/libs/apache_sig.tex
+Writing out to JSON file: /out/libs/apache_sig.json
+Successful completion

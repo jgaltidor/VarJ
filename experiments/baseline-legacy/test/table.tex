@@ -1,0 +1,151 @@
+\begin{tabular}{|ll|c|c|c|c|c|c|c|c|c|c|c|c|c|} \hline
+Library & & \# Type     & \# Generic  & \multicolumn{5}{c|}{Type Definitions} & Recursive & Unnecess. & Over-specif.\\
+        & & defs & defs & invar. & variant & cov. & contrav. & biv. & variances & wildcards   & methods  \\
+\hline
+\multirow{6}{*}{Total} & classes & 26 & 16 & 75\% & 25\% & 19\% & 6\% & 0\% & 11\% & 0\% & 21\% \\ 
+ &    & \highlight{26} & \highlight{16} & \highlight{56\%} & \highlight{44\%} & \highlight{25\%} & \highlight{12\%} & \highlight{6\%} & \highlight{11\%} & \highlight{0\%} & \highlight{21\%} \\ 
+ & interfaces & 3 & 2 & 0\% & 100\% & 50\% & 50\% & 0\% & 100\% & 0\% & 33\% \\ 
+ &    & \highlight{3} & \highlight{2} & \highlight{0\%} & \highlight{100\%} & \highlight{50\%} & \highlight{0\%} & \highlight{50\%} & \highlight{100\%} & \highlight{50\%} & \highlight{67\%} \\ 
+ & total & 29 & 18 & 67\% & 33\% & 22\% & 11\% & 0\% & 19\% & 0\% & 22\% \\ 
+ &    & \highlight{29} & \highlight{18} & \highlight{50\%} & \highlight{50\%} & \highlight{28\%} & \highlight{11\%} & \highlight{11\%} & \highlight{19\%} & \highlight{33\%} & \highlight{25\%} \\ 
+\hline 
+\multirow{6}{*}{\textbf{Total}} & \textbf{classes} &\textbf{26} & \textbf{16} & \textbf{75\%} & \textbf{25\%} & \textbf{19\%} & \textbf{6\%} & \textbf{0\%} & \textbf{11\%} & \textbf{0\%} & \textbf{21\%} \\ 
+ &    & \highlight{\textbf{26}} & \highlight{\textbf{16}} & \highlight{\textbf{56\%}} & \highlight{\textbf{44\%}} & \highlight{\textbf{25\%}} & \highlight{\textbf{12\%}} & \highlight{\textbf{6\%}} & \highlight{\textbf{11\%}} & \highlight{\textbf{0\%}} & \highlight{\textbf{21\%}} \\ 
+ & \textbf{interfaces} & \textbf{3} & \textbf{2} & \textbf{0\%} & \textbf{100\%} & \textbf{50\%} & \textbf{50\%} & \textbf{0\%} & \textbf{100\%} & \textbf{0\%} & \textbf{33\%} \\ 
+ &    & \highlight{\textbf{3}} & \highlight{\textbf{2}} & \highlight{\textbf{0\%}} & \highlight{\textbf{100\%}} & \highlight{\textbf{50\%}} & \highlight{\textbf{0\%}} & \highlight{\textbf{50\%}} & \highlight{\textbf{100\%}} & \highlight{\textbf{50\%}} & \highlight{\textbf{67\%}} \\ 
+ & \textbf{total} & \textbf{29} & \textbf{18} & \textbf{67\%} & \textbf{33\%} & \textbf{22\%} & \textbf{11\%} & \textbf{0\%} & \textbf{19\%} & \textbf{0\%} & \textbf{22\%} \\ 
+ &    & \highlight{\textbf{29}} & \highlight{\textbf{18}} & \highlight{\textbf{50\%}} & \highlight{\textbf{50\%}} & \highlight{\textbf{28\%}} & \highlight{\textbf{11\%}} & \highlight{\textbf{11\%}} & \highlight{\textbf{19\%}} & \highlight{\textbf{33\%}} & \highlight{\textbf{25\%}} \\ 
+\hline 
+\end{tabular}
+
+
+% Table columns: (1) Library
+%                (2) (category: classes, interfaces, total)
+%                (3) # of (parameterized) decls
+%                (4) # of rewritable decls
+%                (5) % of rewritable decls
+%                (6) # of rewritten decls
+%                (7) % of rewritten decls
+%                (8) Average size of flowsto set
+%                (9) Average size of flowsto set for rewritable decls
+
+\begin{tabular}{|ll|c|c|c|c|c|c|c|c|} \hline
+Library & & \# Parameterized & \# Rewritable & Rewriteable & Rewritten & Rewritten  & Flowsto   & Flowsto-R  \\
+        & &    Decl Total    & P-Decl Total  & P-Decl \%   & Total     & Percentage & Avg. Size & Avg. Size \\
+\hline
+\multirow{6}{*}{Total} & classes & 67 & 66 & 99\% & 24 & 36\% & 0.48 & 0.44 \\ 
+ &    & \highlight{67} & \highlight{66} & \highlight{99\%} & \highlight{35} & \highlight{52\%} & \highlight{0.64} & \highlight{0.58} \\ 
+ & interfaces & 3 & 3 & 100\% & 3 & 100\% & 0.00 & 0.00 \\ 
+ &    & \highlight{3} & \highlight{3} & \highlight{100\%} & \highlight{3} & \highlight{100\%} & \highlight{0.00} & \highlight{0.00} \\ 
+ & total & 70 & 69 & 99\% & 27 & 39\% & 0.46 & 0.42 \\ 
+ &    & \highlight{70} & \highlight{69} & \highlight{99\%} & \highlight{38} & \highlight{54\%} & \highlight{0.61} & \highlight{0.55} \\ 
+\hline 
+\multirow{6}{*}{\textbf{Total}} & \textbf{classes} &\textbf{67} & \textbf{66} & \textbf{99\%} & \textbf{24} & \textbf{36\%} & \textbf{0.48} & \textbf{0.44} \\ 
+ &    & \highlight{\textbf{67}} & \highlight{\textbf{66}} & \highlight{\textbf{99\%}} & \highlight{\textbf{35}} & \highlight{\textbf{52\%}} & \highlight{\textbf{0.64}} & \highlight{\textbf{0.58}} \\ 
+ & \textbf{interfaces} & \textbf{3} & \textbf{3} & \textbf{100\%} & \textbf{3} & \textbf{100\%} & \textbf{0.00} & \textbf{0.00} \\ 
+ &    & \highlight{\textbf{3}} & \highlight{\textbf{3}} & \highlight{\textbf{100\%}} & \highlight{\textbf{3}} & \highlight{\textbf{100\%}} & \highlight{\textbf{0.00}} & \highlight{\textbf{0.00}} \\ 
+ & \textbf{total} & \textbf{70} & \textbf{69} & \textbf{99\%} & \textbf{27} & \textbf{39\%} & \textbf{0.46} & \textbf{0.42} \\ 
+ &    & \highlight{\textbf{70}} & \highlight{\textbf{69}} & \highlight{\textbf{99\%}} & \highlight{\textbf{38}} & \highlight{\textbf{54\%}} & \highlight{\textbf{0.61}} & \highlight{\textbf{0.55}} \\ 
+\hline 
+\end{tabular}
+
+
+% Table columns: (1) Library
+%                (2) (category: classes, interfaces, total)
+%                (3) # of variant decls,
+%                (4) # rewritable variant decls,
+%                (5) % rewritable variant decls,
+%                (6) # rewritten variant decls,
+%                (7) % rewritten variant decls
+
+\begin{tabular}{|ll|c|c|c|c|c|} \hline
+Library & & \# Variant & Rewritable   & Rewritable & Rewritten    & Rewritten  \\
+        & & Decls      & V-Decl Total & V-Decl \%  & V-Decl Total & V-Decl \% \\
+\hline
+\multirow{6}{*}{Total} & classes & 25 & 24 & 96\% & 24 & 96\% \\ 
+ &    & \highlight{25} & \highlight{24} & \highlight{96\%} & \highlight{24} & \highlight{96\%} \\ 
+ & interfaces & 3 & 3 & 100\% & 3 & 100\% \\ 
+ &    & \highlight{3} & \highlight{3} & \highlight{100\%} & \highlight{3} & \highlight{100\%} \\ 
+ & total & 28 & 27 & 96\% & 27 & 96\% \\ 
+ &    & \highlight{28} & \highlight{27} & \highlight{96\%} & \highlight{27} & \highlight{96\%} \\ 
+\hline 
+\multirow{6}{*}{\textbf{Total}} & \textbf{classes} &\textbf{25} & \textbf{24} & \textbf{96\%} & \textbf{24} & \textbf{96\%} \\ 
+ &    & \highlight{\textbf{25}} & \highlight{\textbf{24}} & \highlight{\textbf{96\%}} & \highlight{\textbf{24}} & \highlight{\textbf{96\%}} \\ 
+ & \textbf{interfaces} & \textbf{3} & \textbf{3} & \textbf{100\%} & \textbf{3} & \textbf{100\%} \\ 
+ &    & \highlight{\textbf{3}} & \highlight{\textbf{3}} & \highlight{\textbf{100\%}} & \highlight{\textbf{3}} & \highlight{\textbf{100\%}} \\ 
+ & \textbf{total} & \textbf{28} & \textbf{27} & \textbf{96\%} & \textbf{27} & \textbf{96\%} \\ 
+ &    & \highlight{\textbf{28}} & \highlight{\textbf{27}} & \highlight{\textbf{96\%}} & \highlight{\textbf{27}} & \highlight{\textbf{96\%}} \\ 
+\hline 
+\end{tabular}
+
+
+% Table columns: (1) Library
+%                (2) (category: classes, interfaces, total)
+%                (3) # of Type parameter
+%                (4) % of invariant type parameters
+%                (5) % of variant type parameters
+%                (6) % of covariant type parameters
+%                (7) % of contravariant type parameters
+%                (8) % of bivariant type parameters
+%                (9) % of recursive variance parameters
+
+\begin{tabular}{|ll|c|c|c|c|c|c|c|c|c|c|c|c|} \hline
+Library & & \# Type   & \multicolumn{5}{c|}{Type Parameters}     & Recursive \\
+        & & Params    & invar. & variant & cov. & contrav. & biv. & variances\\
+\hline
+\multirow{6}{*}{Total} & classes & 19 & 74\% & 26\% & 21\% & 5\% & 0\% & 11\% \\ 
+ &    & \highlight{19} & \highlight{58\%} & \highlight{42\%} & \highlight{26\%} & \highlight{11\%} & \highlight{5\%} & \highlight{11\%} \\ 
+ & interfaces & 2 & 0\% & 100\% & 50\% & 50\% & 0\% & 100\% \\ 
+ &    & \highlight{2} & \highlight{0\%} & \highlight{100\%} & \highlight{50\%} & \highlight{0\%} & \highlight{50\%} & \highlight{100\%} \\ 
+ & total & 21 & 67\% & 33\% & 24\% & 10\% & 0\% & 19\% \\ 
+ &    & \highlight{21} & \highlight{52\%} & \highlight{48\%} & \highlight{29\%} & \highlight{10\%} & \highlight{10\%} & \highlight{19\%} \\ 
+\hline 
+\multirow{6}{*}{\textbf{Total}} & \textbf{classes} &\textbf{19} & \textbf{74\%} & \textbf{26\%} & \textbf{21\%} & \textbf{5\%} & \textbf{0\%} & \textbf{11\%} \\ 
+ &    & \highlight{\textbf{19}} & \highlight{\textbf{58\%}} & \highlight{\textbf{42\%}} & \highlight{\textbf{26\%}} & \highlight{\textbf{11\%}} & \highlight{\textbf{5\%}} & \highlight{\textbf{11\%}} \\ 
+ & \textbf{interfaces} & \textbf{2} & \textbf{0\%} & \textbf{100\%} & \textbf{50\%} & \textbf{50\%} & \textbf{0\%} & \textbf{100\%} \\ 
+ &    & \highlight{\textbf{2}} & \highlight{\textbf{0\%}} & \highlight{\textbf{100\%}} & \highlight{\textbf{50\%}} & \highlight{\textbf{0\%}} & \highlight{\textbf{50\%}} & \highlight{\textbf{100\%}} \\ 
+ & \textbf{total} & \textbf{21} & \textbf{67\%} & \textbf{33\%} & \textbf{24\%} & \textbf{10\%} & \textbf{0\%} & \textbf{19\%} \\ 
+ &    & \highlight{\textbf{21}} & \highlight{\textbf{52\%}} & \highlight{\textbf{48\%}} & \highlight{\textbf{29\%}} & \highlight{\textbf{10\%}} & \highlight{\textbf{10\%}} & \highlight{\textbf{19\%}} \\ 
+\hline 
+\end{tabular}
+
+\begin{tabular}{|ll|c|c|c|c|c|c|c|c|c|c|} \hline
+Library & & \#    & \#  & \multicolumn{5}{c|}{Type Definitions} \\
+        & & Types & Generics & invar. & variant & cov. & contrav. & biv. \\
+\hline
+\multirow{6}{*}{Total} & classes & 26 & 16 & 75\% & 25\% & 19\% & 6\% & 0\% \\ 
+ &    & \highlight{26} & \highlight{16} & \highlight{56\%} & \highlight{44\%} & \highlight{25\%} & \highlight{12\%} & \highlight{6\%} \\ 
+ & interfaces & 3 & 2 & 0\% & 100\% & 50\% & 50\% & 0\% \\ 
+ &    & \highlight{3} & \highlight{2} & \highlight{0\%} & \highlight{100\%} & \highlight{50\%} & \highlight{0\%} & \highlight{50\%} \\ 
+ & total & 29 & 18 & 67\% & 33\% & 22\% & 11\% & 0\% \\ 
+ &    & \highlight{29} & \highlight{18} & \highlight{50\%} & \highlight{50\%} & \highlight{28\%} & \highlight{11\%} & \highlight{11\%} \\ 
+\hline 
+\multirow{6}{*}{\textbf{Total}} & \textbf{classes} &\textbf{26} & \textbf{16} & \textbf{75\%} & \textbf{25\%} & \textbf{19\%} & \textbf{6\%} & \textbf{0\%} \\ 
+ &    & \highlight{\textbf{26}} & \highlight{\textbf{16}} & \highlight{\textbf{56\%}} & \highlight{\textbf{44\%}} & \highlight{\textbf{25\%}} & \highlight{\textbf{12\%}} & \highlight{\textbf{6\%}} \\ 
+ & \textbf{interfaces} & \textbf{3} & \textbf{2} & \textbf{0\%} & \textbf{100\%} & \textbf{50\%} & \textbf{50\%} & \textbf{0\%} \\ 
+ &    & \highlight{\textbf{3}} & \highlight{\textbf{2}} & \highlight{\textbf{0\%}} & \highlight{\textbf{100\%}} & \highlight{\textbf{50\%}} & \highlight{\textbf{0\%}} & \highlight{\textbf{50\%}} \\ 
+ & \textbf{total} & \textbf{29} & \textbf{18} & \textbf{67\%} & \textbf{33\%} & \textbf{22\%} & \textbf{11\%} & \textbf{0\%} \\ 
+ &    & \highlight{\textbf{29}} & \highlight{\textbf{18}} & \highlight{\textbf{50\%}} & \highlight{\textbf{50\%}} & \highlight{\textbf{28\%}} & \highlight{\textbf{11\%}} & \highlight{\textbf{11\%}} \\ 
+\hline 
+\end{tabular}
+
+\begin{tabular}{|ll|c|c|c|c|c|c|c|c|} \hline
+Library & & \#    & \#        & Unnecessary & Over-specified \\
+        & & Types & Generics  & wildcards   & methods  \\
+\hline
+\multirow{6}{*}{Total} & classes & 26 & 16 & 0\% & 21\% \\ 
+ &    & \highlight{26} & \highlight{16} & \highlight{0\%} & \highlight{21\%} \\ 
+ & interfaces & 3 & 2 & 0\% & 33\% \\ 
+ &    & \highlight{3} & \highlight{2} & \highlight{50\%} & \highlight{67\%} \\ 
+ & total & 29 & 18 & 0\% & 22\% \\ 
+ &    & \highlight{29} & \highlight{18} & \highlight{33\%} & \highlight{25\%} \\ 
+\hline 
+\multirow{6}{*}{\textbf{Total}} & \textbf{classes} &\textbf{26} & \textbf{16} & \textbf{0\%} & \textbf{21\%} \\ 
+ &    & \highlight{\textbf{26}} & \highlight{\textbf{16}} & \highlight{\textbf{0\%}} & \highlight{\textbf{21\%}} \\ 
+ & \textbf{interfaces} & \textbf{3} & \textbf{2} & \textbf{0\%} & \textbf{33\%} \\ 
+ &    & \highlight{\textbf{3}} & \highlight{\textbf{2}} & \highlight{\textbf{50\%}} & \highlight{\textbf{67\%}} \\ 
+ & \textbf{total} & \textbf{29} & \textbf{18} & \textbf{0\%} & \textbf{22\%} \\ 
+ &    & \highlight{\textbf{29}} & \highlight{\textbf{18}} & \highlight{\textbf{33\%}} & \highlight{\textbf{25\%}} \\ 
+\hline 
+\end{tabular}
+

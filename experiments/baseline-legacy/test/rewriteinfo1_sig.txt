@@ -1,0 +1,14 @@
+unittests/Seller.java|10|15|10|23|Seller<P>|Seller<? extends P>
+unittests/Seller.java|14|11|14|19|Seller<P>|Seller<? extends P>
+unittests/Seller.java|30|3|30|16|Seller<String>|Seller<? extends String>
+unittests/Seller.java|30|26|30|46|Pair<Integer, String>|Pair<? extends Integer, ? extends String>
+unittests/Seller.java|32|3|32|15|RList<String>|RList<? extends String>
+unittests/Lists.java|17|3|17|13|Iterator<E>|Iterator<? extends E>
+unittests/Lists.java|23|3|23|15|RList<String>|RList<? extends String>
+unittests/Seller.java|-1|-1|-1|-1| | 
+unittests/OverrideTest.java|-1|-1|-1|-1| | 
+unittests/PLDITest.java|-1|-1|-1|-1| | 
+unittests/PaperExample.java|-1|-1|-1|-1| | 
+unittests/MBodyTest.java|-1|-1|-1|-1| | 
+unittests/Lists.java|-1|-1|-1|-1| | 
+unittests/IncludesExcludesTest.java|-1|-1|-1|-1| | 
