@@ -48,10 +48,11 @@ aspect InfluenceAnalysis
 		enclosingBodyDecl().isMethodDecl() ?
 			(MethodDecl) enclosingBodyDecl() : null;
 
-	eq EnhancedForStmt.getExpr().destinationNode() = getVariableDeclaration();
+	eq EnhancedForStmt.getExpr().destinationNode() = getVariableDecl();
 
 
-	syn lazy Variable Expr.destDecl() = varDecl();
+	syn lazy InfluenceNode Expr.destDecl() =
+		varDecl() == null ? null : varDecl().asInfluenceNode();
 
 	eq Dot.destDecl() =
 		isArrayAccess() ? getLeft().destDecl() : super.destDecl();
@@ -90,7 +91,7 @@ aspect InfluenceAnalysis
 		for qualifierDecl().sourceDecl();
 
 	VarAccess contributes
-		filterMayPromoteWildcard(Collections.singleton(decl()))
+		filterMayPromoteWildcard(influenceNodes(decl()))
 		when isDest()
 		     && isInstanceFieldAccess()
 		     && hasQualifierDecl()
@@ -99,7 +100,7 @@ aspect InfluenceAnalysis
 		for qualifierDecl().sourceDecl();
 
 	syn boolean VarAccess.isInstanceFieldAccess() =
-		((Variable) decl().sourceDecl()).isInstanceVariable();
+		decl().sourceVariableDecl().isInstanceVariable();
 
 	syn boolean MethodAccess.isInstanceMethodAccess() =
 		!((MethodDecl) decl().sourceDecl()).isStatic();
@@ -165,7 +166,8 @@ aspect InfluenceAnalysis
 	eq ASTNode.getChild().qualifierDecl() = null;
 	eq Dot.getRight().qualifierDecl() = getLeft().referredDecl();
 
-	syn InfluenceNode Expr.referredDecl() = varDecl();
+	syn InfluenceNode Expr.referredDecl() =
+		varDecl() == null ? null : varDecl().asInfluenceNode();
 	eq MethodAccess.referredDecl() = decl();
 	
 	syn boolean Expr.hasQualifierDecl() = qualifierDecl() != null;
@@ -245,7 +247,7 @@ aspect InfluenceAnalysis
 	syn boolean TypeDecl.mayPromoteWildcard() = false;
 	
 	eq ParTypeDecl.mayPromoteWildcard() {
-		for (int i = 0; i < getNumArgument(); i++) {
+		for (int i = 0; i < numTypeArgs(); i++) {
 			Value specifiedUseSite = specifiedUseSite(i);
 			if(specifiedUseSite.equals(BIVARIANT)) {
 				continue;
@@ -285,9 +287,9 @@ aspect InfluenceAnalysis
 
 	// sourceDecl
 
-	eq VariableDeclarator.sourceDecl() = sourceVariableDecl();
-	eq FieldDeclarator.sourceDecl() = sourceVariableDecl();
-	eq ParameterDeclaration.sourceDecl() = sourceVariableDecl();
+	eq VariableDeclarator.sourceDecl() = sourceVariableDecl().asInfluenceNode();
+	eq FieldDeclarator.sourceDecl() = sourceVariableDecl().asInfluenceNode();
+	eq ParameterDeclaration.sourceDecl() = sourceVariableDecl().asInfluenceNode();
 	eq MethodDecl.sourceDecl() = sourceMethodDecl();
 
 	syn List<ParameterDeclaration> MethodAccess.formalParameterList() =
@@ -324,7 +326,9 @@ aspect InfluenceAnalysis
 	
 	syn Set<InfluenceNode> ASTNode.accessedINodes() {
 		Set<InfluenceNode> nodes = ASTUtils.createSet();
-		nodes.addAll(accessedVarDecls());
+		for (Variable v : accessedVarDecls()) {
+			nodes.addAll(influenceNodes(v));
+		}
 		nodes.addAll(accessedMethDecls());
 		return nodes;
 	}
@@ -373,7 +377,8 @@ aspect InfluenceAnalysis
 		Set<InfluenceNode> nodes = ASTUtils.createSet();
 		nodes.addAll(assignedTo());
 		for(ParameterDeclaration param : hierarchyParams()) {
-			Variable sourceParam = param.sourceVariableDecl();
+			ParameterDeclaration sourceParam =
+				(ParameterDeclaration) param.sourceVariableDecl();
 			if(sourceParam != this) {
 				nodes.add(sourceParam);
 			}
@@ -416,6 +421,7 @@ aspect InfluenceAnalysis
 	eq FieldDeclarator.isFromSource() = hostType().compilationUnit().fromSource();
 	eq CatchParameterDeclaration.isFromSource() = enclosingBodyDecl().isFromSource();
 	eq InferredParameterDeclaration.isFromSource() = enclosingBodyDecl().isFromSource();
+	eq EnumConstant.isFromSource() = super.isFromSource();
 
 	eq ParameterDeclaration.isFromSource() = enclosingBodyDecl().isFromSource();
 	

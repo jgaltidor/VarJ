@@ -216,31 +216,28 @@ aspect VarFrontendMain
 	
 	public class VarFrontend extends Frontend
 	{
-		protected VarFrontend() { }
+		protected VarFrontend() {
+			super("VarJ", "on ExtendJ " + org.extendj.ExtendJVersion.getVersion());
+		}
 	
 		public Program getProgram() { return program; }
 	
 		// Making printUsage public
 		public static void printJastAddUsage() {
-			new Frontend().printUsage();
+			new VarFrontend().printUsage();
 		}
 
+		/** Parses and type-checks the inputs; true if there were no errors. */
 		public static boolean compile(Frontend front, String args[]) {
-			return front.process(args, new BytecodeParser(), new JavaParser()
-			{
-				public CompilationUnit parse(java.io.InputStream is, String fileName)
-					throws java.io.IOException, beaver.Parser.Exception
-				{
-					return new parser.JavaParser().parse(is, fileName);
-				}
-			});
+			return front.run(args, Program.defaultBytecodeReader(),
+				Program.defaultJavaParser()) == EXIT_SUCCESS;
 		}
 		
 		/** Main method for testing purposes */
 		public static void main(String[] args)
 		{
 			java.util.List<String> sourcePaths = ASTUtils.createList();
-			sourcePaths.add("unittests" + java.io.File.separator
+			sourcePaths.add("src/test/resources/unittests" + java.io.File.separator
 				+ "Lists.java");
 			Program program =
 				new AnalysisSettings.Builder(sourcePaths)

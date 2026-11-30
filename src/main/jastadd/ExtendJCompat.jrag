@@ -1,0 +1,84 @@
+import java.util.Collections;
+import java.util.Set;
+
+/**
+ * Replacements for JastAddJ R9401 APIs that VarJ used and ExtendJ removed.
+ */
+aspect ExtendJCompat
+{
+	// Type arguments of a parameterized type. Replaces R9401's
+	// ParTypeDecl.getNumArgument() and getArgument(i).type().
+
+	syn int ParTypeDecl.numTypeArgs() = getParameterization().args.size();
+
+	syn TypeDecl ParTypeDecl.typeArg(int i) = getParameterization().args.get(i);
+
+
+	// sourceMethodDecl(): the method declared in source that a
+	// parameterized or substituted method was created from.
+
+	syn lazy MethodDecl MethodDecl.sourceMethodDecl() = this;
+	eq ParMethodDecl.sourceMethodDecl() = getGenericMethodDecl().sourceMethodDecl();
+	eq MethodDeclSubstituted.sourceMethodDecl() = getOriginal().sourceMethodDecl();
+	eq GenericMethodDeclSubstituted.sourceMethodDecl() = getOriginal().sourceMethodDecl();
+	eq GenericMethodDeclErased.sourceMethodDecl() = getOriginal().sourceMethodDecl();
+
+
+	// sourceVariableDecl(): the variable declared in source that a
+	// substituted variable was created from. ExtendJ copies parameters and
+	// field declarators into substituted members without a link back, so
+	// they are mapped through the enclosing member's original by index.
+
+	syn lazy Variable Variable.sourceVariableDecl();
+	eq VariableDeclarator.sourceVariableDecl() = this;
+	eq FieldDeclarator.sourceVariableDecl() = sourceFieldDeclarator();
+	eq FieldDeclarationSubstituted.sourceVariableDecl() =
+		getOriginal().sourceVariableDecl();
+	eq ParameterDeclaration.sourceVariableDecl() {
+		ParameterDeclaration source = sourceParameter();
+		return source != null ? source : this;
+	}
+	eq EnumConstant.sourceVariableDecl() = this;
+	eq CatchParameterDeclaration.sourceVariableDecl() = this;
+	eq InferredParameterDeclaration.sourceVariableDecl() = this;
+
+	inh FieldDeclarator FieldDeclarator.sourceFieldDeclarator();
+	eq FieldDecl.getDeclarator(int index).sourceFieldDeclarator() =
+		getDeclarator(index);
+	eq FieldDeclSubstituted.getDeclarator(int index).sourceFieldDeclarator() =
+		(FieldDeclarator) getOriginal().getDeclarator(index).sourceVariableDecl();
+	eq VarDeclStmt.getDeclarator().sourceFieldDeclarator() = null;
+	eq EnhancedForStmt.getVariableDecl().sourceFieldDeclarator() = null;
+
+	/** The source declaration of a method or constructor parameter; null for
+	 *  other parameters (catch clauses, lambdas). */
+	inh ParameterDeclaration ParameterDeclaration.sourceParameter();
+	eq MethodDecl.getParameter(int index).sourceParameter() =
+		sourceMethodDecl().getParameter(index);
+	eq ConstructorDecl.getParameter(int index).sourceParameter() =
+		original().getParameter(index);
+	eq Program.getChild().sourceParameter() = null;
+
+
+	// asInfluenceNode(): in R9401 every Variable was an InfluenceNode
+	// (EnumConstant extended FieldDeclaration; catch parameters were
+	// ParameterDeclarations). ExtendJ's other Variable kinds can never get a
+	// wildcard (enums and Throwable subclasses can't be generic; inferred
+	// lambda parameters have no type to rewrite), so they map to null.
+
+	syn InfluenceNode Variable.asInfluenceNode();
+	eq VariableDeclarator.asInfluenceNode() = this;
+	eq FieldDeclarator.asInfluenceNode() = this;
+	eq ParameterDeclaration.asInfluenceNode() = this;
+	eq EnumConstant.asInfluenceNode() = null;
+	eq CatchParameterDeclaration.asInfluenceNode() = null;
+	eq InferredParameterDeclaration.asInfluenceNode() = null;
+
+	/** The influence node of v as a set (empty if v is null or not a node). */
+	public static Set<InfluenceNode> ASTNode.influenceNodes(Variable v) {
+		InfluenceNode node = v == null ? null : v.asInfluenceNode();
+		return node == null
+			? Collections.<InfluenceNode>emptySet()
+			: Collections.singleton(node);
+	}
+}

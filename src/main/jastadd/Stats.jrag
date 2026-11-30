@@ -31,8 +31,8 @@ aspect Stats
 	eq ParTypeDecl.uselessWildCards() {
 		int total = 0;
 		GenericTypeDecl gtd = (GenericTypeDecl) sourceTypeDecl();
-		for (int i = 0; i < getNumArgument(); i++) {
-			TypeDecl typeArg = getArgument(i).type();
+		for (int i = 0; i < numTypeArgs(); i++) {
+			TypeDecl typeArg = typeArg(i);
 			Value formalVariance = gtd.computeVar(i);
 			if(!formalVariance.equals(INVARIANT)) {
 				Value actualVariance;
@@ -92,8 +92,8 @@ aspect Stats
 
 	eq ParTypeDecl.numWildCardActuals() {
 		int total = 0;
-		for (int i = 0; i < getNumArgument(); i++) {
-			total += getArgument(i).type().numWildCardActuals();
+		for (int i = 0; i < numTypeArgs(); i++) {
+			total += typeArg(i).numWildCardActuals();
 		}
 		return total;
 	}
@@ -144,8 +144,8 @@ aspect Stats
 	eq ParTypeDecl.overSpecified() {
 		int total = 0;
 		GenericTypeDecl gtd = (GenericTypeDecl) sourceTypeDecl();
-		for (int i = 0; i < getNumArgument(); i++) {
-			TypeDecl typeArg = getArgument(i).type();
+		for (int i = 0; i < numTypeArgs(); i++) {
+			TypeDecl typeArg = typeArg(i);
 			Value formalVariance = gtd.computeVar(i);
 			if(!formalVariance.equals(INVARIANT)) {
 				Value actualVariance;
@@ -203,10 +203,10 @@ aspect Stats
 	syn lazy int TypeDecl.numTypeActuals() = 0;
 	
 	eq ParTypeDecl.numTypeActuals() {
-		int numParams = getNumArgument();
+		int numParams = numTypeArgs();
 		int total = numParams;
 		for (int i = 0; i < numParams; i++) {
-			total += getArgument(i).type().numTypeActuals();
+			total += typeArg(i).numTypeActuals();
 		}
 		return total;
 	}

@@ -290,14 +290,14 @@ aspect AnalyzeSig
 	/** Returns new type access to have wildcards based on
 	  * inferred def-site variances.
 	  */
-	syn String Access.wildString(OnlySigAnalysis strategy) = toString();
+	syn String Access.wildString(OnlySigAnalysis strategy) = prettyPrint();
 
 	eq ParTypeAccess.wildString(OnlySigAnalysis strategy) {
 		if(isRaw()) {
-			return toString();
+			return prettyPrint();
 		}
 		StringBuffer newAccess = new StringBuffer();
-		getTypeAccess().toString(newAccess);
+		newAccess.append(getTypeAccess().prettyPrint());
 		newAccess.append('<');
 		// rewriting type arguments
 		for(int i = 0; i < getNumTypeArgument(); i++) {
@@ -326,12 +326,12 @@ aspect AnalyzeSig
 			else if(newUseSite.equals(BIVARIANT))
 				newArg = "?";
 			else if(newUseSite.equals(COVARIANT))
-				newArg = "? extends " + innerAccess.toString();
+				newArg = "? extends " + innerAccess.prettyPrint();
 			else if(newUseSite.equals(CONTRAVARIANT))
-				newArg = "? super " + innerAccess.toString();
+				newArg = "? super " + innerAccess.prettyPrint();
 			else {
 				assert newUseSite.equals(INVARIANT);
-				newArg = innerAccess.toString();
+				newArg = innerAccess.prettyPrint();
 			}
 			// append delimeter if needed
 			if(i > 0) {

@@ -11,8 +11,7 @@ aspect TypeStructure
 			TypeDecl s = superclass();
 			superTypes.add(s);
 		}
-		for ( Iterator ifIt = interfacesIterator(); ifIt.hasNext(); ) {
-			TypeDecl iface = (TypeDecl) ifIt.next();
+		for (InterfaceDecl iface : superInterfaces()) {
 			superTypes.add(iface);
 		}
 		return superTypes;
@@ -20,8 +19,7 @@ aspect TypeStructure
 
 	eq InterfaceDecl.superTypes() {
 		java.util.List<TypeDecl> superTypes = ASTUtils.createList();
-		for ( Iterator ifIt = superinterfacesIterator(); ifIt.hasNext(); ) {
-			TypeDecl iface = (TypeDecl) ifIt.next();
+		for (InterfaceDecl iface : superInterfaces()) {
 			superTypes.add(iface);
 		}
 		return superTypes;
@@ -42,8 +40,8 @@ aspect TypeStructure
 
 	eq ParTypeDecl.structurallyContains(TypeDecl t) {
 		if(super.structurallyContains(t)) return true;
-		for(int i=0; i<getNumArgument(); i++) {
-			if(getArgument(i).type().structurallyContains(t))
+		for(int i=0; i<numTypeArgs(); i++) {
+			if(typeArg(i).structurallyContains(t))
 				return true;
 		}
 		return false;
@@ -101,8 +99,8 @@ aspect TypeStructure
 	
 	eq ParTypeDecl.typedefClosure() {
 		Set<TypeDecl> set = ASTUtils.createSet();
-		for (int i = 0; i<getNumArgument(); i++) {
-			set.addAll(getArgument(i).type().typedefClosure());
+		for (int i = 0; i<numTypeArgs(); i++) {
+			set.addAll(typeArg(i).typedefClosure());
 		}
 		return set;
 	}

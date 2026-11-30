@@ -144,9 +144,9 @@ aspect RewriteWildcardsBase
 	syn boolean TypeDecl.inferredTypeKeepsMethodVars() = true;
 	
 	eq ParTypeDecl.inferredTypeKeepsMethodVars() {
-		for (int i = 0; i < getNumArgument(); i++) {
+		for (int i = 0; i < numTypeArgs(); i++) {
 			Value inferredUseSite = inferredUseSite(i);
-			if(getArgument(i).type().containsMethodTypeVariable()
+			if(typeArg(i).containsMethodTypeVariable()
 			   && inferredUseSite(i).equals(BIVARIANT))
 			{
 				return false;
@@ -175,7 +175,7 @@ aspect RewriteWildcardsBase
 
 	public void InfluenceNode.writeToWildcards() {
 		Access type = getTypeAccess();
-		String oldAccess = type.toString();
+		String oldAccess = type.prettyPrint();
 		String newAccess =
 			ASTNode.settings().analysisStrategy.wildString(type);
 		type.writeWildcardReplaceInfo(oldAccess, newAccess);
