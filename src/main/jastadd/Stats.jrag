@@ -1,11 +1,28 @@
 aspect Stats
 {
+	// Each declaration is counted once, in its innermost listed type.
+	// InferStats counts every type that ProgramQuery.getTypes lists: top-level
+	// types and, recursively, their member types. So a type's *InSig totals
+	// skip member types that are listed (they're counted on their own). Local
+	// and anonymous classes, and member types inside them, aren't listed, so
+	// they stay in their enclosing type's totals. (The legacy tool counted
+	// declarations in member types once per enclosing type as well.)
+
+	syn boolean ASTNode.countedInEnclosingType() = true;
+	eq MemberTypeDecl.countedInEnclosingType() = !typeDecl().isListedType();
+
+	/** True if ProgramQuery.getTypes lists this type. */
+	syn boolean TypeDecl.isListedType() {
+		if (isLocalClass() || isAnonymous()) return false;
+		return !isNestedType() || enclosingType().isListedType();
+	}
+
 	// uselessWildCardsInSig
 	
 	syn lazy int ASTNode.uselessWildCardsInSig() {
 		int total = uselessWildCards();
 		for(int i = 0; i < getNumChild(); i++) {
-			total += getChild(i).uselessWildCardsInSig();
+			if (getChild(i).countedInEnclosingType()) total += getChild(i).uselessWildCardsInSig();
 		}
 		return total;
 	}
@@ -67,7 +84,7 @@ aspect Stats
 	syn lazy int ASTNode.numWildCardActualsInSig() {
 		int total = numWildCardActuals();
 		for(int i = 0; i < getNumChild(); i++) {
-			total += getChild(i).numWildCardActualsInSig();
+			if (getChild(i).countedInEnclosingType()) total += getChild(i).numWildCardActualsInSig();
 		}
 		return total;
 	}
@@ -115,7 +132,7 @@ aspect Stats
 	syn lazy int ASTNode.overSpecifiedActualsInSig() {
 		int total = overSpecifiedActuals();
 		for(int i = 0; i < getNumChild(); i++) {
-			total += getChild(i).overSpecifiedActualsInSig();
+			if (getChild(i).countedInEnclosingType()) total += getChild(i).overSpecifiedActualsInSig();
 		}
 		return total;
 	}
@@ -182,7 +199,7 @@ aspect Stats
 	syn lazy int ASTNode.numMethArgTypeActualsInSig() {
 		int total = numMethArgTypeActuals();
 		for(int i = 0; i < getNumChild(); i++) {
-			total += getChild(i).numMethArgTypeActualsInSig();
+			if (getChild(i).countedInEnclosingType()) total += getChild(i).numMethArgTypeActualsInSig();
 		}
 		return total;
 	}
@@ -221,7 +238,7 @@ aspect Stats
 	syn lazy int ASTNode.numPDeclsInSig() {
 		int total = isPDecl() ? numDecls() : 0;
 		for(int i = 0; i < getNumChild(); i++) {
-			total += getChild(i).numPDeclsInSig();
+			if (getChild(i).countedInEnclosingType()) total += getChild(i).numPDeclsInSig();
 		}
 		return total;
 	}
@@ -242,7 +259,7 @@ aspect Stats
 	syn lazy long ASTNode.numFlowsToInSig() {
 		long total = isPDecl() ? numFlowsTo() : 0;
 		for(int i = 0; i < getNumChild(); i++) {
-			total += getChild(i).numFlowsToInSig();
+			if (getChild(i).countedInEnclosingType()) total += getChild(i).numFlowsToInSig();
 		}
 		return total;
 	}
@@ -253,7 +270,7 @@ aspect Stats
 	syn lazy int ASTNode.numRewritablePDeclsInSig() {
 		int total = isPDecl() ? numRewritable() : 0;
 		for(int i = 0; i < getNumChild(); i++) {
-			total += getChild(i).numRewritablePDeclsInSig();
+			if (getChild(i).countedInEnclosingType()) total += getChild(i).numRewritablePDeclsInSig();
 		}
 		return total;
 	}
@@ -265,7 +282,7 @@ aspect Stats
 	syn lazy int ASTNode.numRewrittenInSig() {
 		int total = numRewritten();
 		for(int i = 0; i < getNumChild(); i++) {
-			total += getChild(i).numRewrittenInSig();
+			if (getChild(i).countedInEnclosingType()) total += getChild(i).numRewrittenInSig();
 		}
 		return total;
 	}
@@ -299,7 +316,7 @@ aspect Stats
 	syn lazy long ASTNode.numRewritableFlowsToInSig() {
 		long total = isPDecl() ? numRewritableFlowsTo() : 0;
 		for(int i = 0; i < getNumChild(); i++) {
-			total += getChild(i).numRewritableFlowsToInSig();
+			if (getChild(i).countedInEnclosingType()) total += getChild(i).numRewritableFlowsToInSig();
 		}
 		return total;
 	}
@@ -314,7 +331,7 @@ aspect Stats
 	syn lazy int ASTNode.numVDeclsInSig() {
 		int total = isVDecl() ? numDecls() : 0;
 		for(int i = 0; i < getNumChild(); i++) {
-			total += getChild(i).numVDeclsInSig();
+			if (getChild(i).countedInEnclosingType()) total += getChild(i).numVDeclsInSig();
 		}
 		return total;
 	}
@@ -326,7 +343,7 @@ aspect Stats
 	syn lazy int ASTNode.numRewritableVDeclsInSig() {
 		int total = isVDecl() ? numRewritable() : 0;
 		for(int i = 0; i < getNumChild(); i++) {
-			total += getChild(i).numRewritableVDeclsInSig();
+			if (getChild(i).countedInEnclosingType()) total += getChild(i).numRewritableVDeclsInSig();
 		}
 		return total;
 	}
@@ -334,7 +351,7 @@ aspect Stats
 	syn lazy int ASTNode.numRewrittenVDeclsInSig() {
 		int total = isVDecl() ? numRewritten() : 0;
 		for(int i = 0; i < getNumChild(); i++) {
-			total += getChild(i).numRewrittenVDeclsInSig();
+			if (getChild(i).countedInEnclosingType()) total += getChild(i).numRewrittenVDeclsInSig();
 		}
 		return total;
 	}
