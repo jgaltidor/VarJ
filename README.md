@@ -8,6 +8,12 @@ In Practice][ooplsa14_paper].
 Instructions for using this package are given in
 file [`artifact_overview.pdf`](artifact_overview.pdf).
 
+> **Modernization in progress.** On `main`, VarJ is being ported to
+> the ExtendJ compiler with a Gradle build (see
+> [`docs/roadmap.md`](docs/roadmap.md)), and it does not build yet.
+> The instructions in `artifact_overview.pdf` and below apply to the
+> [`VarJ-pre-modernization`](https://github.com/jgaltidor/VarJ/tree/VarJ-pre-modernization) tag.
+
 [ooplsa14]: http://2014.splashcon.org/track/oopsla2014
 [ooplsa14_paper]: http://dl.acm.org/citation.cfm?doid=2660193.2660203
 

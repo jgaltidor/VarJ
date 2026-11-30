@@ -1,6 +1,6 @@
 # VarJ Roadmap: ExtendJ Modernization → JDT Core → IDE Plugins
 
-Status: **Phase 1 spike done (2026-11-30, branch `extendj-port`): go. Next is Repo 1 Phase 2 (Gradle build on ExtendJ).**
+Status: **Phase 2 done (2026-11-30, branch `gradle-build`): Gradle build and standard layout; weaving passes, javac has 72 errors. Next is Repo 1 Phase 3 (port the aspects).**
 
 ## Overview
 
@@ -61,18 +61,21 @@ Phase 0 was done in PR #1 and Phase 1 on the `extendj-port` branch. Each later p
 
 **Phase 1: Spike to measure the port.** **Done 2026-11-30: go.** See `docs/phase1-extendj-spike.md`.
 - ExtendJ's `analysis-template` and `extension-base` are on Bitbucket (`bitbucket.org/extendj/…`), not GitHub. They add ExtendJ as a git submodule and include its `jastadd_modules`. VarJ now does the same: submodule `extendj/` pinned at `18cb131`.
-- Spike build: `spike/extendj-weave/`. Weaving needed about 90 changed lines (`spike-patches.diff`). Then 72 javac errors in 9 categories, mostly mechanical: removed `ParTypeDecl.getArgument`, removed `sourceVariableDecl`/`sourceMethodDecl`, the declarator refactoring, and frontend API changes. No refine conflicts.
+- Spike build: `spike/extendj-weave/` (removed in Phase 2; see PR #2). Weaving needed about 90 changed lines (`spike-patches.diff`). Then 72 javac errors in 9 categories, mostly mechanical: removed `ParTypeDecl.getArgument`, removed `sourceVariableDecl`/`sourceMethodDecl`, the declarator refactoring, and frontend API changes. No refine conflicts.
 - The main risks are semantic, not compile errors: the declarator split (`FieldDecl` vs. `FieldDeclarator`), ExtendJ's own `Access.isWildcard()` meaning something different, and lambda parameters lacking equations. Phase 6's baseline diff is what catches these.
 
-**Phase 2: Gradle build on ExtendJ.**
-- Gradle wrapper, `settings.gradle`, and `build.gradle` modeled on ExtendJ's `analysis-template` and on [jsonadd's `build.gradle`](https://github.com/jgaltidor/jsonadd/blob/main/build.gradle).
-- Move to the standard layout (`src/main/jastadd`, `src/main/java`, ...) with `git mv`.
+**Phase 2: Gradle build on ExtendJ.** **Done 2026-11-30** (branch `gradle-build`).
+- Root `build.gradle` follows ExtendJ's `analysis-template` pattern (submodule + `configureModuleBuild()`) with ExtendJ's current versions. [jsonadd's `build.gradle`](https://github.com/jgaltidor/jsonadd/blob/main/build.gradle) runs JastAdd by hand; that isn't needed here because the plugin's module build handles ExtendJ's modules.
+- Standard layout via `git mv` (pure renames): aspects in `src/main/jastadd/`, `backend/` and `ui/*.java` in `src/main/java/`, Scala in `src/main/scala/`, `unittests/` in `src/test/resources/`. `ui/` is excluded from the build until Phase 4.
 - Generated code goes under `build/`.
-- Delete `src/JastAddJ_R9401/` once ExtendJ replaces it.
-- Delete `spike/` once the real build compiles.
+- **Moved here from Phase 3:** the spike patches are applied and `spike/` is deleted, because the real build reproduces the spike exactly (weaving passes; javac reports the same 72 errors).
+- The legacy Ant build and scripts stay in `src/VarJFrontend/` as reference, but they no longer work on `main` (see its README). Build the legacy version from the `VarJ-pre-modernization` tag.
+- Still to do: delete `src/JastAddJ_R9401/` once the Gradle build compiles (Phase 3).
 
 **Phase 3: Port the aspects.**
-- Start from `spike/extendj-weave/spike-patches.diff`, then fix the 72 javac errors listed in `docs/phase1-extendj-spike.md`.
+- Fix the 72 javac errors listed in `docs/phase1-extendj-spike.md` (`./gradlew compileJava`).
+- Fix `FieldDecl.isPrivateThis()`, which a spike patch broke (risk 1 in the report), and review the other `FieldDecl`/`FieldDeclarator` equations the same way.
+- Delete `src/JastAddJ_R9401/` once the build compiles.
 - Watch the three files that use circular attributes (`ConstraintSystem.jrag`, `InfluenceAnalysis.jrag`, `TypeStructure.jrag`). JastAdd 2.3.0 switched circular equality to `Object.equals`, so check `equals`/`hashCode` on `Value`, `VExpr`, and the set results.
 - Make `VarFrontend` work with ExtendJ's frontend and driver API.
 
@@ -212,5 +215,5 @@ IntelliJ uses its own Java model (PSI), not JDT. Later options: run repo 2's CLI
 ---
 
 ## Next steps
-1. Repo 1 Phase 2 (Gradle build, standard layout) and Phase 3 (apply the spike patches, fix the javac errors, port the driver) on `extendj-port`.
+1. Repo 1 Phase 3 (fix the javac errors, port the driver) on a new branch off `main`.
 2. Run the jpaul analysis early and diff it against `experiments/baseline-legacy/`.
