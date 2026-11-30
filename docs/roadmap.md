@@ -1,7 +1,6 @@
 # VarJ Roadmap: ExtendJ Modernization → JDT Core → IDE Plugins
 
-Status: **plan only, nothing implemented yet** (written 2026-11-29)
-Supersedes the earlier JastAdd-2.4.0-focused draft (`docs/modernization-plan.md`).
+Status: **Phase 0 done (2026-11-29); next is Repo 1 Phase 1 (the ExtendJ spike).**
 
 ## Overview
 
@@ -35,7 +34,7 @@ Repo 3 starts once Repo 2 has a stable library API (at least signature-only anal
 
 ## Repo 1: VarJ on ExtendJ + Gradle + devcontainer
 
-Branch: `modernize_to_latest_jastadd_gradle_devcontainer`. Consider renaming it, since the focus is now ExtendJ.
+Phase 0 was done in PR #1. Later phases use new branches off `main` (e.g., `extendj-port`).
 
 ### Current state
 
