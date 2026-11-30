@@ -1,0 +1,73 @@
+// Phase 1 spike (docs/roadmap.md): weave VarJ's unmodified aspects into
+// ExtendJ's java11 frontend and see what breaks. Throwaway; Phase 2 replaces it.
+plugins {
+  id 'java'
+  id 'org.jastadd' version '1.15.0' // same as ExtendJ
+}
+
+repositories {
+  mavenCentral()
+}
+
+def extendj = rootProject.file('../../extendj')
+def varj = rootProject.file('../../src/VarJFrontend')
+
+if (!new File(extendj, 'jastadd_modules').exists()) {
+  throw new GradleException('ExtendJ missing: run "git submodule update --init".')
+}
+
+dependencies {
+  jastadd2 'org.jastadd:jastadd:2.3.5' // same as ExtendJ
+}
+
+jastadd {
+  configureModuleBuild()
+
+  modules {
+    include(new File(extendj, 'jastadd_modules').path)
+
+    module 'varj', {
+      imports 'java11 frontend'
+
+      jastadd {
+        basedir 'varj/'
+        include '*.ast'
+        include '*.jadd'
+        include '*.jrag'
+      }
+
+      java {
+        basedir 'varj/'
+        include 'backend/**/*.java'
+      }
+    }
+  }
+
+  module = 'varj'
+
+  astPackage = 'org.extendj.ast'
+  parser.name = 'JavaParser'
+  scanner.name = 'OriginalScanner'
+}
+
+sourceSets.main {
+  java {
+    srcDir new File(extendj, 'src/frontend-main')
+  }
+  resources {
+    srcDir new File(extendj, 'src/res')
+    srcDir jastadd.buildInfoDir
+  }
+}
+
+tasks.withType(JavaCompile).configureEach {
+  options.encoding = 'UTF-8'
+  options.compilerArgs += ['-Xmaxerrs', '10000']
+}
+
+java {
+  sourceCompatibility = targetCompatibility = JavaVersion.VERSION_1_8
+  toolchain {
+    languageVersion = JavaLanguageVersion.of(8)
+  }
+}

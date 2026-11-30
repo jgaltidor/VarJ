@@ -1,0 +1,285 @@
+--- src/VarJFrontend/AnalyzeMethodBody.jrag	2026-10-04 15:39:28
++++ spike/extendj-weave/varj/AnalyzeMethodBody.jrag	2026-11-30 11:43:27
+@@ -217,7 +217,7 @@
+ 		Variable v = (Variable) decl().sourceDecl();
+ 		if(immediatelyQualifiedBy(param)) {
+ 			if(v.isInstanceVariable()) {
+-				FieldDeclaration field = (FieldDeclaration) v;
++				FieldDeclarator field = (FieldDeclarator) v;
+ 				FieldAccess access = new FieldAccess(uvar, field, isDest());
+ 				return Collections.<MemberAccess>singletonList(access);
+ 			}
+@@ -320,12 +320,12 @@
+ 
+ 
+ 	public class FieldAccess extends MemberAccess {
+-		public final FieldDeclaration field;
++		public final FieldDeclarator field;
+ 		boolean isTargetOfWrite;
+-		public FieldAccess(UVar uvar, FieldDeclaration field, boolean isTargetOfWrite)
++		public FieldAccess(UVar uvar, FieldDeclarator field, boolean isTargetOfWrite)
+ 		{
+ 			super(uvar);
+-			this.field = (FieldDeclaration) field.sourceDecl();
++			this.field = (FieldDeclarator) field.sourceDecl();
+ 			this.isTargetOfWrite = isTargetOfWrite;
+ 		}
+ 		
+--- src/VarJFrontend/AnalyzeSig.jrag	2026-10-04 15:39:28
++++ spike/extendj-weave/varj/AnalyzeSig.jrag	2026-11-30 11:44:38
+@@ -142,7 +142,13 @@
+ 	eq BodyDecl.varBounds(TypeVariable tv, OnlySigAnalysis strategy) =
+ 		Collections.emptyList();
+ 
+-	eq FieldDeclaration.varBounds(TypeVariable tv, OnlySigAnalysis strategy)
++	eq FieldDecl.varBounds(TypeVariable tv, OnlySigAnalysis strategy) {
++		java.util.List<VExpr> all = ASTUtils.createList();
++		for (FieldDeclarator d : getDeclaratorList()) all.addAll(d.varBounds(tv, strategy));
++		return all;
++	}
++
++	syn lazy java.util.List<VExpr> FieldDeclarator.varBounds(TypeVariable tv, OnlySigAnalysis strategy)
+ 	{
+ 		// field type
+ 		TypeDecl t = type();
+@@ -255,7 +261,7 @@
+ 
+ 	syn lazy boolean MemberDecl.isPrivateThis() = false;
+ 	
+-	eq FieldDeclaration.isPrivateThis() =
++	eq FieldDecl.isPrivateThis() =
+ 		isPrivate() && !hostType().quantifiesWithNonThis(this);
+ 
+ 	eq MethodDecl.isPrivateThis() =
+@@ -301,7 +307,7 @@
+ 				innerAccess = ((WildcardExtends) oldArg).getAccess();
+ 			else if(oldArg.isWildcardSuper())
+ 				innerAccess = ((WildcardSuper) oldArg).getAccess();
+-			else if(oldArg.isWildcard())
++			else if(oldArg.isUnboundedWildcard())
+ 				innerAccess = null;
+ 			else
+ 				innerAccess = oldArg;
+--- src/VarJFrontend/InfluenceAnalysis.jrag	2026-10-04 15:39:28
++++ spike/extendj-weave/varj/InfluenceAnalysis.jrag	2026-11-30 11:45:17
+@@ -18,16 +18,15 @@
+ 
+ 	MethodDecl implements InfluenceNode; // Represents really the return type of a method
+ 
+-	Variable extends InfluenceNode;
++	VariableDeclarator  implements InfluenceNode;
++	FieldDeclarator     implements InfluenceNode;
++	ParameterDeclaration implements InfluenceNode;
+ 	// Bug w/ JastAdd forcing me to specify implicit implements
+ 	// declarations.
+ 	// Although next 3 classes implement Variable,
+ 	// have to add these implements declarations
+ 	// to avoid having to repeat method definitions
+ 	// from InfluenceNode in classes implementing Variable
+-	VariableDeclaration  implements InfluenceNode;
+-	FieldDeclaration     implements InfluenceNode;
+-	ParameterDeclaration implements InfluenceNode;
+ 
+ 
+ 	inh lazy InfluenceNode Expr.destinationNode();
+@@ -41,9 +40,9 @@
+ 
+ 	eq AssignExpr.getSource().destinationNode() = getDest().destDecl();
+ 
+-	eq VariableDeclaration.getInit().destinationNode() = this;
++	eq VariableDeclarator.getInit().destinationNode() = this;
+ 
+-	eq FieldDeclaration.getInit().destinationNode() = this;
++	eq FieldDeclarator.getInit().destinationNode() = this;
+ 
+ 	eq ReturnStmt.getResult().destinationNode() =
+ 		enclosingBodyDecl().isMethodDecl() ?
+@@ -54,7 +53,7 @@
+ 
+ 	syn lazy Variable Expr.destDecl() = varDecl();
+ 
+-	eq AbstractDot.destDecl() =
++	eq Dot.destDecl() =
+ 		isArrayAccess() ? getLeft().destDecl() : super.destDecl();
+ 
+ 	syn lazy boolean Expr.hasDestinationNode() = (destinationNode() != null);
+@@ -164,7 +163,7 @@
+ 
+ 	inh InfluenceNode Expr.qualifierDecl();
+ 	eq ASTNode.getChild().qualifierDecl() = null;
+-	eq AbstractDot.getRight().qualifierDecl() = getLeft().referredDecl();
++	eq Dot.getRight().qualifierDecl() = getLeft().referredDecl();
+ 
+ 	syn InfluenceNode Expr.referredDecl() = varDecl();
+ 	eq MethodAccess.referredDecl() = decl();
+@@ -189,9 +188,9 @@
+ 	  */
+ 	syn lazy boolean InfluenceNode.isUseful();
+ 	
+-	eq VariableDeclaration.isUseful() = mayPromoteWildcard();
++	eq VariableDeclarator.isUseful() = mayPromoteWildcard();
+ 	
+-	eq FieldDeclaration.isUseful() = mayPromoteWildcard();
++	eq FieldDeclarator.isUseful() = mayPromoteWildcard();
+ 
+ 	eq ParameterDeclaration.isUseful() {
+ 		TypeDecl type = sourceDecl().type();
+@@ -286,7 +285,9 @@
+ 
+ 	// sourceDecl
+ 
+-	eq Variable.sourceDecl() = sourceVariableDecl();
++	eq VariableDeclarator.sourceDecl() = sourceVariableDecl();
++	eq FieldDeclarator.sourceDecl() = sourceVariableDecl();
++	eq ParameterDeclaration.sourceDecl() = sourceVariableDecl();
+ 	eq MethodDecl.sourceDecl() = sourceMethodDecl();
+ 
+ 	syn List<ParameterDeclaration> MethodAccess.formalParameterList() =
+@@ -365,8 +366,8 @@
+ 		return decls;
+ 	}
+ 
+-	eq VariableDeclaration.succ() = assignedTo();
+-	eq FieldDeclaration.succ() = assignedTo();
++	eq VariableDeclarator.succ() = assignedTo();
++	eq FieldDeclarator.succ() = assignedTo();
+ 	
+ 	eq ParameterDeclaration.succ() {
+ 		Set<InfluenceNode> nodes = ASTUtils.createSet();
+@@ -412,11 +413,13 @@
+ 	
+ 	syn lazy boolean Variable.isFromSource();
+ 
+-	eq FieldDeclaration.isFromSource() = super.isFromSource();
++	eq FieldDeclarator.isFromSource() = hostType().compilationUnit().fromSource();
++	eq CatchParameterDeclaration.isFromSource() = enclosingBodyDecl().isFromSource();
++	eq InferredParameterDeclaration.isFromSource() = enclosingBodyDecl().isFromSource();
+ 
+ 	eq ParameterDeclaration.isFromSource() = enclosingBodyDecl().isFromSource();
+ 	
+-	eq VariableDeclaration.isFromSource() = enclosingBodyDecl().isFromSource();
++	eq VariableDeclarator.isFromSource() = enclosingBodyDecl().isFromSource();
+ 
+ 
+ 	public static Collection<InfluenceNode>
+--- src/VarJFrontend/QueryProgramInfo.jrag	2026-10-04 15:39:28
++++ spike/extendj-weave/varj/QueryProgramInfo.jrag	2026-11-30 11:45:43
+@@ -1,5 +1,5 @@
+ import java.util.*;
+-import static AST.ASTNode.*;
++import static org.extendj.ast.ASTNode.*;
+ 
+ aspect QueryProgramInfo
+ {
+--- src/VarJFrontend/RewriteWildcardsBase.jadd	2026-10-04 15:39:28
++++ spike/extendj-weave/varj/RewriteWildcardsBase.jadd	2026-11-30 11:43:27
+@@ -94,10 +94,10 @@
+ 	
+ 	syn lazy boolean InfluenceNode.rewriteCheck(RewriteStrategy strategy);
+ 	
+-	eq VariableDeclaration.rewriteCheck(RewriteStrategy strategy)
++	eq VariableDeclarator.rewriteCheck(RewriteStrategy strategy)
+ 		= minimalRewriteCheck(this);
+ 	
+-	eq FieldDeclaration.rewriteCheck(RewriteStrategy strategy)
++	eq FieldDeclarator.rewriteCheck(RewriteStrategy strategy)
+ 		= minimalRewriteCheck(this);
+ 	
+ 	/** Checking if return type is a type variable
+--- src/VarJFrontend/TypeStructure.jrag	2026-10-04 15:39:28
++++ spike/extendj-weave/varj/TypeStructure.jrag	2026-11-30 11:44:38
+@@ -51,8 +51,8 @@
+ 
+ 	syn lazy boolean BodyDecl.structurallyContains(TypeDecl t) = false;
+ 
+-	eq FieldDeclaration.structurallyContains(TypeDecl t) =
+-		type().structurallyContains(t);
++	eq FieldDecl.structurallyContains(TypeDecl t) =
++		getTypeAccess().type().structurallyContains(t);
+ 
+ 	eq MethodDecl.structurallyContains(TypeDecl t) {
+ 		if(type().structurallyContains(t)) return true;
+@@ -119,7 +119,7 @@
+ 	syn Set<TypeDecl> BodyDecl.typedefClosure() circular [Collections.emptySet()] =
+ 		Collections.emptySet();
+ 	
+-	eq FieldDeclaration.typedefClosure() = type().typedefClosure();
++	eq FieldDecl.typedefClosure() = getTypeAccess().type().typedefClosure();
+ 	
+ 	eq MethodDecl.typedefClosure() {
+ 		Set<TypeDecl> set = ASTUtils.createSet();
+@@ -140,8 +140,8 @@
+ 
+ 	syn lazy boolean BodyDecl.passesToGeneric(TypeVariable tv) = false;
+ 	
+-	eq FieldDeclaration.passesToGeneric(TypeVariable tv) =
+-		type().structurallyContains(tv);
++	eq FieldDecl.passesToGeneric(TypeVariable tv) =
++		getTypeAccess().type().structurallyContains(tv);
+ 
+ 	eq MethodDecl.passesToGeneric(TypeVariable tv) {
+ 		if(type().structurallyContains(tv)) return true;
+--- src/VarJFrontend/Utils.jrag	2026-10-04 15:39:28
++++ spike/extendj-weave/varj/Utils.jrag	2026-11-30 11:45:17
+@@ -5,8 +5,6 @@
+   */
+ aspect Utils
+ {
+-	inh Program ASTNode.program();
+-	eq Program.getChild().program() = this;
+ 	
+ 	public class VarAnalysisException extends RuntimeException {
+ 		public VarAnalysisException() { super(); }
+@@ -29,13 +27,15 @@
+ 	
+ 	syn lazy String Variable.fullName();
+ 	
+-	eq FieldDeclaration.fullName() = hostType().fullName() + '.' + name();
++	eq FieldDeclarator.fullName() = hostType().fullName() + '.' + name();
+ 	
+ 	eq ParameterDeclaration.fullName() =
+ 		enclosingBodyDecl().fullName() + '.' + name();
+ 	
+-	eq VariableDeclaration.fullName() =
++	eq VariableDeclarator.fullName() =
+ 		enclosingBodyDecl().fullName() + '.' + name();
++	eq CatchParameterDeclaration.fullName() = enclosingBodyDecl().fullName() + '.' + name();
++	eq InferredParameterDeclaration.fullName() = enclosingBodyDecl().fullName() + '.' + name();
+ 	
+ 	// Avoid having to use more time expensive instanceof operation
+ 	
+@@ -57,14 +57,14 @@
+ 	syn lazy boolean Access.isWildcardSuper() = false;
+ 	eq WildcardSuper.isWildcardSuper() = true;
+ 
+-	syn lazy boolean Access.isWildcard() = false;
+-	eq Wildcard.isWildcard() = true;
++	syn lazy boolean Access.isUnboundedWildcard() = false;
++	eq Wildcard.isUnboundedWildcard() = true;
+ 
+ 	syn lazy boolean Access.isParTypeAccess() = false;
+ 	eq ParTypeAccess.isParTypeAccess() = true;
+ 
+ 	syn lazy boolean BodyDecl.isFieldDeclaration() = false;
+-	eq FieldDeclaration.isFieldDeclaration() = true;
++	eq FieldDecl.isFieldDeclaration() = true;
+ 
+ 	syn lazy boolean BodyDecl.isMethodDecl() = false;
+ 	eq MethodDecl.isMethodDecl() = true;
+--- src/VarJFrontend/VExprJ.jrag	2026-10-04 15:39:28
++++ spike/extendj-weave/varj/VExprJ.jrag	2026-11-30 11:44:38
+@@ -146,7 +146,7 @@
+ 			return COVARIANT;
+ 		else if(typeArg.isWildcardSuper())
+ 			return CONTRAVARIANT;
+-		else if(typeArg.isWildcard())
++		else if(typeArg.isUnboundedWildcard())
+ 			return BIVARIANT;
+ 		else
+ 			return INVARIANT;
+--- src/VarJFrontend/BetterOptions.jrag	2026-10-04 15:39:28
++++ /dev/null	2026-11-30 11:46:43
+@@ -1,3 +0,0 @@
+-aspect BetterOptions {
+-	public Map Options.options () { return options; }
+-}
