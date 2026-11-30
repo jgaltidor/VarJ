@@ -24,7 +24,10 @@ ROOT=$(cd "$(dirname "$0")/.." && pwd)
 DEST=${1:-${JDK7_RT:-$ROOT/build/jdk7/rt.jar}}
 
 NAME=zulu7.56.0.11-ca-jdk7.0.352-linux_x64
-URL=https://cdn.azul.com/zulu/bin/$NAME.tar.gz
+# Azul's CDN first, then an unmodified copy in a GitHub release of VarJ
+# (https://github.com/jgaltidor/VarJ/releases/tag/jdk7-rt-mirror), in case
+# Azul stops serving Java 7. VARJ_JDK7_URLS overrides the list (for testing).
+URLS=${VARJ_JDK7_URLS:-"https://cdn.azul.com/zulu/bin/$NAME.tar.gz https://github.com/jgaltidor/VarJ/releases/download/jdk7-rt-mirror/$NAME.tar.gz"}
 TAR_SHA256=8a7387c1ed151474301b6553c6046f865dc6c1e1890bcf106acc2780c55727c8
 RT_SHA256=b7e1f8d3248ab22e4f4c313211938b7abb3d0736a36de230bda4f9248e887f6e
 
@@ -41,10 +44,15 @@ fi
 
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
-echo "Downloading $URL" >&2
-curl -fsSL -o "$TMP/jdk.tar.gz" "$URL"
-[ "$(sha256 "$TMP/jdk.tar.gz")" = "$TAR_SHA256" ] \
-  || { echo "Checksum mismatch for $URL" >&2; exit 1; }
+ok=""
+for url in $URLS; do
+  echo "Downloading $url" >&2
+  if curl -fsSL -o "$TMP/jdk.tar.gz" "$url"; then
+    if [ "$(sha256 "$TMP/jdk.tar.gz")" = "$TAR_SHA256" ]; then ok=1; break; fi
+    echo "Checksum mismatch for $url" >&2
+  fi
+done
+[ -n "$ok" ] || { echo "Couldn't download $NAME.tar.gz" >&2; exit 1; }
 tar -xzf "$TMP/jdk.tar.gz" -C "$TMP" "$NAME/jre/lib/rt.jar"
 [ "$(sha256 "$TMP/$NAME/jre/lib/rt.jar")" = "$RT_SHA256" ] \
   || { echo "Checksum mismatch for rt.jar" >&2; exit 1; }
