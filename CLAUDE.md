@@ -17,10 +17,12 @@ VarJ code is in the standard Gradle layout:
 
 - `git submodule update --init` (fetches ExtendJ).
 - Gradle runs on JDK 21 (Gradle 8.14 can't run on JDK 25+) and compiles with a JDK 8 toolchain, which Gradle finds itself (e.g., through SDKMAN).
+- Or use the devcontainer (`.devcontainer/`). It has JDK 21, JDK 8, and JDK 7's `rt.jar`, with `JDK7_RT` pointing to it.
+- Results depend on the analyzed class library. For the paper's results, analyze against JDK 7's `rt.jar`: `tools/fetch-jdk7-rt.sh` downloads it (checksum-pinned, with a fallback to the `jdk7-rt-mirror` GitHub release). To analyze against a JDK 9+ library, run on that JDK without `-bootclasspath`, or pass its `jimage extract`ed modules (see `docs/phase5-devcontainer.md`).
+- JDK 1.6.0_06 source is not redistributable; to reproduce the "Java" analysis, place it in `analyzed_libs/jdk1.6.0_06_src/` (gitignored).
 
 Legacy build only (use the `VarJ-pre-modernization` tag):
 - Run `src/3rd_party_libs/fetch-deps.sh` to download Scala 2.9.2 jars (into `src/3rd_party_libs/scala-2.9.3/lib/` — the dir name is historical).
-- JDK 1.6.0_06 source is not redistributable; to reproduce the "Java" analysis, place it in `analyzed_libs/jdk1.6.0_06_src/`.
 - For Guava analysis, set `JAVA5_CLASSES` to a Java 5/6 `rt.jar`/`classes.jar`.
 - The toolchain is old (Ant, Java 6-era source, Scala 2.9.2); modern JDKs may need compatibility flags.
 
@@ -31,7 +33,7 @@ Gradle, from the repo root:
 - `./gradlew compileJava`: compile.
 - `./gradlew installDist`: puts a launcher for `ui.RewriteAllSources` in `build/install/varj/bin/varj`, and the jars in `build/install/varj/lib/`. Run the other tools with `java -cp 'build/install/varj/lib/*' ui.<Tool> ...` (`FilesCLParser`, `LookupVar`, `AnalyzeType`, `InferStats`, `TexTable`, `RewriteClasses`, `RewriteSelected`, `PrintFBoundInfo`). They run on JDK 8 through 21.
 - `tools/compare-baseline/compare.sh [unittests|jpaul|apache|all]`: temporary (until Phase 6). It runs the tools as the legacy `test.sh` and baseline script did, and diffs the outputs against `experiments/baseline-legacy/`; see `docs/phase4-java-cli.md`.
-- Results depend on the analyzed JDK class library. The baseline used JDK 7's `rt.jar`, so pass it with `-j -bootclasspath -j <rt.jar>` when comparing.
+- The baseline used JDK 7's `rt.jar`, so pass it with `-j -bootclasspath -j <rt.jar>` when comparing (`compare.sh` does).
 
 Legacy Ant build: these commands **only work at the `VarJ-pre-modernization` tag**, where everything lived in `src/VarJFrontend/`. Run them from that directory, since the scripts use relative paths. On `main` they are kept only as reference for porting.
 
