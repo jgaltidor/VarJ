@@ -31,6 +31,12 @@ These files are the reference that later phases (the ExtendJ port, and the exper
 | apache sig | 45 | 26 | 12 | 353 | 394 | 2605 | 566 |
 | apache bodies | 45 | 27 | 12 | 352 | 394 | 2529 | 616 |
 
+## Comparing against this baseline
+
+The legacy tool's **results are deterministic**, but parts of its output aren't. A second run (2026-11-29) produced identical variance counts, wildcard counts, rewrite counts, rewritten sources, and LaTeX tables. These differed:
+- **`runningTime`** in the stats JSON. Ignore this field when comparing.
+- **Line order** in some rewrite logs (`rewriteinfo*.txt`) and in console logs. This comes from iterating over hash sets. Compare these as sorted lines. Don't sort the committed files, though: a file's rewrite lines are followed by a `|-1|-1|-1|-1|` separator line, and sorting would break that grouping.
+
 ## Known quirks of the legacy run
 
 - JastAddJ R9401 reports **2 semantic errors** while type-checking Apache collections (`functors/…`): "return value must be an instance of `Transformer<I, O>` which `Transformer<? super I, ? extends O>` is not". These come from R9401's limited wildcard handling, not from VarJ. The analysis prints them and continues. ExtendJ may not report them.

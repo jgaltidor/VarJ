@@ -119,6 +119,7 @@ Pieces:
   - per library, a table of `metric: paper → baseline → current (Δ)`
   - a diff of the per-type-parameter list, which turns a changed total into the specific type parameters that changed
   - known, explained differences go in a checked-in notes file
+- **Normalize before comparing.** Ignore `runningTime`, and compare rewrite logs and other per-item lists as sorted lines. The legacy tool's results are deterministic, but its output order follows hash-set iteration and changes between runs (see `experiments/baseline-legacy/README.md`). New tools (the ExtendJ port, `wildj`) should emit their per-item outputs in sorted order.
 - **Rewrite then compile** is kept only as a pass/fail check.
 - **No timing for now.** Runtime performance comparisons are deferred. The harness can add timing later (median of a few runs against a baseline on the same machine), so keep the run-output format extensible.
 - The JDK 1.6 row can only be compared when the user supplies the source.
