@@ -1,0 +1,39 @@
+\begin{tabular}{|ll|c|c|c|c|c|c|c|c|c|c|c|c|c|} \hline
+Library & & \# Type     & \# Generic  & \multicolumn{5}{c|}{Type Definitions} & Recursive & Unnecess. & Over-specif.\\
+        & & defs & defs & invar. & variant & cov. & contrav. & biv. & variances & wildcards   & methods  \\
+\hline
+\multirow{3}{*}{Apache} & classes & 370 & 302 & 76\% & 24\% & 12\% & 8\% & 4\% & 8\% & 59\% & 16\% \\ 
+ & interfaces & 30 & 29 & 62\% & 38\% & 24\% & 14\% & 0\% & 30\% & 9\% & 0\% \\ 
+ & total & 400 & 331 & 75\% & 25\% & 13\% & 8\% & 3\% & 10\% & 58\% & 16\% \\ 
+\hline 
+\multirow{3}{*}{\textbf{Total}} & \textbf{classes} &\textbf{370} & \textbf{302} & \textbf{76\%} & \textbf{24\%} & \textbf{12\%} & \textbf{8\%} & \textbf{4\%} & \textbf{8\%} & \textbf{59\%} & \textbf{16\%} \\ 
+ & \textbf{interfaces} & \textbf{30} & \textbf{29} & \textbf{62\%} & \textbf{38\%} & \textbf{24\%} & \textbf{14\%} & \textbf{0\%} & \textbf{30\%} & \textbf{9\%} & \textbf{0\%} \\ 
+ & \textbf{total} & \textbf{400} & \textbf{331} & \textbf{75\%} & \textbf{25\%} & \textbf{13\%} & \textbf{8\%} & \textbf{3\%} & \textbf{10\%} & \textbf{58\%} & \textbf{16\%} \\ 
+\hline 
+\end{tabular}
+
+
+% Table columns: (1) Library
+%                (2) (category: classes, interfaces, total)
+%                (3) # of (parameterized) decls
+%                (4) # of rewritable decls
+%                (5) % of rewritable decls
+%                (6) # of rewritten decls
+%                (7) % of rewritten decls
+%                (8) Average size of flowsto set
+%                (9) Average size of flowsto set for rewritable decls
+
+\begin{tabular}{|ll|c|c|c|c|c|c|c|c|} \hline
+Library & & \# Parameterized & \# Rewritable & Rewriteable & Rewritten & Rewritten  & Flowsto   & Flowsto-R  \\
+        & &    Decl Total    & P-Decl Total  & P-Decl \%   & Total     & Percentage & Avg. Size & Avg. Size \\
+\hline
+\multirow{3}{*}{Total} & classes & 3357 & 2491 & 74\% & 600 & 18\% & 122.35 & 0.72 \\ 
+ & interfaces & 46 & 38 & 83\% & 16 & 35\% & 84.70 & 0.61 \\ 
+ & total & 3403 & 2529 & 74\% & 616 & 18\% & 121.84 & 0.71 \\ 
+\hline 
+\multirow{3}{*}{\textbf{Total}} & \textbf{classes} &\textbf{3357} & \textbf{2491} & \textbf{74\%} & \textbf{600} & \textbf{18\%} & \textbf{122.35} & \textbf{0.72} \\ 
+ & \textbf{interfaces} & \textbf{46} & \textbf{38} & \textbf{83\%} & \textbf{16} & \textbf{35\%} & \textbf{84.70} & \textbf{0.61} \\ 
+ & \textbf{total} & \textbf{3403} & \textbf{2529} & \textbf{74\%} & \textbf{616} & \textbf{18\%} & \textbf{121.84} & \textbf{0.71} \\ 
+\hline 
+\end{tabular}
+

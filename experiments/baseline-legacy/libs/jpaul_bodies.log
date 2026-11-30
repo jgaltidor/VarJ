@@ -1,0 +1,5 @@
+Analyzing library JPaul in path ../../analyzed_libs/jpaul-2.5.1/src
+Completed analysis of: JPaul
+Writing out Tex Table to file: /out/libs/jpaul_bodies.tex
+Writing out to JSON file: /out/libs/jpaul_bodies.json
+Successful completion

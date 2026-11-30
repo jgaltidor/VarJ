@@ -1,0 +1,40 @@
+Buildfile: /varj/src/VarJFrontend/build.xml
+
+scanner:
+    [mkdir] Created dir: /varj/src/VarJFrontend/scanner
+    [jflex] 
+    [jflex] Warning : Macro "Identifier" has been declared but never used.
+    [jflex] 
+    [jflex] Generated: JavaScanner.java
+     [copy] Copying 1 file to /varj/src/VarJFrontend/scanner
+
+parser:
+    [mkdir] Created dir: /varj/src/VarJFrontend/parser
+     [java] Parser specification parser/JavaParser.beaver generated from parser/JavaParser.all
+   [beaver] JavaParser.beaver: Warning: Resolved Shift-Reduce conflict by selecting (LT: SHIFT; goto 364) over (LT: REDUCE class_or_interface_type = class_or_interface.n) using precedence.
+   [beaver] JavaParser.beaver: 0 errors, 1 warning.
+   [beaver] JavaParser.beaver: Generated: JavaParser.java
+
+gen:
+  [jastadd] generating node types and weaving aspects
+  [jastadd] done
+     [copy] Copying 5 files to /varj/src/VarJFrontend/beaver
+
+init-scala:
+
+jcommander:
+    [javac] Compiling 46 source files to /varj/src/VarJFrontend
+    [javac] Note: Some input files use unchecked or unsafe operations.
+    [javac] Note: Recompile with -Xlint:unchecked for details.
+
+build:
+    [javac] Compiling 324 source files to /varj/src/VarJFrontend
+    [javac] Note: Some input files use unchecked or unsafe operations.
+    [javac] Note: Recompile with -Xlint:unchecked for details.
+   [scalac] Compiling 8 source files to /varj/src/VarJFrontend
+
+jar:
+      [jar] Building jar: /varj/src/VarJFrontend/VarJ.jar
+
+BUILD SUCCESSFUL
+Total time: 10 seconds

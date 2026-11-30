@@ -1,0 +1,33 @@
+unittests/Seller.java|10|15|10|23|Seller<P>|Seller<? extends P>
+unittests/Seller.java|14|11|14|19|Seller<P>|Seller<? extends P>
+unittests/Seller.java|30|3|30|16|Seller<String>|Seller<? extends String>
+unittests/Seller.java|30|26|30|46|Pair<Integer, String>|Pair<? extends Integer, ? extends String>
+unittests/Seller.java|32|3|32|15|RList<String>|RList<? extends String>
+unittests/Seller.java|-1|-1|-1|-1| | 
+unittests/OverrideTest.java|-1|-1|-1|-1| | 
+unittests/PLDITest.java|5|8|5|19|C<? super X>|C<?>
+unittests/PLDITest.java|6|11|6|24|D<? extends X>|D<?>
+unittests/PLDITest.java|11|11|11|14|C<Y>|C<? extends Y>
+unittests/PLDITest.java|-1|-1|-1|-1| | 
+unittests/PaperExample.java|19|28|19|38|Iterator<T>|Iterator<? extends T>
+unittests/PaperExample.java|-1|-1|-1|-1| | 
+unittests/MBodyTest.java|-1|-1|-1|-1| | 
+unittests/Lists.java|17|3|17|13|Iterator<E>|Iterator<? extends E>
+unittests/Lists.java|23|3|23|15|RList<String>|RList<? extends String>
+unittests/Lists.java|50|3|50|15|WList<String>|WList<? super String>
+unittests/Lists.java|86|20|86|30|Iterator<T>|Iterator<? extends T>
+unittests/Lists.java|86|38|86|48|Iterator<T>|Iterator<? extends T>
+unittests/Lists.java|90|9|90|19|Iterator<X>|Iterator<? extends X>
+unittests/Lists.java|117|9|117|19|Iterator<E>|Iterator<? extends E>
+unittests/Lists.java|126|23|126|35|WList<String>|WList<? super String>
+unittests/Lists.java|130|9|130|24|Iterator<String>|Iterator<? extends String>
+unittests/Lists.java|-1|-1|-1|-1| | 
+unittests/IncludesExcludesTest.java|6|16|6|31|Iterator<String>|Iterator<? extends String>
+unittests/IncludesExcludesTest.java|7|3|7|18|Iterator<String>|Iterator<? extends String>
+unittests/IncludesExcludesTest.java|13|16|13|31|Iterator<String>|Iterator<? extends String>
+unittests/IncludesExcludesTest.java|14|3|14|18|Iterator<String>|Iterator<? extends String>
+unittests/IncludesExcludesTest.java|20|16|20|31|Iterator<String>|Iterator<? extends String>
+unittests/IncludesExcludesTest.java|21|3|21|18|Iterator<String>|Iterator<? extends String>
+unittests/IncludesExcludesTest.java|27|16|27|31|Iterator<String>|Iterator<? extends String>
+unittests/IncludesExcludesTest.java|28|3|28|18|Iterator<String>|Iterator<? extends String>
+unittests/IncludesExcludesTest.java|-1|-1|-1|-1| | 
