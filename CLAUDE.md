@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-VarJ: the research artifact for the OOPSLA 2014 paper *Refactoring Java Generics by Inferring Wildcards, In Practice*. It infers definition-site variance of Java generic type parameters and rewrites Java sources to add (or generalize) use-site wildcards (`? extends`/`? super`). Full usage instructions are in `artifact_overview.pdf`.
+VarJ: the research artifact for the OOPSLA 2014 paper *Refactoring Java Generics by Inferring Wildcards, In Practice*. It infers definition-site variance of Java generic type parameters and rewrites Java sources to add (or generalize) use-site wildcards (`? extends`/`? super`). The 2014 artifact-evaluation guide is in `docs/oopsla14-artifact/` and describes the versions at the tags, not `main`.
 
 VarJ code is in the standard Gradle layout:
 - `src/main/jastadd/`: the aspects
