@@ -10,7 +10,9 @@ file [`artifact_overview.pdf`](artifact_overview.pdf).
 
 > **Modernization in progress.** On `main`, VarJ is being ported to
 > the ExtendJ compiler with a Gradle build (see
-> [`docs/roadmap.md`](docs/roadmap.md)), and it does not build yet.
+> [`docs/roadmap.md`](docs/roadmap.md)). It builds with `./gradlew build`
+> (after `git submodule update --init`), but its command-line tools
+> aren't available until the Scala code is rewritten in Java.
 > The instructions in `artifact_overview.pdf` and below apply to the
 > [`VarJ-pre-modernization`](https://github.com/jgaltidor/VarJ/tree/VarJ-pre-modernization) tag.
 
