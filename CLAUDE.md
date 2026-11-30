@@ -42,3 +42,16 @@ Pipeline:
 6. **Stats/reporting** — `Stats.jrag`, `ui/InferStats.scala`, `ui/VarStats.scala`, `ui/TexTable.scala` produce JSON and LaTeX tables (`testtex/`) for the paper.
 
 `VarFrontendMain.jrag` defines `AnalysisSettings` (global, accessed via `ASTNode.settings()`, including the chosen `analysisStrategy`) and `VarFrontend`, which extends JastAddJ's `Frontend` to parse inputs. `ui/` holds the CLI entry points (Java and Scala), all built on `BaseCLParser`.
+
+## Modernization in progress
+
+`docs/roadmap.md` is the plan and the source of truth for decisions and status:
+- port this repo to ExtendJ, with Gradle and a devcontainer
+- reimplement on Eclipse JDT as a new repo, `wildj`
+- build IDE plugins in a new repo, `wildj-ide`
+
+Read it before starting modernization work, and update its status when a phase finishes. The commands above describe the legacy Ant build, which stays until the ExtendJ port replaces it.
+
+- Tags: `VarJ-oopsla14-aec` is the 2014 artifact-evaluation version; `VarJ-pre-modernization` is the last commit before modernization.
+- `docker/legacy/run-baseline.sh` rebuilds the legacy VarJ from a git ref in a JDK 7 container (amd64, emulated on Apple silicon) and runs `test.sh` plus the jpaul/Apache analyses.
+- `experiments/baseline-legacy/` holds those outputs. They are the reference that ported versions are diffed against; differences must be explained, not necessarily eliminated.
