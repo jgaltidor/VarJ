@@ -1,0 +1,27 @@
+# Development container for VarJ on ExtendJ (Roadmap: Repo 1, Phase 5).
+# - JDK 21 (the base image's default) runs Gradle; Gradle 8.14 can't run on 25+.
+# - JDK 8 is the toolchain that compiles VarJ and ExtendJ, and runs the tools.
+# - JDK 7's rt.jar is the class library the paper and the legacy baseline
+#   analyzed against; JDK7_RT points to it (see tools/fetch-jdk7-rt.sh).
+FROM mcr.microsoft.com/devcontainers/java:1-21-bookworm
+
+ARG JDK8_VERSION=8.0.512.0+9-zulu
+
+# The base image's Yarn apt source has a key that no longer verifies, and
+# VarJ doesn't use Yarn.
+RUN rm -f /etc/apt/sources.list.d/yarn.list \
+ && apt-get update \
+ && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends python3 \
+ && rm -rf /var/lib/apt/lists/*
+
+# JDK 8 through the base image's SDKMAN; Gradle finds it there.
+RUN su vscode -c ". /usr/local/sdkman/bin/sdkman-init.sh \
+      && sdk install java ${JDK8_VERSION} < /dev/null \
+      && sdk default java \$(sdk current java | awk '{print \$NF}') \
+      && sdk flush"
+ENV SDKMAN_CANDIDATES_DIR=/usr/local/sdkman/candidates \
+    JAVA8_HOME=/usr/local/sdkman/candidates/java/${JDK8_VERSION}
+
+COPY tools/fetch-jdk7-rt.sh /tmp/fetch-jdk7-rt.sh
+RUN /tmp/fetch-jdk7-rt.sh /opt/jdk7/rt.jar && rm /tmp/fetch-jdk7-rt.sh
+ENV JDK7_RT=/opt/jdk7/rt.jar

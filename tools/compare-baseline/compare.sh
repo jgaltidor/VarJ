@@ -9,8 +9,8 @@
 # Needs:
 #   JAVA8_HOME  a JDK 8 to run VarJ (default: SDKMAN's current Zulu 8 install)
 #   JDK7_RT     JDK 7's rt.jar, the class library the baseline analyzed against.
-#               If unset, it is copied out of the varj-legacy-build Docker
-#               image (built by docker/legacy/run-baseline.sh).
+#               If unset, tools/fetch-jdk7-rt.sh downloads it into build/jdk7/
+#               (the devcontainer sets it to a copy in the image).
 #   python3     to compare the stats JSON
 # The build itself runs on whatever JAVA_HOME Gradle uses (JDK <= 24).
 set -euo pipefail
@@ -23,14 +23,9 @@ JAVA8_HOME=${JAVA8_HOME:-$(ls -d "$HOME"/.sdkman/candidates/java/8.*-zulu 2>/dev
 [ -x "$JAVA8_HOME/bin/java" ] || { echo "Set JAVA8_HOME to a JDK 8" >&2; exit 2; }
 
 mkdir -p "$OUT"
-if [ -z "${JDK7_RT:-}" ]; then
-  JDK7_RT=$OUT/jdk7-rt.jar
-  if [ ! -s "$JDK7_RT" ]; then
-    echo "Copying JDK 7 rt.jar out of the varj-legacy-build image..."
-    docker run --rm --platform linux/amd64 varj-legacy-build \
-      bash -c 'cat "$(dirname "$(readlink -f "$(which java)")")/../lib/rt.jar"' > "$JDK7_RT"
-  fi
-fi
+# A JDK7_RT you supply is used as is; otherwise download it.
+if [ -z "${JDK7_RT:-}" ]; then JDK7_RT=$("$ROOT/tools/fetch-jdk7-rt.sh"); fi
+[ -s "$JDK7_RT" ] || { echo "JDK7_RT=$JDK7_RT doesn't exist" >&2; exit 2; }
 
 (cd "$ROOT" && ./gradlew -q installDist)
 CP="$ROOT/build/install/varj/lib/*"

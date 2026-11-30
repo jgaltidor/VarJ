@@ -1,6 +1,6 @@
 # VarJ Roadmap: ExtendJ Modernization → JDT Core → IDE Plugins
 
-Status: **Phase 4 done (2026-11-30, branch `java-cli`): the command-line tools are in Java, with dependencies from Maven, and they reproduce the baseline's unittests outputs exactly. The library stats JSON has an unexplained difference in declaration and flows-to counts (see `docs/phase4-java-cli.md`). Next is Repo 1 Phase 5 (devcontainer).**
+Status: **Phase 5 done (2026-11-30, branch `devcontainer`): devcontainer with JDK 21, JDK 8, and JDK 7's `rt.jar`; `tools/fetch-jdk7-rt.sh` with a GitHub release mirror; VarJ can analyze against JDK 9+ libraries. Next is Repo 1 Phase 6 (tests and experiment harness).**
 
 ## Overview
 
@@ -88,7 +88,12 @@ Phase 0 was done in PR #1 and Phase 1 on the `extendj-port` branch. Each later p
 - Get JCommander from Maven.
 - Delete `src/3rd_party_libs/`.
 
-**Phase 5: Devcontainer.**
+**Phase 5: Devcontainer.** **Done 2026-11-30** (branch `devcontainer`). See `docs/phase5-devcontainer.md`.
+- JDK 7's `rt.jar`: `tools/fetch-jdk7-rt.sh` (Zulu 7u352, byte-identical to the baseline's jar, checksum-pinned; it falls back to the `jdk7-rt-mirror` release). The image sets `JDK7_RT`.
+- JDK 1.6.0_06 source: a documented manual step (`analyzed_libs/jdk1.6.0_06_src/`, gitignored).
+- JDK 9+ libraries work: run on that JDK, or pass its `jimage extract`ed modules as `-bootclasspath`. Java 8's default methods make `Consumer`/`Comparator` (and therefore `Spliterator`/`Iterable`) invariant under the paper's definition, which explains Phase 3's class-library difference.
+
+Original plan:
 - `.devcontainer/Dockerfile` based on `mcr.microsoft.com/devcontainers/java`, with JDK 8 (ExtendJ's toolchain) plus a newer JDK if useful, and `python3` (the scripts use `realpath.py` and `pathlist_recursive.py`).
 - **The class library changes results** (Phase 3: JDK 8's `Iterable` gets a different variance than JDK 7's). Without `-bootclasspath`, ExtendJ reads the running JVM's classes. To reproduce the paper, ship or document a JDK 7 (or 6) `rt.jar` and pass it with `-bootclasspath`. Also check whether ExtendJ can read a JDK 9+ class library (`jrt:`) for analyzing newer code.
 - Decide how to handle the non-redistributable JDK 1.6.0_06 source used for the "Java" analysis: a bind mount or a documented manual step.
@@ -219,5 +224,5 @@ IntelliJ uses its own Java model (PSI), not JDT. Later options: run repo 2's CLI
 ---
 
 ## Next steps
-1. Repo 1 Phase 5 (devcontainer) on a new branch off `main`.
-2. The experiment harness (Phase 6) must record which class library was analyzed, explain the remaining Apache rewrite differences, and explain the library stats differences in declaration and flows-to counts (`docs/phase4-java-cli.md`).
+1. Repo 1 Phase 6 (JUnit tests from `test.sh`, the experiment harness) on a new branch off `main`.
+2. The experiment harness (Phase 6) must record which class library was analyzed, explain the remaining Apache rewrite differences, and fix the stats so **each declaration is counted once** (decided 2026-11-30): nested types are currently counted twice (`docs/phase4-java-cli.md`). No legacy-compatible count is kept.
