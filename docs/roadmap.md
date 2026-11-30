@@ -1,0 +1,213 @@
+# VarJ Roadmap: ExtendJ Modernization → JDT Core → IDE Plugins
+
+Status: **plan only, nothing implemented yet** (written 2026-11-29)
+Supersedes the earlier JastAdd-2.4.0-focused draft (`docs/modernization-plan.md`).
+
+## Overview
+
+Three repositories, each with its own purpose:
+
+| # | Repo | Purpose | Java frontend | Output |
+|---|---|---|---|---|
+| 1 | **VarJ** (this repo) | Keep the OOPSLA 2014 research artifact buildable and maintained | ExtendJ (successor to JastAddJ), on JastAdd | CLI; paper-reproduction scripts |
+| 2 | **`wildj`** (new) | Reimplement VarJ's analysis and rewriting so it handles modern Java | Eclipse JDT Core | Library + CLI |
+| 3 | **`wildj-ide`** (new) | IDE refactoring built on repo 2 | JDT (from the IDE) | Eclipse plugin first, then VS Code |
+
+IntelliJ is out of scope for now. The core's design should still allow it later (see Repo 2, "Design constraints").
+
+### Why this split
+
+- **ExtendJ stops at Java 11.** Master has modules `java4` through `java11`; Java 9–11 support was added in 2023. The latest tag is 11.0.0 (2023-08-15). It's still maintained (commits through 2026-11), but the work is fixing bugs, not adding Java 12+. The current Java release is **Java 27** (2026-09-15), so ExtendJ can't parse switch expressions, text blocks, records, sealed types, pattern matching, unnamed variables, or the Java 25 features.
+- **Repo 1** keeps the paper's design (JastAdd aspects, circular attributes) and stays a faithful, reproducible artifact.
+- **Repo 2** follows each new Java release because JDT does, so it can be the practical tool.
+- **Repo 1 can act as a test oracle for repo 2.** On Java ≤ 11 code, both implementations should infer the same variances and propose the same rewrites, or any difference should be explainable.
+
+### Order and dependencies
+
+```
+Repo 1 Phase 0 (baseline) ──► Repo 1 port to ExtendJ ──► golden outputs ─┐
+                                                                          ├─► Repo 2 cross-check tests
+Repo 2 can start in parallel after Repo 1 Phase 0 ────────────────────────┘
+Repo 3 starts once Repo 2 has a stable library API (at least signature-only analysis)
+```
+
+---
+
+## Repo 1: VarJ on ExtendJ + Gradle + devcontainer
+
+Branch: `modernize_to_latest_jastadd_gradle_devcontainer`. Consider renaming it, since the focus is now ExtendJ.
+
+### Current state
+
+- VarJ's aspects (`src/VarJFrontend/*.jrag|.jadd|.ast`) are woven into **vendored JastAddJ R9401** (Java1.4Frontend + Java1.5Frontend) using **JastAdd2 R20121122**, built with **Ant**.
+- Scala 2.9.2 is used in `ui/`. It relies on `scala.collection.JavaConversions` and `scala.util.parsing.json`, both gone from modern Scala.
+- JCommander is vendored as source.
+- JastAddJ reads `sun.boot.class.path` (`src/JastAddJ_R9401/Java1.4Frontend/ClassPath.jrag:209`), which is `null` on JDK 9+, so it needs an explicit `-bootclasspath` pointing at an old `rt.jar`.
+- Tests are in `test.sh`: shell commands that run each `ui.*` main and `javac` the rewritten output.
+
+### Target
+
+- VarJ aspects woven into a **pinned ExtendJ commit**, the `java11` module, built with **Gradle**. ExtendJ itself uses the `org.jastadd` Gradle plugin 1.15.0, `org.jastadd:jastadd:2.3.5`, and a JDK 8 toolchain; VarJ should use the same versions.
+- A Docker devcontainer that builds, tests, and runs the paper experiments.
+- README and CLAUDE.md describe the new architecture.
+
+### Phases
+
+**Phase 0: Baseline (time-boxed).**
+- Tag the current `main` commit `oopsla2014-artifact` and optionally create a GitHub Release from it (Zenodo DOI only if citation matters). That tag is the only preservation needed. Exact reproduction of the paper's numbers is **not** a goal, since nobody is known to depend on it.
+- Time-box an attempt to build the current code with the old toolchain in a throwaway container: old JDK (Zulu 7/8), Ant, Scala 2.9.2.
+- Save the outputs of `test.sh` and `InferStats` JSON for one or two analyzed libraries (e.g., jpaul, Apache collections) as golden files.
+- If the old toolchain fights back, skip the golden files and use the ExtendJ build's outputs as the reference for `wildj`.
+
+**Phase 1: Spike to measure the port.**
+- Look at how ExtendJ's `analysis-template` uses ExtendJ: submodule, pinned commit, Gradle setup. I haven't checked this yet.
+- Set up a Gradle build that weaves VarJ's aspects into ExtendJ `java11`, then count and categorize the compile errors (renamed AST classes or attributes, frontend API changes, refine conflicts).
+- Decide whether the port is worth doing based on the result.
+
+**Phase 2: Gradle build on ExtendJ.**
+- Gradle wrapper, `settings.gradle`, and `build.gradle` modeled on ExtendJ's `analysis-template` and on [jsonadd's `build.gradle`](https://github.com/jgaltidor/jsonadd/blob/main/build.gradle).
+- Move to the standard layout (`src/main/jastadd`, `src/main/java`, ...) with `git mv`.
+- Generated code goes under `build/`.
+- Delete `src/JastAddJ_R9401/` once ExtendJ replaces it.
+
+**Phase 3: Port the aspects.**
+- Fix each VarJ aspect against ExtendJ's API.
+- Watch the three files that use circular attributes (`ConstraintSystem.jrag`, `InfluenceAnalysis.jrag`, `TypeStructure.jrag`). JastAdd 2.3.0 switched circular equality to `Object.equals`, so check `equals`/`hashCode` on `Value`, `VExpr`, and the set results.
+- Make `VarFrontend` work with ExtendJ's frontend and driver API.
+
+**Phase 4: Dependencies.**
+- **Rewrite `ui/*.scala` (about 1.4k lines) in Java and drop Scala** (decided over Scala 2.13 or 3). This removes a second toolchain, and the stats and reporting code can then be carried into `wildj` almost unchanged. Use a maintained JSON library (e.g., Jackson or Gson).
+- Get JCommander from Maven.
+- Delete `src/3rd_party_libs/`.
+
+**Phase 5: Devcontainer.**
+- `.devcontainer/Dockerfile` based on `mcr.microsoft.com/devcontainers/java`, with JDK 8 (ExtendJ's toolchain) plus a newer JDK if useful, and `python3` (the scripts use `realpath.py` and `pathlist_recursive.py`).
+- Check whether ExtendJ can read a JDK 9+ class library. If it can't, copy a pre-Java-9 `rt.jar` into the image and pass it with `-bootclasspath`.
+- Decide how to handle the non-redistributable JDK 1.6.0_06 source used for the "Java" analysis: a bind mount or a documented manual step.
+- `devcontainer.json`: Java and Gradle extensions, `postCreateCommand: ./gradlew build`, and a Gradle cache volume.
+
+**Phase 6: Tests.**
+- Port `test.sh` to JUnit 5: run each entry point, compile the rewritten sources with `javax.tools.JavaCompiler`, and diff against the Phase 0 golden files.
+- Every difference must be explained, since ExtendJ's type checking differs from R9401's.
+- Replace the ~40 per-library scripts in `scripts/` with an **experiment harness** (see "Experiment harness" below).
+
+**Phase 7: Docs and cleanup.**
+- Remove the Ant files and the old shell scripts.
+- README: architecture, devcontainer quick start, Gradle commands, how to reproduce the paper, and the Java ≤ 11 limit.
+- Update CLAUDE.md.
+
+### Decisions (Repo 1)
+- Scala: rewrite in Java (decided).
+- Reproducibility: git tag + optional GitHub Release only; exact reproduction is not required (decided).
+- Experiments: replace the per-library scripts with a results-comparison harness (decided; see below).
+
+### Experiment harness
+
+Purpose: compare **variance inference results**, not runtime, across:
+- the paper (OOPSLA 2014 tables)
+- a saved baseline run
+- the current build
+- later, VarJ (ExtendJ) vs. `wildj` (JDT)
+
+Pieces:
+- **Config file**: for each library, its name, source path, classpath, and modes (signatures only, with method bodies, rewrite then compile).
+- **Driver script**: `scripts/run-experiments.sh --lib <name>|--all --mode sig|bodies|rewrite`. A thin `./gradlew experiments` wrapper is optional.
+- **Two outputs per run**:
+  1. *Totals*: the existing `InferStats` JSON (`ui/VarStats.scala`). It has variance counts per type parameter and per generic type, plus wildcard and rewrite metrics, split into classes and interfaces. `runningTime` is ignored in comparisons.
+  2. *Per type parameter* (new): one line per type parameter with its inferred variance (e.g., `java.util.Iterator#E  +`), and one per rewritable declaration with the wildcard it received. IDs must be identical across implementations: fully qualified type name + type parameter name, and for method parameters, the method signature with erased parameter types + parameter index.
+- **Paper numbers**: typed once into `experiments/paper-oopsla2014.json`, in the same format as the totals.
+- **Compare tool**:
+  - per library, a table of `metric: paper → baseline → current (Δ)`
+  - a diff of the per-type-parameter list, which turns a changed total into the specific type parameters that changed
+  - known, explained differences go in a checked-in notes file
+- **Rewrite then compile** is kept only as a pass/fail check.
+- **No timing for now.** Runtime performance comparisons are deferred. The harness can add timing later (median of a few runs against a baseline on the same machine), so keep the run-output format extensible.
+- The JDK 1.6 row can only be compared when the user supplies the source.
+- Design the config and output formats to be tool-independent, and share `analyzed_libs/` with `wildj` (git submodule or download) so `wildj` can use the same harness.
+
+---
+
+## Repo 2: JDT-based core (library + CLI)
+
+### Name
+
+**`wildj`** (decided). The IDE repo is **`wildj-ide`**. Checked 2026-11-29: `jgaltidor/wildj` and `jgaltidor/wildj-ide` are free; nobody has a repo named `wildj-ide`; the two existing `WildJ` repos are unrelated (an empty repo and a CSS project); no `wildj` artifacts are on Maven Central. Publish under the group ID `io.github.jgaltidor`. Eclipse Marketplace, VS Code Marketplace, and Open VSX have not been checked yet.
+
+### Scope
+
+- A library API plus a CLI that does what VarJ's `ui.*` commands do: infer definition-site variance, report stats, and rewrite sources (signature-only and `--bodies` modes, rewriting all or selected declarations).
+- No IDE code.
+
+### Design constraints (so repo 3 and a later IntelliJ port are possible)
+
+- **Pluggable inputs.** The API takes either (a) source paths + classpath (for the CLI, which parses with JDT's `ASTParser` in standalone mode), or (b) JDT `CompilationUnit`s that already have bindings (for an IDE, which shouldn't parse twice).
+- **Edits as data.** The output is a list of text edits (file, offset, length, replacement) plus an explanation of what was generalized and why. The IDE converts these into Eclipse refactoring changes or LSP `WorkspaceEdit`s. This replaces `backend/txtreplace/`.
+- **The solver doesn't depend on JDT.** The variance lattice, the variance expressions (`VExpr`, `DVar`, `UVar`), and the fixpoint solver get their own module with no JDT imports. It is a **plain Java worklist solver** (decided; no JastAdd in `wildj`):
+  - every variable starts at bivariant (`*`)
+  - each constraint says a variable must be at most (⊑) a variance expression, and the operators only ever move values in one direction
+  - constraints whose inputs changed are re-evaluated until nothing changes
+  - the lattice has 3 levels, so each variable changes at most twice and the loop always terminates
+  - optionally process strongly connected components so mutually recursive generic types are solved together Only the constraint-generation module talks to JDT, behind a narrow interface, so a javac or IntelliJ PSI frontend could be added later.
+- **OSGi-friendly packaging.** Eclipse and jdt.ls load code as OSGi bundles. Produce bundle manifests (e.g., with the bnd Gradle plugin) and declare JDT as an imported dependency rather than shading it. Inside an IDE, the core must use the IDE's JDT, not a second copy.
+- **Whole-program analysis.** Influence analysis spreads changes across files, so the API works on a set of compilation units with an optional "focus" (a method, class, or package), not a single file.
+
+### Phases (outline)
+1. Spike: implement one signature rule on JDT bindings against `unittests/Lists.java`, to validate JDT's type API for wildcards and capture.
+2. Port the solver and the variance-expression model.
+3. Signature-only constraint generation, plus rewriting.
+4. Method-body analysis (`--bodies`).
+5. Influence analysis, so the rewritten code still compiles.
+6. CLI with the same options as VarJ; stats and JSON output.
+7. Cross-check against repo 1 using the shared experiment harness (diff the totals and the per-type-parameter lists) on Java ≤ 11 inputs; add tests with Java 17/21/25 features (generic records, sealed hierarchies, patterns).
+
+### Decisions (Repo 2)
+- Name: `wildj` (decided).
+- Solver: plain Java worklist solver (decided).
+- Build: **Gradle**, the same as repo 1, ExtendJ, and jsonadd. Use the bnd Gradle plugin to generate the OSGi manifest and publish to Maven Central. Repo 3's Tycho build pulls the jar from a Maven repository through its target platform, so the IDE plugin doesn't require Maven for `wildj`.
+
+---
+
+## Repo 3: IDE plugins
+
+### Eclipse plugin (first)
+- Contributes a refactoring ("Generalize types with wildcards") through Eclipse's refactoring framework (LTK). It takes the selection or a project as the scope and shows a multi-file preview.
+- Gets bindings from the workspace JDT model and passes them to repo 2's API (input mode (b)), then turns the returned edits into LTK `Change`s.
+- Built with Maven **Tycho**, the standard for Eclipse plugins, plus an update site for distribution.
+
+### VS Code: same repo or a separate one?
+
+VS Code's Java support runs the **Eclipse JDT Language Server (jdt.ls)**, which accepts extension **OSGi bundles**. So a VS Code version has two parts:
+1. a jdt.ls extension bundle (Java, OSGi, depends on JDT, which is the same platform as the Eclipse plugin), and
+2. a small VS Code extension (TypeScript) that ships that bundle and adds a command or code action, with preview through `WorkspaceEdit`.
+
+**Recommendation: the same repo**, as a multi-module project:
+
+```
+wildj-ide/
+  bundles/core-jdt-adapter/   # shared: JDT workspace model → repo-2 API, edits → workspace changes
+  bundles/eclipse-ui/         # Eclipse menus, refactoring wizard
+  bundles/jdtls-extension/    # jdt.ls command handler
+  vscode/                     # TypeScript extension that packages jdtls-extension
+  releng/                     # Tycho build, update site, target platform
+```
+
+Reasons:
+- The adapter code from the JDT model to the core is shared by Eclipse and jdt.ls.
+- Both bundles are built by the same Tycho build against the same JDT version.
+- Releases stay coordinated.
+
+The cost is two toolchains in one repo (Maven/Tycho and npm). Split `vscode/` into its own repo only if it ends up with a different release schedule or different maintainers.
+
+### IntelliJ (deferred)
+IntelliJ uses its own Java model (PSI), not JDT. Later options: run repo 2's CLI or core out of process (including over LSP), or write a PSI-based constraint-generation frontend for repo 2. The JDT-free solver module keeps that second option open.
+
+### Open decisions (Repo 3)
+1. Name: `wildj-ide` (decided). Build: Maven + Tycho.
+2. Minimum Eclipse version and JDT target platform.
+3. Distribution: Eclipse Marketplace and update site; VS Code Marketplace and Open VSX.
+
+---
+
+## Next steps
+1. Tag `oopsla2014-artifact` on `main`.
+2. Start Repo 1 Phase 0 (baseline), then Phase 1 (ExtendJ spike).
