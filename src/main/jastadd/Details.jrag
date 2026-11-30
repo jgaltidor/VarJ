@@ -1,0 +1,90 @@
+/**
+ * Per-item results for the experiment harness: the inferred variance of each
+ * type parameter, and for each declaration with a parameterized type, whether
+ * it's rewritable and the type it gets. IDs are meant to be the same for any
+ * implementation of the analysis (VarJ on ExtendJ, wildj on JDT):
+ *
+ *   type parameter:  pkg.Type#T
+ *   field:           pkg.Type#name
+ *   method return:   pkg.Type#m(erased param types)#return
+ *   parameter:       pkg.Type#m(erased param types)#param<i>   (constructors: #<init>(...))
+ *   local variable:  pkg.Type#m(...)#local:name@line
+ *
+ * Nested types use their source-level full name (pkg.Outer.Inner).
+ */
+aspect Details
+{
+	/** pkg.Type#T for this type parameter. */
+	public String DVar.paramId() {
+		return getGenericTypeDecl().fullName() + "#" + getTypeVariable().name();
+	}
+
+	/** The inferred variance: +, -, * (bivariant) or o (invariant). */
+	public String DVar.varianceSymbol() {
+		return eval().getVal().toString();
+	}
+
+	/** name(erased param types), e.g. put(java.lang.Object,java.util.List). */
+	syn String BodyDecl.erasedSignature() = "";
+	eq MethodDecl.erasedSignature() = name() + erasedParams(getParameterList());
+	eq ConstructorDecl.erasedSignature() = "<init>" + erasedParams(getParameterList());
+
+	public static String ASTNode.erasedParams(List<ParameterDeclaration> params) {
+		StringBuilder sb = new StringBuilder("(");
+		for (int i = 0; i < params.getNumChild(); i++) {
+			if (i > 0) sb.append(',');
+			sb.append(params.getChild(i).type().erasure().fullName());
+		}
+		return sb.append(')').toString();
+	}
+
+	/** The ID of the member (or initializer) that encloses a node. */
+	inh String ASTNode.enclosingMemberId();
+	eq Program.getChild().enclosingMemberId() = "";
+	eq TypeDecl.getBodyDecl(int i).enclosingMemberId() = fullName();
+	eq MethodDecl.getChild().enclosingMemberId() =
+		hostType().fullName() + "#" + erasedSignature();
+	eq ConstructorDecl.getChild().enclosingMemberId() =
+		hostType().fullName() + "#" + erasedSignature();
+	eq InstanceInitializer.getChild().enclosingMemberId() = hostType().fullName() + "#<instance-init>";
+	eq StaticInitializer.getChild().enclosingMemberId() = hostType().fullName() + "#<static-init>";
+	eq FieldDeclarator.getChild().enclosingMemberId() = hostType().fullName() + "#" + name();
+
+	/** The position of a method or constructor parameter; -1 otherwise. */
+	inh int ParameterDeclaration.paramIndex();
+	eq Program.getChild().paramIndex() = -1;
+	eq MethodDecl.getParameter(int i).paramIndex() = i;
+	eq ConstructorDecl.getParameter(int i).paramIndex() = i;
+
+	syn String InfluenceNode.declId();
+	eq MethodDecl.declId() = hostType().fullName() + "#" + erasedSignature() + "#return";
+	eq FieldDeclarator.declId() = hostType().fullName() + "#" + name();
+	eq ParameterDeclaration.declId() = paramIndex() >= 0
+		? enclosingMemberId() + "#param" + paramIndex()
+		: enclosingMemberId() + "#local:" + name() + "@" + getLine(getStart());
+	eq VariableDeclarator.declId() =
+		enclosingMemberId() + "#local:" + name() + "@" + getLine(getStart());
+
+	/**
+	 * Adds a line per declaration with a parameterized type in this subtree,
+	 * counted the same way as the Stats totals:
+	 *   decl <TAB> id <TAB> rewritable|fixed <TAB> declared type <TAB> new type
+	 */
+	public void ASTNode.collectDeclDetails(java.util.Collection<String> out) {
+		if (this instanceof InfluenceNode && isPDecl()) {
+			InfluenceNode node = (InfluenceNode) this;
+			String oldType = node.getTypeAccess().prettyPrint();
+			String newType = node.willRewrite()
+				? settings().analysisStrategy.wildString(node.getTypeAccess())
+				: oldType;
+			out.add("decl\t" + node.declId() + "\t"
+				+ (node.isRewritable() ? "rewritable" : "fixed") + "\t"
+				+ oldType + "\t" + newType);
+		}
+		for (int i = 0; i < getNumChild(); i++) {
+			if (getChild(i).countedInEnclosingType()) {
+				getChild(i).collectDeclDetails(out);
+			}
+		}
+	}
+}
