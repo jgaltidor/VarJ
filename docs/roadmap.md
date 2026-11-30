@@ -220,4 +220,4 @@ IntelliJ uses its own Java model (PSI), not JDT. Later options: run repo 2's CLI
 
 ## Next steps
 1. Repo 1 Phase 5 (devcontainer) on a new branch off `main`.
-2. The experiment harness (Phase 6) must record which class library was analyzed, explain the remaining Apache rewrite differences, and explain the library stats differences in declaration and flows-to counts (`docs/phase4-java-cli.md`).
+2. The experiment harness (Phase 6) must record which class library was analyzed, explain the remaining Apache rewrite differences, and fix the stats so **each declaration is counted once** (decided 2026-11-30): nested types are currently counted twice (`docs/phase4-java-cli.md`). No legacy-compatible count is kept.
