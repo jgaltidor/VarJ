@@ -34,7 +34,7 @@ Repo 3 starts once Repo 2 has a stable library API (at least signature-only anal
 
 ## Repo 1: VarJ on ExtendJ + Gradle + devcontainer
 
-Phase 0 was done in PR #1. Phase 1 is on the `extendj-port` branch, which later phases continue.
+Phase 0 was done in PR #1 and Phase 1 on the `extendj-port` branch. Each later phase gets its own branch off `main` and its own PR.
 
 ### Current state
 
