@@ -6,13 +6,13 @@ import com.beust.jcommander.ParameterException;
 
 import java.util.List;
 
-import AST.Program;
+import org.extendj.ast.Program;
 
 public class FilesCLParser extends BaseCLParser
 {
 	/** Main Parameter */
   @Parameter(description = "source files/directories")
-  protected List<String> sourcePaths = AST.ASTUtils.createList();
+  protected List<String> sourcePaths = new java.util.ArrayList<>();
 
   public List<String> getSourcePaths() { return sourcePaths; }
   
@@ -43,7 +43,7 @@ public class FilesCLParser extends BaseCLParser
   	return getSourcePaths().isEmpty();
   }
   
-  public AST.AnalysisSettings buildAnalysisSettings() {
+  public org.extendj.ast.AnalysisSettings buildAnalysisSettings() {
   	return buildAnalysisSettings(getSourcePaths());
   }
   
@@ -61,10 +61,10 @@ public class FilesCLParser extends BaseCLParser
   		  .getProgram();
   }
   
-  public static void main(String[] args) {
+  public static void main(String[] args) throws java.io.IOException {
 		Program program =
 		  typicalCompile(args, FilesCLParser.class.getName());
-		AST.VarFrontend.printGenericsInfo(program);
+		org.extendj.ast.VarFrontend.printGenericsInfo(program);
   }
 }
 	

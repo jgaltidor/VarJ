@@ -4,9 +4,9 @@ import com.beust.jcommander.JCommander;
 import com.beust.jcommander.Parameter;
 import com.beust.jcommander.ParameterException;
 
-import AST.Program;
-import AST.ProgramQuery;
-import AST.GenericTypeDecl;
+import org.extendj.ast.Program;
+import org.extendj.ast.ProgramQuery;
+import org.extendj.ast.TypeDecl;
 
 public class LookupVar extends FilesCLParser
 {
@@ -14,18 +14,19 @@ public class LookupVar extends FilesCLParser
 						 description = "Name of generic to look up dvars")
 	String genericName;
 	
-	public static GenericTypeDecl
+	public static TypeDecl
 		lookupGeneric(Program program, String genericName)
 	{
-		ProgramQuery query = AST.ASTUtils.getDefaultProgramQuery();
-		return query.getGeneric(program, genericName);
+		ProgramQuery query = org.extendj.ast.ASTUtils.getDefaultProgramQuery();
+		TypeDecl type = query.getType(program, genericName);
+		return type != null && type.isGenericType() ? type : null;
 	}
 	
 	public static void printGenericInfo(Program program, String genericName)
 	{
-		GenericTypeDecl gtd = lookupGeneric(program, genericName);
+		TypeDecl gtd = lookupGeneric(program, genericName);
 		if(gtd != null) {
-			AST.VarFrontend.printGenericInfo(gtd);
+			gtd.printGenericInfo();
 		}
 		else {
 			System.err.printf("No generic named %s found", genericName);

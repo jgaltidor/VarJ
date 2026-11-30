@@ -1,6 +1,6 @@
 # VarJ Roadmap: ExtendJ Modernization → JDT Core → IDE Plugins
 
-Status: **Phase 3 done (2026-11-30, branch `port-aspects`): VarJ builds and runs on ExtendJ, and its rewrites match the legacy baseline (unittests and jpaul exactly; Apache within 7 lines). Next is Repo 1 Phase 4 (dependencies: Scala → Java, JCommander).**
+Status: **Phase 4 done (2026-11-30, branch `java-cli`): the command-line tools are in Java, with dependencies from Maven, and they reproduce the baseline's unittests outputs exactly. The library stats JSON has an unexplained difference in declaration and flows-to counts (see `docs/phase4-java-cli.md`). Next is Repo 1 Phase 5 (devcontainer).**
 
 ## Overview
 
@@ -81,9 +81,9 @@ Phase 0 was done in PR #1 and Phase 1 on the `extendj-port` branch. Each later p
 - Lambda parameters, multi-catch, and enum constants have equations, and a Java 8 smoke test passes.
 - `src/JastAddJ_R9401/` is deleted.
 - Rewrites match `experiments/baseline-legacy/`: identical on unittests and jpaul, 4/3 lines different on Apache (sig/bodies), at raw-type sites where ExtendJ's type checker differs. **This requires analyzing against JDK 7's `rt.jar`.** On JDK 8's library, `Iterable` gets a different variance (it gained `forEach`/`spliterator`).
-- `tools/compare-baseline/compare.sh` reruns the comparison. It's temporary: Phases 4 and 6 replace it.
+- `tools/compare-baseline/compare.sh` reruns the comparison. It's temporary: Phase 6 replaces it.
 
-**Phase 4: Dependencies.**
+**Phase 4: Dependencies.** **Done 2026-11-30** (branch `java-cli`). See `docs/phase4-java-cli.md`. Scala is replaced by Java; JCommander 1.82 and Gson 2.11.0 come from Maven; `src/3rd_party_libs/` is deleted; `./gradlew installDist` builds the tools. On unittests, every output matches the baseline. The library stats show differences in declaration and flows-to counts that come from `Stats.jrag` on ExtendJ, not from the CLI; they're open for Phase 6.
 - **Rewrite `ui/*.scala` (about 1.4k lines) in Java and drop Scala** (decided over Scala 2.13 or 3). This removes a second toolchain, and the stats and reporting code can then be carried into `wildj` almost unchanged. Use a maintained JSON library (e.g., Jackson or Gson).
 - Get JCommander from Maven.
 - Delete `src/3rd_party_libs/`.
@@ -121,7 +121,7 @@ Pieces:
 - **Config file**: for each library, its name, source path, classpath, and modes (signatures only, with method bodies, rewrite then compile).
 - **Driver script**: `scripts/run-experiments.sh --lib <name>|--all --mode sig|bodies|rewrite`. A thin `./gradlew experiments` wrapper is optional.
 - **Two outputs per run**:
-  1. *Totals*: the existing `InferStats` JSON (`ui/VarStats.scala`). It has variance counts per type parameter and per generic type, plus wildcard and rewrite metrics, split into classes and interfaces. `runningTime` is ignored in comparisons.
+  1. *Totals*: the existing `InferStats` JSON (`ui/VarStats.java`). It has variance counts per type parameter and per generic type, plus wildcard and rewrite metrics, split into classes and interfaces. `runningTime` is ignored in comparisons.
   2. *Per type parameter* (new): one line per type parameter with its inferred variance (e.g., `java.util.Iterator#E  +`), and one per rewritable declaration with the wildcard it received. IDs must be identical across implementations: fully qualified type name + type parameter name, and for method parameters, the method signature with erased parameter types + parameter index.
 - **Paper numbers**: typed once into `experiments/paper-oopsla2014.json`, in the same format as the totals.
 - **Compare tool**:
@@ -219,5 +219,5 @@ IntelliJ uses its own Java model (PSI), not JDT. Later options: run repo 2's CLI
 ---
 
 ## Next steps
-1. Repo 1 Phase 4 (rewrite the Scala `ui/` in Java, JCommander from Maven) on a new branch off `main`.
-2. The experiment harness (Phase 6) must record which class library was analyzed, and explain the remaining Apache differences.
+1. Repo 1 Phase 5 (devcontainer) on a new branch off `main`.
+2. The experiment harness (Phase 6) must record which class library was analyzed, explain the remaining Apache rewrite differences, and explain the library stats differences in declaration and flows-to counts (`docs/phase4-java-cli.md`).

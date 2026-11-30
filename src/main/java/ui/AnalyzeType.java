@@ -4,13 +4,13 @@ import com.beust.jcommander.JCommander;
 import com.beust.jcommander.Parameter;
 import com.beust.jcommander.ParameterException;
 
-import AST.*;
+import org.extendj.ast.*;
 
 public class AnalyzeType extends FilesCLParser
 {
 	@Parameter(names = {"-t", "--type"}, required = true,
 						 description = "Name of class/interface to analyze")
-	java.util.List<String> typeNames = AST.ASTUtils.createList();
+	java.util.List<String> typeNames = new java.util.ArrayList<>();
 	
 	@Override
 	protected boolean optionsAreOK() {
@@ -25,7 +25,7 @@ public class AnalyzeType extends FilesCLParser
 	
 	public static void analyzeTypeDec(TypeDecl typeDecl) {
 		if(typeDecl.isGenericType()) {
-			AST.VarFrontend.printGenericInfo((GenericTypeDecl) typeDecl);
+			typeDecl.printGenericInfo();
 		}
 		System.out.println("type: " + typeDecl.fullName());
 		System.out.println("outputting assigned to analysis");
@@ -38,7 +38,7 @@ public class AnalyzeType extends FilesCLParser
 
 	public static TypeDecl lookupType(Program program, String typeName)
 	{
-		ProgramQuery query = AST.ASTUtils.getDefaultProgramQuery();
+		ProgramQuery query = org.extendj.ast.ASTUtils.getDefaultProgramQuery();
 		return query.getType(program, typeName);
 	}
 	
