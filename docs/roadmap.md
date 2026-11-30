@@ -54,7 +54,7 @@ Branch: `modernize_to_latest_jastadd_gradle_devcontainer`. Consider renaming it,
 ### Phases
 
 **Phase 0: Baseline (time-boxed).**
-- Tag the current `main` commit `oopsla2014-artifact` and optionally create a GitHub Release from it (Zenodo DOI only if citation matters). That tag is the only preservation needed. Exact reproduction of the paper's numbers is **not** a goal, since nobody is known to depend on it.
+- `main` is tagged `VarJ-pre-modernization` (done 2026-11-29): the 2014 code plus README, LICENSE and setup instructions. The existing tag `VarJ-oopsla14-aec` marks the exact version the artifact evaluation saw. Optionally create a GitHub Release from either tag (Zenodo DOI only if citation matters). These tags are the only preservation needed. Exact reproduction of the paper's numbers is **not** a goal, since nobody is known to depend on it.
 - Time-box an attempt to build the current code with the old toolchain in a throwaway container: old JDK (Zulu 7/8), Ant, Scala 2.9.2.
 - Save the outputs of `test.sh` and `InferStats` JSON for one or two analyzed libraries (e.g., jpaul, Apache collections) as golden files.
 - If the old toolchain fights back, skip the golden files and use the ExtendJ build's outputs as the reference for `wildj`.
@@ -209,5 +209,4 @@ IntelliJ uses its own Java model (PSI), not JDT. Later options: run repo 2's CLI
 ---
 
 ## Next steps
-1. Tag `oopsla2014-artifact` on `main`.
-2. Start Repo 1 Phase 0 (baseline), then Phase 1 (ExtendJ spike).
+1. Start Repo 1 Phase 0 (baseline), then Phase 1 (ExtendJ spike).
