@@ -11,7 +11,7 @@ VarJ code is in the standard Gradle layout:
 - `src/main/java/`: `backend/` (text replacement) and `ui/` (the command-line tools)
 - `src/test/resources/unittests/`: test inputs
 
-`extendj/` is the ExtendJ Java compiler, a git submodule pinned to one commit; VarJ's aspects are woven into it. `src/jcommander-master/` is a vendored copy of JCommander that the build no longer uses (JCommander and Gson come from Maven). Don't modify either. Replacements for JastAddJ R9401 APIs that ExtendJ removed go in `src/main/jastadd/ExtendJCompat.jrag`. `src/VarJFrontend/` holds only the legacy Ant build and scripts (see its README). `analyzed_libs/` holds the third-party libraries analyzed in the paper (inputs, not code to edit).
+`extendj/` is the ExtendJ Java compiler, a git submodule pinned to one commit; VarJ's aspects are woven into it. JCommander and Gson come from Maven. Don't modify `extendj/`. Replacements for JastAddJ R9401 APIs that ExtendJ removed go in `src/main/jastadd/ExtendJCompat.jrag`. `src/VarJFrontend/` holds only the legacy Ant build and scripts (see its README). `analyzed_libs/` holds the third-party libraries analyzed in the paper (inputs, not code to edit).
 
 ## Setup
 
