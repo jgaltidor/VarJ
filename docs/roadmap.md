@@ -1,6 +1,6 @@
 # VarJ Roadmap: ExtendJ Modernization → JDT Core → IDE Plugins
 
-Status: **Phase 0 done (2026-11-29); next is Repo 1 Phase 1 (the ExtendJ spike).**
+Status: **Phase 1 spike done (2026-11-30, branch `extendj-port`): go. Next is Repo 1 Phase 2 (Gradle build on ExtendJ).**
 
 ## Overview
 
@@ -34,7 +34,7 @@ Repo 3 starts once Repo 2 has a stable library API (at least signature-only anal
 
 ## Repo 1: VarJ on ExtendJ + Gradle + devcontainer
 
-Phase 0 was done in PR #1. Later phases use new branches off `main` (e.g., `extendj-port`).
+Phase 0 was done in PR #1. Phase 1 is on the `extendj-port` branch, which later phases continue.
 
 ### Current state
 
@@ -46,7 +46,8 @@ Phase 0 was done in PR #1. Later phases use new branches off `main` (e.g., `exte
 
 ### Target
 
-- VarJ aspects woven into a **pinned ExtendJ commit**, the `java11` module, built with **Gradle**. ExtendJ itself uses the `org.jastadd` Gradle plugin 1.15.0, `org.jastadd:jastadd:2.3.5`, and a JDK 8 toolchain; VarJ should use the same versions.
+- VarJ aspects woven into a **pinned ExtendJ commit**, the `java11` module, built with **Gradle**. ExtendJ itself uses Gradle 8.14.5, the `org.jastadd` Gradle plugin 1.15.0, `org.jastadd:jastadd:2.3.5`, and a JDK 8 toolchain; VarJ should use the same versions.
+- Gradle 8.14 can only *run* on JDK ≤ 24 (JDK 25 needs Gradle 9.1+). Run Gradle on JDK 21; the JDK 8 toolchain is used only for compiling.
 - A Docker devcontainer that builds, tests, and runs the paper experiments.
 - README and CLAUDE.md describe the new architecture.
 
@@ -58,19 +59,20 @@ Phase 0 was done in PR #1. Later phases use new branches off `main` (e.g., `exte
 - Save the outputs of `test.sh` and `InferStats` JSON for one or two analyzed libraries (e.g., jpaul, Apache collections) as golden files.
 - If the old toolchain fights back, skip the golden files and use the ExtendJ build's outputs as the reference for `wildj`.
 
-**Phase 1: Spike to measure the port.**
-- Look at how ExtendJ's `analysis-template` uses ExtendJ: submodule, pinned commit, Gradle setup. I haven't checked this yet.
-- Set up a Gradle build that weaves VarJ's aspects into ExtendJ `java11`, then count and categorize the compile errors (renamed AST classes or attributes, frontend API changes, refine conflicts).
-- Decide whether the port is worth doing based on the result.
+**Phase 1: Spike to measure the port.** **Done 2026-11-30: go.** See `docs/phase1-extendj-spike.md`.
+- ExtendJ's `analysis-template` and `extension-base` are on Bitbucket (`bitbucket.org/extendj/…`), not GitHub. They add ExtendJ as a git submodule and include its `jastadd_modules`. VarJ now does the same: submodule `extendj/` pinned at `18cb131`.
+- Spike build: `spike/extendj-weave/`. Weaving needed about 90 changed lines (`spike-patches.diff`). Then 72 javac errors in 9 categories, mostly mechanical: removed `ParTypeDecl.getArgument`, removed `sourceVariableDecl`/`sourceMethodDecl`, the declarator refactoring, and frontend API changes. No refine conflicts.
+- The main risks are semantic, not compile errors: the declarator split (`FieldDecl` vs. `FieldDeclarator`), ExtendJ's own `Access.isWildcard()` meaning something different, and lambda parameters lacking equations. Phase 6's baseline diff is what catches these.
 
 **Phase 2: Gradle build on ExtendJ.**
 - Gradle wrapper, `settings.gradle`, and `build.gradle` modeled on ExtendJ's `analysis-template` and on [jsonadd's `build.gradle`](https://github.com/jgaltidor/jsonadd/blob/main/build.gradle).
 - Move to the standard layout (`src/main/jastadd`, `src/main/java`, ...) with `git mv`.
 - Generated code goes under `build/`.
 - Delete `src/JastAddJ_R9401/` once ExtendJ replaces it.
+- Delete `spike/` once the real build compiles.
 
 **Phase 3: Port the aspects.**
-- Fix each VarJ aspect against ExtendJ's API.
+- Start from `spike/extendj-weave/spike-patches.diff`, then fix the 72 javac errors listed in `docs/phase1-extendj-spike.md`.
 - Watch the three files that use circular attributes (`ConstraintSystem.jrag`, `InfluenceAnalysis.jrag`, `TypeStructure.jrag`). JastAdd 2.3.0 switched circular equality to `Object.equals`, so check `equals`/`hashCode` on `Value`, `VExpr`, and the set results.
 - Make `VarFrontend` work with ExtendJ's frontend and driver API.
 
@@ -81,7 +83,7 @@ Phase 0 was done in PR #1. Later phases use new branches off `main` (e.g., `exte
 
 **Phase 5: Devcontainer.**
 - `.devcontainer/Dockerfile` based on `mcr.microsoft.com/devcontainers/java`, with JDK 8 (ExtendJ's toolchain) plus a newer JDK if useful, and `python3` (the scripts use `realpath.py` and `pathlist_recursive.py`).
-- Check whether ExtendJ can read a JDK 9+ class library. If it can't, copy a pre-Java-9 `rt.jar` into the image and pass it with `-bootclasspath`.
+- Check whether ExtendJ can read a JDK 9+ class library. Without `-bootclasspath` it falls back to the running JVM's system class loader, so running on JDK 8 may be enough. If it can't, copy a pre-Java-9 `rt.jar` into the image and pass it with `-bootclasspath`.
 - Decide how to handle the non-redistributable JDK 1.6.0_06 source used for the "Java" analysis: a bind mount or a documented manual step.
 - `devcontainer.json`: Java and Gradle extensions, `postCreateCommand: ./gradlew build`, and a Gradle cache volume.
 
@@ -210,4 +212,5 @@ IntelliJ uses its own Java model (PSI), not JDT. Later options: run repo 2's CLI
 ---
 
 ## Next steps
-1. Start Repo 1 Phase 1 (ExtendJ spike) on a new branch off `main` (e.g., `extendj-port`).
+1. Repo 1 Phase 2 (Gradle build, standard layout) and Phase 3 (apply the spike patches, fix the javac errors, port the driver) on `extendj-port`.
+2. Run the jpaul analysis early and diff it against `experiments/baseline-legacy/`.
