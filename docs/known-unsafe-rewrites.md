@@ -5,7 +5,7 @@ VarJ's rewrites are meant to make code more general while keeping it compiling. 
 | Issue | Analysis | Found in | Status |
 |---|---|---|---|
 | 1. `? extends E[]` breaks indexing | method bodies | JPaul (`ConstraintSystem.java:407`) | **fixed** (branch `array-index-invariant`) |
-| 2. Conditional expression's type | both | Guava (`Predicates.java:176`) | to do; fix decided (below) |
+| 2. Conditional expression's type | both | Guava (`Predicates.java:176`) | **fixed** (branch `unsafe-rewrite-fixes`) |
 | 3. Ambiguous overload | signatures | Guava (`Futures.java:398`) | to do; fix decided (below) |
 | 4. Missed override (erasures differ) | method bodies | JScience (`Interpolator.java:57`) | open; fix proposed, not decided (below) |
 
@@ -18,7 +18,7 @@ A second consideration: **rules that users can understand make the tool more pra
 On top of the variance and influence analyses, a declaration is rewritten only if these conditions hold:
 
 1. **Directly indexed arrays (issue 1, implemented).** In method-body analysis, if the value of a parameter's member is indexed directly (`p.get(k)[i]`, `p.f[i]`) and its type is the parameter's array type argument, that type argument gets no wildcard.
-2. **Conditional branches (issue 2, decided).** A declaration whose type determines the type of a branch of a conditional expression `c ? a : b` (the declarations in `nodesAffectingType()` of `a` or `b`) is not generalized. Typically this keeps the return type of a method called in a branch as it is.
+2. **Conditional branches (issue 2, implemented).** A declaration whose type determines the type of a reference-typed branch of a conditional expression `c ? a : b` (the declarations in `nodesAffectingType()` of `a` or `b`) is not generalized. Typically this keeps the return type of a method called in a branch as it is.
 3. **Overloads (issue 3, decided).** A parameter of an overloaded method may be generalized only if every competing overload is strictly more specific than that method. In each overload set, only the least specific method's parameters can change.
 
 Sections 1 to 3 below define them precisely and explain why they're sound.
@@ -62,7 +62,7 @@ Comparing the substituted type covers members declared in a supertype. If two ty
 
 **Effect.** In the reduced example, the three direct-indexing parameters (`int[]`, `Integer[]`, `Number[]`) and the two field cases keep `V` fixed; `viaLocal` and `length` still get `? extends Integer[]` (`ui.KnownUnsafeRewritesTest.arrayIndexKeepsTypeArgumentFixed`). In JPaul (method bodies), one rewrite changes: `ConstraintSystem.debugPrintV2incCount(NonIterableMap<V, int[]>)` becomes `NonIterableMap<? super V, int[]>` instead of `NonIterableMap<? super V, ? extends int[]>`, and the rewritten sources now compile. The totals don't change (the declaration is still rewritten). The other libraries weren't rerun for this fix; JPaul was the only one with this error.
 
-## 2. A conditional expression's type (fix decided)
+## 2. A conditional expression's type (fixed)
 
 Example (`knownissues/conditional/`): `Pred<T>` is contravariant, and VarJ rewrites both `isNull()` and `equalTo()` to return `Pred<? super T>`. In `equalTo`, each branch of `cond ? Preds.<T>isNull() : new EqPred<T>(target)` fits the new return type on its own. But javac (Java 6 rules, which the paper's libraries were compiled under) types the whole conditional as the least upper bound of `Pred<CAP of ? super T>` and `EqPred<T>`, which is `Pred<? extends Object>`, and that doesn't fit. The influence analysis treats each branch as flowing to the return type separately; it doesn't model the type of the conditional expression.
 
@@ -74,7 +74,9 @@ Why it's sound: the branches' types don't change, so the conditional's type does
 
 What it costs: mostly return-type generalizations of methods called in a branch, which don't make a method more reusable (see the principle above). A parameter or variable used directly as a branch also stays fixed; the harness will show how often that happens.
 
-Where: `InfluenceAnalysis.jrag` / `RewriteWildcardsBase.jadd`, e.g., an attribute marking the nodes that affect a conditional branch's type, checked in `rewriteCheck`.
+**Implementation.** `ConditionalBranches.jrag`: `Program.conditionalBranchNodes()` collects, from every `ConditionalExpr` in the source, the source declarations in `nodesAffectingType()` of its second and third operands, skipping operands of primitive type (`e.getKey() == null` has type `boolean` whatever `e` is). It's computed once, after the influence graph in `Program.evaluateInPhases()`, and kept in a plain field, because the check runs inside the `isRewritable` fixpoint. `minimalRewriteCheck` (`RewriteWildcardsBase.jadd`), which every kind of declaration uses, rejects a declaration in that set. A nested or parenthesized branch is covered, conservatively: `nodesAffectingType()` of such an expression includes everything accessed in it.
+
+**Effect.** The reduced example (`knownissues/conditional/`, extended with a parameter as a branch, a nested conditional, a field and a method that isn't used in a conditional) compiles in both modes; `ui.KnownUnsafeRewritesTest.conditionalBranchesKeepTheirTypes` checks the exact rewrites. JPaul: no rewrite changes; four declarations whose rewritten type equals the original anyway become "fixed" instead of "rewritable" (`totalRewritablePDecls` −4 in each mode). A first version also skipped declarations used only in `boolean` branches, which lost a real rewrite in JPaul (`NoCompTreeMap.java:436`); skipping primitive branches fixed that.
 
 ## 3. Ambiguous overload (fix decided)
 

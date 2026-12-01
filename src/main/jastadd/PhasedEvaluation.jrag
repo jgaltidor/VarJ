@@ -32,8 +32,9 @@ import java.util.Set;
  * 2. Variance: VVar.eval for each of those variables.
  * 3. Influence graph: succ of every influence node reachable from the
  *    source, then reachableINodes of each.
- * The tools then read these cached values; isRewritable is the only
- * fixpoint left to compute on demand.
+ * Then the inputs of the rewrite check that need the whole program
+ * (conditionalBranchNodes). The tools then read these cached values;
+ * isRewritable is the only fixpoint left to compute on demand.
  */
 aspect PhasedEvaluation
 {
@@ -73,6 +74,9 @@ aspect PhasedEvaluation
 		for (InfluenceNode n : nodes) {
 			n.reachableINodes();
 		}
+
+		// Inputs of the rewrite check (isRewritable).
+		conditionalBranchNodes();
 	}
 
 	/** Adds the variance variables and influence nodes declared in this subtree:

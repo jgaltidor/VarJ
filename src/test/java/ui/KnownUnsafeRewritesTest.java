@@ -41,8 +41,9 @@ class KnownUnsafeRewritesTest
 		"arraycapture | sig    | ",
 		"arraycapture | bodies | ",
 		// From Guava's Predicates.equalTo: the conditional expression's type.
-		"conditional  | sig    | conditional/Preds.java:25: incompatible types",
-		"conditional  | bodies | conditional/Preds.java:25: incompatible types",
+		// Fixed; conditionalBranchesKeepTheirTypes checks the rewrites.
+		"conditional  | sig    | ",
+		"conditional  | bodies | ",
 		// From Guava's Futures.compose: overload resolution becomes ambiguous.
 		"overload     | sig    | overload/Futs.java:25: reference to compose is ambiguous",
 		"overload     | bodies | ",
@@ -74,6 +75,33 @@ class KnownUnsafeRewritesTest
 	@Test
 	void arrayIndexKeepsTypeArgumentFixed() throws Exception {
 		rewrite("arraycapture", "bodies");
+		assertEquals(Arrays.asList(
+			"22: Table<? super String, int[]>",
+			"26: Table<? super String, Integer[]>",
+			"30: Table<? super String, Number[]>",
+			"42: Table<? super String, ? extends Integer[]>",
+			"47: Table<? super String, ? extends Integer[]>"), edits());
+	}
+
+	/**
+	 * The conditional fix keeps the declarations whose types determine a
+	 * conditional branch's type (isNull's return, choose's parameter p,
+	 * alwaysFalse's return in a nested conditional, the field) and still
+	 * generalizes the others, including the methods returning the conditional.
+	 */
+	@ParameterizedTest(name = "{0}")
+	@CsvSource({"sig", "bodies"})
+	void conditionalBranchesKeepTheirTypes(String mode) throws Exception {
+		rewrite("conditional", mode);
+		assertEquals(Arrays.asList(
+			"25: Pred<? super T>",
+			"32: Pred<? super T>",
+			"43: Pred<? super T>",
+			"51: Pred<? super String>"), edits());
+	}
+
+	/** The rewrites in the -m file, as "line: new type", by line. */
+	private List<String> edits() throws Exception {
 		List<String> edits = new ArrayList<>();
 		for (String line : TestSupport.sortedLines(out.resolve("log.txt"))) {
 			String[] f = line.split("\\|");
@@ -82,12 +110,7 @@ class KnownUnsafeRewritesTest
 			}
 		}
 		Collections.sort(edits, (a, b) -> Integer.parseInt(a.split(":")[0]) - Integer.parseInt(b.split(":")[0]));
-		assertEquals(Arrays.asList(
-			"22: Table<? super String, int[]>",
-			"26: Table<? super String, Integer[]>",
-			"30: Table<? super String, Number[]>",
-			"42: Table<? super String, ? extends Integer[]>",
-			"47: Table<? super String, ? extends Integer[]>"), edits);
+		return edits;
 	}
 
 	private static final List<String> JAVAC_OPTIONS = Arrays.asList("-source", "1.6", "-target", "1.6",
