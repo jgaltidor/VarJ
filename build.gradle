@@ -144,6 +144,6 @@ test {
   maxHeapSize = '1g'
   testLogging {
     events 'passed', 'skipped', 'failed'
-    exceptionFormat 'full'
+    exceptionFormat = 'full'
   }
 }
