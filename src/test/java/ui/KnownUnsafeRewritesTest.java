@@ -52,11 +52,10 @@ class KnownUnsafeRewritesTest
 		// checks the rewrites).
 		"overloadrule | sig    | ",
 		"overloadrule | bodies | ",
-		// From JScience's Interpolator.Linear: an override VarJ misses when the
-		// erasures differ, so the interface method is generalized on its own.
+		// From JScience's Interpolator.Linear: an override VarJ missed when the
+		// erasures differ. Fixed; overridesGetTheSameRewrite checks the rewrites.
 		"bridge       | sig    | ",
-		"bridge       | bodies | bridge/Bridge.java:16: does not override abstract method;"
-			+ " bridge/Bridge.java:25: does not override abstract method",
+		"bridge       | bodies | ",
 	})
 	void rewriteThenCompile(String input, String mode, String expectedErrors) throws Exception {
 		Path rewritten = rewrite(input, mode);
@@ -137,6 +136,23 @@ class KnownUnsafeRewritesTest
 			"19: Future<? extends Number>",
 			"42: List<? extends Number>",
 			"43: List<? extends Number>"), edits());
+	}
+
+	/**
+	 * Each interface method and its implementation get the same rewrite,
+	 * including when their parameter types erase differently (bounded type
+	 * variable, concrete type argument).
+	 */
+	@Test
+	void overridesGetTheSameRewrite() throws Exception {
+		rewrite("bridge", "bodies");
+		assertEquals(Arrays.asList(
+			"12: List<? super P>",
+			"17: List<? super T>",
+			"21: List<? super P>",
+			"26: List<? super String>",
+			"30: List<? super P>",
+			"35: List<? super T>"), edits());
 	}
 
 	/** The rewrites in the -m file, as "line: new type", by line. */

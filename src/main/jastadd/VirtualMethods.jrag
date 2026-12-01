@@ -60,17 +60,38 @@ aspect VirtualMethods
 		overridingMethodsIn(program().findSubtypes(hostType()));
 
 	/** The methods in the given types (this method's host type and its
-	 *  subtypes) that override this method, including this method. */
+	 *  subtypes) that override this method, including this method.
+	 *
+	 *  overrides(this) compares signatures, and a generic method's signature
+	 *  uses erased parameter types, so it misses an override whose parameter
+	 *  types erase differently, e.g. m(String, List<String>) implementing
+	 *  m(P, List<P>) of I<P> (unsafe rewrite 4, docs/known-unsafe-rewrites.md).
+	 *  overriddenMethods() looks methods up through the parameterized
+	 *  supertype, so it finds those. */
 	public java.util.List<MethodDecl> MethodDecl.overridingMethodsIn(java.util.List<TypeDecl> subtypes) {
 		java.util.List<MethodDecl> oms = ASTUtils.createList();
 		for(TypeDecl st : subtypes) {
 			for (MethodDecl localMd : st.localMethods()) {
-				if(localMd.overrides(this)) {
+				if(localMd.overrides(this) || localMd.overridesThroughSupertype(this)) {
 					oms.add(localMd);
 				}
 			}
 		}
 		return oms;
+	}
+
+	/** True if m is among this method's overridden methods (by source declaration). */
+	public boolean MethodDecl.overridesThroughSupertype(MethodDecl m) {
+		if (getNumParameter() != m.getNumParameter() || !name().equals(m.name())) {
+			return false;
+		}
+		MethodDecl source = m.sourceMethodDecl();
+		for (MethodDecl o : overriddenMethods()) {
+			if (o.sourceMethodDecl() == source) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	syn java.util.List<TypeDecl> Program.findSubtypes(TypeDecl superType) {

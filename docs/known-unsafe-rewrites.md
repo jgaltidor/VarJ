@@ -7,7 +7,7 @@ VarJ's rewrites are meant to make code more general while keeping it compiling. 
 | 1. `? extends E[]` breaks indexing | method bodies | JPaul (`ConstraintSystem.java:407`) | **fixed** (branch `array-index-invariant`) |
 | 2. Conditional expression's type | both | Guava (`Predicates.java:176`) | **fixed** (branch `unsafe-rewrite-fixes`) |
 | 3. Ambiguous overload | signatures | Guava (`Futures.java:398`) | **fixed** (branch `unsafe-rewrite-fixes`) |
-| 4. Missed override (erasures differ) | method bodies | JScience (`Interpolator.java:57`) | open; fix proposed, not decided (below) |
+| 4. Missed override (erasures differ) | method bodies | JScience (`Interpolator.java:57`) | **fixed** (branch `unsafe-rewrite-fixes`) |
 
 **The principle behind the fixes (decided 2026-12-01).** VarJ's refactoring makes code more general *in a type-safe way*: a fix may give up rewrites, but it must not let VarJ make a rewrite that breaks compilation. Where a fix has to give up something, prefer giving up return-type generalizations: a method whose return type stays more specific is no less reusable, since its callers can still use the result anywhere they could before. Generalizing parameter types is what makes a method accept more arguments.
 
@@ -152,7 +152,7 @@ Why it's sound: nothing that flows into an unresolved call changes type, so the 
 
 ExtendJ's resolution can't be fixed here (`extendj/` isn't modified). `wildj`, built on JDT, shouldn't have these false errors.
 
-## 4. A missed override when the erasures differ (fix proposed)
+## 4. A missed override when the erasures differ (fixed)
 
 Found 2026-12-01, once the compile check type-checked JScience. Example (`knownissues/bridge/`):
 
@@ -176,7 +176,9 @@ VarJ is supposed to tie the parameters of overriding methods together, both in t
 
 The 2014 code has the same lookup (`localMd.overrides(this)`), so this is presumably a 2014 bug (not confirmed by running the legacy tool).
 
-**Proposed fix (not decided):** find overriding methods from the subtype's side: a method in a subtype overrides M if M's source declaration is among the source declarations of that method's `overriddenMethods()`, which already handles generics. Then the existing constraints and influence edges apply, so both methods' parameters get the same type. It's a correction of an existing rule rather than a new one.
+**Fix (decided and done 2026-12-01):** find overriding methods from the subtype's side as well: a method in a subtype overrides M if M's source declaration is among the source declarations of that method's `overriddenMethods()`, which handles generics (`MethodDecl.overridesThroughSupertype`, used by `overridingMethodsIn` in `VirtualMethods.jrag`). Then the existing constraints and influence edges apply, so both methods' parameters get the same type. It corrects an existing rule rather than adding a new one.
+
+**Effect.** In the reduced example, each interface method and its implementation get the same rewrite and everything compiles (`ui.KnownUnsafeRewritesTest.overridesGetTheSameRewrite`).
 
 ## Lessons learned (2026-12-01 design discussion)
 
