@@ -202,8 +202,54 @@ aspect AnalyzeMethodBody
 				"member access for '%s' on %s:%s qualified by %s: %s",
 				this, sourceFile(), location(), param.fullName(), access));
 			accesses.add(access);
+			if(indexesArrayTypeArg(uvar, meth.type())) {
+				accesses.add(new IndexedArrayAccess(uvar, this));
+			}
 		}
 		return accesses;
+	}
+
+	/**
+	 * True if this access's value is indexed directly: p.m(...)[i], p.f[i].
+	 * The tree is Dot(m, [i]) or Dot(m, Dot([i], ...)) when this access is the
+	 * left child, or Dot(Dot(p, f), [i]) when it ends a qualified name (the
+	 * enclosing Dot is then the indexed expression).
+	 */
+	syn boolean Access.isIndexedDirectly() {
+		if(isLeftChildOfDot()) {
+			Expr next = nextAccess();
+			while(next instanceof Dot) {
+				next = ((Dot) next).getLeft();
+			}
+			return next instanceof ArrayAccess;
+		}
+		ASTNode parent = getParent();
+		if(parent instanceof Dot && ((Dot) parent).getRight() == this) {
+			return ((Dot) parent).isIndexedDirectly();
+		}
+		return false;
+	}
+
+	/**
+	 * True if this member access (on the parameter of uvar) is indexed directly,
+	 * its member's declared type is a type variable, and its type is the array
+	 * type argument at uvar's index. For example, t.get(k)[0] with
+	 * t : Table<String, Integer[]> and V get(K) indexes the argument for V.
+	 * Comparing the substituted type also covers members inherited from a
+	 * supertype; if two type arguments are the same array type, both count
+	 * (conservative).
+	 */
+	syn boolean Access.indexesArrayTypeArg(UVar uvar, TypeDecl declaredType) {
+		if(!isIndexedDirectly() || !declaredType.isTypeVariable() || !type().isArrayDecl()) {
+			return false;
+		}
+		TypeDecl paramType = uvar.getParam().type();
+		if(!(paramType instanceof ParTypeDecl)) {
+			return false;
+		}
+		ParTypeDecl ptype = (ParTypeDecl) paramType;
+		return uvar.getIndex() < ptype.numTypeArgs()
+			&& ptype.typeArg(uvar.getIndex()) == type();
 	}
 
 	syn lazy boolean Access.immediatelyQualifiedBy(Variable v) {
@@ -224,6 +270,12 @@ aspect AnalyzeMethodBody
 			if(v.isInstanceVariable()) {
 				FieldDeclarator field = (FieldDeclarator) v;
 				FieldAccess access = new FieldAccess(uvar, field, isDest());
+				if(indexesArrayTypeArg(uvar, ((FieldDeclarator) field.sourceDecl()).type())) {
+					java.util.List<MemberAccess> accesses = ASTUtils.createList();
+					accesses.add(access);
+					accesses.add(new IndexedArrayAccess(uvar, this));
+					return accesses;
+				}
 				return Collections.<MemberAccess>singletonList(access);
 			}
 		}
@@ -353,6 +405,29 @@ aspect AnalyzeMethodBody
 		public String toString() {
 			return String.format("FieldAccess(%s, %s, isTargetOfWrite=%b)",
 				uvar.getParam().fullName(), field.fullName(), isTargetOfWrite);
+		}
+	}
+
+	/**
+	 * A member access whose value, of the array type argument at uvar's index,
+	 * is indexed directly (see Access.indexesArrayTypeArg). Indexing needs an
+	 * array type, but with "? extends E[]" the value's type is a captured type
+	 * variable bounded by E[], which javac doesn't index ("array required, but
+	 * CAP#1 found"). So the use-site variable must stay invariant.
+	 * See docs/known-unsafe-rewrites.md (issue 1).
+	 */
+	public class IndexedArrayAccess extends MemberAccess {
+		public final Access access;
+		public IndexedArrayAccess(UVar uvar, Access access) {
+			super(uvar);
+			this.access = access;
+		}
+		public java.util.List<VExpr> varBounds(AnalysisStrategy strategy) {
+			return Collections.<VExpr>singletonList(ASTNode.INVARIANT);
+		}
+		public String toString() {
+			return String.format("IndexedArrayAccess(%s, %s)",
+				uvar.getParam().fullName(), access.prettyPrint());
 		}
 	}
 

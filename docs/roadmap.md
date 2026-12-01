@@ -145,7 +145,7 @@ Pieces:
 ### To do: unsafe rewrites (analysis bugs)
 
 The rewrite-then-compile check (Phase 6) found rewrites from the 2014 analysis that break compilation. Details, examples and the planned fix are in `docs/known-unsafe-rewrites.md`; `ui.KnownUnsafeRewritesTest` reproduces each one.
-- [ ] **`? extends E[]` breaks indexing** (method-body analysis; JPaul). **Fix decided (2026-11-30):** when a use-site variable's type argument is an array type and the method body indexes the value directly, treat that use as invariant. It goes in `AnalyzeMethodBody.jrag` (the bounds from `getMemberAccesses`).
+- [x] **`? extends E[]` breaks indexing** (method-body analysis; JPaul). **Done 2026-11-30** (branch `array-index-invariant`; `IndexedArrayAccess` in `AnalyzeMethodBody.jrag`). Decided fix: when a use-site variable's type argument is an array type and the method body indexes the value directly, treat that use as invariant. It goes in `AnalyzeMethodBody.jrag` (the bounds from `getMemberAccesses`).
 - [ ] **Conditional expression's type** (both analyses; Guava `Predicates.equalTo`). No fix decided.
 - [ ] **Ambiguous overload** (signature analysis; Guava `Futures.compose`). No fix decided.
 
@@ -236,5 +236,5 @@ IntelliJ uses its own Java model (PSI), not JDT. Later options: run repo 2's CLI
 ---
 
 ## Next steps
-1. The unsafe-rewrite fixes (the to-do list under "Experiment harness"), each on its own branch, starting with the decided `? extends E[]` fix.
+1. The remaining unsafe-rewrite fixes (the to-do list under "Experiment harness"), each on its own branch: the conditional expression's type and the ambiguous overload (no fix decided yet).
 2. Repo 2 (`wildj`), Phase 1: the JDT spike.

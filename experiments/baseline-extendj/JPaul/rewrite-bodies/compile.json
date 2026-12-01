@@ -1,9 +1,5 @@
 {
  "originalErrors": [],
- "rewrittenErrors": [
-  "jpaul/Constraints/ConstraintSystem.java:407: array required, but CAP#1 found"
- ],
- "newErrors": [
-  "jpaul/Constraints/ConstraintSystem.java:407: array required, but CAP#1 found"
- ]
+ "rewrittenErrors": [],
+ "newErrors": []
 }
