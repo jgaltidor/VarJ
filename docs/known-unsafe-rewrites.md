@@ -8,7 +8,7 @@ VarJ's rewrites are meant to make code more general while keeping it compiling. 
 | 2. Conditional expression's type | both | Guava (`Predicates.java:176`) | **fixed** (branch `unsafe-rewrite-fixes`) |
 | 3. Ambiguous overload | signatures | Guava (`Futures.java:398`) | **fixed** (branch `unsafe-rewrite-fixes`) |
 | 4. Missed override (erasures differ) | method bodies | JScience (`Interpolator.java:57`) | **fixed** (branch `unsafe-rewrite-fixes`) |
-| 5. Overloads and overrides VarJ didn't look for (local and anonymous classes; intersection bounds; constructors) | both | code review (reduced examples; not seen in the libraries) | local and anonymous classes **fixed**; the others to do (below) |
+| 5. Overloads and overrides VarJ didn't look for (local and anonymous classes; intersection bounds; constructors) | both | code review (reduced examples; not seen in the libraries) | local and anonymous classes and intersection bounds **fixed**; constructors to do (below) |
 
 **The principle behind the fixes (decided 2026-12-01).** VarJ's refactoring makes code more general *in a type-safe way*: a fix may give up rewrites, but it must not let VarJ make a rewrite that breaks compilation. Where a fix has to give up something, prefer giving up return-type generalizations: a method whose return type stays more specific is no less reusable, since its callers can still use the result anywhere they could before. Generalizing parameter types is what makes a method accept more arguments.
 
@@ -201,7 +201,7 @@ class A {
 
 In method-body analysis, `A.m` became `List<? extends Number>`, which made `m(ints)` ambiguous, and `A.put` became `List<? extends Number>`, so the anonymous class's `put` no longer overrode it (a name clash; without `@Override`, it silently becomes an overload). The same holds for local classes. This is presumably a 2014 bug, since the 2014 lookup is the same. Fix: `CompilationUnit.declaredTypes()` lists every class and interface declared in a source unit, including local and anonymous classes, and `findSubtypes` scans those.
 
-**Type variables with an intersection bound (to do).** With `<X extends Host & Other>`, a call `x.m(a)` sees both `Host.m` and `Other.m`, but the overload rule looked only in `Host` and its subtypes. Generalizing both made `x.m(a)` resolve to `Host.m` instead of `Other.m`: it still compiles, but calls a different method.
+**Type variables with an intersection bound (fixed).** With `<X extends Host & Other>`, a call `x.m(a)` sees both `Host.m` and `Other.m`, but the overload rule looked only in `Host` and its subtypes. Generalizing both made `x.m(a)` resolve to `Host.m` instead of `Other.m`: it still compiles, but calls a different method. Fix: the overload rule also compares a method with the members of every source type variable that has more than one bound and whose members include the method (`Program.intersectionTypeVariables()`). In the example neither `m` is more specific, so both stay fixed.
 
 **Constructors (to do).** Overloaded constructors can become ambiguous the same way (`new Ctor(b)` with `Ctor(Src<Number>)` and `Ctor(Dst<Integer>)`, where `Src` is covariant and `Dst` contravariant, so both parameters take wildcards by definition-site variance alone). Constructor parameters get their wildcards that way, for example `NullComparator(Comparator<T>)` in Apache.
 

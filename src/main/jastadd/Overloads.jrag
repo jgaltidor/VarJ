@@ -9,8 +9,10 @@ import java.util.Set;
  * resolves to a different method afterwards.
  *
  * - Competing overload: another method with the same name, seen together with
- *   this one in its host type or in a source subtype of it (calls on a
- *   subtype see both), that could take the same number of arguments (the same
+ *   this one in its host type, in a source subtype of it (calls on a subtype
+ *   see both), or in a source type variable with an intersection bound whose
+ *   members include this method (with <X extends Host & Other>, x.m(a) sees
+ *   Host's and Other's methods), that could take the same number of arguments (the same
  *   number of parameters, or either has varargs). Methods that override this
  *   one, or that it overrides, are the same method, not overloads.
  * - Strictly more specific: ExtendJ's MethodDecl.moreSpecificThan, on the
@@ -43,15 +45,22 @@ aspect Overloads
 		java.util.List<TypeDecl> scopes = new java.util.ArrayList<TypeDecl>();
 		scopes.add(hostType());
 		scopes.addAll(program().subtypesOf(hostType()));
+		scopes.addAll(program().intersectionTypeVariables());
 		for (TypeDecl scope : scopes) {
 			Collection<MethodDecl> members = scope.memberMethods(name());
 			// This method as seen from scope: itself, its substituted copy, or an override.
-			MethodDecl view = this;
+			MethodDecl view = null;
 			for (MethodDecl m : members) {
 				if (self.inSameMethodFamily(m)) {
 					view = m;
 					break;
 				}
+			}
+			if (view == null) {
+				if (scope.isTypeVariable()) {
+					continue; // this type variable doesn't see the method
+				}
+				view = this;
 			}
 			for (MethodDecl c : members) {
 				if (c == view || self.inSameMethodFamily(c) || !self.arityMayCompete(c)) {
@@ -63,6 +72,36 @@ aspect Overloads
 			}
 		}
 		return true;
+	}
+
+	private java.util.List<TypeVariable> Program.intersectionTypeVariablesMemo = null;
+
+	/** The type variables declared in the source with more than one bound. */
+	public java.util.List<TypeVariable> Program.intersectionTypeVariables() {
+		if (intersectionTypeVariablesMemo != null) {
+			return intersectionTypeVariablesMemo;
+		}
+		java.util.List<TypeVariable> tvs = new java.util.ArrayList<TypeVariable>();
+		for (CompilationUnit unit : ASTUtils.getDefaultProgramQuery().getSrcCompilationUnits(this)) {
+			unit.collectIntersectionTypeVariables(tvs);
+		}
+		if (!state().inCircle()) { // see PhasedEvaluation.jrag, "Memo fields"
+			intersectionTypeVariablesMemo = tvs;
+		}
+		return tvs;
+	}
+
+	public void ASTNode.collectIntersectionTypeVariables(java.util.List<TypeVariable> tvs) {
+		for (int i = 0; i < getNumChild(); i++) {
+			getChild(i).collectIntersectionTypeVariables(tvs);
+		}
+	}
+
+	public void TypeVariable.collectIntersectionTypeVariables(java.util.List<TypeVariable> tvs) {
+		if (getNumTypeBound() > 1) {
+			tvs.add(this);
+		}
+		super.collectIntersectionTypeVariables(tvs);
 	}
 
 	/** True if m is this source method, a copy of it, an override of it, or a
