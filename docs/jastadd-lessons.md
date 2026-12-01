@@ -23,7 +23,7 @@ Totals are wall-clock times of `scripts/analyze-all-libraries.sh` (or its predec
 
 **Fixes 1 and 2 changed *when* attributes are evaluated; fix 3 changed the algorithm.** The transitive closure of the influence graph (`reachableINodes()`) was a circular attribute that united its successors' closures. That's the natural way to write a fixpoint in JastAdd, and it was correct, but on a graph with cycles every iteration re-united large sets (the closures average about 185 nodes in Guava), and it took about 95% of the run time after fix 2. A standard graph algorithm (Tarjan's strongly connected components, `Reachability.jrag`) computes each component's closure once, from the closures already computed for the components it reaches. Lesson: a circular attribute isn't always an efficient way to solve a graph problem, and the cost isn't always caching; profile first (a JFR recording found this in one run; see "Attribute audit").
 
-JPaul (all modes) takes 7 seconds, which makes it usable as a fast regression check (`ui.LibraryRegressionTest`).
+JPaul (all modes) takes 7 seconds, which made it usable as a fast regression check (`ui.LibraryRegressionTest`). Since fix 3, that test checks all five libraries with a reference run.
 
 ### The cause: caching inside circular evaluation
 
@@ -170,6 +170,6 @@ An audit of the attributes in `src/main/jastadd/` (about 180 declarations: 6 cir
 
 ## Checking that an optimization doesn't change results
 
-1. `./gradlew test`: the unit tests compare with the legacy baseline, and the known-issue and JPaul regression tests run in seconds.
+1. `./gradlew test`: the unit tests compare with the legacy baseline, and and the known-issue and library regression tests check every library against the reference run.
 2. `scripts/experiments.py run`, then compare every library's outputs with the previous run: stats (ignoring `runningTime`), per-item details, rewrite logs, and compile results. Any difference must be explained.
 3. Profile with `jstack` sampling before and after, to confirm the hot path is gone rather than moved.

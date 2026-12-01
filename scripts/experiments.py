@@ -12,7 +12,7 @@ and the current build.
 a temporary directory and exits with status 1 if any result differs from the
 baseline run (experiments/baseline-extendj/): any stats value but runningTime,
 any per-item line, any rewrite, or the set of new javac errors. The JUnit
-test ui.LibraryRegressionTest runs it.
+test ui.LibraryRegressionTest runs it on each library.
 
 `save-reference` copies a run's results (not its logs or LaTeX tables) into
 the reference run, experiments/baseline-extendj/, for the selected libraries

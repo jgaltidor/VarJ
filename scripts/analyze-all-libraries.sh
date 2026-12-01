@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Runs the experiment harness on all libraries (under a minute), then
-# compares the results with the reference run and the paper. Run it only when
-# asked: everyday checks are `./gradlew test`.
+# compares the results with the reference run and the paper. `./gradlew test`
+# already checks each library against the reference run (LibraryRegressionTest);
+# use this for the comparison with the paper, and with --save to update it.
 #
 # Usage: scripts/analyze-all-libraries.sh [--save] [run options, e.g. --lib Guava Trove]
 #   --save   also replace the reference run (experiments/baseline-extendj/)

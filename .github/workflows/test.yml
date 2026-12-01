@@ -1,6 +1,6 @@
-# Runs ./gradlew test (the fast checks, CLAUDE.md "Commands") on pull requests
-# and on pushes to main. The run of all libraries (under a minute,
-# scripts/analyze-all-libraries.sh) isn't part of it: it runs only on request.
+# Runs ./gradlew test (CLAUDE.md "Commands") on pull requests and on pushes to
+# main. It includes ui.LibraryRegressionTest, which checks every library with a
+# reference run (all but Java) against experiments/baseline-extendj/.
 name: test
 
 on:

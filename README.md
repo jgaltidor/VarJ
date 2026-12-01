@@ -43,7 +43,7 @@ Then:
 ```bash
 git submodule update --init      # if you didn't clone with --recurse-submodules
 ./gradlew installDist            # the tools, in build/install/varj/
-./gradlew test                   # about a minute
+./gradlew test                   # about a minute and a half
 ```
 
 CI runs `./gradlew test` on every pull request and push to `main` (`.github/workflows/test.yml`).
