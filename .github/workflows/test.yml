@@ -20,23 +20,25 @@ jobs:
       # own download when JDK7_RT is set.
       JDK7_RT: ${{ github.workspace }}/.cache/jdk7/rt.jar
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           submodules: true
 
       # Gradle 8.14 runs on JDK 21; the code compiles and the tests run on a
       # JDK 8 toolchain. The last version listed becomes JAVA_HOME.
-      - uses: actions/setup-java@v4
+      # cache: gradle caches Gradle's dependencies and wrapper distribution.
+      # (gradle/actions/setup-gradle isn't used: since v6 its caching is a
+      # proprietary component under separate license terms.)
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: |
             8
             21
-
-      - uses: gradle/actions/setup-gradle@v4
+          cache: gradle
 
       - name: Cache JDK 7's rt.jar
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: .cache/jdk7
           # The script pins the archive's and rt.jar's checksums.
@@ -52,7 +54,7 @@ jobs:
 
       - name: Upload test reports
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: test-reports
           path: |
