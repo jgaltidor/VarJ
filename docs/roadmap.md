@@ -244,5 +244,6 @@ IntelliJ uses its own Java model (PSI), not JDT. Later options: run repo 2's CLI
 ---
 
 ## Next steps
-1. Finish branch `unsafe-rewrite-fixes` (the unsafe-rewrite fixes under "Experiment harness" are done on it): rerun all libraries, explain the differences, save the reference results, and open the PR.
-2. Repo 2 (`wildj`), Phase 1: the JDT spike.
+1. Open the PR for branch `unsafe-rewrite-fixes`: every unsafe-rewrite fix under "Experiment harness" is done on it, every library's rewritten sources compile with no new errors (both modes), and the reference results and `experiments/explained-differences.md` are updated (2026-12-01).
+2. An audit of VarJ's remaining attribute choices (timing not decided: before or after the PR): the circular attributes' monotonicity and start values, the arguments of parameterized attributes, the inherited attributes' equations, and non-lazy attributes that look expensive (`docs/jastadd-lessons.md`).
+3. Repo 2 (`wildj`), Phase 1: the JDT spike.

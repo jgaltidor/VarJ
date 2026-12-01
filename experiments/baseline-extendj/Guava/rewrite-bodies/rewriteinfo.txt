@@ -36,8 +36,6 @@ analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/HashBasedT
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/EmptyImmutableSetMultimap.java|-1|-1|-1|-1| | 
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/ImmutableSortedSetFauxverideShim.java|-1|-1|-1|-1| | 
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/Iterables.java|61|21|61|31|Iterable<T>|Iterable<? extends T>
-analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/Iterables.java|220|7|220|17|Iterable<T>|Iterable<? extends T>
-analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/Iterables.java|255|49|255|59|Iterable<E>|Iterable<? extends E>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/Iterables.java|309|21|309|31|Iterable<T>|Iterable<? extends T>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/Iterables.java|339|21|339|31|Iterable<T>|Iterable<? extends T>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/Iterables.java|352|21|352|31|Iterable<T>|Iterable<? extends T>
@@ -53,9 +51,7 @@ analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/Iterables.
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/Iterables.java|560|7|560|17|Iterable<T>|Iterable<? extends T>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/Iterables.java|599|7|599|17|Iterable<T>|Iterable<? extends T>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/Iterables.java|611|24|611|34|Iterable<T>|Iterable<? extends T>
-analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/Iterables.java|688|32|688|42|Iterable<T>|Iterable<? extends T>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/Iterables.java|698|31|698|41|Iterable<T>|Iterable<? extends T>
-analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/Iterables.java|729|31|729|41|Iterable<T>|Iterable<? extends T>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/Iterables.java|755|46|755|52|List<T>|List<? extends T>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/Iterables.java|780|21|780|31|Iterable<T>|Iterable<? extends T>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/Iterables.java|851|21|851|31|Iterable<T>|Iterable<? extends T>
@@ -64,20 +60,16 @@ analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/Iterables.
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/Iterables.java|916|37|916|47|Iterable<T>|Iterable<? extends T>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/Iterables.java|-1|-1|-1|-1| | 
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/Iterators.java|274|38|274|48|Iterator<T>|Iterator<? extends T>
-analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/Iterators.java|301|7|301|17|Iterator<T>|Iterator<? extends T>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/Iterators.java|419|21|419|31|Iterator<T>|Iterator<? extends T>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/Iterators.java|449|21|449|31|Iterator<T>|Iterator<? extends T>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/Iterators.java|467|21|467|31|Iterator<T>|Iterator<? extends T>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/Iterators.java|487|21|487|31|Iterator<T>|Iterator<? extends T>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/Iterators.java|648|7|648|17|Iterator<T>|Iterator<? extends T>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/Iterators.java|665|7|665|17|Iterator<T>|Iterator<? extends T>
-analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/Iterators.java|699|5|699|27|UnmodifiableIterator<T>|UnmodifiableIterator<? extends T>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/Iterators.java|720|7|720|17|Iterator<T>|Iterator<? extends T>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/Iterators.java|769|27|769|37|Iterator<T>|Iterator<? extends T>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/Iterators.java|807|27|807|37|Iterator<T>|Iterator<? extends T>
-analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/Iterators.java|827|31|827|41|Iterator<T>|Iterator<? extends T>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/Iterators.java|837|31|837|41|Iterator<T>|Iterator<? extends T>
-analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/Iterators.java|854|31|854|41|Iterator<T>|Iterator<? extends T>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/Iterators.java|1034|21|1034|43|UnmodifiableIterator<T>|UnmodifiableIterator<? extends T>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/Iterators.java|1054|21|1054|34|Enumeration<T>|Enumeration<? extends T>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/Iterators.java|1145|21|1145|38|PeekingIterator<T>|PeekingIterator<? extends T>
@@ -243,6 +235,9 @@ analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/Constraint
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/SortedLists.java|-1|-1|-1|-1| | 
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/RegularImmutableList.java|-1|-1|-1|-1| | 
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/AbstractIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/ComparisonChain.java|71|46|71|58|Comparator<T>|Comparator<? super T>
+analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/ComparisonChain.java|113|38|113|50|Comparator<T>|Comparator<? super T>
+analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/ComparisonChain.java|149|44|149|56|Comparator<T>|Comparator<? super T>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/ComparisonChain.java|-1|-1|-1|-1| | 
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/UnmodifiableListIterator.java|-1|-1|-1|-1| | 
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/AbstractListMultimap.java|-1|-1|-1|-1| | 
@@ -258,12 +253,10 @@ analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/Ordering.j
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/Ordering.java|332|14|332|24|Ordering<F>|Ordering<? super F>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/Ordering.java|354|24|354|44|Ordering<Iterable<S>>|Ordering<? super Iterable<S>>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/Ordering.java|509|43|509|53|Iterable<E>|Iterable<? extends E>
-analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/Ordering.java|531|7|531|17|Iterable<E>|Iterable<? extends E>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/Ordering.java|-1|-1|-1|-1| | 
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/ReverseOrdering.java|-1|-1|-1|-1| | 
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/AbstractSortedSetMultimap.java|-1|-1|-1|-1| | 
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/EmptyImmutableSet.java|-1|-1|-1|-1| | 
-analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/EnumMultiset.java|52|7|52|17|Iterable<E>|Iterable<? extends E>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/EnumMultiset.java|53|5|53|15|Iterator<E>|Iterator<? extends E>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/EnumMultiset.java|-1|-1|-1|-1| | 
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/ForwardingTable.java|-1|-1|-1|-1| | 
@@ -301,7 +294,6 @@ analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/ComputingC
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/Multimap.java|-1|-1|-1|-1| | 
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/MapDifference.java|-1|-1|-1|-1| | 
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/ImmutableSortedSet.java|260|5|260|15|Ordering<E>|Ordering<? super E>
-analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/ImmutableSortedSet.java|298|5|298|15|Ordering<E>|Ordering<? super E>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/ImmutableSortedSet.java|318|5|318|15|Ordering<E>|Ordering<? super E>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/ImmutableSortedSet.java|527|42|527|54|Comparator<E>|Comparator<? super E>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/ImmutableSortedSet.java|661|5|661|22|Comparator<Object>|Comparator<? super Object>
@@ -371,7 +363,6 @@ analyzed_libs/guava-libraries-read-only/src/com/google/common/util/concurrent/Fu
 analyzed_libs/guava-libraries-read-only/src/com/google/common/util/concurrent/Futures.java|300|24|300|42|ListenableFuture<O>|ListenableFuture<? extends O>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/util/concurrent/Futures.java|300|50|300|68|ListenableFuture<I>|ListenableFuture<? extends I>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/util/concurrent/Futures.java|328|24|328|42|ListenableFuture<O>|ListenableFuture<? extends O>
-analyzed_libs/guava-libraries-read-only/src/com/google/common/util/concurrent/Futures.java|328|52|328|70|ListenableFuture<I>|ListenableFuture<? extends I>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/util/concurrent/Futures.java|359|24|359|42|ListenableFuture<O>|ListenableFuture<? extends O>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/util/concurrent/Futures.java|359|52|359|70|ListenableFuture<I>|ListenableFuture<? extends I>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/util/concurrent/Futures.java|362|5|362|36|Function<I, ListenableFuture<O>>|Function<? super I, ? extends ListenableFuture<O>>
@@ -390,35 +381,18 @@ analyzed_libs/guava-libraries-read-only/src/com/google/common/io/OutputSupplier.
 analyzed_libs/guava-libraries-read-only/src/com/google/common/io/PatternFilenameFilter.java|-1|-1|-1|-1| | 
 analyzed_libs/guava-libraries-read-only/src/com/google/common/io/Closeables.java|-1|-1|-1|-1| | 
 analyzed_libs/guava-libraries-read-only/src/com/google/common/io/LineBuffer.java|-1|-1|-1|-1| | 
-analyzed_libs/guava-libraries-read-only/src/com/google/common/io/Files.java|94|17|94|46|InputSupplier<FileInputStream>|InputSupplier<? extends FileInputStream>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/io/Files.java|111|17|111|48|OutputSupplier<FileOutputStream>|OutputSupplier<? extends FileOutputStream>
-analyzed_libs/guava-libraries-read-only/src/com/google/common/io/Files.java|125|17|125|48|OutputSupplier<FileOutputStream>|OutputSupplier<? extends FileOutputStream>
-analyzed_libs/guava-libraries-read-only/src/com/google/common/io/Files.java|143|17|143|48|InputSupplier<InputStreamReader>|InputSupplier<? extends InputStreamReader>
-analyzed_libs/guava-libraries-read-only/src/com/google/common/io/Files.java|156|17|156|50|OutputSupplier<OutputStreamWriter>|OutputSupplier<? extends OutputStreamWriter>
-analyzed_libs/guava-libraries-read-only/src/com/google/common/io/Files.java|171|17|171|50|OutputSupplier<OutputStreamWriter>|OutputSupplier<? extends OutputStreamWriter>
-analyzed_libs/guava-libraries-read-only/src/com/google/common/io/Files.java|289|7|289|22|InputSupplier<R>|InputSupplier<? extends R>
-analyzed_libs/guava-libraries-read-only/src/com/google/common/io/Files.java|347|24|347|40|OutputSupplier<W>|OutputSupplier<? extends W>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/io/Files.java|580|7|580|22|LineProcessor<T>|LineProcessor<? extends T>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/io/Files.java|596|44|596|59|ByteProcessor<T>|ByteProcessor<? extends T>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/io/Files.java|-1|-1|-1|-1| | 
 analyzed_libs/guava-libraries-read-only/src/com/google/common/io/CharStreams.java|65|17|65|43|InputSupplier<StringReader>|InputSupplier<? extends StringReader>
-analyzed_libs/guava-libraries-read-only/src/com/google/common/io/CharStreams.java|83|17|83|48|InputSupplier<InputStreamReader>|InputSupplier<? extends InputStreamReader>
-analyzed_libs/guava-libraries-read-only/src/com/google/common/io/CharStreams.java|102|17|102|50|OutputSupplier<OutputStreamWriter>|OutputSupplier<? extends OutputStreamWriter>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/io/CharStreams.java|122|7|122|23|OutputSupplier<W>|OutputSupplier<? extends W>
-analyzed_libs/guava-libraries-read-only/src/com/google/common/io/CharStreams.java|145|51|145|66|InputSupplier<R>|InputSupplier<? extends R>
-analyzed_libs/guava-libraries-read-only/src/com/google/common/io/CharStreams.java|146|7|146|23|OutputSupplier<W>|OutputSupplier<? extends W>
-analyzed_libs/guava-libraries-read-only/src/com/google/common/io/CharStreams.java|174|7|174|22|InputSupplier<R>|InputSupplier<? extends R>
-analyzed_libs/guava-libraries-read-only/src/com/google/common/io/CharStreams.java|231|7|231|22|InputSupplier<R>|InputSupplier<? extends R>
-analyzed_libs/guava-libraries-read-only/src/com/google/common/io/CharStreams.java|257|7|257|22|InputSupplier<R>|InputSupplier<? extends R>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/io/CharStreams.java|279|7|279|22|InputSupplier<R>|InputSupplier<? extends R>
-analyzed_libs/guava-libraries-read-only/src/com/google/common/io/CharStreams.java|301|7|301|22|InputSupplier<R>|InputSupplier<? extends R>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/io/CharStreams.java|347|7|347|22|InputSupplier<R>|InputSupplier<? extends R>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/io/CharStreams.java|347|34|347|49|LineProcessor<T>|LineProcessor<? extends T>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/io/CharStreams.java|380|17|380|37|InputSupplier<Reader>|InputSupplier<? extends Reader>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/io/CharStreams.java|390|17|390|37|InputSupplier<Reader>|InputSupplier<? extends Reader>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/io/CharStreams.java|-1|-1|-1|-1| | 
-analyzed_libs/guava-libraries-read-only/src/com/google/common/io/Resources.java|54|17|54|42|InputSupplier<InputStream>|InputSupplier<? extends InputStream>
-analyzed_libs/guava-libraries-read-only/src/com/google/common/io/Resources.java|72|17|72|48|InputSupplier<InputStreamReader>|InputSupplier<? extends InputStreamReader>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/io/Resources.java|112|7|112|22|LineProcessor<T>|LineProcessor<? extends T>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/io/Resources.java|-1|-1|-1|-1| | 
 analyzed_libs/guava-libraries-read-only/src/com/google/common/io/NullOutputStream.java|-1|-1|-1|-1| | 
@@ -535,7 +509,6 @@ analyzed_libs/guava-libraries-read-only/src/com/google/common/base/Splitter.java
 analyzed_libs/guava-libraries-read-only/src/com/google/common/base/Splitter.java|-1|-1|-1|-1| | 
 analyzed_libs/guava-libraries-read-only/src/com/google/common/base/CharMatcher.java|-1|-1|-1|-1| | 
 analyzed_libs/guava-libraries-read-only/src/com/google/common/base/Predicates.java|62|21|62|32|Predicate<T>|Predicate<? super T>
-analyzed_libs/guava-libraries-read-only/src/com/google/common/base/Predicates.java|71|21|71|32|Predicate<T>|Predicate<? super T>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/base/Predicates.java|80|21|80|32|Predicate<T>|Predicate<? super T>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/base/Predicates.java|101|21|101|32|Predicate<T>|Predicate<? super T>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/base/Predicates.java|115|21|115|32|Predicate<T>|Predicate<? super T>
@@ -549,7 +522,6 @@ analyzed_libs/guava-libraries-read-only/src/com/google/common/base/Predicates.ja
 analyzed_libs/guava-libraries-read-only/src/com/google/common/base/Predicates.java|250|17|250|39|Predicate<CharSequence>|Predicate<? super CharSequence>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/base/Predicates.java|287|11|287|22|Predicate<T>|Predicate<? super T>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/base/Predicates.java|476|11|476|22|Predicate<B>|Predicate<? super B>
-analyzed_libs/guava-libraries-read-only/src/com/google/common/base/Predicates.java|592|36|592|46|Iterable<T>|Iterable<? extends T>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/base/Predicates.java|-1|-1|-1|-1| | 
 analyzed_libs/guava-libraries-read-only/src/com/google/common/base/FinalizableReference.java|-1|-1|-1|-1| | 
 analyzed_libs/guava-libraries-read-only/src/com/google/common/base/Defaults.java|44|31|44|51|Map<Class<?>, Object>|Map<? super Class<?>, Object>

@@ -29,7 +29,6 @@ analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/IteratorUtils.java|-1|-1|-1|-1| | 
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/ComparatorUtils.java|73|23|73|35|Comparator<T>|Comparator<? super T>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/ComparatorUtils.java|86|23|86|35|Comparator<T>|Comparator<? super T>
-analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/ComparatorUtils.java|86|55|86|69|Comparator<T>[]|Comparator<? super T>[]
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/ComparatorUtils.java|108|23|108|35|Comparator<T>|Comparator<? super T>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/ComparatorUtils.java|119|23|119|35|Comparator<T>|Comparator<? super T>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/ComparatorUtils.java|119|56|119|68|Comparator<T>|Comparator<? super T>
@@ -110,7 +109,6 @@ analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/functors/ClosureTransformer.java|64|31|64|40|Closure<T>|Closure<? super T>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/functors/ClosureTransformer.java|86|12|86|21|Closure<T>|Closure<? super T>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/functors/ClosureTransformer.java|-1|-1|-1|-1| | 
-analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/functors/FunctorUtils.java|96|48|96|79|Collection<Predicate<? super T>>|Collection<? extends Predicate<? super T>>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/functors/FunctorUtils.java|106|14|106|43|Iterator<Predicate<? super T>>|Iterator<? extends Predicate<? super T>>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/functors/FunctorUtils.java|-1|-1|-1|-1| | 
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/functors/TransformerPredicate.java|42|19|42|41|Transformer<T, Boolean>|Transformer<? super T, ? extends Boolean>
@@ -146,7 +144,6 @@ analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/functors/TransformedPredicate.java|-1|-1|-1|-1| | 
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/functors/NonePredicate.java|52|23|52|34|Predicate<T>|Predicate<? super T>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/functors/NonePredicate.java|67|23|67|34|Predicate<T>|Predicate<? super T>
-analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/functors/NonePredicate.java|67|48|67|79|Collection<Predicate<? super T>>|Collection<? extends Predicate<? super T>>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/functors/NonePredicate.java|-1|-1|-1|-1| | 
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/functors/ExceptionTransformer.java|50|22|50|37|Transformer<I, O>|Transformer<? super I, ? extends O>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/functors/ExceptionTransformer.java|-1|-1|-1|-1| | 
@@ -193,13 +190,11 @@ analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/functors/ConstantFactory.java|-1|-1|-1|-1| | 
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/functors/ChainedTransformer.java|55|25|55|41|Transformer<I, O>|Transformer<? super I, ? extends O>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/functors/ChainedTransformer.java|74|25|74|41|Transformer<I, O>|Transformer<? super I, ? extends O>
-analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/functors/ChainedTransformer.java|74|55|74|77|Collection<Transformer>|Collection<? extends Transformer>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/functors/ChainedTransformer.java|84|14|84|34|Iterator<Transformer>|Iterator<? extends Transformer>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/functors/ChainedTransformer.java|99|27|99|43|Transformer<I, O>|Transformer<? super I, ? extends O>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/functors/ChainedTransformer.java|-1|-1|-1|-1| | 
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/functors/AllPredicate.java|52|23|52|34|Predicate<T>|Predicate<? super T>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/functors/AllPredicate.java|67|23|67|34|Predicate<T>|Predicate<? super T>
-analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/functors/AllPredicate.java|67|48|67|79|Collection<Predicate<? super T>>|Collection<? extends Predicate<? super T>>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/functors/AllPredicate.java|-1|-1|-1|-1| | 
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/functors/NullIsFalsePredicate.java|40|19|40|30|Predicate<T>|Predicate<? super T>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/functors/NullIsFalsePredicate.java|49|23|49|34|Predicate<T>|Predicate<? super T>
@@ -213,7 +208,6 @@ analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/functors/NullIsExceptionPredicate.java|-1|-1|-1|-1| | 
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/functors/AnyPredicate.java|52|23|52|34|Predicate<T>|Predicate<? super T>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/functors/AnyPredicate.java|67|23|67|34|Predicate<T>|Predicate<? super T>
-analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/functors/AnyPredicate.java|67|48|67|79|Collection<Predicate<? super T>>|Collection<? extends Predicate<? super T>>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/functors/AnyPredicate.java|-1|-1|-1|-1| | 
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/functors/TruePredicate.java|48|23|48|34|Predicate<T>|Predicate<? super T>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/functors/TruePredicate.java|-1|-1|-1|-1| | 
@@ -230,7 +224,6 @@ analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/functors/InstantiateTransformer.java|-1|-1|-1|-1| | 
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/functors/OnePredicate.java|52|23|52|34|Predicate<T>|Predicate<? super T>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/functors/OnePredicate.java|67|23|67|34|Predicate<T>|Predicate<? super T>
-analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/functors/OnePredicate.java|67|48|67|79|Collection<Predicate<? super T>>|Collection<? extends Predicate<? super T>>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/functors/OnePredicate.java|-1|-1|-1|-1| | 
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/functors/EqualPredicate.java|50|23|50|34|Predicate<T>|Predicate<? super T>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/functors/EqualPredicate.java|-1|-1|-1|-1| | 
@@ -270,12 +263,6 @@ analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/CollectionUtils.java|504|18|504|28|Iterator<E>|Iterator<? extends E>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/CollectionUtils.java|541|43|541|53|Iterable<E>|Iterable<? extends E>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/CollectionUtils.java|543|18|543|28|Iterator<E>|Iterator<? extends E>
-analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/CollectionUtils.java|579|47|579|57|Iterator<I>|Iterator<? extends I>
-analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/CollectionUtils.java|598|59|598|69|Iterable<I>|Iterable<? extends I>
-analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/CollectionUtils.java|618|59|618|69|Iterator<I>|Iterator<? extends I>
-analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/CollectionUtils.java|637|35|637|47|Collection<E>|Collection<? super E>
-analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/CollectionUtils.java|651|35|651|47|Collection<E>|Collection<? super E>
-analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/CollectionUtils.java|664|48|664|60|Collection<E>|Collection<? super E>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/CollectionUtils.java|-1|-1|-1|-1| | 
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/Factory.java|-1|-1|-1|-1| | 
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/Bag.java|-1|-1|-1|-1| | 
@@ -289,7 +276,6 @@ analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/ClosureUtils.java|128|23|128|32|Closure<T>|Closure<? super T>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/ClosureUtils.java|175|23|175|32|Closure<T>|Closure<? super T>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/ClosureUtils.java|189|23|189|32|Closure<T>|Closure<? super T>
-analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/ClosureUtils.java|189|49|189|60|Closure<T>[]|Closure<? super T>[]
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/ClosureUtils.java|205|23|205|32|Closure<T>|Closure<? super T>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/ClosureUtils.java|221|23|221|32|Closure<T>|Closure<? super T>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/ClosureUtils.java|241|23|241|32|Closure<T>|Closure<? super T>
@@ -310,14 +296,11 @@ analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/map/AbstractSortedMapDecorator.java|-1|-1|-1|-1| | 
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/map/AbstractInputCheckedMapDecorator.java|-1|-1|-1|-1| | 
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/map/FixedSizeMap.java|-1|-1|-1|-1| | 
-analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/map/LazySortedMap.java|79|71|79|87|Transformer<K, V>|Transformer<? super K, ? extends V>
-analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/map/LazySortedMap.java|102|50|102|66|Transformer<K, V>|Transformer<? super K, ? extends V>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/map/LazySortedMap.java|-1|-1|-1|-1| | 
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/map/UnmodifiableOrderedMap.java|-1|-1|-1|-1| | 
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/map/CaseInsensitiveMap.java|136|14|136|59|Iterator<Entry<? extends String, ? extends V>>|Iterator<? extends Entry<? extends String, ? extends V>>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/map/CaseInsensitiveMap.java|-1|-1|-1|-1| | 
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/map/AbstractHashedMap.java|684|33|684|47|HashEntry<K, V>|HashEntry<?, ?>
-analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/map/AbstractHashedMap.java|821|33|821|47|Map.Entry<K, V>|Map.Entry<? extends K, V>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/map/AbstractHashedMap.java|822|13|822|27|Map.Entry<K, V>|Map.Entry<? extends K, V>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/map/AbstractHashedMap.java|823|13|823|23|Entry<K, V>|Entry<? extends K, V>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/map/AbstractHashedMap.java|834|13|834|27|Map.Entry<K, V>|Map.Entry<? extends K, V>
@@ -331,8 +314,6 @@ analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/map/FastHashMap.java|398|17|398|41|Iterator<Map.Entry<K, V>>|Iterator<? extends Map.Entry<K, V>>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/map/FastHashMap.java|-1|-1|-1|-1| | 
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/map/TypedMap.java|-1|-1|-1|-1| | 
-analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/map/SingletonMap.java|91|25|91|38|KeyValue<K, V>|KeyValue<? extends K, ? extends V>
-analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/map/SingletonMap.java|102|25|102|39|Map.Entry<K, V>|Map.Entry<? extends K, V>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/map/SingletonMap.java|-1|-1|-1|-1| | 
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/map/UnmodifiableEntrySet.java|-1|-1|-1|-1| | 
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/map/StaticBucketMap.java|-1|-1|-1|-1| | 
@@ -344,9 +325,6 @@ analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/map/MultiKeyMap.java|266|34|266|76|AbstractHashedMap.HashEntry<MultiKey<K>, V>|AbstractHashedMap.HashEntry<? extends MultiKey<K>, ?>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/map/MultiKeyMap.java|-1|-1|-1|-1| | 
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/map/HashedMap.java|-1|-1|-1|-1| | 
-analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/map/LazyMap.java|73|21|73|37|Transformer<K, V>|Transformer<? super K, ? extends V>
-analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/map/LazyMap.java|93|59|93|75|Transformer<K, V>|Transformer<? super K, ? extends V>
-analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/map/LazyMap.java|120|38|120|54|Transformer<K, V>|Transformer<? super K, ? extends V>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/map/LazyMap.java|-1|-1|-1|-1| | 
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/map/TypedSortedMap.java|-1|-1|-1|-1| | 
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/map/IdentityMap.java|-1|-1|-1|-1| | 
@@ -363,15 +341,9 @@ analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/map/CompositeMap.java|521|28|521|45|CompositeMap<K, V>|CompositeMap<?, ?>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/map/CompositeMap.java|521|70|521|98|Map<? extends K, ? extends V>|Map<?, ?>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/map/CompositeMap.java|-1|-1|-1|-1| | 
-analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/keyvalue/UnmodifiableMapEntry.java|50|39|50|52|KeyValue<K, V>|KeyValue<? extends K, ? extends V>
-analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/keyvalue/UnmodifiableMapEntry.java|60|39|60|53|Map.Entry<K, V>|Map.Entry<? extends K, V>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/keyvalue/UnmodifiableMapEntry.java|-1|-1|-1|-1| | 
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/keyvalue/MultiKey.java|-1|-1|-1|-1| | 
-analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/keyvalue/DefaultMapEntry.java|52|34|52|47|KeyValue<K, V>|KeyValue<? extends K, ? extends V>
-analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/keyvalue/DefaultMapEntry.java|62|34|62|48|Map.Entry<K, V>|Map.Entry<? extends K, V>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/keyvalue/DefaultMapEntry.java|-1|-1|-1|-1| | 
-analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/keyvalue/DefaultKeyValue.java|61|34|61|47|KeyValue<K, V>|KeyValue<? extends K, ? extends V>
-analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/keyvalue/DefaultKeyValue.java|71|34|71|48|Map.Entry<K, V>|Map.Entry<? extends K, V>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/keyvalue/DefaultKeyValue.java|116|12|116|26|Map.Entry<K, V>|Map.Entry<? extends K, V>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/keyvalue/DefaultKeyValue.java|-1|-1|-1|-1| | 
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/keyvalue/AbstractMapEntryDecorator.java|56|15|56|29|Map.Entry<K, V>|Map.Entry<? extends K, V>
@@ -419,9 +391,7 @@ analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/BufferUnderflowException.java|-1|-1|-1|-1| | 
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/TransformerUtils.java|119|23|119|44|Transformer<Object, T>|Transformer<? super Object, ? extends T>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/TransformerUtils.java|132|23|132|39|Transformer<T, T>|Transformer<? super T, ? extends T>
-analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/TransformerUtils.java|132|55|132|64|Closure<T>|Closure<? super T>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/TransformerUtils.java|145|23|145|45|Transformer<T, Boolean>|Transformer<? super T, ? extends Boolean>
-analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/TransformerUtils.java|145|61|145|72|Predicate<T>|Predicate<? super T>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/TransformerUtils.java|158|23|158|44|Transformer<Object, T>|Transformer<? super Object, ? extends T>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/TransformerUtils.java|172|27|172|43|Transformer<I, O>|Transformer<? super I, ? extends O>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/TransformerUtils.java|188|25|188|41|Transformer<I, O>|Transformer<? super I, ? extends O>
@@ -448,19 +418,15 @@ analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/PredicateUtils.java|228|23|228|34|Predicate<T>|Predicate<? super T>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/PredicateUtils.java|243|23|243|34|Predicate<T>|Predicate<? super T>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/PredicateUtils.java|258|23|258|34|Predicate<T>|Predicate<? super T>
-analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/PredicateUtils.java|258|49|258|80|Collection<Predicate<? super T>>|Collection<? extends Predicate<? super T>>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/PredicateUtils.java|272|23|272|34|Predicate<T>|Predicate<? super T>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/PredicateUtils.java|287|23|287|34|Predicate<T>|Predicate<? super T>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/PredicateUtils.java|302|23|302|34|Predicate<T>|Predicate<? super T>
-analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/PredicateUtils.java|302|49|302|80|Collection<Predicate<? super T>>|Collection<? extends Predicate<? super T>>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/PredicateUtils.java|317|23|317|34|Predicate<T>|Predicate<? super T>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/PredicateUtils.java|332|23|332|34|Predicate<T>|Predicate<? super T>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/PredicateUtils.java|347|23|347|34|Predicate<T>|Predicate<? super T>
-analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/PredicateUtils.java|347|49|347|80|Collection<Predicate<? super T>>|Collection<? extends Predicate<? super T>>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/PredicateUtils.java|362|23|362|34|Predicate<T>|Predicate<? super T>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/PredicateUtils.java|377|23|377|34|Predicate<T>|Predicate<? super T>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/PredicateUtils.java|392|23|392|34|Predicate<T>|Predicate<? super T>
-analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/PredicateUtils.java|392|50|392|81|Collection<Predicate<? super T>>|Collection<? extends Predicate<? super T>>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/PredicateUtils.java|405|23|405|34|Predicate<T>|Predicate<? super T>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/PredicateUtils.java|405|49|405|60|Predicate<T>|Predicate<? super T>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/PredicateUtils.java|422|23|422|34|Predicate<T>|Predicate<? super T>
@@ -505,7 +471,6 @@ analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/EnumerationUtils.java|-1|-1|-1|-1| | 
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/bag/SynchronizedBag.java|-1|-1|-1|-1| | 
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/bag/AbstractMapBag.java|158|9|158|19|Iterator<E>|Iterator<? extends E>
-analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/bag/AbstractMapBag.java|382|23|382|28|Bag<E>|Bag<? super E>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/bag/AbstractMapBag.java|385|9|385|19|Iterator<E>|Iterator<? extends E>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/bag/AbstractMapBag.java|442|9|442|19|Iterator<E>|Iterator<? extends E>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/bag/AbstractMapBag.java|465|9|465|19|Iterator<E>|Iterator<? extends E>

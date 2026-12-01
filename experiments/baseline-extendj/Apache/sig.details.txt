@@ -83,9 +83,9 @@ decl	org.apache.commons.collections15.BufferUtils#unmodifiableBuffer(org.apache.
 decl	org.apache.commons.collections15.BufferUtils#unmodifiableBuffer(org.apache.commons.collections15.Buffer)#return	rewritable	Buffer<E>	Buffer<E>
 decl	org.apache.commons.collections15.ClosureUtils#asClosure(org.apache.commons.collections15.Transformer)#param0	rewritable	Transformer<I, O>	Transformer<? super I, ? extends O>
 decl	org.apache.commons.collections15.ClosureUtils#asClosure(org.apache.commons.collections15.Transformer)#return	rewritable	Closure<I>	Closure<? super I>
-decl	org.apache.commons.collections15.ClosureUtils#chainedClosure(Closure[])#param0	rewritable	Closure<T>[]	Closure<? super T>[]
+decl	org.apache.commons.collections15.ClosureUtils#chainedClosure(Closure[])#param0	fixed	Closure<T>[]	Closure<T>[]
 decl	org.apache.commons.collections15.ClosureUtils#chainedClosure(Closure[])#return	rewritable	Closure<T>	Closure<? super T>
-decl	org.apache.commons.collections15.ClosureUtils#chainedClosure(java.util.Collection)#param0	rewritable	Collection<T>	Collection<T>
+decl	org.apache.commons.collections15.ClosureUtils#chainedClosure(java.util.Collection)#param0	fixed	Collection<T>	Collection<T>
 decl	org.apache.commons.collections15.ClosureUtils#chainedClosure(java.util.Collection)#return	rewritable	Closure<T>	Closure<? super T>
 decl	org.apache.commons.collections15.ClosureUtils#chainedClosure(org.apache.commons.collections15.Closure,org.apache.commons.collections15.Closure)#param0	rewritable	Closure<T>	Closure<? super T>
 decl	org.apache.commons.collections15.ClosureUtils#chainedClosure(org.apache.commons.collections15.Closure,org.apache.commons.collections15.Closure)#param1	rewritable	Closure<T>	Closure<? super T>
@@ -104,11 +104,11 @@ decl	org.apache.commons.collections15.ClosureUtils#invokerClosure(java.lang.Stri
 decl	org.apache.commons.collections15.ClosureUtils#invokerClosure(java.lang.String,Class[],Object[])#param1	rewritable	Class[]	Class[]
 decl	org.apache.commons.collections15.ClosureUtils#invokerClosure(java.lang.String,Class[],Object[])#return	rewritable	Closure	Closure
 decl	org.apache.commons.collections15.ClosureUtils#nopClosure()#return	rewritable	Closure	Closure
-decl	org.apache.commons.collections15.ClosureUtils#switchClosure(Predicate[],Closure[])#param0	rewritable	Predicate<? super T>[]	Predicate<? super T>[]
-decl	org.apache.commons.collections15.ClosureUtils#switchClosure(Predicate[],Closure[])#param1	rewritable	Closure<? super T>[]	Closure<? super T>[]
+decl	org.apache.commons.collections15.ClosureUtils#switchClosure(Predicate[],Closure[])#param0	fixed	Predicate<? super T>[]	Predicate<? super T>[]
+decl	org.apache.commons.collections15.ClosureUtils#switchClosure(Predicate[],Closure[])#param1	fixed	Closure<? super T>[]	Closure<? super T>[]
 decl	org.apache.commons.collections15.ClosureUtils#switchClosure(Predicate[],Closure[])#return	rewritable	Closure<T>	Closure<? super T>
-decl	org.apache.commons.collections15.ClosureUtils#switchClosure(Predicate[],Closure[],org.apache.commons.collections15.Closure)#param0	rewritable	Predicate<? super T>[]	Predicate<? super T>[]
-decl	org.apache.commons.collections15.ClosureUtils#switchClosure(Predicate[],Closure[],org.apache.commons.collections15.Closure)#param1	rewritable	Closure<? super T>[]	Closure<? super T>[]
+decl	org.apache.commons.collections15.ClosureUtils#switchClosure(Predicate[],Closure[],org.apache.commons.collections15.Closure)#param0	fixed	Predicate<? super T>[]	Predicate<? super T>[]
+decl	org.apache.commons.collections15.ClosureUtils#switchClosure(Predicate[],Closure[],org.apache.commons.collections15.Closure)#param1	fixed	Closure<? super T>[]	Closure<? super T>[]
 decl	org.apache.commons.collections15.ClosureUtils#switchClosure(Predicate[],Closure[],org.apache.commons.collections15.Closure)#param2	rewritable	Closure<? super T>	Closure<? super T>
 decl	org.apache.commons.collections15.ClosureUtils#switchClosure(Predicate[],Closure[],org.apache.commons.collections15.Closure)#return	rewritable	Closure<T>	Closure<? super T>
 decl	org.apache.commons.collections15.ClosureUtils#switchClosure(java.util.Map)#param0	rewritable	Map<Predicate<? super T>, Closure<? super T>>	Map<Predicate<? super T>, Closure<? super T>>
@@ -124,26 +124,26 @@ decl	org.apache.commons.collections15.ClosureUtils#whileClosure(org.apache.commo
 decl	org.apache.commons.collections15.ClosureUtils#whileClosure(org.apache.commons.collections15.Predicate,org.apache.commons.collections15.Closure)#param1	rewritable	Closure<? super T>	Closure<? super T>
 decl	org.apache.commons.collections15.ClosureUtils#whileClosure(org.apache.commons.collections15.Predicate,org.apache.commons.collections15.Closure)#return	rewritable	Closure<T>	Closure<? super T>
 decl	org.apache.commons.collections15.CollectionUtils#EMPTY_COLLECTION	rewritable	Collection	Collection
-decl	org.apache.commons.collections15.CollectionUtils#addAll(java.util.Collection,Object[])#param0	rewritable	Collection<E>	Collection<E>
-decl	org.apache.commons.collections15.CollectionUtils#addAll(java.util.Collection,java.util.Enumeration)#param0	rewritable	Collection<E>	Collection<E>
-decl	org.apache.commons.collections15.CollectionUtils#addAll(java.util.Collection,java.util.Enumeration)#param1	rewritable	Enumeration<? extends E>	Enumeration<? extends E>
-decl	org.apache.commons.collections15.CollectionUtils#addAll(java.util.Collection,java.util.Iterator)#param0	rewritable	Collection<E>	Collection<E>
-decl	org.apache.commons.collections15.CollectionUtils#addAll(java.util.Collection,java.util.Iterator)#param1	rewritable	Iterator<? extends E>	Iterator<? extends E>
+decl	org.apache.commons.collections15.CollectionUtils#addAll(java.util.Collection,Object[])#param0	fixed	Collection<E>	Collection<E>
+decl	org.apache.commons.collections15.CollectionUtils#addAll(java.util.Collection,java.util.Enumeration)#param0	fixed	Collection<E>	Collection<E>
+decl	org.apache.commons.collections15.CollectionUtils#addAll(java.util.Collection,java.util.Enumeration)#param1	fixed	Enumeration<? extends E>	Enumeration<? extends E>
+decl	org.apache.commons.collections15.CollectionUtils#addAll(java.util.Collection,java.util.Iterator)#param0	fixed	Collection<E>	Collection<E>
+decl	org.apache.commons.collections15.CollectionUtils#addAll(java.util.Collection,java.util.Iterator)#param1	fixed	Iterator<? extends E>	Iterator<? extends E>
 decl	org.apache.commons.collections15.CollectionUtils#cardinality(java.lang.Object,java.util.Collection)#local:it@332	rewritable	Iterator	Iterator
 decl	org.apache.commons.collections15.CollectionUtils#cardinality(java.lang.Object,java.util.Collection)#local:it@338	rewritable	Iterator	Iterator
 decl	org.apache.commons.collections15.CollectionUtils#cardinality(java.lang.Object,java.util.Collection)#param1	rewritable	Collection<? super E>	Collection<? super E>
-decl	org.apache.commons.collections15.CollectionUtils#collect(java.lang.Iterable,org.apache.commons.collections15.Transformer,java.util.Collection)#param0	rewritable	Iterable<I>	Iterable<? extends I>
-decl	org.apache.commons.collections15.CollectionUtils#collect(java.lang.Iterable,org.apache.commons.collections15.Transformer,java.util.Collection)#param1	rewritable	Transformer<? super I, ? extends O>	Transformer<? super I, ? extends O>
+decl	org.apache.commons.collections15.CollectionUtils#collect(java.lang.Iterable,org.apache.commons.collections15.Transformer,java.util.Collection)#param0	fixed	Iterable<I>	Iterable<I>
+decl	org.apache.commons.collections15.CollectionUtils#collect(java.lang.Iterable,org.apache.commons.collections15.Transformer,java.util.Collection)#param1	fixed	Transformer<? super I, ? extends O>	Transformer<? super I, ? extends O>
 decl	org.apache.commons.collections15.CollectionUtils#collect(java.util.Collection,org.apache.commons.collections15.Transformer)#local:answer@564	rewritable	ArrayList<O>	ArrayList<O>
-decl	org.apache.commons.collections15.CollectionUtils#collect(java.util.Collection,org.apache.commons.collections15.Transformer)#param0	rewritable	Collection<I>	Collection<I>
-decl	org.apache.commons.collections15.CollectionUtils#collect(java.util.Collection,org.apache.commons.collections15.Transformer)#param1	rewritable	Transformer<? super I, ? extends O>	Transformer<? super I, ? extends O>
+decl	org.apache.commons.collections15.CollectionUtils#collect(java.util.Collection,org.apache.commons.collections15.Transformer)#param0	fixed	Collection<I>	Collection<I>
+decl	org.apache.commons.collections15.CollectionUtils#collect(java.util.Collection,org.apache.commons.collections15.Transformer)#param1	fixed	Transformer<? super I, ? extends O>	Transformer<? super I, ? extends O>
 decl	org.apache.commons.collections15.CollectionUtils#collect(java.util.Collection,org.apache.commons.collections15.Transformer)#return	rewritable	Collection<O>	Collection<O>
 decl	org.apache.commons.collections15.CollectionUtils#collect(java.util.Iterator,org.apache.commons.collections15.Transformer)#local:answer@580	rewritable	ArrayList<O>	ArrayList<O>
-decl	org.apache.commons.collections15.CollectionUtils#collect(java.util.Iterator,org.apache.commons.collections15.Transformer)#param0	rewritable	Iterator<I>	Iterator<? extends I>
-decl	org.apache.commons.collections15.CollectionUtils#collect(java.util.Iterator,org.apache.commons.collections15.Transformer)#param1	rewritable	Transformer<? super I, ? extends O>	Transformer<? super I, ? extends O>
+decl	org.apache.commons.collections15.CollectionUtils#collect(java.util.Iterator,org.apache.commons.collections15.Transformer)#param0	fixed	Iterator<I>	Iterator<I>
+decl	org.apache.commons.collections15.CollectionUtils#collect(java.util.Iterator,org.apache.commons.collections15.Transformer)#param1	fixed	Transformer<? super I, ? extends O>	Transformer<? super I, ? extends O>
 decl	org.apache.commons.collections15.CollectionUtils#collect(java.util.Iterator,org.apache.commons.collections15.Transformer)#return	rewritable	Collection<O>	Collection<O>
-decl	org.apache.commons.collections15.CollectionUtils#collect(java.util.Iterator,org.apache.commons.collections15.Transformer,java.util.Collection)#param0	rewritable	Iterator<I>	Iterator<? extends I>
-decl	org.apache.commons.collections15.CollectionUtils#collect(java.util.Iterator,org.apache.commons.collections15.Transformer,java.util.Collection)#param1	rewritable	Transformer<? super I, ? extends O>	Transformer<? super I, ? extends O>
+decl	org.apache.commons.collections15.CollectionUtils#collect(java.util.Iterator,org.apache.commons.collections15.Transformer,java.util.Collection)#param0	fixed	Iterator<I>	Iterator<I>
+decl	org.apache.commons.collections15.CollectionUtils#collect(java.util.Iterator,org.apache.commons.collections15.Transformer,java.util.Collection)#param1	fixed	Transformer<? super I, ? extends O>	Transformer<? super I, ? extends O>
 decl	org.apache.commons.collections15.CollectionUtils#containsAny(java.util.Collection,java.util.Collection)#local:it@187	rewritable	Iterator	Iterator
 decl	org.apache.commons.collections15.CollectionUtils#containsAny(java.util.Collection,java.util.Collection)#local:it@193	rewritable	Iterator	Iterator
 decl	org.apache.commons.collections15.CollectionUtils#containsAny(java.util.Collection,java.util.Collection)#param0	rewritable	Collection<? extends E>	Collection<? extends E>
@@ -186,7 +186,7 @@ decl	org.apache.commons.collections15.CollectionUtils#index(java.lang.Object,jav
 decl	org.apache.commons.collections15.CollectionUtils#index(java.lang.Object,java.lang.Object)#local:iterator@751	rewritable	Iterator	Iterator
 decl	org.apache.commons.collections15.CollectionUtils#index(java.lang.Object,java.lang.Object)#local:map@719	rewritable	Map	Map
 decl	org.apache.commons.collections15.CollectionUtils#index(java.lang.Object,java.lang.Object)#local:map@731	rewritable	Map	Map
-decl	org.apache.commons.collections15.CollectionUtils#index(java.util.Iterator,@primitive.int)#param0	rewritable	Iterator	Iterator
+decl	org.apache.commons.collections15.CollectionUtils#index(java.util.Iterator,@primitive.int)#param0	fixed	Iterator	Iterator
 decl	org.apache.commons.collections15.CollectionUtils#intersection(java.util.Collection,java.util.Collection)#local:elts@109	rewritable	Set<E>	Set<E>
 decl	org.apache.commons.collections15.CollectionUtils#intersection(java.util.Collection,java.util.Collection)#local:it@111	rewritable	Iterator<E>	Iterator<? extends E>
 decl	org.apache.commons.collections15.CollectionUtils#intersection(java.util.Collection,java.util.Collection)#local:list@106	rewritable	ArrayList<E>	ArrayList<E>
@@ -261,12 +261,12 @@ decl	org.apache.commons.collections15.CollectionUtils#unmodifiableCollection(jav
 decl	org.apache.commons.collections15.ComparatorUtils#NATURAL_COMPARATOR	rewritable	Comparator	Comparator
 decl	org.apache.commons.collections15.ComparatorUtils#booleanComparator(@primitive.boolean)#return	rewritable	Comparator<Boolean>	Comparator<? super Boolean>
 decl	org.apache.commons.collections15.ComparatorUtils#chainedComparator(Comparator[])#local:chain@87	rewritable	ComparatorChain	ComparatorChain
-decl	org.apache.commons.collections15.ComparatorUtils#chainedComparator(Comparator[])#param0	rewritable	Comparator<T>[]	Comparator<? super T>[]
+decl	org.apache.commons.collections15.ComparatorUtils#chainedComparator(Comparator[])#param0	fixed	Comparator<T>[]	Comparator<T>[]
 decl	org.apache.commons.collections15.ComparatorUtils#chainedComparator(Comparator[])#return	rewritable	Comparator<T>	Comparator<? super T>
-decl	org.apache.commons.collections15.ComparatorUtils#chainedComparator(java.util.Collection)#param0	rewritable	Collection<T>	Collection<T>
+decl	org.apache.commons.collections15.ComparatorUtils#chainedComparator(java.util.Collection)#param0	fixed	Collection<T>	Collection<T>
 decl	org.apache.commons.collections15.ComparatorUtils#chainedComparator(java.util.Collection)#return	rewritable	Comparator<T>	Comparator<? super T>
-decl	org.apache.commons.collections15.ComparatorUtils#chainedComparator(java.util.Comparator,java.util.Comparator)#param0	rewritable	Comparator<T>	Comparator<? super T>
-decl	org.apache.commons.collections15.ComparatorUtils#chainedComparator(java.util.Comparator,java.util.Comparator)#param1	rewritable	Comparator<T>	Comparator<? super T>
+decl	org.apache.commons.collections15.ComparatorUtils#chainedComparator(java.util.Comparator,java.util.Comparator)#param0	fixed	Comparator<T>	Comparator<T>
+decl	org.apache.commons.collections15.ComparatorUtils#chainedComparator(java.util.Comparator,java.util.Comparator)#param1	fixed	Comparator<T>	Comparator<T>
 decl	org.apache.commons.collections15.ComparatorUtils#chainedComparator(java.util.Comparator,java.util.Comparator)#return	rewritable	Comparator<T>	Comparator<? super T>
 decl	org.apache.commons.collections15.ComparatorUtils#max(java.lang.Object,java.lang.Object,java.util.Comparator)#param2	rewritable	Comparator<T>	Comparator<? super T>
 decl	org.apache.commons.collections15.ComparatorUtils#min(java.lang.Object,java.lang.Object,java.util.Comparator)#param2	rewritable	Comparator<T>	Comparator<? super T>
@@ -293,7 +293,7 @@ decl	org.apache.commons.collections15.ExtendedProperties#getKeys(java.lang.Strin
 decl	org.apache.commons.collections15.ExtendedProperties#getStringArray(java.lang.String)#local:vector@986	rewritable	Vector	Vector
 decl	org.apache.commons.collections15.ExtendedProperties#getVector(java.lang.String)#return	rewritable	Vector	Vector
 decl	org.apache.commons.collections15.ExtendedProperties#getVector(java.lang.String,java.util.Vector)#local:v@1042	rewritable	Vector	Vector
-decl	org.apache.commons.collections15.ExtendedProperties#getVector(java.lang.String,java.util.Vector)#param1	rewritable	Vector	Vector
+decl	org.apache.commons.collections15.ExtendedProperties#getVector(java.lang.String,java.util.Vector)#param1	fixed	Vector	Vector
 decl	org.apache.commons.collections15.ExtendedProperties#getVector(java.lang.String,java.util.Vector)#return	rewritable	Vector	Vector
 decl	org.apache.commons.collections15.ExtendedProperties#interpolateHelper(java.lang.String,java.util.List)#local:it@229	rewritable	Iterator	Iterator
 decl	org.apache.commons.collections15.ExtendedProperties#interpolateHelper(java.lang.String,java.util.List)#param1	rewritable	List	List
@@ -336,18 +336,18 @@ decl	org.apache.commons.collections15.IteratorUtils#asIterator(java.util.Enumera
 decl	org.apache.commons.collections15.IteratorUtils#asIterator(java.util.Enumeration,java.util.Collection)#param0	rewritable	Enumeration<E>	Enumeration<? extends E>
 decl	org.apache.commons.collections15.IteratorUtils#asIterator(java.util.Enumeration,java.util.Collection)#param1	rewritable	Collection<E>	Collection<E>
 decl	org.apache.commons.collections15.IteratorUtils#asIterator(java.util.Enumeration,java.util.Collection)#return	rewritable	Iterator<E>	Iterator<? extends E>
-decl	org.apache.commons.collections15.IteratorUtils#chainedIterator(Iterator[])#param0	rewritable	Iterator<E>[]	Iterator<? extends E>[]
+decl	org.apache.commons.collections15.IteratorUtils#chainedIterator(Iterator[])#param0	fixed	Iterator<E>[]	Iterator<E>[]
 decl	org.apache.commons.collections15.IteratorUtils#chainedIterator(Iterator[])#return	rewritable	Iterator<E>	Iterator<? extends E>
-decl	org.apache.commons.collections15.IteratorUtils#chainedIterator(java.util.Collection)#param0	rewritable	Collection<Iterator<? extends E>>	Collection<Iterator<? extends E>>
+decl	org.apache.commons.collections15.IteratorUtils#chainedIterator(java.util.Collection)#param0	fixed	Collection<Iterator<? extends E>>	Collection<Iterator<? extends E>>
 decl	org.apache.commons.collections15.IteratorUtils#chainedIterator(java.util.Collection)#return	rewritable	Iterator<E>	Iterator<? extends E>
 decl	org.apache.commons.collections15.IteratorUtils#chainedIterator(java.util.Iterator,java.util.Iterator)#param0	rewritable	Iterator<E>	Iterator<? extends E>
 decl	org.apache.commons.collections15.IteratorUtils#chainedIterator(java.util.Iterator,java.util.Iterator)#param1	rewritable	Iterator<E>	Iterator<? extends E>
 decl	org.apache.commons.collections15.IteratorUtils#chainedIterator(java.util.Iterator,java.util.Iterator)#return	rewritable	Iterator<E>	Iterator<? extends E>
-decl	org.apache.commons.collections15.IteratorUtils#collatedIterator(java.util.Comparator,Iterator[])#param0	rewritable	Comparator<? super E>	Comparator<? super E>
-decl	org.apache.commons.collections15.IteratorUtils#collatedIterator(java.util.Comparator,Iterator[])#param1	rewritable	Iterator<? extends E>[]	Iterator<? extends E>[]
+decl	org.apache.commons.collections15.IteratorUtils#collatedIterator(java.util.Comparator,Iterator[])#param0	fixed	Comparator<? super E>	Comparator<? super E>
+decl	org.apache.commons.collections15.IteratorUtils#collatedIterator(java.util.Comparator,Iterator[])#param1	fixed	Iterator<? extends E>[]	Iterator<? extends E>[]
 decl	org.apache.commons.collections15.IteratorUtils#collatedIterator(java.util.Comparator,Iterator[])#return	rewritable	Iterator<E>	Iterator<? extends E>
-decl	org.apache.commons.collections15.IteratorUtils#collatedIterator(java.util.Comparator,java.util.Collection)#param0	rewritable	Comparator<? super E>	Comparator<? super E>
-decl	org.apache.commons.collections15.IteratorUtils#collatedIterator(java.util.Comparator,java.util.Collection)#param1	rewritable	Collection<Iterator<? extends E>>	Collection<Iterator<? extends E>>
+decl	org.apache.commons.collections15.IteratorUtils#collatedIterator(java.util.Comparator,java.util.Collection)#param0	fixed	Comparator<? super E>	Comparator<? super E>
+decl	org.apache.commons.collections15.IteratorUtils#collatedIterator(java.util.Comparator,java.util.Collection)#param1	fixed	Collection<Iterator<? extends E>>	Collection<Iterator<? extends E>>
 decl	org.apache.commons.collections15.IteratorUtils#collatedIterator(java.util.Comparator,java.util.Collection)#return	rewritable	Iterator<E>	Iterator<? extends E>
 decl	org.apache.commons.collections15.IteratorUtils#collatedIterator(java.util.Comparator,java.util.Iterator,java.util.Iterator)#param0	rewritable	Comparator<? super E>	Comparator<? super E>
 decl	org.apache.commons.collections15.IteratorUtils#collatedIterator(java.util.Comparator,java.util.Iterator,java.util.Iterator)#param1	rewritable	Iterator<? extends E>	Iterator<? extends E>
@@ -519,9 +519,9 @@ decl	org.apache.commons.collections15.MapUtils#transformedMap(java.util.Map,org.
 decl	org.apache.commons.collections15.MapUtils#transformedMap(java.util.Map,org.apache.commons.collections15.Transformer,org.apache.commons.collections15.Transformer)#param1	rewritable	Transformer	Transformer
 decl	org.apache.commons.collections15.MapUtils#transformedMap(java.util.Map,org.apache.commons.collections15.Transformer,org.apache.commons.collections15.Transformer)#param2	rewritable	Transformer	Transformer
 decl	org.apache.commons.collections15.MapUtils#transformedMap(java.util.Map,org.apache.commons.collections15.Transformer,org.apache.commons.collections15.Transformer)#return	rewritable	Map	Map
-decl	org.apache.commons.collections15.MapUtils#transformedSortedMap(java.util.SortedMap,org.apache.commons.collections15.Transformer,org.apache.commons.collections15.Transformer)#param0	rewritable	SortedMap	SortedMap
-decl	org.apache.commons.collections15.MapUtils#transformedSortedMap(java.util.SortedMap,org.apache.commons.collections15.Transformer,org.apache.commons.collections15.Transformer)#param1	rewritable	Transformer	Transformer
-decl	org.apache.commons.collections15.MapUtils#transformedSortedMap(java.util.SortedMap,org.apache.commons.collections15.Transformer,org.apache.commons.collections15.Transformer)#param2	rewritable	Transformer	Transformer
+decl	org.apache.commons.collections15.MapUtils#transformedSortedMap(java.util.SortedMap,org.apache.commons.collections15.Transformer,org.apache.commons.collections15.Transformer)#param0	fixed	SortedMap	SortedMap
+decl	org.apache.commons.collections15.MapUtils#transformedSortedMap(java.util.SortedMap,org.apache.commons.collections15.Transformer,org.apache.commons.collections15.Transformer)#param1	fixed	Transformer	Transformer
+decl	org.apache.commons.collections15.MapUtils#transformedSortedMap(java.util.SortedMap,org.apache.commons.collections15.Transformer,org.apache.commons.collections15.Transformer)#param2	fixed	Transformer	Transformer
 decl	org.apache.commons.collections15.MapUtils#transformedSortedMap(java.util.SortedMap,org.apache.commons.collections15.Transformer,org.apache.commons.collections15.Transformer)#return	rewritable	SortedMap	SortedMap
 decl	org.apache.commons.collections15.MapUtils#typedMap(java.util.Map,java.lang.Class,java.lang.Class)#param0	rewritable	Map	Map
 decl	org.apache.commons.collections15.MapUtils#typedMap(java.util.Map,java.lang.Class,java.lang.Class)#param1	rewritable	Class	Class
@@ -546,8 +546,8 @@ decl	org.apache.commons.collections15.MultiMap#iterator(java.lang.Object)#return
 decl	org.apache.commons.collections15.MultiMap#keySet()#return	rewritable	Set<K>	Set<K>
 decl	org.apache.commons.collections15.MultiMap#map()#return	rewritable	Map<K, Collection<V>>	Map<K, Collection<V>>
 decl	org.apache.commons.collections15.MultiMap#putAll(java.lang.Object,java.util.Collection)#param1	rewritable	Collection<? extends V>	Collection<? extends V>
-decl	org.apache.commons.collections15.MultiMap#putAll(java.util.Map)#param0	rewritable	Map<? extends K, ? extends V>	Map<? extends K, ? extends V>
-decl	org.apache.commons.collections15.MultiMap#putAll(org.apache.commons.collections15.MultiMap)#param0	rewritable	MultiMap<? extends K, ? extends V>	MultiMap<? extends K, ? extends V>
+decl	org.apache.commons.collections15.MultiMap#putAll(java.util.Map)#param0	fixed	Map<? extends K, ? extends V>	Map<? extends K, ? extends V>
+decl	org.apache.commons.collections15.MultiMap#putAll(org.apache.commons.collections15.MultiMap)#param0	fixed	MultiMap<? extends K, ? extends V>	MultiMap<? extends K, ? extends V>
 decl	org.apache.commons.collections15.MultiMap#remove(java.lang.Object)#return	rewritable	Collection<V>	Collection<V>
 decl	org.apache.commons.collections15.MultiMap#values()#return	rewritable	Collection<V>	Collection<V>
 decl	org.apache.commons.collections15.OrderedBidiMap#inverseBidiMap()#return	rewritable	BidiMap<V, K>	BidiMap<V, K>
@@ -555,14 +555,14 @@ decl	org.apache.commons.collections15.OrderedBidiMap#inverseOrderedBidiMap()#ret
 decl	org.apache.commons.collections15.OrderedMap#orderedMapIterator()#return	fixed	OrderedMapIterator<K, V>	OrderedMapIterator<K, V>
 decl	org.apache.commons.collections15.PredicateUtils#allPredicate(Predicate[])#param0	fixed	Predicate<? super T>	Predicate<? super T>
 decl	org.apache.commons.collections15.PredicateUtils#allPredicate(Predicate[])#return	rewritable	Predicate<T>	Predicate<? super T>
-decl	org.apache.commons.collections15.PredicateUtils#allPredicate(java.util.Collection)#param0	rewritable	Collection<Predicate<? super T>>	Collection<Predicate<? super T>>
+decl	org.apache.commons.collections15.PredicateUtils#allPredicate(java.util.Collection)#param0	fixed	Collection<Predicate<? super T>>	Collection<Predicate<? super T>>
 decl	org.apache.commons.collections15.PredicateUtils#allPredicate(java.util.Collection)#return	rewritable	Predicate<T>	Predicate<? super T>
 decl	org.apache.commons.collections15.PredicateUtils#andPredicate(org.apache.commons.collections15.Predicate,org.apache.commons.collections15.Predicate)#param0	rewritable	Predicate<? super T>	Predicate<? super T>
 decl	org.apache.commons.collections15.PredicateUtils#andPredicate(org.apache.commons.collections15.Predicate,org.apache.commons.collections15.Predicate)#param1	rewritable	Predicate<? super T>	Predicate<? super T>
 decl	org.apache.commons.collections15.PredicateUtils#andPredicate(org.apache.commons.collections15.Predicate,org.apache.commons.collections15.Predicate)#return	rewritable	Predicate<T>	Predicate<? super T>
 decl	org.apache.commons.collections15.PredicateUtils#anyPredicate(Predicate[])#param0	fixed	Predicate<? super T>	Predicate<? super T>
 decl	org.apache.commons.collections15.PredicateUtils#anyPredicate(Predicate[])#return	rewritable	Predicate<T>	Predicate<? super T>
-decl	org.apache.commons.collections15.PredicateUtils#anyPredicate(java.util.Collection)#param0	rewritable	Collection<Predicate<? super T>>	Collection<Predicate<? super T>>
+decl	org.apache.commons.collections15.PredicateUtils#anyPredicate(java.util.Collection)#param0	fixed	Collection<Predicate<? super T>>	Collection<Predicate<? super T>>
 decl	org.apache.commons.collections15.PredicateUtils#anyPredicate(java.util.Collection)#return	rewritable	Predicate<T>	Predicate<? super T>
 decl	org.apache.commons.collections15.PredicateUtils#asPredicate(org.apache.commons.collections15.Transformer)#param0	rewritable	Transformer<T, Boolean>	Transformer<? super T, ? extends Boolean>
 decl	org.apache.commons.collections15.PredicateUtils#asPredicate(org.apache.commons.collections15.Transformer)#return	rewritable	Predicate<T>	Predicate<? super T>
@@ -583,7 +583,7 @@ decl	org.apache.commons.collections15.PredicateUtils#neitherPredicate(org.apache
 decl	org.apache.commons.collections15.PredicateUtils#neitherPredicate(org.apache.commons.collections15.Predicate,org.apache.commons.collections15.Predicate)#return	rewritable	Predicate<T>	Predicate<? super T>
 decl	org.apache.commons.collections15.PredicateUtils#nonePredicate(Predicate[])#param0	fixed	Predicate<? super T>	Predicate<? super T>
 decl	org.apache.commons.collections15.PredicateUtils#nonePredicate(Predicate[])#return	rewritable	Predicate<T>	Predicate<? super T>
-decl	org.apache.commons.collections15.PredicateUtils#nonePredicate(java.util.Collection)#param0	rewritable	Collection<Predicate<? super T>>	Collection<Predicate<? super T>>
+decl	org.apache.commons.collections15.PredicateUtils#nonePredicate(java.util.Collection)#param0	fixed	Collection<Predicate<? super T>>	Collection<Predicate<? super T>>
 decl	org.apache.commons.collections15.PredicateUtils#nonePredicate(java.util.Collection)#return	rewritable	Predicate<T>	Predicate<? super T>
 decl	org.apache.commons.collections15.PredicateUtils#notNullPredicate()#return	rewritable	Predicate<T>	Predicate<? super T>
 decl	org.apache.commons.collections15.PredicateUtils#notPredicate(org.apache.commons.collections15.Predicate)#param0	rewritable	Predicate<T>	Predicate<? super T>
@@ -597,7 +597,7 @@ decl	org.apache.commons.collections15.PredicateUtils#nullIsTruePredicate(org.apa
 decl	org.apache.commons.collections15.PredicateUtils#nullPredicate()#return	rewritable	Predicate<T>	Predicate<? super T>
 decl	org.apache.commons.collections15.PredicateUtils#onePredicate(Predicate[])#param0	fixed	Predicate<? super T>	Predicate<? super T>
 decl	org.apache.commons.collections15.PredicateUtils#onePredicate(Predicate[])#return	rewritable	Predicate<T>	Predicate<? super T>
-decl	org.apache.commons.collections15.PredicateUtils#onePredicate(java.util.Collection)#param0	rewritable	Collection<Predicate<? super T>>	Collection<Predicate<? super T>>
+decl	org.apache.commons.collections15.PredicateUtils#onePredicate(java.util.Collection)#param0	fixed	Collection<Predicate<? super T>>	Collection<Predicate<? super T>>
 decl	org.apache.commons.collections15.PredicateUtils#onePredicate(java.util.Collection)#return	rewritable	Predicate<T>	Predicate<? super T>
 decl	org.apache.commons.collections15.PredicateUtils#orPredicate(org.apache.commons.collections15.Predicate,org.apache.commons.collections15.Predicate)#param0	rewritable	Predicate<? super T>	Predicate<? super T>
 decl	org.apache.commons.collections15.PredicateUtils#orPredicate(org.apache.commons.collections15.Predicate,org.apache.commons.collections15.Predicate)#param1	rewritable	Predicate<? super T>	Predicate<? super T>
@@ -644,15 +644,15 @@ decl	org.apache.commons.collections15.SetUtils#unmodifiableSortedSet(java.util.S
 decl	org.apache.commons.collections15.SortedBag#comparator()#return	rewritable	Comparator<? super E>	Comparator<? super E>
 decl	org.apache.commons.collections15.SortedBidiMap#inverseBidiMap()#return	rewritable	BidiMap<V, K>	BidiMap<V, K>
 decl	org.apache.commons.collections15.SortedBidiMap#inverseSortedBidiMap()#return	rewritable	SortedBidiMap<V, K>	SortedBidiMap<V, K>
-decl	org.apache.commons.collections15.TransformerUtils#asTransformer(org.apache.commons.collections15.Closure)#param0	rewritable	Closure<T>	Closure<? super T>
+decl	org.apache.commons.collections15.TransformerUtils#asTransformer(org.apache.commons.collections15.Closure)#param0	fixed	Closure<T>	Closure<T>
 decl	org.apache.commons.collections15.TransformerUtils#asTransformer(org.apache.commons.collections15.Closure)#return	rewritable	Transformer<T, T>	Transformer<? super T, ? extends T>
 decl	org.apache.commons.collections15.TransformerUtils#asTransformer(org.apache.commons.collections15.Factory)#param0	fixed	Factory<T>	Factory<T>
 decl	org.apache.commons.collections15.TransformerUtils#asTransformer(org.apache.commons.collections15.Factory)#return	rewritable	Transformer<Object, T>	Transformer<? super Object, ? extends T>
-decl	org.apache.commons.collections15.TransformerUtils#asTransformer(org.apache.commons.collections15.Predicate)#param0	rewritable	Predicate<T>	Predicate<? super T>
+decl	org.apache.commons.collections15.TransformerUtils#asTransformer(org.apache.commons.collections15.Predicate)#param0	fixed	Predicate<T>	Predicate<T>
 decl	org.apache.commons.collections15.TransformerUtils#asTransformer(org.apache.commons.collections15.Predicate)#return	rewritable	Transformer<T, Boolean>	Transformer<? super T, ? extends Boolean>
-decl	org.apache.commons.collections15.TransformerUtils#chainedTransformer(Transformer[])#param0	rewritable	Transformer[]	Transformer[]
+decl	org.apache.commons.collections15.TransformerUtils#chainedTransformer(Transformer[])#param0	fixed	Transformer[]	Transformer[]
 decl	org.apache.commons.collections15.TransformerUtils#chainedTransformer(Transformer[])#return	rewritable	Transformer<I, O>	Transformer<? super I, ? extends O>
-decl	org.apache.commons.collections15.TransformerUtils#chainedTransformer(java.util.Collection)#param0	rewritable	Collection	Collection
+decl	org.apache.commons.collections15.TransformerUtils#chainedTransformer(java.util.Collection)#param0	fixed	Collection	Collection
 decl	org.apache.commons.collections15.TransformerUtils#chainedTransformer(java.util.Collection)#return	rewritable	Transformer<I, O>	Transformer<? super I, ? extends O>
 decl	org.apache.commons.collections15.TransformerUtils#chainedTransformer(org.apache.commons.collections15.Transformer,org.apache.commons.collections15.Transformer)#param0	rewritable	Transformer<I, ? extends M>	Transformer<? super I, ? extends M>
 decl	org.apache.commons.collections15.TransformerUtils#chainedTransformer(org.apache.commons.collections15.Transformer,org.apache.commons.collections15.Transformer)#param1	rewritable	Transformer<? super M, O>	Transformer<? super M, ? extends O>
@@ -678,18 +678,18 @@ decl	org.apache.commons.collections15.TransformerUtils#switchMapTransformer(java
 decl	org.apache.commons.collections15.TransformerUtils#switchMapTransformer(java.util.Map)#local:trs@306	rewritable	Transformer[]	Transformer[]
 decl	org.apache.commons.collections15.TransformerUtils#switchMapTransformer(java.util.Map)#param0	rewritable	Map<I, Transformer<? super I, ? extends O>>	Map<I, Transformer<? super I, ? extends O>>
 decl	org.apache.commons.collections15.TransformerUtils#switchMapTransformer(java.util.Map)#return	rewritable	Transformer<I, O>	Transformer<? super I, ? extends O>
-decl	org.apache.commons.collections15.TransformerUtils#switchTransformer(Predicate[],Transformer[])#param0	rewritable	Predicate<? super I>[]	Predicate<? super I>[]
-decl	org.apache.commons.collections15.TransformerUtils#switchTransformer(Predicate[],Transformer[])#param1	rewritable	Transformer<? super I, ? extends O>[]	Transformer<? super I, ? extends O>[]
+decl	org.apache.commons.collections15.TransformerUtils#switchTransformer(Predicate[],Transformer[])#param0	fixed	Predicate<? super I>[]	Predicate<? super I>[]
+decl	org.apache.commons.collections15.TransformerUtils#switchTransformer(Predicate[],Transformer[])#param1	fixed	Transformer<? super I, ? extends O>[]	Transformer<? super I, ? extends O>[]
 decl	org.apache.commons.collections15.TransformerUtils#switchTransformer(Predicate[],Transformer[])#return	rewritable	Transformer<I, O>	Transformer<? super I, ? extends O>
-decl	org.apache.commons.collections15.TransformerUtils#switchTransformer(Predicate[],Transformer[],org.apache.commons.collections15.Transformer)#param0	rewritable	Predicate<? super I>[]	Predicate<? super I>[]
-decl	org.apache.commons.collections15.TransformerUtils#switchTransformer(Predicate[],Transformer[],org.apache.commons.collections15.Transformer)#param1	rewritable	Transformer<? super I, ? extends O>[]	Transformer<? super I, ? extends O>[]
-decl	org.apache.commons.collections15.TransformerUtils#switchTransformer(Predicate[],Transformer[],org.apache.commons.collections15.Transformer)#param2	rewritable	Transformer<? super I, ? extends O>	Transformer<? super I, ? extends O>
+decl	org.apache.commons.collections15.TransformerUtils#switchTransformer(Predicate[],Transformer[],org.apache.commons.collections15.Transformer)#param0	fixed	Predicate<? super I>[]	Predicate<? super I>[]
+decl	org.apache.commons.collections15.TransformerUtils#switchTransformer(Predicate[],Transformer[],org.apache.commons.collections15.Transformer)#param1	fixed	Transformer<? super I, ? extends O>[]	Transformer<? super I, ? extends O>[]
+decl	org.apache.commons.collections15.TransformerUtils#switchTransformer(Predicate[],Transformer[],org.apache.commons.collections15.Transformer)#param2	fixed	Transformer<? super I, ? extends O>	Transformer<? super I, ? extends O>
 decl	org.apache.commons.collections15.TransformerUtils#switchTransformer(Predicate[],Transformer[],org.apache.commons.collections15.Transformer)#return	rewritable	Transformer<I, O>	Transformer<? super I, ? extends O>
 decl	org.apache.commons.collections15.TransformerUtils#switchTransformer(java.util.Map)#param0	rewritable	Map<Predicate<? super I>, Transformer<? super I, ? extends O>>	Map<Predicate<? super I>, Transformer<? super I, ? extends O>>
 decl	org.apache.commons.collections15.TransformerUtils#switchTransformer(java.util.Map)#return	rewritable	Transformer<I, O>	Transformer<? super I, ? extends O>
-decl	org.apache.commons.collections15.TransformerUtils#switchTransformer(org.apache.commons.collections15.Predicate,org.apache.commons.collections15.Transformer,org.apache.commons.collections15.Transformer)#param0	rewritable	Predicate<I>	Predicate<? super I>
-decl	org.apache.commons.collections15.TransformerUtils#switchTransformer(org.apache.commons.collections15.Predicate,org.apache.commons.collections15.Transformer,org.apache.commons.collections15.Transformer)#param1	rewritable	Transformer<? super I, ? extends O>	Transformer<? super I, ? extends O>
-decl	org.apache.commons.collections15.TransformerUtils#switchTransformer(org.apache.commons.collections15.Predicate,org.apache.commons.collections15.Transformer,org.apache.commons.collections15.Transformer)#param2	rewritable	Transformer<? super I, ? extends O>	Transformer<? super I, ? extends O>
+decl	org.apache.commons.collections15.TransformerUtils#switchTransformer(org.apache.commons.collections15.Predicate,org.apache.commons.collections15.Transformer,org.apache.commons.collections15.Transformer)#param0	fixed	Predicate<I>	Predicate<I>
+decl	org.apache.commons.collections15.TransformerUtils#switchTransformer(org.apache.commons.collections15.Predicate,org.apache.commons.collections15.Transformer,org.apache.commons.collections15.Transformer)#param1	fixed	Transformer<? super I, ? extends O>	Transformer<? super I, ? extends O>
+decl	org.apache.commons.collections15.TransformerUtils#switchTransformer(org.apache.commons.collections15.Predicate,org.apache.commons.collections15.Transformer,org.apache.commons.collections15.Transformer)#param2	fixed	Transformer<? super I, ? extends O>	Transformer<? super I, ? extends O>
 decl	org.apache.commons.collections15.TransformerUtils#switchTransformer(org.apache.commons.collections15.Predicate,org.apache.commons.collections15.Transformer,org.apache.commons.collections15.Transformer)#return	rewritable	Transformer<I, O>	Transformer<? super I, ? extends O>
 decl	org.apache.commons.collections15.bag.AbstractBagDecorator#<init>(org.apache.commons.collections15.Bag)#param0	rewritable	Bag<E>	Bag<E>
 decl	org.apache.commons.collections15.bag.AbstractBagDecorator#getBag()#return	rewritable	Bag<E>	Bag<E>
@@ -699,7 +699,7 @@ decl	org.apache.commons.collections15.bag.AbstractMapBag#addAll(java.util.Collec
 decl	org.apache.commons.collections15.bag.AbstractMapBag#addAll(java.util.Collection)#param0	fixed	Collection<? extends E>	Collection<? extends E>
 decl	org.apache.commons.collections15.bag.AbstractMapBag#containsAll(java.util.Collection)#param0	fixed	Collection<?>	Collection<?>
 decl	org.apache.commons.collections15.bag.AbstractMapBag#containsAll(org.apache.commons.collections15.Bag)#local:it@158	rewritable	Iterator<E>	Iterator<? extends E>
-decl	org.apache.commons.collections15.bag.AbstractMapBag#containsAll(org.apache.commons.collections15.Bag)#param0	rewritable	Bag<E>	Bag<E>
+decl	org.apache.commons.collections15.bag.AbstractMapBag#containsAll(org.apache.commons.collections15.Bag)#param0	fixed	Bag<E>	Bag<E>
 decl	org.apache.commons.collections15.bag.AbstractMapBag#doReadObject(java.util.Map,java.io.ObjectInputStream)#param0	rewritable	Map<E, MutableInteger>	Map<E, MutableInteger>
 decl	org.apache.commons.collections15.bag.AbstractMapBag#doWriteObject(java.io.ObjectOutputStream)#local:entry@500	rewritable	Map.Entry<E, MutableInteger>	Map.Entry<? extends E, MutableInteger>
 decl	org.apache.commons.collections15.bag.AbstractMapBag#doWriteObject(java.io.ObjectOutputStream)#local:it@499	rewritable	Iterator<Map.Entry<E, MutableInteger>>	Iterator<? extends Map.Entry<E, MutableInteger>>
@@ -715,7 +715,7 @@ decl	org.apache.commons.collections15.bag.AbstractMapBag#removeAll(java.util.Col
 decl	org.apache.commons.collections15.bag.AbstractMapBag#retainAll(java.util.Collection)#param0	fixed	Collection<?>	Collection<?>
 decl	org.apache.commons.collections15.bag.AbstractMapBag#retainAll(org.apache.commons.collections15.Bag)#local:excess@384	rewritable	Bag	Bag
 decl	org.apache.commons.collections15.bag.AbstractMapBag#retainAll(org.apache.commons.collections15.Bag)#local:i@385	rewritable	Iterator<E>	Iterator<? extends E>
-decl	org.apache.commons.collections15.bag.AbstractMapBag#retainAll(org.apache.commons.collections15.Bag)#param0	rewritable	Bag<E>	Bag<E>
+decl	org.apache.commons.collections15.bag.AbstractMapBag#retainAll(org.apache.commons.collections15.Bag)#param0	fixed	Bag<E>	Bag<E>
 decl	org.apache.commons.collections15.bag.AbstractMapBag#toArray()#local:it@442	rewritable	Iterator<E>	Iterator<? extends E>
 decl	org.apache.commons.collections15.bag.AbstractMapBag#toArray(Object[])#local:it@465	rewritable	Iterator<E>	Iterator<? extends E>
 decl	org.apache.commons.collections15.bag.AbstractMapBag#toString()#local:it@585	rewritable	Iterator<E>	Iterator<? extends E>
@@ -731,21 +731,21 @@ decl	org.apache.commons.collections15.bag.AbstractSortedBagDecorator#getSortedBa
 decl	org.apache.commons.collections15.bag.HashBag#<init>(java.util.Collection)#param0	rewritable	Collection<? extends E>	Collection<? extends E>
 decl	org.apache.commons.collections15.bag.PredicatedBag#<init>(org.apache.commons.collections15.Bag,org.apache.commons.collections15.Predicate)#param0	rewritable	Bag<E>	Bag<E>
 decl	org.apache.commons.collections15.bag.PredicatedBag#<init>(org.apache.commons.collections15.Bag,org.apache.commons.collections15.Predicate)#param1	rewritable	Predicate<? super E>	Predicate<? super E>
-decl	org.apache.commons.collections15.bag.PredicatedBag#decorate(org.apache.commons.collections15.Bag,org.apache.commons.collections15.Predicate)#param0	rewritable	Bag<E>	Bag<E>
-decl	org.apache.commons.collections15.bag.PredicatedBag#decorate(org.apache.commons.collections15.Bag,org.apache.commons.collections15.Predicate)#param1	rewritable	Predicate<? super E>	Predicate<? super E>
+decl	org.apache.commons.collections15.bag.PredicatedBag#decorate(org.apache.commons.collections15.Bag,org.apache.commons.collections15.Predicate)#param0	fixed	Bag<E>	Bag<E>
+decl	org.apache.commons.collections15.bag.PredicatedBag#decorate(org.apache.commons.collections15.Bag,org.apache.commons.collections15.Predicate)#param1	fixed	Predicate<? super E>	Predicate<? super E>
 decl	org.apache.commons.collections15.bag.PredicatedBag#decorate(org.apache.commons.collections15.Bag,org.apache.commons.collections15.Predicate)#return	rewritable	Bag<E>	Bag<E>
 decl	org.apache.commons.collections15.bag.PredicatedBag#getBag()#return	rewritable	Bag<E>	Bag<E>
 decl	org.apache.commons.collections15.bag.PredicatedBag#uniqueSet()#return	rewritable	Set	Set
 decl	org.apache.commons.collections15.bag.PredicatedSortedBag#<init>(org.apache.commons.collections15.SortedBag,org.apache.commons.collections15.Predicate)#param0	rewritable	SortedBag<E>	SortedBag<E>
 decl	org.apache.commons.collections15.bag.PredicatedSortedBag#<init>(org.apache.commons.collections15.SortedBag,org.apache.commons.collections15.Predicate)#param1	rewritable	Predicate<? super E>	Predicate<? super E>
 decl	org.apache.commons.collections15.bag.PredicatedSortedBag#comparator()#return	rewritable	Comparator<? super E>	Comparator<? super E>
-decl	org.apache.commons.collections15.bag.PredicatedSortedBag#decorate(org.apache.commons.collections15.SortedBag,org.apache.commons.collections15.Predicate)#param0	rewritable	SortedBag<E>	SortedBag<E>
-decl	org.apache.commons.collections15.bag.PredicatedSortedBag#decorate(org.apache.commons.collections15.SortedBag,org.apache.commons.collections15.Predicate)#param1	rewritable	Predicate<? super E>	Predicate<? super E>
+decl	org.apache.commons.collections15.bag.PredicatedSortedBag#decorate(org.apache.commons.collections15.SortedBag,org.apache.commons.collections15.Predicate)#param0	fixed	SortedBag<E>	SortedBag<E>
+decl	org.apache.commons.collections15.bag.PredicatedSortedBag#decorate(org.apache.commons.collections15.SortedBag,org.apache.commons.collections15.Predicate)#param1	fixed	Predicate<? super E>	Predicate<? super E>
 decl	org.apache.commons.collections15.bag.PredicatedSortedBag#decorate(org.apache.commons.collections15.SortedBag,org.apache.commons.collections15.Predicate)#return	rewritable	SortedBag<E>	SortedBag<E>
 decl	org.apache.commons.collections15.bag.PredicatedSortedBag#getSortedBag()#return	rewritable	SortedBag<E>	SortedBag<E>
 decl	org.apache.commons.collections15.bag.SynchronizedBag#<init>(org.apache.commons.collections15.Bag)#param0	rewritable	Bag<E>	Bag<E>
 decl	org.apache.commons.collections15.bag.SynchronizedBag#<init>(org.apache.commons.collections15.Bag,java.lang.Object)#param0	rewritable	Bag<E>	Bag<E>
-decl	org.apache.commons.collections15.bag.SynchronizedBag#decorate(org.apache.commons.collections15.Bag)#param0	rewritable	Bag<E>	Bag<E>
+decl	org.apache.commons.collections15.bag.SynchronizedBag#decorate(org.apache.commons.collections15.Bag)#param0	fixed	Bag<E>	Bag<E>
 decl	org.apache.commons.collections15.bag.SynchronizedBag#decorate(org.apache.commons.collections15.Bag)#return	rewritable	Bag<E>	Bag<E>
 decl	org.apache.commons.collections15.bag.SynchronizedBag#getBag()#return	rewritable	Bag<E>	Bag<E>
 decl	org.apache.commons.collections15.bag.SynchronizedBag#uniqueSet()#local:set@102	rewritable	Set<E>	Set<E>
@@ -754,26 +754,26 @@ decl	org.apache.commons.collections15.bag.SynchronizedBag.SynchronizedBagSet#<in
 decl	org.apache.commons.collections15.bag.SynchronizedSortedBag#<init>(org.apache.commons.collections15.Bag,java.lang.Object)#param0	rewritable	Bag<E>	Bag<E>
 decl	org.apache.commons.collections15.bag.SynchronizedSortedBag#<init>(org.apache.commons.collections15.SortedBag)#param0	rewritable	SortedBag<E>	SortedBag<E>
 decl	org.apache.commons.collections15.bag.SynchronizedSortedBag#comparator()#return	rewritable	Comparator<? super E>	Comparator<? super E>
-decl	org.apache.commons.collections15.bag.SynchronizedSortedBag#decorate(org.apache.commons.collections15.SortedBag)#param0	rewritable	SortedBag<E>	SortedBag<E>
+decl	org.apache.commons.collections15.bag.SynchronizedSortedBag#decorate(org.apache.commons.collections15.SortedBag)#param0	fixed	SortedBag<E>	SortedBag<E>
 decl	org.apache.commons.collections15.bag.SynchronizedSortedBag#decorate(org.apache.commons.collections15.SortedBag)#return	rewritable	SortedBag<E>	SortedBag<E>
 decl	org.apache.commons.collections15.bag.SynchronizedSortedBag#getSortedBag()#return	rewritable	SortedBag<E>	SortedBag<E>
 decl	org.apache.commons.collections15.bag.TransformedBag#<init>(org.apache.commons.collections15.Bag,org.apache.commons.collections15.Transformer)#param0	rewritable	Bag	Bag
 decl	org.apache.commons.collections15.bag.TransformedBag#<init>(org.apache.commons.collections15.Bag,org.apache.commons.collections15.Transformer)#param1	rewritable	Transformer	Transformer
-decl	org.apache.commons.collections15.bag.TransformedBag#decorate(org.apache.commons.collections15.Bag,org.apache.commons.collections15.Transformer)#param0	rewritable	Bag<I>	Bag<I>
-decl	org.apache.commons.collections15.bag.TransformedBag#decorate(org.apache.commons.collections15.Bag,org.apache.commons.collections15.Transformer)#param1	rewritable	Transformer<? super I, ? extends O>	Transformer<? super I, ? extends O>
+decl	org.apache.commons.collections15.bag.TransformedBag#decorate(org.apache.commons.collections15.Bag,org.apache.commons.collections15.Transformer)#param0	fixed	Bag<I>	Bag<I>
+decl	org.apache.commons.collections15.bag.TransformedBag#decorate(org.apache.commons.collections15.Bag,org.apache.commons.collections15.Transformer)#param1	fixed	Transformer<? super I, ? extends O>	Transformer<? super I, ? extends O>
 decl	org.apache.commons.collections15.bag.TransformedBag#decorate(org.apache.commons.collections15.Bag,org.apache.commons.collections15.Transformer)#return	rewritable	Bag<O>	Bag<O>
 decl	org.apache.commons.collections15.bag.TransformedBag#getBag()#return	rewritable	Bag	Bag
-decl	org.apache.commons.collections15.bag.TransformedBag#uniqueSet()#local:set@104	rewritable	Set	Set
+decl	org.apache.commons.collections15.bag.TransformedBag#uniqueSet()#local:set@104	fixed	Set	Set
 decl	org.apache.commons.collections15.bag.TransformedBag#uniqueSet()#return	rewritable	Set	Set
 decl	org.apache.commons.collections15.bag.TransformedSortedBag#<init>(org.apache.commons.collections15.SortedBag,org.apache.commons.collections15.Transformer)#param0	rewritable	SortedBag	SortedBag
 decl	org.apache.commons.collections15.bag.TransformedSortedBag#<init>(org.apache.commons.collections15.SortedBag,org.apache.commons.collections15.Transformer)#param1	rewritable	Transformer	Transformer
 decl	org.apache.commons.collections15.bag.TransformedSortedBag#comparator()#return	rewritable	Comparator	Comparator
-decl	org.apache.commons.collections15.bag.TransformedSortedBag#decorate(org.apache.commons.collections15.SortedBag,org.apache.commons.collections15.Transformer)#param0	rewritable	SortedBag<I>	SortedBag<I>
-decl	org.apache.commons.collections15.bag.TransformedSortedBag#decorate(org.apache.commons.collections15.SortedBag,org.apache.commons.collections15.Transformer)#param1	rewritable	Transformer<? super I, ? extends O>	Transformer<? super I, ? extends O>
+decl	org.apache.commons.collections15.bag.TransformedSortedBag#decorate(org.apache.commons.collections15.SortedBag,org.apache.commons.collections15.Transformer)#param0	fixed	SortedBag<I>	SortedBag<I>
+decl	org.apache.commons.collections15.bag.TransformedSortedBag#decorate(org.apache.commons.collections15.SortedBag,org.apache.commons.collections15.Transformer)#param1	fixed	Transformer<? super I, ? extends O>	Transformer<? super I, ? extends O>
 decl	org.apache.commons.collections15.bag.TransformedSortedBag#decorate(org.apache.commons.collections15.SortedBag,org.apache.commons.collections15.Transformer)#return	rewritable	SortedBag<O>	SortedBag<O>
 decl	org.apache.commons.collections15.bag.TransformedSortedBag#getSortedBag()#return	rewritable	SortedBag	SortedBag
-decl	org.apache.commons.collections15.bag.TreeBag#<init>(java.util.Collection)#param0	rewritable	Collection<? extends E>	Collection<? extends E>
-decl	org.apache.commons.collections15.bag.TreeBag#<init>(java.util.Comparator)#param0	rewritable	Comparator<? super E>	Comparator<? super E>
+decl	org.apache.commons.collections15.bag.TreeBag#<init>(java.util.Collection)#param0	fixed	Collection<? extends E>	Collection<? extends E>
+decl	org.apache.commons.collections15.bag.TreeBag#<init>(java.util.Comparator)#param0	fixed	Comparator<? super E>	Comparator<? super E>
 decl	org.apache.commons.collections15.bag.TreeBag#comparator()#return	rewritable	Comparator	Comparator
 decl	org.apache.commons.collections15.bag.TreeBag#readObject(java.io.ObjectInputStream)#local:comp@111	rewritable	Comparator	Comparator
 decl	org.apache.commons.collections15.bag.TypedBag#decorate(org.apache.commons.collections15.Bag,java.lang.Class)#param0	rewritable	Bag	Bag
@@ -1121,7 +1121,7 @@ decl	org.apache.commons.collections15.buffer.AbstractBufferDecorator#<init>(org.
 decl	org.apache.commons.collections15.buffer.AbstractBufferDecorator#getBuffer()#return	rewritable	Buffer<E>	Buffer<E>
 decl	org.apache.commons.collections15.buffer.BlockingBuffer#<init>(org.apache.commons.collections15.Buffer)#param0	rewritable	Buffer<E>	Buffer<E>
 decl	org.apache.commons.collections15.buffer.BlockingBuffer#addAll(java.util.Collection)#param0	fixed	Collection<? extends E>	Collection<? extends E>
-decl	org.apache.commons.collections15.buffer.BlockingBuffer#decorate(org.apache.commons.collections15.Buffer)#param0	rewritable	Buffer<E>	Buffer<E>
+decl	org.apache.commons.collections15.buffer.BlockingBuffer#decorate(org.apache.commons.collections15.Buffer)#param0	fixed	Buffer<E>	Buffer<E>
 decl	org.apache.commons.collections15.buffer.BlockingBuffer#decorate(org.apache.commons.collections15.Buffer)#return	rewritable	Buffer<E>	Buffer<E>
 decl	org.apache.commons.collections15.buffer.BoundedFifoBuffer#<init>(java.util.Collection)#param0	rewritable	Collection<E>	Collection<E>
 decl	org.apache.commons.collections15.buffer.BoundedFifoBuffer#iterator()#return	fixed	Iterator<E>	Iterator<E>
@@ -1129,26 +1129,26 @@ decl	org.apache.commons.collections15.buffer.BoundedFifoBuffer#writeObject(java.
 decl	org.apache.commons.collections15.buffer.CircularFifoBuffer#<init>(java.util.Collection)#param0	rewritable	Collection<E>	Collection<E>
 decl	org.apache.commons.collections15.buffer.PredicatedBuffer#<init>(org.apache.commons.collections15.Buffer,org.apache.commons.collections15.Predicate)#param0	rewritable	Buffer<E>	Buffer<E>
 decl	org.apache.commons.collections15.buffer.PredicatedBuffer#<init>(org.apache.commons.collections15.Buffer,org.apache.commons.collections15.Predicate)#param1	rewritable	Predicate<? super E>	Predicate<? super E>
-decl	org.apache.commons.collections15.buffer.PredicatedBuffer#decorate(org.apache.commons.collections15.Buffer,org.apache.commons.collections15.Predicate)#param0	rewritable	Buffer<E>	Buffer<E>
-decl	org.apache.commons.collections15.buffer.PredicatedBuffer#decorate(org.apache.commons.collections15.Buffer,org.apache.commons.collections15.Predicate)#param1	rewritable	Predicate<? super E>	Predicate<? super E>
+decl	org.apache.commons.collections15.buffer.PredicatedBuffer#decorate(org.apache.commons.collections15.Buffer,org.apache.commons.collections15.Predicate)#param0	fixed	Buffer<E>	Buffer<E>
+decl	org.apache.commons.collections15.buffer.PredicatedBuffer#decorate(org.apache.commons.collections15.Buffer,org.apache.commons.collections15.Predicate)#param1	fixed	Predicate<? super E>	Predicate<? super E>
 decl	org.apache.commons.collections15.buffer.PredicatedBuffer#decorate(org.apache.commons.collections15.Buffer,org.apache.commons.collections15.Predicate)#return	rewritable	Buffer<E>	Buffer<E>
 decl	org.apache.commons.collections15.buffer.PredicatedBuffer#getBuffer()#return	rewritable	Buffer<E>	Buffer<E>
-decl	org.apache.commons.collections15.buffer.PriorityBuffer#<init>(@primitive.boolean,java.util.Comparator)#param1	rewritable	Comparator<? super E>	Comparator<? super E>
+decl	org.apache.commons.collections15.buffer.PriorityBuffer#<init>(@primitive.boolean,java.util.Comparator)#param1	fixed	Comparator<? super E>	Comparator<? super E>
 decl	org.apache.commons.collections15.buffer.PriorityBuffer#<init>(@primitive.int,@primitive.boolean,java.util.Comparator)#param2	rewritable	Comparator<? super E>	Comparator<? super E>
-decl	org.apache.commons.collections15.buffer.PriorityBuffer#<init>(@primitive.int,java.util.Comparator)#param1	rewritable	Comparator<? super E>	Comparator<? super E>
+decl	org.apache.commons.collections15.buffer.PriorityBuffer#<init>(@primitive.int,java.util.Comparator)#param1	fixed	Comparator<? super E>	Comparator<? super E>
 decl	org.apache.commons.collections15.buffer.PriorityBuffer#<init>(java.util.Comparator)#param0	rewritable	Comparator<? super E>	Comparator<? super E>
 decl	org.apache.commons.collections15.buffer.PriorityBuffer#comparator	rewritable	Comparator<? super E>	Comparator<? super E>
 decl	org.apache.commons.collections15.buffer.PriorityBuffer#comparator()#return	rewritable	Comparator<? super E>	Comparator<? super E>
 decl	org.apache.commons.collections15.buffer.PriorityBuffer#iterator()#return	fixed	Iterator<E>	Iterator<E>
 decl	org.apache.commons.collections15.buffer.SynchronizedBuffer#<init>(org.apache.commons.collections15.Buffer)#param0	rewritable	Buffer<E>	Buffer<E>
 decl	org.apache.commons.collections15.buffer.SynchronizedBuffer#<init>(org.apache.commons.collections15.Buffer,java.lang.Object)#param0	rewritable	Buffer<E>	Buffer<E>
-decl	org.apache.commons.collections15.buffer.SynchronizedBuffer#decorate(org.apache.commons.collections15.Buffer)#param0	rewritable	Buffer<E>	Buffer<E>
+decl	org.apache.commons.collections15.buffer.SynchronizedBuffer#decorate(org.apache.commons.collections15.Buffer)#param0	fixed	Buffer<E>	Buffer<E>
 decl	org.apache.commons.collections15.buffer.SynchronizedBuffer#decorate(org.apache.commons.collections15.Buffer)#return	rewritable	Buffer<E>	Buffer<E>
 decl	org.apache.commons.collections15.buffer.SynchronizedBuffer#getBuffer()#return	rewritable	Buffer<E>	Buffer<E>
 decl	org.apache.commons.collections15.buffer.TransformedBuffer#<init>(org.apache.commons.collections15.Buffer,org.apache.commons.collections15.Transformer)#param0	rewritable	Buffer<I>	Buffer<I>
 decl	org.apache.commons.collections15.buffer.TransformedBuffer#<init>(org.apache.commons.collections15.Buffer,org.apache.commons.collections15.Transformer)#param1	rewritable	Transformer<? super I, ? extends O>	Transformer<? super I, ? extends O>
-decl	org.apache.commons.collections15.buffer.TransformedBuffer#decorate(org.apache.commons.collections15.Buffer,org.apache.commons.collections15.Transformer)#param0	rewritable	Buffer<I>	Buffer<I>
-decl	org.apache.commons.collections15.buffer.TransformedBuffer#decorate(org.apache.commons.collections15.Buffer,org.apache.commons.collections15.Transformer)#param1	rewritable	Transformer<? super I, ? extends O>	Transformer<? super I, ? extends O>
+decl	org.apache.commons.collections15.buffer.TransformedBuffer#decorate(org.apache.commons.collections15.Buffer,org.apache.commons.collections15.Transformer)#param0	fixed	Buffer<I>	Buffer<I>
+decl	org.apache.commons.collections15.buffer.TransformedBuffer#decorate(org.apache.commons.collections15.Buffer,org.apache.commons.collections15.Transformer)#param1	fixed	Transformer<? super I, ? extends O>	Transformer<? super I, ? extends O>
 decl	org.apache.commons.collections15.buffer.TransformedBuffer#decorate(org.apache.commons.collections15.Buffer,org.apache.commons.collections15.Transformer)#return	rewritable	Buffer<O>	Buffer<O>
 decl	org.apache.commons.collections15.buffer.TransformedBuffer#getBuffer()#return	rewritable	Buffer<O>	Buffer<O>
 decl	org.apache.commons.collections15.buffer.TypedBuffer#decorate(org.apache.commons.collections15.Buffer,java.lang.Class)#param0	rewritable	Buffer<E>	Buffer<E>
@@ -1173,11 +1173,11 @@ decl	org.apache.commons.collections15.collection.AbstractCollectionDecorator#rem
 decl	org.apache.commons.collections15.collection.AbstractCollectionDecorator#retainAll(java.util.Collection)#param0	fixed	Collection<?>	Collection<?>
 decl	org.apache.commons.collections15.collection.AbstractSerializableCollectionDecorator#<init>(java.util.Collection)#param0	rewritable	Collection<E>	Collection<E>
 decl	org.apache.commons.collections15.collection.CompositeCollection#<init>(Collection[])#param0	fixed	Collection<E>	Collection<E>
-decl	org.apache.commons.collections15.collection.CompositeCollection#<init>(java.util.Collection)#param0	rewritable	Collection<E>	Collection<E>
+decl	org.apache.commons.collections15.collection.CompositeCollection#<init>(java.util.Collection)#param0	fixed	Collection<E>	Collection<E>
 decl	org.apache.commons.collections15.collection.CompositeCollection#addAll(java.util.Collection)#param0	fixed	Collection<? extends E>	Collection<? extends E>
 decl	org.apache.commons.collections15.collection.CompositeCollection#addComposited(Collection[])#local:list@337	rewritable	ArrayList	ArrayList
 decl	org.apache.commons.collections15.collection.CompositeCollection#addComposited(Collection[])#param0	fixed	Collection<? extends E>	Collection<? extends E>
-decl	org.apache.commons.collections15.collection.CompositeCollection#addComposited(java.util.Collection)#param0	rewritable	Collection<? extends E>	Collection<? extends E>
+decl	org.apache.commons.collections15.collection.CompositeCollection#addComposited(java.util.Collection)#param0	fixed	Collection<? extends E>	Collection<? extends E>
 decl	org.apache.commons.collections15.collection.CompositeCollection#addComposited(java.util.Collection,java.util.Collection)#param0	rewritable	Collection<? extends E>	Collection<? extends E>
 decl	org.apache.commons.collections15.collection.CompositeCollection#addComposited(java.util.Collection,java.util.Collection)#param1	rewritable	Collection<? extends E>	Collection<? extends E>
 decl	org.apache.commons.collections15.collection.CompositeCollection#all	rewritable	Collection<E>[]	Collection<E>[]
@@ -1207,8 +1207,8 @@ decl	org.apache.commons.collections15.collection.PredicatedCollection#<init>(jav
 decl	org.apache.commons.collections15.collection.PredicatedCollection#<init>(java.util.Collection,org.apache.commons.collections15.Predicate)#param1	rewritable	Predicate<? super E>	Predicate<? super E>
 decl	org.apache.commons.collections15.collection.PredicatedCollection#addAll(java.util.Collection)#local:it@132	rewritable	Iterator<? extends E>	Iterator<? extends E>
 decl	org.apache.commons.collections15.collection.PredicatedCollection#addAll(java.util.Collection)#param0	fixed	Collection<? extends E>	Collection<? extends E>
-decl	org.apache.commons.collections15.collection.PredicatedCollection#decorate(java.util.Collection,org.apache.commons.collections15.Predicate)#param0	rewritable	Collection<E>	Collection<E>
-decl	org.apache.commons.collections15.collection.PredicatedCollection#decorate(java.util.Collection,org.apache.commons.collections15.Predicate)#param1	rewritable	Predicate<? super E>	Predicate<? super E>
+decl	org.apache.commons.collections15.collection.PredicatedCollection#decorate(java.util.Collection,org.apache.commons.collections15.Predicate)#param0	fixed	Collection<E>	Collection<E>
+decl	org.apache.commons.collections15.collection.PredicatedCollection#decorate(java.util.Collection,org.apache.commons.collections15.Predicate)#param1	fixed	Predicate<? super E>	Predicate<? super E>
 decl	org.apache.commons.collections15.collection.PredicatedCollection#decorate(java.util.Collection,org.apache.commons.collections15.Predicate)#return	rewritable	Collection<E>	Collection<E>
 decl	org.apache.commons.collections15.collection.PredicatedCollection#predicate	rewritable	Predicate<? super E>	Predicate<? super E>
 decl	org.apache.commons.collections15.collection.SynchronizedCollection#<init>(java.util.Collection)#param0	rewritable	Collection<E>	Collection<E>
@@ -1216,7 +1216,7 @@ decl	org.apache.commons.collections15.collection.SynchronizedCollection#<init>(j
 decl	org.apache.commons.collections15.collection.SynchronizedCollection#addAll(java.util.Collection)#param0	fixed	Collection<? extends E>	Collection<? extends E>
 decl	org.apache.commons.collections15.collection.SynchronizedCollection#collection	rewritable	Collection<E>	Collection<E>
 decl	org.apache.commons.collections15.collection.SynchronizedCollection#containsAll(java.util.Collection)#param0	fixed	Collection<?>	Collection<?>
-decl	org.apache.commons.collections15.collection.SynchronizedCollection#decorate(java.util.Collection)#param0	rewritable	Collection<E>	Collection<E>
+decl	org.apache.commons.collections15.collection.SynchronizedCollection#decorate(java.util.Collection)#param0	fixed	Collection<E>	Collection<E>
 decl	org.apache.commons.collections15.collection.SynchronizedCollection#decorate(java.util.Collection)#return	rewritable	Collection<E>	Collection<E>
 decl	org.apache.commons.collections15.collection.SynchronizedCollection#iterator()#return	fixed	Iterator<E>	Iterator<E>
 decl	org.apache.commons.collections15.collection.SynchronizedCollection#removeAll(java.util.Collection)#param0	fixed	Collection<?>	Collection<?>
@@ -1226,14 +1226,14 @@ decl	org.apache.commons.collections15.collection.TransformedCollection#<init>(ja
 decl	org.apache.commons.collections15.collection.TransformedCollection#addAll(java.util.Collection)#local:col2@130	rewritable	Collection<O>	Collection<O>
 decl	org.apache.commons.collections15.collection.TransformedCollection#addAll(java.util.Collection)#param0	fixed	Collection	Collection
 decl	org.apache.commons.collections15.collection.TransformedCollection#addAllTyped(java.util.Collection)#param0	rewritable	Collection<? extends I>	Collection<? extends I>
-decl	org.apache.commons.collections15.collection.TransformedCollection#decorate(java.util.Collection,org.apache.commons.collections15.Transformer)#param0	rewritable	Collection<I>	Collection<I>
-decl	org.apache.commons.collections15.collection.TransformedCollection#decorate(java.util.Collection,org.apache.commons.collections15.Transformer)#param1	rewritable	Transformer<? super I, ? extends O>	Transformer<? super I, ? extends O>
+decl	org.apache.commons.collections15.collection.TransformedCollection#decorate(java.util.Collection,org.apache.commons.collections15.Transformer)#param0	fixed	Collection<I>	Collection<I>
+decl	org.apache.commons.collections15.collection.TransformedCollection#decorate(java.util.Collection,org.apache.commons.collections15.Transformer)#param1	fixed	Transformer<? super I, ? extends O>	Transformer<? super I, ? extends O>
 decl	org.apache.commons.collections15.collection.TransformedCollection#decorate(java.util.Collection,org.apache.commons.collections15.Transformer)#return	rewritable	Collection<O>	Collection<O>
 decl	org.apache.commons.collections15.collection.TransformedCollection#transform(java.util.Collection)#local:it@110	rewritable	Iterator<? extends I>	Iterator<? extends I>
 decl	org.apache.commons.collections15.collection.TransformedCollection#transform(java.util.Collection)#local:list@109	rewritable	List<O>	List<O>
-decl	org.apache.commons.collections15.collection.TransformedCollection#transform(java.util.Collection)#param0	rewritable	Collection<? extends I>	Collection<? extends I>
+decl	org.apache.commons.collections15.collection.TransformedCollection#transform(java.util.Collection)#param0	fixed	Collection<? extends I>	Collection<? extends I>
 decl	org.apache.commons.collections15.collection.TransformedCollection#transform(java.util.Collection)#return	rewritable	Collection<O>	Collection<O>
-decl	org.apache.commons.collections15.collection.TransformedCollection#transformer	rewritable	Transformer<? super I, ? extends O>	Transformer<? super I, ? extends O>
+decl	org.apache.commons.collections15.collection.TransformedCollection#transformer	fixed	Transformer<? super I, ? extends O>	Transformer<? super I, ? extends O>
 decl	org.apache.commons.collections15.collection.TypedCollection#decorate(java.util.Collection,java.lang.Class)#param0	rewritable	Collection	Collection
 decl	org.apache.commons.collections15.collection.TypedCollection#decorate(java.util.Collection,java.lang.Class)#param1	rewritable	Class	Class
 decl	org.apache.commons.collections15.collection.TypedCollection#decorate(java.util.Collection,java.lang.Class)#return	rewritable	Collection	Collection
@@ -1257,7 +1257,7 @@ decl	org.apache.commons.collections15.comparators.ComparableComparator#getInstan
 decl	org.apache.commons.collections15.comparators.ComparableComparator#instance	rewritable	ComparableComparator	ComparableComparator
 decl	org.apache.commons.collections15.comparators.ComparatorChain#<init>(java.util.Comparator)#param0	fixed	Comparator<T>	Comparator<T>
 decl	org.apache.commons.collections15.comparators.ComparatorChain#<init>(java.util.Comparator,@primitive.boolean)#param0	fixed	Comparator<T>	Comparator<T>
-decl	org.apache.commons.collections15.comparators.ComparatorChain#<init>(java.util.List)#param0	rewritable	List<Comparator<T>>	List<Comparator<T>>
+decl	org.apache.commons.collections15.comparators.ComparatorChain#<init>(java.util.List)#param0	fixed	List<Comparator<T>>	List<Comparator<T>>
 decl	org.apache.commons.collections15.comparators.ComparatorChain#<init>(java.util.List,java.util.BitSet)#param0	rewritable	List<Comparator<T>>	List<Comparator<T>>
 decl	org.apache.commons.collections15.comparators.ComparatorChain#addComparator(java.util.Comparator)#param0	fixed	Comparator<T>	Comparator<T>
 decl	org.apache.commons.collections15.comparators.ComparatorChain#addComparator(java.util.Comparator,@primitive.boolean)#param0	fixed	Comparator<T>	Comparator<T>
@@ -1268,7 +1268,7 @@ decl	org.apache.commons.collections15.comparators.ComparatorChain#equals(java.la
 decl	org.apache.commons.collections15.comparators.ComparatorChain#setComparator(@primitive.int,java.util.Comparator)#param1	fixed	Comparator<T>	Comparator<T>
 decl	org.apache.commons.collections15.comparators.ComparatorChain#setComparator(@primitive.int,java.util.Comparator,@primitive.boolean)#param1	fixed	Comparator<T>	Comparator<T>
 decl	org.apache.commons.collections15.comparators.FixedOrderComparator#<init>(java.util.List)#local:it@126	fixed	Iterator<T>	Iterator<T>
-decl	org.apache.commons.collections15.comparators.FixedOrderComparator#<init>(java.util.List)#param0	rewritable	List<T>	List<T>
+decl	org.apache.commons.collections15.comparators.FixedOrderComparator#<init>(java.util.List)#param0	fixed	List<T>	List<T>
 decl	org.apache.commons.collections15.comparators.FixedOrderComparator#map	rewritable	Map<T, Integer>	Map<T, Integer>
 decl	org.apache.commons.collections15.comparators.NullComparator#<init>(java.util.Comparator)#param0	rewritable	Comparator<T>	Comparator<? super T>
 decl	org.apache.commons.collections15.comparators.NullComparator#<init>(java.util.Comparator,@primitive.boolean)#param0	rewritable	Comparator<T>	Comparator<? super T>
@@ -1282,10 +1282,10 @@ decl	org.apache.commons.collections15.comparators.TransformingComparator#<init>(
 decl	org.apache.commons.collections15.comparators.TransformingComparator#decorated	rewritable	Comparator<O>	Comparator<? super O>
 decl	org.apache.commons.collections15.comparators.TransformingComparator#transformer	rewritable	Transformer<I, O>	Transformer<? super I, ? extends O>
 decl	org.apache.commons.collections15.functors.AllPredicate#<init>(Predicate[])#param0	rewritable	Predicate<? super T>[]	Predicate<? super T>[]
-decl	org.apache.commons.collections15.functors.AllPredicate#getInstance(Predicate[])#param0	rewritable	Predicate<? super T>[]	Predicate<? super T>[]
+decl	org.apache.commons.collections15.functors.AllPredicate#getInstance(Predicate[])#param0	fixed	Predicate<? super T>[]	Predicate<? super T>[]
 decl	org.apache.commons.collections15.functors.AllPredicate#getInstance(Predicate[])#return	rewritable	Predicate<T>	Predicate<? super T>
 decl	org.apache.commons.collections15.functors.AllPredicate#getInstance(java.util.Collection)#local:preds@68	rewritable	Predicate[]	Predicate[]
-decl	org.apache.commons.collections15.functors.AllPredicate#getInstance(java.util.Collection)#param0	rewritable	Collection<Predicate<? super T>>	Collection<Predicate<? super T>>
+decl	org.apache.commons.collections15.functors.AllPredicate#getInstance(java.util.Collection)#param0	fixed	Collection<Predicate<? super T>>	Collection<Predicate<? super T>>
 decl	org.apache.commons.collections15.functors.AllPredicate#getInstance(java.util.Collection)#return	rewritable	Predicate<T>	Predicate<? super T>
 decl	org.apache.commons.collections15.functors.AllPredicate#getPredicates()#return	rewritable	Predicate<? super T>[]	Predicate<? super T>[]
 decl	org.apache.commons.collections15.functors.AllPredicate#iPredicates	rewritable	Predicate<? super T>[]	Predicate<? super T>[]
@@ -1298,20 +1298,20 @@ decl	org.apache.commons.collections15.functors.AndPredicate#getPredicates()#retu
 decl	org.apache.commons.collections15.functors.AndPredicate#iPredicate1	rewritable	Predicate<? super T>	Predicate<? super T>
 decl	org.apache.commons.collections15.functors.AndPredicate#iPredicate2	rewritable	Predicate<? super T>	Predicate<? super T>
 decl	org.apache.commons.collections15.functors.AnyPredicate#<init>(Predicate[])#param0	rewritable	Predicate<? super T>[]	Predicate<? super T>[]
-decl	org.apache.commons.collections15.functors.AnyPredicate#getInstance(Predicate[])#param0	rewritable	Predicate<? super T>[]	Predicate<? super T>[]
+decl	org.apache.commons.collections15.functors.AnyPredicate#getInstance(Predicate[])#param0	fixed	Predicate<? super T>[]	Predicate<? super T>[]
 decl	org.apache.commons.collections15.functors.AnyPredicate#getInstance(Predicate[])#return	rewritable	Predicate<T>	Predicate<? super T>
 decl	org.apache.commons.collections15.functors.AnyPredicate#getInstance(java.util.Collection)#local:preds@68	rewritable	Predicate[]	Predicate[]
-decl	org.apache.commons.collections15.functors.AnyPredicate#getInstance(java.util.Collection)#param0	rewritable	Collection<Predicate<? super T>>	Collection<Predicate<? super T>>
+decl	org.apache.commons.collections15.functors.AnyPredicate#getInstance(java.util.Collection)#param0	fixed	Collection<Predicate<? super T>>	Collection<Predicate<? super T>>
 decl	org.apache.commons.collections15.functors.AnyPredicate#getInstance(java.util.Collection)#return	rewritable	Predicate<T>	Predicate<? super T>
 decl	org.apache.commons.collections15.functors.AnyPredicate#getPredicates()#return	rewritable	Predicate<? super T>[]	Predicate<? super T>[]
 decl	org.apache.commons.collections15.functors.AnyPredicate#iPredicates	rewritable	Predicate<? super T>[]	Predicate<? super T>[]
 decl	org.apache.commons.collections15.functors.ChainedClosure#<init>(Closure[])#param0	rewritable	Closure<? super T>[]	Closure<? super T>[]
 decl	org.apache.commons.collections15.functors.ChainedClosure#getClosures()#return	rewritable	Closure<? super T>[]	Closure<? super T>[]
-decl	org.apache.commons.collections15.functors.ChainedClosure#getInstance(Closure[])#param0	rewritable	Closure<? super T>[]	Closure<? super T>[]
+decl	org.apache.commons.collections15.functors.ChainedClosure#getInstance(Closure[])#param0	fixed	Closure<? super T>[]	Closure<? super T>[]
 decl	org.apache.commons.collections15.functors.ChainedClosure#getInstance(Closure[])#return	rewritable	Closure<T>	Closure<? super T>
 decl	org.apache.commons.collections15.functors.ChainedClosure#getInstance(java.util.Collection)#local:cmds@79	rewritable	Closure<? super T>[]	Closure<? super T>[]
 decl	org.apache.commons.collections15.functors.ChainedClosure#getInstance(java.util.Collection)#local:it@81	rewritable	Iterator	Iterator
-decl	org.apache.commons.collections15.functors.ChainedClosure#getInstance(java.util.Collection)#param0	rewritable	Collection<? super T>	Collection<? super T>
+decl	org.apache.commons.collections15.functors.ChainedClosure#getInstance(java.util.Collection)#param0	fixed	Collection<? super T>	Collection<? super T>
 decl	org.apache.commons.collections15.functors.ChainedClosure#getInstance(java.util.Collection)#return	rewritable	Closure<T>	Closure<? super T>
 decl	org.apache.commons.collections15.functors.ChainedClosure#getInstance(org.apache.commons.collections15.Closure,org.apache.commons.collections15.Closure)#local:closures@100	rewritable	Closure<? super T>[]	Closure<? super T>[]
 decl	org.apache.commons.collections15.functors.ChainedClosure#getInstance(org.apache.commons.collections15.Closure,org.apache.commons.collections15.Closure)#param0	rewritable	Closure<? super T>	Closure<? super T>
@@ -1319,11 +1319,11 @@ decl	org.apache.commons.collections15.functors.ChainedClosure#getInstance(org.ap
 decl	org.apache.commons.collections15.functors.ChainedClosure#getInstance(org.apache.commons.collections15.Closure,org.apache.commons.collections15.Closure)#return	rewritable	Closure<T>	Closure<? super T>
 decl	org.apache.commons.collections15.functors.ChainedClosure#iClosures	rewritable	Closure<? super T>[]	Closure<? super T>[]
 decl	org.apache.commons.collections15.functors.ChainedTransformer#<init>(Transformer[])#param0	rewritable	Transformer[]	Transformer[]
-decl	org.apache.commons.collections15.functors.ChainedTransformer#getInstance(Transformer[])#param0	rewritable	Transformer[]	Transformer[]
+decl	org.apache.commons.collections15.functors.ChainedTransformer#getInstance(Transformer[])#param0	fixed	Transformer[]	Transformer[]
 decl	org.apache.commons.collections15.functors.ChainedTransformer#getInstance(Transformer[])#return	rewritable	Transformer<I, O>	Transformer<? super I, ? extends O>
 decl	org.apache.commons.collections15.functors.ChainedTransformer#getInstance(java.util.Collection)#local:cmds@82	rewritable	Transformer[]	Transformer[]
 decl	org.apache.commons.collections15.functors.ChainedTransformer#getInstance(java.util.Collection)#local:it@84	rewritable	Iterator<Transformer>	Iterator<? extends Transformer>
-decl	org.apache.commons.collections15.functors.ChainedTransformer#getInstance(java.util.Collection)#param0	rewritable	Collection<Transformer>	Collection<Transformer>
+decl	org.apache.commons.collections15.functors.ChainedTransformer#getInstance(java.util.Collection)#param0	fixed	Collection<Transformer>	Collection<Transformer>
 decl	org.apache.commons.collections15.functors.ChainedTransformer#getInstance(java.util.Collection)#return	rewritable	Transformer<I, O>	Transformer<? super I, ? extends O>
 decl	org.apache.commons.collections15.functors.ChainedTransformer#getInstance(org.apache.commons.collections15.Transformer,org.apache.commons.collections15.Transformer)#local:transformers@103	rewritable	Transformer[]	Transformer[]
 decl	org.apache.commons.collections15.functors.ChainedTransformer#getInstance(org.apache.commons.collections15.Transformer,org.apache.commons.collections15.Transformer)#param0	rewritable	Transformer<I, ? extends M>	Transformer<? super I, ? extends M>
@@ -1340,7 +1340,7 @@ decl	org.apache.commons.collections15.functors.ClosureTransformer#getInstance(or
 decl	org.apache.commons.collections15.functors.ClosureTransformer#iClosure	rewritable	Closure<T>	Closure<? super T>
 decl	org.apache.commons.collections15.functors.ConstantFactory#NULL_INSTANCE	rewritable	Factory	Factory
 decl	org.apache.commons.collections15.functors.ConstantFactory#getInstance(java.lang.Object)#return	rewritable	Factory<T>	Factory<? extends T>
-decl	org.apache.commons.collections15.functors.ConstantTransformer#NULL_INSTANCE	rewritable	Transformer	Transformer
+decl	org.apache.commons.collections15.functors.ConstantTransformer#NULL_INSTANCE	fixed	Transformer	Transformer
 decl	org.apache.commons.collections15.functors.ConstantTransformer#getInstance(java.lang.Object)#return	rewritable	Transformer<Object, T>	Transformer<? super Object, ? extends T>
 decl	org.apache.commons.collections15.functors.EqualPredicate#getInstance(java.lang.Object)#return	rewritable	Predicate<T>	Predicate<? super T>
 decl	org.apache.commons.collections15.functors.ExceptionClosure#INSTANCE	rewritable	Closure	Closure
@@ -1363,18 +1363,18 @@ decl	org.apache.commons.collections15.functors.ForClosure#getClosure()#return	re
 decl	org.apache.commons.collections15.functors.ForClosure#getInstance(@primitive.int,org.apache.commons.collections15.Closure)#param1	rewritable	Closure<T>	Closure<? super T>
 decl	org.apache.commons.collections15.functors.ForClosure#getInstance(@primitive.int,org.apache.commons.collections15.Closure)#return	rewritable	Closure<T>	Closure<? super T>
 decl	org.apache.commons.collections15.functors.ForClosure#iClosure	rewritable	Closure<T>	Closure<? super T>
-decl	org.apache.commons.collections15.functors.FunctorUtils#copy(Closure[])#param0	rewritable	Closure<? super T>[]	Closure<? super T>[]
-decl	org.apache.commons.collections15.functors.FunctorUtils#copy(Closure[])#return	rewritable	Closure<? super T>[]	Closure<? super T>[]
-decl	org.apache.commons.collections15.functors.FunctorUtils#copy(Predicate[])#param0	rewritable	Predicate<? super T>[]	Predicate<? super T>[]
-decl	org.apache.commons.collections15.functors.FunctorUtils#copy(Predicate[])#return	rewritable	Predicate<? super T>[]	Predicate<? super T>[]
-decl	org.apache.commons.collections15.functors.FunctorUtils#copy(Transformer[])#param0	rewritable	Transformer<? super I, ? extends O>[]	Transformer<? super I, ? extends O>[]
-decl	org.apache.commons.collections15.functors.FunctorUtils#copy(Transformer[])#return	rewritable	Transformer<? super I, ? extends O>[]	Transformer<? super I, ? extends O>[]
-decl	org.apache.commons.collections15.functors.FunctorUtils#validate(Closure[])#param0	rewritable	Closure<? super T>[]	Closure<? super T>[]
-decl	org.apache.commons.collections15.functors.FunctorUtils#validate(Predicate[])#param0	rewritable	Predicate<? super T>[]	Predicate<? super T>[]
-decl	org.apache.commons.collections15.functors.FunctorUtils#validate(Transformer[])#param0	rewritable	Transformer<? super I, ? extends O>[]	Transformer<? super I, ? extends O>[]
+decl	org.apache.commons.collections15.functors.FunctorUtils#copy(Closure[])#param0	fixed	Closure<? super T>[]	Closure<? super T>[]
+decl	org.apache.commons.collections15.functors.FunctorUtils#copy(Closure[])#return	fixed	Closure<? super T>[]	Closure<? super T>[]
+decl	org.apache.commons.collections15.functors.FunctorUtils#copy(Predicate[])#param0	fixed	Predicate<? super T>[]	Predicate<? super T>[]
+decl	org.apache.commons.collections15.functors.FunctorUtils#copy(Predicate[])#return	fixed	Predicate<? super T>[]	Predicate<? super T>[]
+decl	org.apache.commons.collections15.functors.FunctorUtils#copy(Transformer[])#param0	fixed	Transformer<? super I, ? extends O>[]	Transformer<? super I, ? extends O>[]
+decl	org.apache.commons.collections15.functors.FunctorUtils#copy(Transformer[])#return	fixed	Transformer<? super I, ? extends O>[]	Transformer<? super I, ? extends O>[]
+decl	org.apache.commons.collections15.functors.FunctorUtils#validate(Closure[])#param0	fixed	Closure<? super T>[]	Closure<? super T>[]
+decl	org.apache.commons.collections15.functors.FunctorUtils#validate(Predicate[])#param0	fixed	Predicate<? super T>[]	Predicate<? super T>[]
+decl	org.apache.commons.collections15.functors.FunctorUtils#validate(Transformer[])#param0	fixed	Transformer<? super I, ? extends O>[]	Transformer<? super I, ? extends O>[]
 decl	org.apache.commons.collections15.functors.FunctorUtils#validate(java.util.Collection)#local:it@106	rewritable	Iterator<Predicate<? super T>>	Iterator<? extends Predicate<? super T>>
 decl	org.apache.commons.collections15.functors.FunctorUtils#validate(java.util.Collection)#local:preds@104	rewritable	Predicate<? super T>[]	Predicate<? super T>[]
-decl	org.apache.commons.collections15.functors.FunctorUtils#validate(java.util.Collection)#param0	rewritable	Collection<Predicate<? super T>>	Collection<Predicate<? super T>>
+decl	org.apache.commons.collections15.functors.FunctorUtils#validate(java.util.Collection)#param0	fixed	Collection<Predicate<? super T>>	Collection<Predicate<? super T>>
 decl	org.apache.commons.collections15.functors.FunctorUtils#validate(java.util.Collection)#return	rewritable	Predicate<? super T>[]	Predicate<? super T>[]
 decl	org.apache.commons.collections15.functors.FunctorUtils#validateMin2(Predicate[])#param0	rewritable	Predicate<? super T>[]	Predicate<? super T>[]
 decl	org.apache.commons.collections15.functors.IdentityPredicate#getInstance(java.lang.Object)#return	rewritable	Predicate<T>	Predicate<? super T>
@@ -1421,15 +1421,15 @@ decl	org.apache.commons.collections15.functors.MapTransformer#getInstance(java.u
 decl	org.apache.commons.collections15.functors.MapTransformer#getInstance(java.util.Map)#return	rewritable	Transformer<I, O>	Transformer<? super I, ? extends O>
 decl	org.apache.commons.collections15.functors.MapTransformer#getMap()#return	rewritable	Map<I, O>	Map<I, O>
 decl	org.apache.commons.collections15.functors.MapTransformer#iMap	rewritable	Map<I, O>	Map<I, O>
-decl	org.apache.commons.collections15.functors.NOPClosure#INSTANCE	rewritable	Closure	Closure
+decl	org.apache.commons.collections15.functors.NOPClosure#INSTANCE	fixed	Closure	Closure
 decl	org.apache.commons.collections15.functors.NOPClosure#getInstance()#return	rewritable	Closure<T>	Closure<? super T>
 decl	org.apache.commons.collections15.functors.NOPTransformer#INSTANCE	rewritable	Transformer	Transformer
 decl	org.apache.commons.collections15.functors.NOPTransformer#getInstance()#return	rewritable	Transformer<T, T>	Transformer<? super T, ? extends T>
 decl	org.apache.commons.collections15.functors.NonePredicate#<init>(Predicate[])#param0	rewritable	Predicate[]	Predicate[]
-decl	org.apache.commons.collections15.functors.NonePredicate#getInstance(Predicate[])#param0	rewritable	Predicate<? super T>[]	Predicate<? super T>[]
+decl	org.apache.commons.collections15.functors.NonePredicate#getInstance(Predicate[])#param0	fixed	Predicate<? super T>[]	Predicate<? super T>[]
 decl	org.apache.commons.collections15.functors.NonePredicate#getInstance(Predicate[])#return	rewritable	Predicate<T>	Predicate<? super T>
 decl	org.apache.commons.collections15.functors.NonePredicate#getInstance(java.util.Collection)#local:preds@68	rewritable	Predicate[]	Predicate[]
-decl	org.apache.commons.collections15.functors.NonePredicate#getInstance(java.util.Collection)#param0	rewritable	Collection<Predicate<? super T>>	Collection<Predicate<? super T>>
+decl	org.apache.commons.collections15.functors.NonePredicate#getInstance(java.util.Collection)#param0	fixed	Collection<Predicate<? super T>>	Collection<Predicate<? super T>>
 decl	org.apache.commons.collections15.functors.NonePredicate#getInstance(java.util.Collection)#return	rewritable	Predicate<T>	Predicate<? super T>
 decl	org.apache.commons.collections15.functors.NonePredicate#getPredicates()#return	rewritable	Predicate<? super T>[]	Predicate<? super T>[]
 decl	org.apache.commons.collections15.functors.NonePredicate#iPredicates	rewritable	Predicate<? super T>[]	Predicate<? super T>[]
@@ -1458,10 +1458,10 @@ decl	org.apache.commons.collections15.functors.NullIsTruePredicate#iPredicate	re
 decl	org.apache.commons.collections15.functors.NullPredicate#INSTANCE	rewritable	Predicate	Predicate
 decl	org.apache.commons.collections15.functors.NullPredicate#getInstance()#return	rewritable	Predicate<T>	Predicate<? super T>
 decl	org.apache.commons.collections15.functors.OnePredicate#<init>(Predicate[])#param0	rewritable	Predicate<? super T>[]	Predicate<? super T>[]
-decl	org.apache.commons.collections15.functors.OnePredicate#getInstance(Predicate[])#param0	rewritable	Predicate<? super T>[]	Predicate<? super T>[]
+decl	org.apache.commons.collections15.functors.OnePredicate#getInstance(Predicate[])#param0	fixed	Predicate<? super T>[]	Predicate<? super T>[]
 decl	org.apache.commons.collections15.functors.OnePredicate#getInstance(Predicate[])#return	rewritable	Predicate<T>	Predicate<? super T>
 decl	org.apache.commons.collections15.functors.OnePredicate#getInstance(java.util.Collection)#local:preds@68	rewritable	Predicate[]	Predicate[]
-decl	org.apache.commons.collections15.functors.OnePredicate#getInstance(java.util.Collection)#param0	rewritable	Collection<Predicate<? super T>>	Collection<Predicate<? super T>>
+decl	org.apache.commons.collections15.functors.OnePredicate#getInstance(java.util.Collection)#param0	fixed	Collection<Predicate<? super T>>	Collection<Predicate<? super T>>
 decl	org.apache.commons.collections15.functors.OnePredicate#getInstance(java.util.Collection)#return	rewritable	Predicate<T>	Predicate<? super T>
 decl	org.apache.commons.collections15.functors.OnePredicate#getPredicates()#return	rewritable	Predicate<? super T>[]	Predicate<? super T>[]
 decl	org.apache.commons.collections15.functors.OnePredicate#iPredicates	rewritable	Predicate<? super T>[]	Predicate<? super T>[]
@@ -1483,15 +1483,15 @@ decl	org.apache.commons.collections15.functors.PrototypeFactory#getInstance(java
 decl	org.apache.commons.collections15.functors.StringValueTransformer#getInstance()#return	rewritable	Transformer<T, String>	Transformer<? super T, ? extends String>
 decl	org.apache.commons.collections15.functors.SwitchClosure#<init>(Predicate[],Closure[],org.apache.commons.collections15.Closure)#param0	rewritable	Predicate<? super T>[]	Predicate<? super T>[]
 decl	org.apache.commons.collections15.functors.SwitchClosure#<init>(Predicate[],Closure[],org.apache.commons.collections15.Closure)#param1	rewritable	Closure<? super T>[]	Closure<? super T>[]
-decl	org.apache.commons.collections15.functors.SwitchClosure#<init>(Predicate[],Closure[],org.apache.commons.collections15.Closure)#param2	rewritable	Closure<? super T>	Closure<? super T>
+decl	org.apache.commons.collections15.functors.SwitchClosure#<init>(Predicate[],Closure[],org.apache.commons.collections15.Closure)#param2	fixed	Closure<? super T>	Closure<? super T>
 decl	org.apache.commons.collections15.functors.SwitchClosure#getClosures()#return	rewritable	Closure<? super T>[]	Closure<? super T>[]
 decl	org.apache.commons.collections15.functors.SwitchClosure#getDefaultClosure()#return	rewritable	Closure<? super T>	Closure<? super T>
-decl	org.apache.commons.collections15.functors.SwitchClosure#getInstance(Predicate[],Closure[],org.apache.commons.collections15.Closure)#param0	rewritable	Predicate<? super T>[]	Predicate<? super T>[]
-decl	org.apache.commons.collections15.functors.SwitchClosure#getInstance(Predicate[],Closure[],org.apache.commons.collections15.Closure)#param1	rewritable	Closure<? super T>[]	Closure<? super T>[]
-decl	org.apache.commons.collections15.functors.SwitchClosure#getInstance(Predicate[],Closure[],org.apache.commons.collections15.Closure)#param2	rewritable	Closure<? super T>	Closure<? super T>
+decl	org.apache.commons.collections15.functors.SwitchClosure#getInstance(Predicate[],Closure[],org.apache.commons.collections15.Closure)#param0	fixed	Predicate<? super T>[]	Predicate<? super T>[]
+decl	org.apache.commons.collections15.functors.SwitchClosure#getInstance(Predicate[],Closure[],org.apache.commons.collections15.Closure)#param1	fixed	Closure<? super T>[]	Closure<? super T>[]
+decl	org.apache.commons.collections15.functors.SwitchClosure#getInstance(Predicate[],Closure[],org.apache.commons.collections15.Closure)#param2	fixed	Closure<? super T>	Closure<? super T>
 decl	org.apache.commons.collections15.functors.SwitchClosure#getInstance(Predicate[],Closure[],org.apache.commons.collections15.Closure)#return	rewritable	Closure<T>	Closure<? super T>
 decl	org.apache.commons.collections15.functors.SwitchClosure#getInstance(java.util.Map)#local:closures@96	rewritable	Closure[]	Closure[]
-decl	org.apache.commons.collections15.functors.SwitchClosure#getInstance(java.util.Map)#local:defaultClosure@105	rewritable	Closure	Closure
+decl	org.apache.commons.collections15.functors.SwitchClosure#getInstance(java.util.Map)#local:defaultClosure@105	fixed	Closure	Closure
 decl	org.apache.commons.collections15.functors.SwitchClosure#getInstance(java.util.Map)#local:entry@114	rewritable	Map.Entry	Map.Entry
 decl	org.apache.commons.collections15.functors.SwitchClosure#getInstance(java.util.Map)#local:it@113	rewritable	Iterator	Iterator
 decl	org.apache.commons.collections15.functors.SwitchClosure#getInstance(java.util.Map)#local:preds@97	rewritable	Predicate[]	Predicate[]
@@ -1503,13 +1503,13 @@ decl	org.apache.commons.collections15.functors.SwitchClosure#iDefault	rewritable
 decl	org.apache.commons.collections15.functors.SwitchClosure#iPredicates	rewritable	Predicate<? super T>[]	Predicate<? super T>[]
 decl	org.apache.commons.collections15.functors.SwitchTransformer#<init>(Predicate[],Transformer[],org.apache.commons.collections15.Transformer)#param0	rewritable	Predicate<? super I>[]	Predicate<? super I>[]
 decl	org.apache.commons.collections15.functors.SwitchTransformer#<init>(Predicate[],Transformer[],org.apache.commons.collections15.Transformer)#param1	rewritable	Transformer<? super I, ? extends O>[]	Transformer<? super I, ? extends O>[]
-decl	org.apache.commons.collections15.functors.SwitchTransformer#<init>(Predicate[],Transformer[],org.apache.commons.collections15.Transformer)#param2	rewritable	Transformer<? super I, ? extends O>	Transformer<? super I, ? extends O>
+decl	org.apache.commons.collections15.functors.SwitchTransformer#<init>(Predicate[],Transformer[],org.apache.commons.collections15.Transformer)#param2	fixed	Transformer<? super I, ? extends O>	Transformer<? super I, ? extends O>
 decl	org.apache.commons.collections15.functors.SwitchTransformer#getDefaultTransformer()#return	rewritable	Transformer<? super I, ? extends O>	Transformer<? super I, ? extends O>
-decl	org.apache.commons.collections15.functors.SwitchTransformer#getInstance(Predicate[],Transformer[],org.apache.commons.collections15.Transformer)#param0	rewritable	Predicate<? super I>[]	Predicate<? super I>[]
-decl	org.apache.commons.collections15.functors.SwitchTransformer#getInstance(Predicate[],Transformer[],org.apache.commons.collections15.Transformer)#param1	rewritable	Transformer<? super I, ? extends O>[]	Transformer<? super I, ? extends O>[]
-decl	org.apache.commons.collections15.functors.SwitchTransformer#getInstance(Predicate[],Transformer[],org.apache.commons.collections15.Transformer)#param2	rewritable	Transformer<? super I, ? extends O>	Transformer<? super I, ? extends O>
+decl	org.apache.commons.collections15.functors.SwitchTransformer#getInstance(Predicate[],Transformer[],org.apache.commons.collections15.Transformer)#param0	fixed	Predicate<? super I>[]	Predicate<? super I>[]
+decl	org.apache.commons.collections15.functors.SwitchTransformer#getInstance(Predicate[],Transformer[],org.apache.commons.collections15.Transformer)#param1	fixed	Transformer<? super I, ? extends O>[]	Transformer<? super I, ? extends O>[]
+decl	org.apache.commons.collections15.functors.SwitchTransformer#getInstance(Predicate[],Transformer[],org.apache.commons.collections15.Transformer)#param2	fixed	Transformer<? super I, ? extends O>	Transformer<? super I, ? extends O>
 decl	org.apache.commons.collections15.functors.SwitchTransformer#getInstance(Predicate[],Transformer[],org.apache.commons.collections15.Transformer)#return	rewritable	Transformer<I, O>	Transformer<? super I, ? extends O>
-decl	org.apache.commons.collections15.functors.SwitchTransformer#getInstance(java.util.Map)#local:defaultTransformer@105	rewritable	Transformer<? super I, ? extends O>	Transformer<? super I, ? extends O>
+decl	org.apache.commons.collections15.functors.SwitchTransformer#getInstance(java.util.Map)#local:defaultTransformer@105	fixed	Transformer<? super I, ? extends O>	Transformer<? super I, ? extends O>
 decl	org.apache.commons.collections15.functors.SwitchTransformer#getInstance(java.util.Map)#local:entry@114	rewritable	Map.Entry<Predicate<? super I>, Transformer<? super I, ? extends O>>	Map.Entry<? extends Predicate<? super I>, Transformer<? super I, ? extends O>>
 decl	org.apache.commons.collections15.functors.SwitchTransformer#getInstance(java.util.Map)#local:it@113	rewritable	Iterator<Map.Entry<Predicate<? super I>, Transformer<? super I, ? extends O>>>	Iterator<? extends Map.Entry<Predicate<? super I>, Transformer<? super I, ? extends O>>>
 decl	org.apache.commons.collections15.functors.SwitchTransformer#getInstance(java.util.Map)#local:preds@97	rewritable	Predicate<? super I>[]	Predicate<? super I>[]
@@ -1567,12 +1567,12 @@ decl	org.apache.commons.collections15.iterators.AbstractOrderedMapIteratorDecora
 decl	org.apache.commons.collections15.iterators.AbstractOrderedMapIteratorDecorator#iterator	fixed	OrderedMapIterator<K, V>	OrderedMapIterator<K, V>
 decl	org.apache.commons.collections15.iterators.CollatingIterator#<init>(java.util.Comparator)#param0	rewritable	Comparator<? super E>	Comparator<? super E>
 decl	org.apache.commons.collections15.iterators.CollatingIterator#<init>(java.util.Comparator,@primitive.int)#param0	rewritable	Comparator<? super E>	Comparator<? super E>
-decl	org.apache.commons.collections15.iterators.CollatingIterator#<init>(java.util.Comparator,Iterator[])#param0	rewritable	Comparator<? super E>	Comparator<? super E>
-decl	org.apache.commons.collections15.iterators.CollatingIterator#<init>(java.util.Comparator,Iterator[])#param1	rewritable	Iterator<? extends E>[]	Iterator<? extends E>[]
+decl	org.apache.commons.collections15.iterators.CollatingIterator#<init>(java.util.Comparator,Iterator[])#param0	fixed	Comparator<? super E>	Comparator<? super E>
+decl	org.apache.commons.collections15.iterators.CollatingIterator#<init>(java.util.Comparator,Iterator[])#param1	fixed	Iterator<? extends E>[]	Iterator<? extends E>[]
 decl	org.apache.commons.collections15.iterators.CollatingIterator#<init>(java.util.Comparator,java.util.Collection)#local:it@145	rewritable	Iterator<Iterator<? extends E>>	Iterator<? extends Iterator<? extends E>>
 decl	org.apache.commons.collections15.iterators.CollatingIterator#<init>(java.util.Comparator,java.util.Collection)#local:item@146	rewritable	Iterator<? extends E>	Iterator<? extends E>
-decl	org.apache.commons.collections15.iterators.CollatingIterator#<init>(java.util.Comparator,java.util.Collection)#param0	rewritable	Comparator<? super E>	Comparator<? super E>
-decl	org.apache.commons.collections15.iterators.CollatingIterator#<init>(java.util.Comparator,java.util.Collection)#param1	rewritable	Collection<Iterator<? extends E>>	Collection<Iterator<? extends E>>
+decl	org.apache.commons.collections15.iterators.CollatingIterator#<init>(java.util.Comparator,java.util.Collection)#param0	fixed	Comparator<? super E>	Comparator<? super E>
+decl	org.apache.commons.collections15.iterators.CollatingIterator#<init>(java.util.Comparator,java.util.Collection)#param1	fixed	Collection<Iterator<? extends E>>	Collection<Iterator<? extends E>>
 decl	org.apache.commons.collections15.iterators.CollatingIterator#<init>(java.util.Comparator,java.util.Iterator,java.util.Iterator)#param0	rewritable	Comparator<? super E>	Comparator<? super E>
 decl	org.apache.commons.collections15.iterators.CollatingIterator#<init>(java.util.Comparator,java.util.Iterator,java.util.Iterator)#param1	rewritable	Iterator<? extends E>	Iterator<? extends E>
 decl	org.apache.commons.collections15.iterators.CollatingIterator#<init>(java.util.Comparator,java.util.Iterator,java.util.Iterator)#param2	rewritable	Iterator<? extends E>	Iterator<? extends E>
@@ -1616,20 +1616,20 @@ decl	org.apache.commons.collections15.iterators.FilterIterator#iterator	rewritab
 decl	org.apache.commons.collections15.iterators.FilterIterator#predicate	rewritable	Predicate<? super E>	Predicate<? super E>
 decl	org.apache.commons.collections15.iterators.FilterIterator#setIterator(java.util.Iterator)#param0	rewritable	Iterator<E>	Iterator<? extends E>
 decl	org.apache.commons.collections15.iterators.FilterIterator#setPredicate(org.apache.commons.collections15.Predicate)#param0	rewritable	Predicate<? super E>	Predicate<? super E>
-decl	org.apache.commons.collections15.iterators.FilterListIterator#<init>(java.util.ListIterator)#param0	rewritable	ListIterator<E>	ListIterator<E>
+decl	org.apache.commons.collections15.iterators.FilterListIterator#<init>(java.util.ListIterator)#param0	fixed	ListIterator<E>	ListIterator<E>
 decl	org.apache.commons.collections15.iterators.FilterListIterator#<init>(java.util.ListIterator,org.apache.commons.collections15.Predicate)#param0	rewritable	ListIterator<E>	ListIterator<E>
 decl	org.apache.commons.collections15.iterators.FilterListIterator#<init>(java.util.ListIterator,org.apache.commons.collections15.Predicate)#param1	rewritable	Predicate<? super E>	Predicate<? super E>
-decl	org.apache.commons.collections15.iterators.FilterListIterator#<init>(org.apache.commons.collections15.Predicate)#param0	rewritable	Predicate<? super E>	Predicate<? super E>
+decl	org.apache.commons.collections15.iterators.FilterListIterator#<init>(org.apache.commons.collections15.Predicate)#param0	fixed	Predicate<? super E>	Predicate<? super E>
 decl	org.apache.commons.collections15.iterators.FilterListIterator#getListIterator()#return	rewritable	ListIterator<E>	ListIterator<E>
 decl	org.apache.commons.collections15.iterators.FilterListIterator#getPredicate()#return	rewritable	Predicate<? super E>	Predicate<? super E>
 decl	org.apache.commons.collections15.iterators.FilterListIterator#iterator	rewritable	ListIterator<E>	ListIterator<E>
 decl	org.apache.commons.collections15.iterators.FilterListIterator#predicate	rewritable	Predicate<? super E>	Predicate<? super E>
 decl	org.apache.commons.collections15.iterators.FilterListIterator#setListIterator(java.util.ListIterator)#param0	rewritable	ListIterator<E>	ListIterator<E>
 decl	org.apache.commons.collections15.iterators.FilterListIterator#setPredicate(org.apache.commons.collections15.Predicate)#param0	rewritable	Predicate<? super E>	Predicate<? super E>
-decl	org.apache.commons.collections15.iterators.IteratorChain#<init>(Iterator[])#param0	rewritable	Iterator<? extends E>[]	Iterator<? extends E>[]
+decl	org.apache.commons.collections15.iterators.IteratorChain#<init>(Iterator[])#param0	fixed	Iterator<? extends E>[]	Iterator<? extends E>[]
 decl	org.apache.commons.collections15.iterators.IteratorChain#<init>(java.util.Collection)#local:iterator@137	rewritable	Iterator<? extends E>	Iterator<? extends E>
-decl	org.apache.commons.collections15.iterators.IteratorChain#<init>(java.util.Collection)#param0	rewritable	Collection<Iterator<? extends E>>	Collection<Iterator<? extends E>>
-decl	org.apache.commons.collections15.iterators.IteratorChain#<init>(java.util.Iterator)#param0	rewritable	Iterator<? extends E>	Iterator<? extends E>
+decl	org.apache.commons.collections15.iterators.IteratorChain#<init>(java.util.Collection)#param0	fixed	Collection<Iterator<? extends E>>	Collection<Iterator<? extends E>>
+decl	org.apache.commons.collections15.iterators.IteratorChain#<init>(java.util.Iterator)#param0	fixed	Iterator<? extends E>	Iterator<? extends E>
 decl	org.apache.commons.collections15.iterators.IteratorChain#<init>(java.util.Iterator,java.util.Iterator)#param0	rewritable	Iterator<? extends E>	Iterator<? extends E>
 decl	org.apache.commons.collections15.iterators.IteratorChain#<init>(java.util.Iterator,java.util.Iterator)#param1	rewritable	Iterator<? extends E>	Iterator<? extends E>
 decl	org.apache.commons.collections15.iterators.IteratorChain#addIterator(java.util.Iterator)#param0	rewritable	Iterator<? extends E>	Iterator<? extends E>
@@ -1685,18 +1685,18 @@ decl	org.apache.commons.collections15.keyvalue.AbstractMapEntry#equals(java.lang
 decl	org.apache.commons.collections15.keyvalue.AbstractMapEntryDecorator#<init>(java.util.Map.Entry)#param0	fixed	Map.Entry<K, V>	Map.Entry<K, V>
 decl	org.apache.commons.collections15.keyvalue.AbstractMapEntryDecorator#entry	fixed	Map.Entry<K, V>	Map.Entry<K, V>
 decl	org.apache.commons.collections15.keyvalue.AbstractMapEntryDecorator#getMapEntry()#return	rewritable	Map.Entry<K, V>	Map.Entry<? extends K, V>
-decl	org.apache.commons.collections15.keyvalue.DefaultKeyValue#<init>(java.util.Map.Entry)#param0	rewritable	Map.Entry<K, V>	Map.Entry<? extends K, V>
-decl	org.apache.commons.collections15.keyvalue.DefaultKeyValue#<init>(org.apache.commons.collections15.KeyValue)#param0	rewritable	KeyValue<K, V>	KeyValue<? extends K, ? extends V>
+decl	org.apache.commons.collections15.keyvalue.DefaultKeyValue#<init>(java.util.Map.Entry)#param0	fixed	Map.Entry<K, V>	Map.Entry<K, V>
+decl	org.apache.commons.collections15.keyvalue.DefaultKeyValue#<init>(org.apache.commons.collections15.KeyValue)#param0	fixed	KeyValue<K, V>	KeyValue<K, V>
 decl	org.apache.commons.collections15.keyvalue.DefaultKeyValue#equals(java.lang.Object)#local:other@138	rewritable	DefaultKeyValue	DefaultKeyValue
 decl	org.apache.commons.collections15.keyvalue.DefaultKeyValue#toMapEntry()#return	rewritable	Map.Entry<K, V>	Map.Entry<? extends K, V>
-decl	org.apache.commons.collections15.keyvalue.DefaultMapEntry#<init>(java.util.Map.Entry)#param0	rewritable	Map.Entry<K, V>	Map.Entry<? extends K, V>
-decl	org.apache.commons.collections15.keyvalue.DefaultMapEntry#<init>(org.apache.commons.collections15.KeyValue)#param0	rewritable	KeyValue<K, V>	KeyValue<? extends K, ? extends V>
+decl	org.apache.commons.collections15.keyvalue.DefaultMapEntry#<init>(java.util.Map.Entry)#param0	fixed	Map.Entry<K, V>	Map.Entry<K, V>
+decl	org.apache.commons.collections15.keyvalue.DefaultMapEntry#<init>(org.apache.commons.collections15.KeyValue)#param0	fixed	KeyValue<K, V>	KeyValue<K, V>
 decl	org.apache.commons.collections15.keyvalue.MultiKey#equals(java.lang.Object)#local:otherMulti@173	rewritable	MultiKey	MultiKey
 decl	org.apache.commons.collections15.keyvalue.TiedMapEntry#<init>(java.util.Map,java.lang.Object)#param0	rewritable	Map<K, V>	Map<K, V>
 decl	org.apache.commons.collections15.keyvalue.TiedMapEntry#equals(java.lang.Object)#local:other@112	rewritable	Map.Entry	Map.Entry
 decl	org.apache.commons.collections15.keyvalue.TiedMapEntry#map	rewritable	Map<K, V>	Map<K, V>
-decl	org.apache.commons.collections15.keyvalue.UnmodifiableMapEntry#<init>(java.util.Map.Entry)#param0	rewritable	Map.Entry<K, V>	Map.Entry<? extends K, V>
-decl	org.apache.commons.collections15.keyvalue.UnmodifiableMapEntry#<init>(org.apache.commons.collections15.KeyValue)#param0	rewritable	KeyValue<K, V>	KeyValue<? extends K, ? extends V>
+decl	org.apache.commons.collections15.keyvalue.UnmodifiableMapEntry#<init>(java.util.Map.Entry)#param0	fixed	Map.Entry<K, V>	Map.Entry<K, V>
+decl	org.apache.commons.collections15.keyvalue.UnmodifiableMapEntry#<init>(org.apache.commons.collections15.KeyValue)#param0	fixed	KeyValue<K, V>	KeyValue<K, V>
 decl	org.apache.commons.collections15.list.AbstractLinkedList#<init>(java.util.Collection)#param0	rewritable	Collection<E>	Collection<E>
 decl	org.apache.commons.collections15.list.AbstractLinkedList#add(@primitive.int,java.lang.Object)#local:node@206	rewritable	Node<E>	Node<E>
 decl	org.apache.commons.collections15.list.AbstractLinkedList#addAll(@primitive.int,java.util.Collection)#local:itr@216	rewritable	Iterator	Iterator
@@ -1911,8 +1911,8 @@ decl	org.apache.commons.collections15.list.PredicatedList#<init>(java.util.List,
 decl	org.apache.commons.collections15.list.PredicatedList#<init>(java.util.List,org.apache.commons.collections15.Predicate)#param1	rewritable	Predicate<? super E>	Predicate<? super E>
 decl	org.apache.commons.collections15.list.PredicatedList#addAll(@primitive.int,java.util.Collection)#local:it@117	rewritable	Iterator<? extends E>	Iterator<? extends E>
 decl	org.apache.commons.collections15.list.PredicatedList#addAll(@primitive.int,java.util.Collection)#param1	fixed	Collection<? extends E>	Collection<? extends E>
-decl	org.apache.commons.collections15.list.PredicatedList#decorate(java.util.List,org.apache.commons.collections15.Predicate)#param0	rewritable	List<E>	List<E>
-decl	org.apache.commons.collections15.list.PredicatedList#decorate(java.util.List,org.apache.commons.collections15.Predicate)#param1	rewritable	Predicate<? super E>	Predicate<? super E>
+decl	org.apache.commons.collections15.list.PredicatedList#decorate(java.util.List,org.apache.commons.collections15.Predicate)#param0	fixed	List<E>	List<E>
+decl	org.apache.commons.collections15.list.PredicatedList#decorate(java.util.List,org.apache.commons.collections15.Predicate)#param1	fixed	Predicate<? super E>	Predicate<? super E>
 decl	org.apache.commons.collections15.list.PredicatedList#decorate(java.util.List,org.apache.commons.collections15.Predicate)#return	rewritable	List<E>	List<E>
 decl	org.apache.commons.collections15.list.PredicatedList#getList()#return	rewritable	List<E>	List<E>
 decl	org.apache.commons.collections15.list.PredicatedList#listIterator()#return	fixed	ListIterator<E>	ListIterator<E>
@@ -1947,7 +1947,7 @@ decl	org.apache.commons.collections15.list.SetUniqueList.SetListListIterator#set
 decl	org.apache.commons.collections15.list.SynchronizedList#<init>(java.util.List)#param0	rewritable	List<E>	List<E>
 decl	org.apache.commons.collections15.list.SynchronizedList#<init>(java.util.List,java.lang.Object)#param0	rewritable	List<E>	List<E>
 decl	org.apache.commons.collections15.list.SynchronizedList#addAll(@primitive.int,java.util.Collection)#param1	fixed	Collection<? extends E>	Collection<? extends E>
-decl	org.apache.commons.collections15.list.SynchronizedList#decorate(java.util.List)#param0	rewritable	List<E>	List<E>
+decl	org.apache.commons.collections15.list.SynchronizedList#decorate(java.util.List)#param0	fixed	List<E>	List<E>
 decl	org.apache.commons.collections15.list.SynchronizedList#decorate(java.util.List)#return	rewritable	List<E>	List<E>
 decl	org.apache.commons.collections15.list.SynchronizedList#getList()#return	rewritable	List<E>	List<E>
 decl	org.apache.commons.collections15.list.SynchronizedList#listIterator()#return	fixed	ListIterator<E>	ListIterator<E>
@@ -1958,8 +1958,8 @@ decl	org.apache.commons.collections15.list.TransformedList#<init>(java.util.List
 decl	org.apache.commons.collections15.list.TransformedList#<init>(java.util.List,org.apache.commons.collections15.Transformer)#param1	rewritable	Transformer<? super I, ? extends O>	Transformer<? super I, ? extends O>
 decl	org.apache.commons.collections15.list.TransformedList#addAll(@primitive.int,java.util.Collection)#local:transformed@119	rewritable	Collection<O>	Collection<O>
 decl	org.apache.commons.collections15.list.TransformedList#addAll(@primitive.int,java.util.Collection)#param1	fixed	Collection	Collection
-decl	org.apache.commons.collections15.list.TransformedList#decorate(java.util.List,org.apache.commons.collections15.Transformer)#param0	rewritable	List<I>	List<I>
-decl	org.apache.commons.collections15.list.TransformedList#decorate(java.util.List,org.apache.commons.collections15.Transformer)#param1	rewritable	Transformer<? super I, ? extends O>	Transformer<? super I, ? extends O>
+decl	org.apache.commons.collections15.list.TransformedList#decorate(java.util.List,org.apache.commons.collections15.Transformer)#param0	fixed	List<I>	List<I>
+decl	org.apache.commons.collections15.list.TransformedList#decorate(java.util.List,org.apache.commons.collections15.Transformer)#param1	fixed	Transformer<? super I, ? extends O>	Transformer<? super I, ? extends O>
 decl	org.apache.commons.collections15.list.TransformedList#decorate(java.util.List,org.apache.commons.collections15.Transformer)#return	rewritable	List<O>	List<O>
 decl	org.apache.commons.collections15.list.TransformedList#getList()#return	rewritable	List<O>	List<O>
 decl	org.apache.commons.collections15.list.TransformedList#listIterator()#return	fixed	ListIterator<O>	ListIterator<O>
@@ -1971,25 +1971,25 @@ decl	org.apache.commons.collections15.list.TreeList#<init>(java.util.Collection)
 decl	org.apache.commons.collections15.list.TreeList#iterator()#return	fixed	Iterator<E>	Iterator<E>
 decl	org.apache.commons.collections15.list.TreeList#listIterator()#return	fixed	ListIterator<E>	ListIterator<E>
 decl	org.apache.commons.collections15.list.TreeList#listIterator(@primitive.int)#return	fixed	ListIterator<E>	ListIterator<E>
-decl	org.apache.commons.collections15.list.TreeList#root	rewritable	AVLNode<E>	AVLNode<E>
+decl	org.apache.commons.collections15.list.TreeList#root	fixed	AVLNode<E>	AVLNode<E>
 decl	org.apache.commons.collections15.list.TreeList#set(@primitive.int,java.lang.Object)#local:node@206	rewritable	AVLNode<E>	AVLNode<E>
 decl	org.apache.commons.collections15.list.TreeList.AVLNode#<init>(@primitive.int,java.lang.Object,org.apache.commons.collections15.list.TreeList.AVLNode,org.apache.commons.collections15.list.TreeList.AVLNode)#param2	rewritable	AVLNode<T>	AVLNode<T>
 decl	org.apache.commons.collections15.list.TreeList.AVLNode#<init>(@primitive.int,java.lang.Object,org.apache.commons.collections15.list.TreeList.AVLNode,org.apache.commons.collections15.list.TreeList.AVLNode)#param3	rewritable	AVLNode<T>	AVLNode<T>
 decl	org.apache.commons.collections15.list.TreeList.AVLNode#balance()#return	rewritable	AVLNode<T>	AVLNode<T>
 decl	org.apache.commons.collections15.list.TreeList.AVLNode#get(@primitive.int)#local:nextNode@340	rewritable	AVLNode<T>	AVLNode<T>
-decl	org.apache.commons.collections15.list.TreeList.AVLNode#get(@primitive.int)#return	rewritable	AVLNode<T>	AVLNode<T>
+decl	org.apache.commons.collections15.list.TreeList.AVLNode#get(@primitive.int)#return	fixed	AVLNode<T>	AVLNode<T>
 decl	org.apache.commons.collections15.list.TreeList.AVLNode#getHeight(org.apache.commons.collections15.list.TreeList.AVLNode)#param0	rewritable	AVLNode<T>	AVLNode<T>
-decl	org.apache.commons.collections15.list.TreeList.AVLNode#getLeftSubTree()#return	rewritable	AVLNode<T>	AVLNode<T>
+decl	org.apache.commons.collections15.list.TreeList.AVLNode#getLeftSubTree()#return	fixed	AVLNode<T>	AVLNode<T>
 decl	org.apache.commons.collections15.list.TreeList.AVLNode#getOffset(org.apache.commons.collections15.list.TreeList.AVLNode)#param0	rewritable	AVLNode<T>	AVLNode<T>
-decl	org.apache.commons.collections15.list.TreeList.AVLNode#getRightSubTree()#return	rewritable	AVLNode<T>	AVLNode<T>
+decl	org.apache.commons.collections15.list.TreeList.AVLNode#getRightSubTree()#return	fixed	AVLNode<T>	AVLNode<T>
 decl	org.apache.commons.collections15.list.TreeList.AVLNode#insert(@primitive.int,java.lang.Object)#return	rewritable	AVLNode<T>	AVLNode<T>
 decl	org.apache.commons.collections15.list.TreeList.AVLNode#insertOnLeft(@primitive.int,java.lang.Object)#local:ret@424	rewritable	AVLNode<T>	AVLNode<T>
 decl	org.apache.commons.collections15.list.TreeList.AVLNode#insertOnLeft(@primitive.int,java.lang.Object)#return	rewritable	AVLNode<T>	AVLNode<T>
 decl	org.apache.commons.collections15.list.TreeList.AVLNode#insertOnRight(@primitive.int,java.lang.Object)#local:ret@441	rewritable	AVLNode<T>	AVLNode<T>
 decl	org.apache.commons.collections15.list.TreeList.AVLNode#insertOnRight(@primitive.int,java.lang.Object)#return	rewritable	AVLNode<T>	AVLNode<T>
-decl	org.apache.commons.collections15.list.TreeList.AVLNode#left	rewritable	AVLNode<T>	AVLNode<T>
-decl	org.apache.commons.collections15.list.TreeList.AVLNode#max()#return	rewritable	AVLNode<T>	AVLNode<T>
-decl	org.apache.commons.collections15.list.TreeList.AVLNode#min()#return	rewritable	AVLNode<T>	AVLNode<T>
+decl	org.apache.commons.collections15.list.TreeList.AVLNode#left	fixed	AVLNode<T>	AVLNode<T>
+decl	org.apache.commons.collections15.list.TreeList.AVLNode#max()#return	fixed	AVLNode<T>	AVLNode<T>
+decl	org.apache.commons.collections15.list.TreeList.AVLNode#min()#return	fixed	AVLNode<T>	AVLNode<T>
 decl	org.apache.commons.collections15.list.TreeList.AVLNode#next()#return	rewritable	AVLNode<T>	AVLNode<T>
 decl	org.apache.commons.collections15.list.TreeList.AVLNode#previous()#return	rewritable	AVLNode<T>	AVLNode<T>
 decl	org.apache.commons.collections15.list.TreeList.AVLNode#remove(@primitive.int)#return	rewritable	AVLNode<T>	AVLNode<T>
@@ -1998,19 +1998,19 @@ decl	org.apache.commons.collections15.list.TreeList.AVLNode#removeMin()#return	r
 decl	org.apache.commons.collections15.list.TreeList.AVLNode#removeSelf()#local:leftMax@567	rewritable	AVLNode<T>	AVLNode<T>
 decl	org.apache.commons.collections15.list.TreeList.AVLNode#removeSelf()#local:rightMin@557	rewritable	AVLNode<T>	AVLNode<T>
 decl	org.apache.commons.collections15.list.TreeList.AVLNode#removeSelf()#return	rewritable	AVLNode<T>	AVLNode<T>
-decl	org.apache.commons.collections15.list.TreeList.AVLNode#right	rewritable	AVLNode<T>	AVLNode<T>
+decl	org.apache.commons.collections15.list.TreeList.AVLNode#right	fixed	AVLNode<T>	AVLNode<T>
 decl	org.apache.commons.collections15.list.TreeList.AVLNode#rotateLeft()#local:movedNode@651	rewritable	AVLNode<T>	AVLNode<T>
 decl	org.apache.commons.collections15.list.TreeList.AVLNode#rotateLeft()#local:newTop@650	rewritable	AVLNode<T>	AVLNode<T>
 decl	org.apache.commons.collections15.list.TreeList.AVLNode#rotateLeft()#return	rewritable	AVLNode<T>	AVLNode<T>
 decl	org.apache.commons.collections15.list.TreeList.AVLNode#rotateRight()#local:movedNode@668	rewritable	AVLNode<T>	AVLNode<T>
 decl	org.apache.commons.collections15.list.TreeList.AVLNode#rotateRight()#local:newTop@667	rewritable	AVLNode<T>	AVLNode<T>
 decl	org.apache.commons.collections15.list.TreeList.AVLNode#rotateRight()#return	rewritable	AVLNode<T>	AVLNode<T>
-decl	org.apache.commons.collections15.list.TreeList.AVLNode#setLeft(org.apache.commons.collections15.list.TreeList.AVLNode,org.apache.commons.collections15.list.TreeList.AVLNode)#param0	rewritable	AVLNode<T>	AVLNode<T>
-decl	org.apache.commons.collections15.list.TreeList.AVLNode#setLeft(org.apache.commons.collections15.list.TreeList.AVLNode,org.apache.commons.collections15.list.TreeList.AVLNode)#param1	rewritable	AVLNode<T>	AVLNode<T>
+decl	org.apache.commons.collections15.list.TreeList.AVLNode#setLeft(org.apache.commons.collections15.list.TreeList.AVLNode,org.apache.commons.collections15.list.TreeList.AVLNode)#param0	fixed	AVLNode<T>	AVLNode<T>
+decl	org.apache.commons.collections15.list.TreeList.AVLNode#setLeft(org.apache.commons.collections15.list.TreeList.AVLNode,org.apache.commons.collections15.list.TreeList.AVLNode)#param1	fixed	AVLNode<T>	AVLNode<T>
 decl	org.apache.commons.collections15.list.TreeList.AVLNode#setOffset(org.apache.commons.collections15.list.TreeList.AVLNode,@primitive.int)#param0	rewritable	AVLNode<T>	AVLNode<T>
-decl	org.apache.commons.collections15.list.TreeList.AVLNode#setRight(org.apache.commons.collections15.list.TreeList.AVLNode,org.apache.commons.collections15.list.TreeList.AVLNode)#param0	rewritable	AVLNode<T>	AVLNode<T>
-decl	org.apache.commons.collections15.list.TreeList.AVLNode#setRight(org.apache.commons.collections15.list.TreeList.AVLNode,org.apache.commons.collections15.list.TreeList.AVLNode)#param1	rewritable	AVLNode<T>	AVLNode<T>
-decl	org.apache.commons.collections15.list.TreeList.TreeListIterator#<init>(org.apache.commons.collections15.list.TreeList,@primitive.int)#param0	rewritable	TreeList<E>	TreeList<E>
+decl	org.apache.commons.collections15.list.TreeList.AVLNode#setRight(org.apache.commons.collections15.list.TreeList.AVLNode,org.apache.commons.collections15.list.TreeList.AVLNode)#param0	fixed	AVLNode<T>	AVLNode<T>
+decl	org.apache.commons.collections15.list.TreeList.AVLNode#setRight(org.apache.commons.collections15.list.TreeList.AVLNode,org.apache.commons.collections15.list.TreeList.AVLNode)#param1	fixed	AVLNode<T>	AVLNode<T>
+decl	org.apache.commons.collections15.list.TreeList.TreeListIterator#<init>(org.apache.commons.collections15.list.TreeList,@primitive.int)#param0	fixed	TreeList<E>	TreeList<E>
 decl	org.apache.commons.collections15.list.TreeList.TreeListIterator#current	rewritable	AVLNode<E>	AVLNode<E>
 decl	org.apache.commons.collections15.list.TreeList.TreeListIterator#next	rewritable	AVLNode<E>	AVLNode<E>
 decl	org.apache.commons.collections15.list.TreeList.TreeListIterator#parent	rewritable	TreeList<E>	TreeList<E>
@@ -2083,7 +2083,7 @@ decl	org.apache.commons.collections15.map.AbstractHashedMap#values()#return	fixe
 decl	org.apache.commons.collections15.map.AbstractHashedMap.EntrySet#<init>(org.apache.commons.collections15.map.AbstractHashedMap)#param0	rewritable	AbstractHashedMap<K, V>	AbstractHashedMap<K, V>
 decl	org.apache.commons.collections15.map.AbstractHashedMap.EntrySet#contains(java.util.Map.Entry)#local:e@822	rewritable	Map.Entry<K, V>	Map.Entry<? extends K, V>
 decl	org.apache.commons.collections15.map.AbstractHashedMap.EntrySet#contains(java.util.Map.Entry)#local:match@823	rewritable	Entry<K, V>	Entry<? extends K, V>
-decl	org.apache.commons.collections15.map.AbstractHashedMap.EntrySet#contains(java.util.Map.Entry)#param0	rewritable	Map.Entry<K, V>	Map.Entry<? extends K, V>
+decl	org.apache.commons.collections15.map.AbstractHashedMap.EntrySet#contains(java.util.Map.Entry)#param0	fixed	Map.Entry<K, V>	Map.Entry<K, V>
 decl	org.apache.commons.collections15.map.AbstractHashedMap.EntrySet#iterator()#return	fixed	Iterator<Map.Entry<K, V>>	Iterator<Map.Entry<K, V>>
 decl	org.apache.commons.collections15.map.AbstractHashedMap.EntrySet#parent	rewritable	AbstractHashedMap<K, V>	AbstractHashedMap<K, V>
 decl	org.apache.commons.collections15.map.AbstractHashedMap.EntrySet#remove(java.lang.Object)#local:entry@834	rewritable	Map.Entry<K, V>	Map.Entry<? extends K, V>
@@ -2147,9 +2147,9 @@ decl	org.apache.commons.collections15.map.AbstractLinkedMap#getEntry(@primitive.
 decl	org.apache.commons.collections15.map.AbstractLinkedMap#getEntry(@primitive.int)#return	rewritable	LinkEntry<K, V>	LinkEntry<K, V>
 decl	org.apache.commons.collections15.map.AbstractLinkedMap#header	rewritable	LinkEntry<K, V>	LinkEntry<K, V>
 decl	org.apache.commons.collections15.map.AbstractLinkedMap#mapIterator()#return	fixed	MapIterator<K, V>	MapIterator<K, V>
-decl	org.apache.commons.collections15.map.AbstractLinkedMap#nextKey(java.lang.Object)#local:entry@194	rewritable	LinkEntry<K, V>	LinkEntry<K, V>
+decl	org.apache.commons.collections15.map.AbstractLinkedMap#nextKey(java.lang.Object)#local:entry@194	fixed	LinkEntry<K, V>	LinkEntry<K, V>
 decl	org.apache.commons.collections15.map.AbstractLinkedMap#orderedMapIterator()#return	fixed	OrderedMapIterator<K, V>	OrderedMapIterator<K, V>
-decl	org.apache.commons.collections15.map.AbstractLinkedMap#previousKey(java.lang.Object)#local:entry@205	rewritable	LinkEntry<K, V>	LinkEntry<K, V>
+decl	org.apache.commons.collections15.map.AbstractLinkedMap#previousKey(java.lang.Object)#local:entry@205	fixed	LinkEntry<K, V>	LinkEntry<K, V>
 decl	org.apache.commons.collections15.map.AbstractLinkedMap#removeEntry(org.apache.commons.collections15.map.AbstractHashedMap.HashEntry,@primitive.int,org.apache.commons.collections15.map.AbstractHashedMap.HashEntry)#local:link@285	rewritable	LinkEntry<K, V>	LinkEntry<K, V>
 decl	org.apache.commons.collections15.map.AbstractLinkedMap#removeEntry(org.apache.commons.collections15.map.AbstractHashedMap.HashEntry,@primitive.int,org.apache.commons.collections15.map.AbstractHashedMap.HashEntry)#param0	rewritable	HashEntry<K, V>	HashEntry<K, V>
 decl	org.apache.commons.collections15.map.AbstractLinkedMap#removeEntry(org.apache.commons.collections15.map.AbstractHashedMap.HashEntry,@primitive.int,org.apache.commons.collections15.map.AbstractHashedMap.HashEntry)#param2	rewritable	HashEntry<K, V>	HashEntry<K, V>
@@ -2158,8 +2158,8 @@ decl	org.apache.commons.collections15.map.AbstractLinkedMap.EntrySetIterator#nex
 decl	org.apache.commons.collections15.map.AbstractLinkedMap.EntrySetIterator#previous()#return	fixed	Map.Entry<K, V>	Map.Entry<K, V>
 decl	org.apache.commons.collections15.map.AbstractLinkedMap.KeySetIterator#<init>(org.apache.commons.collections15.map.AbstractLinkedMap)#param0	rewritable	AbstractLinkedMap<K, V>	AbstractLinkedMap<K, V>
 decl	org.apache.commons.collections15.map.AbstractLinkedMap.LinkEntry#<init>(org.apache.commons.collections15.map.AbstractHashedMap.HashEntry,@primitive.int,java.lang.Object,java.lang.Object)#param0	rewritable	HashEntry<K, V>	HashEntry<K, V>
-decl	org.apache.commons.collections15.map.AbstractLinkedMap.LinkEntry#after	rewritable	LinkEntry<K, V>	LinkEntry<K, V>
-decl	org.apache.commons.collections15.map.AbstractLinkedMap.LinkEntry#before	rewritable	LinkEntry<K, V>	LinkEntry<K, V>
+decl	org.apache.commons.collections15.map.AbstractLinkedMap.LinkEntry#after	fixed	LinkEntry<K, V>	LinkEntry<K, V>
+decl	org.apache.commons.collections15.map.AbstractLinkedMap.LinkEntry#before	fixed	LinkEntry<K, V>	LinkEntry<K, V>
 decl	org.apache.commons.collections15.map.AbstractLinkedMap.LinkIterator#<init>(org.apache.commons.collections15.map.AbstractLinkedMap)#param0	rewritable	AbstractLinkedMap<K, V>	AbstractLinkedMap<K, V>
 decl	org.apache.commons.collections15.map.AbstractLinkedMap.LinkIterator#currentEntry()#return	rewritable	LinkEntry<K, V>	LinkEntry<K, V>
 decl	org.apache.commons.collections15.map.AbstractLinkedMap.LinkIterator#last	rewritable	LinkEntry<K, V>	LinkEntry<K, V>
@@ -2208,8 +2208,8 @@ decl	org.apache.commons.collections15.map.AbstractReferenceMap.ReferenceEntry#eq
 decl	org.apache.commons.collections15.map.AbstractReferenceMap.ReferenceEntry#next()#return	rewritable	ReferenceEntry<K, V>	ReferenceEntry<K, V>
 decl	org.apache.commons.collections15.map.AbstractReferenceMap.ReferenceEntry#parent	rewritable	AbstractReferenceMap<K, V>	AbstractReferenceMap<K, V>
 decl	org.apache.commons.collections15.map.AbstractReferenceMap.ReferenceEntry#purge(java.lang.ref.Reference)#param0	rewritable	Reference	Reference
-decl	org.apache.commons.collections15.map.AbstractReferenceMap.ReferenceEntry#refKey	rewritable	Reference<K>	Reference<K>
-decl	org.apache.commons.collections15.map.AbstractReferenceMap.ReferenceEntry#refValue	rewritable	Reference<V>	Reference<V>
+decl	org.apache.commons.collections15.map.AbstractReferenceMap.ReferenceEntry#refKey	fixed	Reference<K>	Reference<K>
+decl	org.apache.commons.collections15.map.AbstractReferenceMap.ReferenceEntry#refValue	fixed	Reference<V>	Reference<V>
 decl	org.apache.commons.collections15.map.AbstractReferenceMap.ReferenceEntry#toReference(@primitive.int,java.lang.Object,@primitive.int)#return	rewritable	Reference<T>	Reference<T>
 decl	org.apache.commons.collections15.map.AbstractReferenceMap.ReferenceEntrySet#<init>(org.apache.commons.collections15.map.AbstractHashedMap)#param0	rewritable	AbstractHashedMap<K, V>	AbstractHashedMap<K, V>
 decl	org.apache.commons.collections15.map.AbstractReferenceMap.ReferenceEntrySet#toArray(Object[])#local:e@503	rewritable	Map.Entry<K, V>	Map.Entry<? extends K, V>
@@ -2250,11 +2250,11 @@ decl	org.apache.commons.collections15.map.CaseInsensitiveMap#putAll(java.util.Ma
 decl	org.apache.commons.collections15.map.CaseInsensitiveMap#putAll(java.util.Map)#local:entry@137	rewritable	Entry<? extends String, ? extends V>	Entry<? extends String, ? extends V>
 decl	org.apache.commons.collections15.map.CaseInsensitiveMap#putAll(java.util.Map)#local:iterator@136	rewritable	Iterator<Entry<? extends String, ? extends V>>	Iterator<? extends Entry<? extends String, ? extends V>>
 decl	org.apache.commons.collections15.map.CaseInsensitiveMap#putAll(java.util.Map)#param0	fixed	Map<? extends String, ? extends V>	Map<? extends String, ? extends V>
-decl	org.apache.commons.collections15.map.CompositeMap#<init>(Map[])#param0	rewritable	Map[]	Map[]
-decl	org.apache.commons.collections15.map.CompositeMap#<init>(Map[],org.apache.commons.collections15.map.CompositeMap.MapMutator)#param0	rewritable	Map[]	Map[]
-decl	org.apache.commons.collections15.map.CompositeMap#<init>(Map[],org.apache.commons.collections15.map.CompositeMap.MapMutator)#param1	rewritable	MapMutator<K, V>	MapMutator<K, V>
-decl	org.apache.commons.collections15.map.CompositeMap#<init>(java.util.Map,java.util.Map)#param0	rewritable	Map<? extends K, ? extends V>	Map<? extends K, ? extends V>
-decl	org.apache.commons.collections15.map.CompositeMap#<init>(java.util.Map,java.util.Map)#param1	rewritable	Map<? extends K, ? extends V>	Map<? extends K, ? extends V>
+decl	org.apache.commons.collections15.map.CompositeMap#<init>(Map[])#param0	fixed	Map[]	Map[]
+decl	org.apache.commons.collections15.map.CompositeMap#<init>(Map[],org.apache.commons.collections15.map.CompositeMap.MapMutator)#param0	fixed	Map[]	Map[]
+decl	org.apache.commons.collections15.map.CompositeMap#<init>(Map[],org.apache.commons.collections15.map.CompositeMap.MapMutator)#param1	fixed	MapMutator<K, V>	MapMutator<K, V>
+decl	org.apache.commons.collections15.map.CompositeMap#<init>(java.util.Map,java.util.Map)#param0	fixed	Map<? extends K, ? extends V>	Map<? extends K, ? extends V>
+decl	org.apache.commons.collections15.map.CompositeMap#<init>(java.util.Map,java.util.Map)#param1	fixed	Map<? extends K, ? extends V>	Map<? extends K, ? extends V>
 decl	org.apache.commons.collections15.map.CompositeMap#<init>(java.util.Map,java.util.Map,org.apache.commons.collections15.map.CompositeMap.MapMutator)#param0	rewritable	Map<? extends K, ? extends V>	Map<? extends K, ? extends V>
 decl	org.apache.commons.collections15.map.CompositeMap#<init>(java.util.Map,java.util.Map,org.apache.commons.collections15.map.CompositeMap.MapMutator)#param1	rewritable	Map<? extends K, ? extends V>	Map<? extends K, ? extends V>
 decl	org.apache.commons.collections15.map.CompositeMap#<init>(java.util.Map,java.util.Map,org.apache.commons.collections15.map.CompositeMap.MapMutator)#param2	rewritable	MapMutator<K, V>	MapMutator<K, V>
@@ -2328,8 +2328,8 @@ decl	org.apache.commons.collections15.map.FastHashMap.Values#get(java.util.Map)#
 decl	org.apache.commons.collections15.map.FastHashMap.Values#get(java.util.Map)#return	rewritable	Collection	Collection
 decl	org.apache.commons.collections15.map.FastHashMap.Values#iteratorNext(java.util.Map.Entry)#param0	fixed	Map.Entry<K, V>	Map.Entry<K, V>
 decl	org.apache.commons.collections15.map.FastTreeMap#<init>(java.util.Comparator)#param0	fixed	Comparator<K>	Comparator<K>
-decl	org.apache.commons.collections15.map.FastTreeMap#<init>(java.util.Map)#param0	rewritable	Map<K, V>	Map<K, V>
-decl	org.apache.commons.collections15.map.FastTreeMap#<init>(java.util.SortedMap)#param0	rewritable	SortedMap<K, V>	SortedMap<K, V>
+decl	org.apache.commons.collections15.map.FastTreeMap#<init>(java.util.Map)#param0	fixed	Map<K, V>	Map<K, V>
+decl	org.apache.commons.collections15.map.FastTreeMap#<init>(java.util.SortedMap)#param0	fixed	SortedMap<K, V>	SortedMap<K, V>
 decl	org.apache.commons.collections15.map.FastTreeMap#clone()#local:results@463	rewritable	FastTreeMap	FastTreeMap
 decl	org.apache.commons.collections15.map.FastTreeMap#clone()#return	fixed	FastTreeMap<K, V>	FastTreeMap<K, V>
 decl	org.apache.commons.collections15.map.FastTreeMap#comparator()#return	fixed	Comparator<? super K>	Comparator<? super K>
@@ -2453,27 +2453,27 @@ decl	org.apache.commons.collections15.map.LRUMap#reuseMapping(org.apache.commons
 decl	org.apache.commons.collections15.map.LRUMap#reuseMapping(org.apache.commons.collections15.map.AbstractLinkedMap.LinkEntry,@primitive.int,@primitive.int,java.lang.Object,java.lang.Object)#local:previous@276	rewritable	HashEntry<K, V>	HashEntry<K, V>
 decl	org.apache.commons.collections15.map.LRUMap#reuseMapping(org.apache.commons.collections15.map.AbstractLinkedMap.LinkEntry,@primitive.int,@primitive.int,java.lang.Object,java.lang.Object)#param0	rewritable	LinkEntry<K, V>	LinkEntry<K, V>
 decl	org.apache.commons.collections15.map.LRUMap#updateEntry(org.apache.commons.collections15.map.AbstractHashedMap.HashEntry,java.lang.Object)#param0	rewritable	HashEntry<K, V>	HashEntry<K, V>
-decl	org.apache.commons.collections15.map.LazyMap#<init>(java.util.Map,org.apache.commons.collections15.Factory)#param0	rewritable	Map<K, V>	Map<K, V>
+decl	org.apache.commons.collections15.map.LazyMap#<init>(java.util.Map,org.apache.commons.collections15.Factory)#param0	fixed	Map<K, V>	Map<K, V>
 decl	org.apache.commons.collections15.map.LazyMap#<init>(java.util.Map,org.apache.commons.collections15.Factory)#param1	fixed	Factory<V>	Factory<V>
-decl	org.apache.commons.collections15.map.LazyMap#<init>(java.util.Map,org.apache.commons.collections15.Transformer)#param0	rewritable	Map<K, V>	Map<K, V>
-decl	org.apache.commons.collections15.map.LazyMap#<init>(java.util.Map,org.apache.commons.collections15.Transformer)#param1	rewritable	Transformer<K, V>	Transformer<? super K, ? extends V>
-decl	org.apache.commons.collections15.map.LazyMap#decorate(java.util.Map,org.apache.commons.collections15.Factory)#param0	rewritable	Map<K, V>	Map<K, V>
+decl	org.apache.commons.collections15.map.LazyMap#<init>(java.util.Map,org.apache.commons.collections15.Transformer)#param0	fixed	Map<K, V>	Map<K, V>
+decl	org.apache.commons.collections15.map.LazyMap#<init>(java.util.Map,org.apache.commons.collections15.Transformer)#param1	fixed	Transformer<K, V>	Transformer<K, V>
+decl	org.apache.commons.collections15.map.LazyMap#decorate(java.util.Map,org.apache.commons.collections15.Factory)#param0	fixed	Map<K, V>	Map<K, V>
 decl	org.apache.commons.collections15.map.LazyMap#decorate(java.util.Map,org.apache.commons.collections15.Factory)#param1	fixed	Factory<V>	Factory<V>
 decl	org.apache.commons.collections15.map.LazyMap#decorate(java.util.Map,org.apache.commons.collections15.Factory)#return	rewritable	Map<K, V>	Map<K, V>
-decl	org.apache.commons.collections15.map.LazyMap#decorate(java.util.Map,org.apache.commons.collections15.Transformer)#param0	rewritable	Map<K, V>	Map<K, V>
-decl	org.apache.commons.collections15.map.LazyMap#decorate(java.util.Map,org.apache.commons.collections15.Transformer)#param1	rewritable	Transformer<K, V>	Transformer<? super K, ? extends V>
+decl	org.apache.commons.collections15.map.LazyMap#decorate(java.util.Map,org.apache.commons.collections15.Transformer)#param0	fixed	Map<K, V>	Map<K, V>
+decl	org.apache.commons.collections15.map.LazyMap#decorate(java.util.Map,org.apache.commons.collections15.Transformer)#param1	fixed	Transformer<K, V>	Transformer<K, V>
 decl	org.apache.commons.collections15.map.LazyMap#decorate(java.util.Map,org.apache.commons.collections15.Transformer)#return	rewritable	Map<K, V>	Map<K, V>
-decl	org.apache.commons.collections15.map.LazyMap#transformer	rewritable	Transformer<K, V>	Transformer<? super K, ? extends V>
-decl	org.apache.commons.collections15.map.LazySortedMap#<init>(java.util.SortedMap,org.apache.commons.collections15.Factory)#param0	rewritable	SortedMap<K, V>	SortedMap<K, V>
+decl	org.apache.commons.collections15.map.LazyMap#transformer	fixed	Transformer<K, V>	Transformer<K, V>
+decl	org.apache.commons.collections15.map.LazySortedMap#<init>(java.util.SortedMap,org.apache.commons.collections15.Factory)#param0	fixed	SortedMap<K, V>	SortedMap<K, V>
 decl	org.apache.commons.collections15.map.LazySortedMap#<init>(java.util.SortedMap,org.apache.commons.collections15.Factory)#param1	fixed	Factory<V>	Factory<V>
-decl	org.apache.commons.collections15.map.LazySortedMap#<init>(java.util.SortedMap,org.apache.commons.collections15.Transformer)#param0	rewritable	SortedMap<K, V>	SortedMap<K, V>
-decl	org.apache.commons.collections15.map.LazySortedMap#<init>(java.util.SortedMap,org.apache.commons.collections15.Transformer)#param1	rewritable	Transformer<K, V>	Transformer<? super K, ? extends V>
+decl	org.apache.commons.collections15.map.LazySortedMap#<init>(java.util.SortedMap,org.apache.commons.collections15.Transformer)#param0	fixed	SortedMap<K, V>	SortedMap<K, V>
+decl	org.apache.commons.collections15.map.LazySortedMap#<init>(java.util.SortedMap,org.apache.commons.collections15.Transformer)#param1	fixed	Transformer<K, V>	Transformer<K, V>
 decl	org.apache.commons.collections15.map.LazySortedMap#comparator()#return	fixed	Comparator<? super K>	Comparator<? super K>
-decl	org.apache.commons.collections15.map.LazySortedMap#decorate(java.util.SortedMap,org.apache.commons.collections15.Factory)#param0	rewritable	SortedMap<K, V>	SortedMap<K, V>
+decl	org.apache.commons.collections15.map.LazySortedMap#decorate(java.util.SortedMap,org.apache.commons.collections15.Factory)#param0	fixed	SortedMap<K, V>	SortedMap<K, V>
 decl	org.apache.commons.collections15.map.LazySortedMap#decorate(java.util.SortedMap,org.apache.commons.collections15.Factory)#param1	fixed	Factory<V>	Factory<V>
 decl	org.apache.commons.collections15.map.LazySortedMap#decorate(java.util.SortedMap,org.apache.commons.collections15.Factory)#return	rewritable	SortedMap<K, V>	SortedMap<K, V>
-decl	org.apache.commons.collections15.map.LazySortedMap#decorate(java.util.SortedMap,org.apache.commons.collections15.Transformer)#param0	rewritable	SortedMap<K, V>	SortedMap<K, V>
-decl	org.apache.commons.collections15.map.LazySortedMap#decorate(java.util.SortedMap,org.apache.commons.collections15.Transformer)#param1	rewritable	Transformer<K, V>	Transformer<? super K, ? extends V>
+decl	org.apache.commons.collections15.map.LazySortedMap#decorate(java.util.SortedMap,org.apache.commons.collections15.Transformer)#param0	fixed	SortedMap<K, V>	SortedMap<K, V>
+decl	org.apache.commons.collections15.map.LazySortedMap#decorate(java.util.SortedMap,org.apache.commons.collections15.Transformer)#param1	fixed	Transformer<K, V>	Transformer<K, V>
 decl	org.apache.commons.collections15.map.LazySortedMap#decorate(java.util.SortedMap,org.apache.commons.collections15.Transformer)#return	rewritable	SortedMap<K, V>	SortedMap<K, V>
 decl	org.apache.commons.collections15.map.LazySortedMap#getSortedMap()#return	rewritable	SortedMap<K, V>	SortedMap<K, V>
 decl	org.apache.commons.collections15.map.LazySortedMap#headMap(java.lang.Object)#local:map@135	rewritable	SortedMap<K, V>	SortedMap<K, V>
@@ -2565,9 +2565,9 @@ decl	org.apache.commons.collections15.map.PredicatedMap#<init>(java.util.Map,org
 decl	org.apache.commons.collections15.map.PredicatedMap#<init>(java.util.Map,org.apache.commons.collections15.Predicate,org.apache.commons.collections15.Predicate)#param0	rewritable	Map<K, V>	Map<K, V>
 decl	org.apache.commons.collections15.map.PredicatedMap#<init>(java.util.Map,org.apache.commons.collections15.Predicate,org.apache.commons.collections15.Predicate)#param1	rewritable	Predicate<? super K>	Predicate<? super K>
 decl	org.apache.commons.collections15.map.PredicatedMap#<init>(java.util.Map,org.apache.commons.collections15.Predicate,org.apache.commons.collections15.Predicate)#param2	rewritable	Predicate<? super V>	Predicate<? super V>
-decl	org.apache.commons.collections15.map.PredicatedMap#decorate(java.util.Map,org.apache.commons.collections15.Predicate,org.apache.commons.collections15.Predicate)#param0	rewritable	Map<K, V>	Map<K, V>
-decl	org.apache.commons.collections15.map.PredicatedMap#decorate(java.util.Map,org.apache.commons.collections15.Predicate,org.apache.commons.collections15.Predicate)#param1	rewritable	Predicate<? super K>	Predicate<? super K>
-decl	org.apache.commons.collections15.map.PredicatedMap#decorate(java.util.Map,org.apache.commons.collections15.Predicate,org.apache.commons.collections15.Predicate)#param2	rewritable	Predicate<? super V>	Predicate<? super V>
+decl	org.apache.commons.collections15.map.PredicatedMap#decorate(java.util.Map,org.apache.commons.collections15.Predicate,org.apache.commons.collections15.Predicate)#param0	fixed	Map<K, V>	Map<K, V>
+decl	org.apache.commons.collections15.map.PredicatedMap#decorate(java.util.Map,org.apache.commons.collections15.Predicate,org.apache.commons.collections15.Predicate)#param1	fixed	Predicate<? super K>	Predicate<? super K>
+decl	org.apache.commons.collections15.map.PredicatedMap#decorate(java.util.Map,org.apache.commons.collections15.Predicate,org.apache.commons.collections15.Predicate)#param2	fixed	Predicate<? super V>	Predicate<? super V>
 decl	org.apache.commons.collections15.map.PredicatedMap#decorate(java.util.Map,org.apache.commons.collections15.Predicate,org.apache.commons.collections15.Predicate)#return	rewritable	Map<K, V>	Map<K, V>
 decl	org.apache.commons.collections15.map.PredicatedMap#keyPredicate	rewritable	Predicate<? super K>	Predicate<? super K>
 decl	org.apache.commons.collections15.map.PredicatedMap#putAll(java.util.Map)#local:entry@176	rewritable	Map.Entry	Map.Entry
@@ -2578,9 +2578,9 @@ decl	org.apache.commons.collections15.map.PredicatedSortedMap#<init>(java.util.S
 decl	org.apache.commons.collections15.map.PredicatedSortedMap#<init>(java.util.SortedMap,org.apache.commons.collections15.Predicate,org.apache.commons.collections15.Predicate)#param1	rewritable	Predicate<? super K>	Predicate<? super K>
 decl	org.apache.commons.collections15.map.PredicatedSortedMap#<init>(java.util.SortedMap,org.apache.commons.collections15.Predicate,org.apache.commons.collections15.Predicate)#param2	rewritable	Predicate<? super V>	Predicate<? super V>
 decl	org.apache.commons.collections15.map.PredicatedSortedMap#comparator()#return	fixed	Comparator<? super K>	Comparator<? super K>
-decl	org.apache.commons.collections15.map.PredicatedSortedMap#decorate(java.util.SortedMap,org.apache.commons.collections15.Predicate,org.apache.commons.collections15.Predicate)#param0	rewritable	SortedMap<K, V>	SortedMap<K, V>
-decl	org.apache.commons.collections15.map.PredicatedSortedMap#decorate(java.util.SortedMap,org.apache.commons.collections15.Predicate,org.apache.commons.collections15.Predicate)#param1	rewritable	Predicate<? super K>	Predicate<? super K>
-decl	org.apache.commons.collections15.map.PredicatedSortedMap#decorate(java.util.SortedMap,org.apache.commons.collections15.Predicate,org.apache.commons.collections15.Predicate)#param2	rewritable	Predicate<? super V>	Predicate<? super V>
+decl	org.apache.commons.collections15.map.PredicatedSortedMap#decorate(java.util.SortedMap,org.apache.commons.collections15.Predicate,org.apache.commons.collections15.Predicate)#param0	fixed	SortedMap<K, V>	SortedMap<K, V>
+decl	org.apache.commons.collections15.map.PredicatedSortedMap#decorate(java.util.SortedMap,org.apache.commons.collections15.Predicate,org.apache.commons.collections15.Predicate)#param1	fixed	Predicate<? super K>	Predicate<? super K>
+decl	org.apache.commons.collections15.map.PredicatedSortedMap#decorate(java.util.SortedMap,org.apache.commons.collections15.Predicate,org.apache.commons.collections15.Predicate)#param2	fixed	Predicate<? super V>	Predicate<? super V>
 decl	org.apache.commons.collections15.map.PredicatedSortedMap#decorate(java.util.SortedMap,org.apache.commons.collections15.Predicate,org.apache.commons.collections15.Predicate)#return	rewritable	SortedMap<K, V>	SortedMap<K, V>
 decl	org.apache.commons.collections15.map.PredicatedSortedMap#getSortedMap()#return	rewritable	SortedMap<K, V>	SortedMap<K, V>
 decl	org.apache.commons.collections15.map.PredicatedSortedMap#headMap(java.lang.Object)#local:map@106	rewritable	SortedMap	SortedMap
@@ -2590,9 +2590,9 @@ decl	org.apache.commons.collections15.map.PredicatedSortedMap#subMap(java.lang.O
 decl	org.apache.commons.collections15.map.PredicatedSortedMap#tailMap(java.lang.Object)#local:map@111	rewritable	SortedMap<K, V>	SortedMap<K, V>
 decl	org.apache.commons.collections15.map.PredicatedSortedMap#tailMap(java.lang.Object)#return	fixed	SortedMap<K, V>	SortedMap<K, V>
 decl	org.apache.commons.collections15.map.SingletonMap#<init>(java.util.Map)#local:entry@120	rewritable	Map.Entry<? extends K, ? extends V>	Map.Entry<? extends K, ? extends V>
-decl	org.apache.commons.collections15.map.SingletonMap#<init>(java.util.Map)#param0	rewritable	Map<? extends K, ? extends V>	Map<? extends K, ? extends V>
-decl	org.apache.commons.collections15.map.SingletonMap#<init>(java.util.Map.Entry)#param0	rewritable	Map.Entry<K, V>	Map.Entry<? extends K, V>
-decl	org.apache.commons.collections15.map.SingletonMap#<init>(org.apache.commons.collections15.KeyValue)#param0	rewritable	KeyValue<K, V>	KeyValue<? extends K, ? extends V>
+decl	org.apache.commons.collections15.map.SingletonMap#<init>(java.util.Map)#param0	fixed	Map<? extends K, ? extends V>	Map<? extends K, ? extends V>
+decl	org.apache.commons.collections15.map.SingletonMap#<init>(java.util.Map.Entry)#param0	fixed	Map.Entry<K, V>	Map.Entry<K, V>
+decl	org.apache.commons.collections15.map.SingletonMap#<init>(org.apache.commons.collections15.KeyValue)#param0	fixed	KeyValue<K, V>	KeyValue<K, V>
 decl	org.apache.commons.collections15.map.SingletonMap#clone()#local:cloned@537	rewritable	SingletonMap	SingletonMap
 decl	org.apache.commons.collections15.map.SingletonMap#entrySet()#local:entry@303	fixed	Map.Entry<K, V>	Map.Entry<K, V>
 decl	org.apache.commons.collections15.map.SingletonMap#entrySet()#return	fixed	Set<Map.Entry<K, V>>	Set<Map.Entry<K, V>>
@@ -2660,9 +2660,9 @@ decl	org.apache.commons.collections15.map.TransformedSortedMap#<init>(java.util.
 decl	org.apache.commons.collections15.map.TransformedSortedMap#<init>(java.util.SortedMap,org.apache.commons.collections15.Transformer,org.apache.commons.collections15.Transformer)#param1	rewritable	Transformer	Transformer
 decl	org.apache.commons.collections15.map.TransformedSortedMap#<init>(java.util.SortedMap,org.apache.commons.collections15.Transformer,org.apache.commons.collections15.Transformer)#param2	rewritable	Transformer	Transformer
 decl	org.apache.commons.collections15.map.TransformedSortedMap#comparator()#return	fixed	Comparator	Comparator
-decl	org.apache.commons.collections15.map.TransformedSortedMap#decorate(java.util.SortedMap,org.apache.commons.collections15.Transformer,org.apache.commons.collections15.Transformer)#param0	rewritable	SortedMap	SortedMap
-decl	org.apache.commons.collections15.map.TransformedSortedMap#decorate(java.util.SortedMap,org.apache.commons.collections15.Transformer,org.apache.commons.collections15.Transformer)#param1	rewritable	Transformer	Transformer
-decl	org.apache.commons.collections15.map.TransformedSortedMap#decorate(java.util.SortedMap,org.apache.commons.collections15.Transformer,org.apache.commons.collections15.Transformer)#param2	rewritable	Transformer	Transformer
+decl	org.apache.commons.collections15.map.TransformedSortedMap#decorate(java.util.SortedMap,org.apache.commons.collections15.Transformer,org.apache.commons.collections15.Transformer)#param0	fixed	SortedMap	SortedMap
+decl	org.apache.commons.collections15.map.TransformedSortedMap#decorate(java.util.SortedMap,org.apache.commons.collections15.Transformer,org.apache.commons.collections15.Transformer)#param1	fixed	Transformer	Transformer
+decl	org.apache.commons.collections15.map.TransformedSortedMap#decorate(java.util.SortedMap,org.apache.commons.collections15.Transformer,org.apache.commons.collections15.Transformer)#param2	fixed	Transformer	Transformer
 decl	org.apache.commons.collections15.map.TransformedSortedMap#decorate(java.util.SortedMap,org.apache.commons.collections15.Transformer,org.apache.commons.collections15.Transformer)#return	rewritable	SortedMap	SortedMap
 decl	org.apache.commons.collections15.map.TransformedSortedMap#getSortedMap()#return	fixed	SortedMap	SortedMap
 decl	org.apache.commons.collections15.map.TransformedSortedMap#headMap(java.lang.Object)#local:map@107	rewritable	SortedMap	SortedMap
@@ -2736,12 +2736,12 @@ decl	org.apache.commons.collections15.map.UnmodifiableSortedMap#tailMap(java.lan
 decl	org.apache.commons.collections15.map.UnmodifiableSortedMap#tailMap(java.lang.Object)#return	fixed	SortedMap<K, V>	SortedMap<K, V>
 decl	org.apache.commons.collections15.map.UnmodifiableSortedMap#values()#local:coll@123	rewritable	Collection<V>	Collection<V>
 decl	org.apache.commons.collections15.map.UnmodifiableSortedMap#values()#return	fixed	Collection<V>	Collection<V>
-decl	org.apache.commons.collections15.multimap.MultiHashMap#<init>(java.util.Map)#param0	rewritable	Map<K, V>	Map<K, V>
+decl	org.apache.commons.collections15.multimap.MultiHashMap#<init>(java.util.Map)#param0	fixed	Map<K, V>	Map<K, V>
 decl	org.apache.commons.collections15.multimap.MultiHashMap#<init>(org.apache.commons.collections15.MultiMap)#local:coll@124	rewritable	Collection<V>	Collection<V>
 decl	org.apache.commons.collections15.multimap.MultiHashMap#<init>(org.apache.commons.collections15.MultiMap)#local:entry@123	fixed	Map.Entry<K, Collection<V>>	Map.Entry<K, Collection<V>>
 decl	org.apache.commons.collections15.multimap.MultiHashMap#<init>(org.apache.commons.collections15.MultiMap)#local:it@122	fixed	Iterator<Map.Entry<K, Collection<V>>>	Iterator<Map.Entry<K, Collection<V>>>
 decl	org.apache.commons.collections15.multimap.MultiHashMap#<init>(org.apache.commons.collections15.MultiMap)#local:newColl@125	rewritable	Collection<V>	Collection<V>
-decl	org.apache.commons.collections15.multimap.MultiHashMap#<init>(org.apache.commons.collections15.MultiMap)#param0	rewritable	MultiMap<K, V>	MultiMap<K, V>
+decl	org.apache.commons.collections15.multimap.MultiHashMap#<init>(org.apache.commons.collections15.MultiMap)#param0	fixed	MultiMap<K, V>	MultiMap<K, V>
 decl	org.apache.commons.collections15.multimap.MultiHashMap#clear()#local:coll@343	rewritable	Collection<V>	Collection<V>
 decl	org.apache.commons.collections15.multimap.MultiHashMap#clear()#local:keyValuePair@342	rewritable	Map.Entry<K, Collection<V>>	Map.Entry<? extends K, Collection<V>>
 decl	org.apache.commons.collections15.multimap.MultiHashMap#clear()#local:pairs@339	rewritable	Set<Map.Entry<K, Collection<V>>>	Set<Map.Entry<K, Collection<V>>>
@@ -2767,10 +2767,10 @@ decl	org.apache.commons.collections15.multimap.MultiHashMap#map()#return	rewrita
 decl	org.apache.commons.collections15.multimap.MultiHashMap#put(java.lang.Object,java.lang.Object)#local:coll@230	rewritable	Collection<V>	Collection<V>
 decl	org.apache.commons.collections15.multimap.MultiHashMap#putAll(java.lang.Object,java.util.Collection)#local:coll@251	rewritable	Collection<V>	Collection<V>
 decl	org.apache.commons.collections15.multimap.MultiHashMap#putAll(java.lang.Object,java.util.Collection)#param1	rewritable	Collection<? extends V>	Collection<? extends V>
-decl	org.apache.commons.collections15.multimap.MultiHashMap#putAll(java.util.Map)#param0	rewritable	Map<? extends K, ? extends V>	Map<? extends K, ? extends V>
+decl	org.apache.commons.collections15.multimap.MultiHashMap#putAll(java.util.Map)#param0	fixed	Map<? extends K, ? extends V>	Map<? extends K, ? extends V>
 decl	org.apache.commons.collections15.multimap.MultiHashMap#putAll(org.apache.commons.collections15.MultiMap)#local:entry@377	rewritable	Map.Entry<? extends K, Collection<? extends V>>	Map.Entry<? extends K, Collection<? extends V>>
 decl	org.apache.commons.collections15.multimap.MultiHashMap#putAll(org.apache.commons.collections15.MultiMap)#local:it@376	rewritable	Iterator	Iterator
-decl	org.apache.commons.collections15.multimap.MultiHashMap#putAll(org.apache.commons.collections15.MultiMap)#param0	rewritable	MultiMap<? extends K, ? extends V>	MultiMap<? extends K, ? extends V>
+decl	org.apache.commons.collections15.multimap.MultiHashMap#putAll(org.apache.commons.collections15.MultiMap)#param0	fixed	MultiMap<? extends K, ? extends V>	MultiMap<? extends K, ? extends V>
 decl	org.apache.commons.collections15.multimap.MultiHashMap#readObject(java.io.ObjectInputStream)#local:entry@151	fixed	Map.Entry<K, Collection<V>>	Map.Entry<K, Collection<V>>
 decl	org.apache.commons.collections15.multimap.MultiHashMap#readObject(java.io.ObjectInputStream)#local:iterator@150	fixed	Iterator<Map.Entry<K, Collection<V>>>	Iterator<Map.Entry<K, Collection<V>>>
 decl	org.apache.commons.collections15.multimap.MultiHashMap#remove(java.lang.Object)#return	rewritable	Collection<V>	Collection<V>
@@ -2779,8 +2779,8 @@ decl	org.apache.commons.collections15.multimap.MultiHashMap#size(java.lang.Objec
 decl	org.apache.commons.collections15.multimap.MultiHashMap#totalSize()#local:coll@169	rewritable	Collection<V>	Collection<V>
 decl	org.apache.commons.collections15.multimap.MultiHashMap#totalSize()#local:it@168	rewritable	Iterator<Collection<V>>	Iterator<? extends Collection<V>>
 decl	org.apache.commons.collections15.multimap.MultiHashMap#totalSize()#local:values@167	rewritable	Collection<Collection<V>>	Collection<Collection<V>>
-decl	org.apache.commons.collections15.multimap.MultiHashMap#values	rewritable	Collection	Collection
-decl	org.apache.commons.collections15.multimap.MultiHashMap#values()#local:vs@404	rewritable	Collection	Collection
+decl	org.apache.commons.collections15.multimap.MultiHashMap#values	fixed	Collection	Collection
+decl	org.apache.commons.collections15.multimap.MultiHashMap#values()#local:vs@404	fixed	Collection	Collection
 decl	org.apache.commons.collections15.multimap.MultiHashMap#values()#return	rewritable	Collection<V>	Collection<V>
 decl	org.apache.commons.collections15.multimap.MultiHashMap.ValueIterator#backedIterator	fixed	Iterator<Collection<V>>	Iterator<Collection<V>>
 decl	org.apache.commons.collections15.multimap.MultiHashMap.ValueIterator#tempIterator	fixed	Iterator<V>	Iterator<V>
@@ -2796,12 +2796,12 @@ decl	org.apache.commons.collections15.set.AbstractSortedSetDecorator#headSet(jav
 decl	org.apache.commons.collections15.set.AbstractSortedSetDecorator#subSet(java.lang.Object,java.lang.Object)#return	fixed	SortedSet<E>	SortedSet<E>
 decl	org.apache.commons.collections15.set.AbstractSortedSetDecorator#tailSet(java.lang.Object)#return	fixed	SortedSet<E>	SortedSet<E>
 decl	org.apache.commons.collections15.set.CompositeSet#<init>(Set[])#param0	fixed	Set<E>	Set<E>
-decl	org.apache.commons.collections15.set.CompositeSet#<init>(java.util.Set)#param0	rewritable	Set<E>	Set<E>
+decl	org.apache.commons.collections15.set.CompositeSet#<init>(java.util.Set)#param0	fixed	Set<E>	Set<E>
 decl	org.apache.commons.collections15.set.CompositeSet#addComposited(Collection[])#param0	fixed	Collection<? extends E>	Collection<? extends E>
 decl	org.apache.commons.collections15.set.CompositeSet#addComposited(java.util.Collection)#local:i@77	rewritable	Iterator	Iterator
 decl	org.apache.commons.collections15.set.CompositeSet#addComposited(java.util.Collection)#local:intersects@79	rewritable	Collection	Collection
 decl	org.apache.commons.collections15.set.CompositeSet#addComposited(java.util.Collection)#local:set@78	rewritable	Set	Set
-decl	org.apache.commons.collections15.set.CompositeSet#addComposited(java.util.Collection)#param0	rewritable	Collection<? extends E>	Collection<? extends E>
+decl	org.apache.commons.collections15.set.CompositeSet#addComposited(java.util.Collection)#param0	fixed	Collection<? extends E>	Collection<? extends E>
 decl	org.apache.commons.collections15.set.CompositeSet#addComposited(java.util.Collection,java.util.Collection)#param0	rewritable	Collection<? extends E>	Collection<? extends E>
 decl	org.apache.commons.collections15.set.CompositeSet#addComposited(java.util.Collection,java.util.Collection)#param1	rewritable	Collection<? extends E>	Collection<? extends E>
 decl	org.apache.commons.collections15.set.CompositeSet#equals(java.lang.Object)#local:set@153	rewritable	Set	Set
@@ -2822,9 +2822,9 @@ decl	org.apache.commons.collections15.set.ListOrderedSet#addAll(java.util.Collec
 decl	org.apache.commons.collections15.set.ListOrderedSet#addAll(java.util.Collection)#param0	fixed	Collection<? extends E>	Collection<? extends E>
 decl	org.apache.commons.collections15.set.ListOrderedSet#asList()#return	rewritable	List<E>	List<E>
 decl	org.apache.commons.collections15.set.ListOrderedSet#decorate(java.util.List)#local:set@105	rewritable	Set<E>	Set<E>
-decl	org.apache.commons.collections15.set.ListOrderedSet#decorate(java.util.List)#param0	rewritable	List<E>	List<E>
+decl	org.apache.commons.collections15.set.ListOrderedSet#decorate(java.util.List)#param0	fixed	List<E>	List<E>
 decl	org.apache.commons.collections15.set.ListOrderedSet#decorate(java.util.List)#return	rewritable	ListOrderedSet<E>	ListOrderedSet<E>
-decl	org.apache.commons.collections15.set.ListOrderedSet#decorate(java.util.Set)#param0	rewritable	Set<E>	Set<E>
+decl	org.apache.commons.collections15.set.ListOrderedSet#decorate(java.util.Set)#param0	fixed	Set<E>	Set<E>
 decl	org.apache.commons.collections15.set.ListOrderedSet#decorate(java.util.Set)#return	rewritable	ListOrderedSet<E>	ListOrderedSet<E>
 decl	org.apache.commons.collections15.set.ListOrderedSet#decorate(java.util.Set,java.util.List)#param0	rewritable	Set<E>	Set<E>
 decl	org.apache.commons.collections15.set.ListOrderedSet#decorate(java.util.Set,java.util.List)#param1	rewritable	List<E>	List<E>
@@ -2852,15 +2852,15 @@ decl	org.apache.commons.collections15.set.MapBackedSet#removeAll(java.util.Colle
 decl	org.apache.commons.collections15.set.MapBackedSet#retainAll(java.util.Collection)#param0	fixed	Collection<?>	Collection<?>
 decl	org.apache.commons.collections15.set.PredicatedSet#<init>(java.util.Set,org.apache.commons.collections15.Predicate)#param0	rewritable	Set<E>	Set<E>
 decl	org.apache.commons.collections15.set.PredicatedSet#<init>(java.util.Set,org.apache.commons.collections15.Predicate)#param1	rewritable	Predicate<? super E>	Predicate<? super E>
-decl	org.apache.commons.collections15.set.PredicatedSet#decorate(java.util.Set,org.apache.commons.collections15.Predicate)#param0	rewritable	Set<E>	Set<E>
-decl	org.apache.commons.collections15.set.PredicatedSet#decorate(java.util.Set,org.apache.commons.collections15.Predicate)#param1	rewritable	Predicate<? super E>	Predicate<? super E>
+decl	org.apache.commons.collections15.set.PredicatedSet#decorate(java.util.Set,org.apache.commons.collections15.Predicate)#param0	fixed	Set<E>	Set<E>
+decl	org.apache.commons.collections15.set.PredicatedSet#decorate(java.util.Set,org.apache.commons.collections15.Predicate)#param1	fixed	Predicate<? super E>	Predicate<? super E>
 decl	org.apache.commons.collections15.set.PredicatedSet#decorate(java.util.Set,org.apache.commons.collections15.Predicate)#return	rewritable	Set<E>	Set<E>
 decl	org.apache.commons.collections15.set.PredicatedSet#getSet()#return	rewritable	Set<E>	Set<E>
 decl	org.apache.commons.collections15.set.PredicatedSortedSet#<init>(java.util.SortedSet,org.apache.commons.collections15.Predicate)#param0	rewritable	SortedSet<E>	SortedSet<E>
 decl	org.apache.commons.collections15.set.PredicatedSortedSet#<init>(java.util.SortedSet,org.apache.commons.collections15.Predicate)#param1	rewritable	Predicate<? super E>	Predicate<? super E>
 decl	org.apache.commons.collections15.set.PredicatedSortedSet#comparator()#return	fixed	Comparator<? super E>	Comparator<? super E>
-decl	org.apache.commons.collections15.set.PredicatedSortedSet#decorate(java.util.SortedSet,org.apache.commons.collections15.Predicate)#param0	rewritable	SortedSet<E>	SortedSet<E>
-decl	org.apache.commons.collections15.set.PredicatedSortedSet#decorate(java.util.SortedSet,org.apache.commons.collections15.Predicate)#param1	rewritable	Predicate<? super E>	Predicate<? super E>
+decl	org.apache.commons.collections15.set.PredicatedSortedSet#decorate(java.util.SortedSet,org.apache.commons.collections15.Predicate)#param0	fixed	SortedSet<E>	SortedSet<E>
+decl	org.apache.commons.collections15.set.PredicatedSortedSet#decorate(java.util.SortedSet,org.apache.commons.collections15.Predicate)#param1	fixed	Predicate<? super E>	Predicate<? super E>
 decl	org.apache.commons.collections15.set.PredicatedSortedSet#decorate(java.util.SortedSet,org.apache.commons.collections15.Predicate)#return	rewritable	SortedSet<E>	SortedSet<E>
 decl	org.apache.commons.collections15.set.PredicatedSortedSet#getSortedSet()#return	rewritable	SortedSet<E>	SortedSet<E>
 decl	org.apache.commons.collections15.set.PredicatedSortedSet#headSet(java.lang.Object)#local:sub@96	rewritable	SortedSet	SortedSet
@@ -2871,13 +2871,13 @@ decl	org.apache.commons.collections15.set.PredicatedSortedSet#tailSet(java.lang.
 decl	org.apache.commons.collections15.set.PredicatedSortedSet#tailSet(java.lang.Object)#return	fixed	SortedSet<E>	SortedSet<E>
 decl	org.apache.commons.collections15.set.SynchronizedSet#<init>(java.util.Set)#param0	rewritable	Set<E>	Set<E>
 decl	org.apache.commons.collections15.set.SynchronizedSet#<init>(java.util.Set,java.lang.Object)#param0	rewritable	Set<E>	Set<E>
-decl	org.apache.commons.collections15.set.SynchronizedSet#decorate(java.util.Set)#param0	rewritable	Set<E>	Set<E>
+decl	org.apache.commons.collections15.set.SynchronizedSet#decorate(java.util.Set)#param0	fixed	Set<E>	Set<E>
 decl	org.apache.commons.collections15.set.SynchronizedSet#decorate(java.util.Set)#return	rewritable	Set<E>	Set<E>
 decl	org.apache.commons.collections15.set.SynchronizedSet#getSet()#return	rewritable	Set<E>	Set<E>
 decl	org.apache.commons.collections15.set.SynchronizedSortedSet#<init>(java.util.SortedSet)#param0	rewritable	SortedSet<E>	SortedSet<E>
 decl	org.apache.commons.collections15.set.SynchronizedSortedSet#<init>(java.util.SortedSet,java.lang.Object)#param0	rewritable	SortedSet<E>	SortedSet<E>
 decl	org.apache.commons.collections15.set.SynchronizedSortedSet#comparator()#return	fixed	Comparator<? super E>	Comparator<? super E>
-decl	org.apache.commons.collections15.set.SynchronizedSortedSet#decorate(java.util.SortedSet)#param0	rewritable	SortedSet<E>	SortedSet<E>
+decl	org.apache.commons.collections15.set.SynchronizedSortedSet#decorate(java.util.SortedSet)#param0	fixed	SortedSet<E>	SortedSet<E>
 decl	org.apache.commons.collections15.set.SynchronizedSortedSet#decorate(java.util.SortedSet)#return	rewritable	SortedSet<E>	SortedSet<E>
 decl	org.apache.commons.collections15.set.SynchronizedSortedSet#getSortedSet()#return	rewritable	SortedSet<E>	SortedSet<E>
 decl	org.apache.commons.collections15.set.SynchronizedSortedSet#headSet(java.lang.Object)#local:set@96	rewritable	SortedSet	SortedSet
@@ -2888,14 +2888,14 @@ decl	org.apache.commons.collections15.set.SynchronizedSortedSet#tailSet(java.lan
 decl	org.apache.commons.collections15.set.SynchronizedSortedSet#tailSet(java.lang.Object)#return	fixed	SortedSet<E>	SortedSet<E>
 decl	org.apache.commons.collections15.set.TransformedSet#<init>(java.util.Set,org.apache.commons.collections15.Transformer)#param0	rewritable	Set	Set
 decl	org.apache.commons.collections15.set.TransformedSet#<init>(java.util.Set,org.apache.commons.collections15.Transformer)#param1	rewritable	Transformer	Transformer
-decl	org.apache.commons.collections15.set.TransformedSet#decorate(java.util.Set,org.apache.commons.collections15.Transformer)#param0	rewritable	Set<I>	Set<I>
-decl	org.apache.commons.collections15.set.TransformedSet#decorate(java.util.Set,org.apache.commons.collections15.Transformer)#param1	rewritable	Transformer<? super I, ? extends O>	Transformer<? super I, ? extends O>
+decl	org.apache.commons.collections15.set.TransformedSet#decorate(java.util.Set,org.apache.commons.collections15.Transformer)#param0	fixed	Set<I>	Set<I>
+decl	org.apache.commons.collections15.set.TransformedSet#decorate(java.util.Set,org.apache.commons.collections15.Transformer)#param1	fixed	Transformer<? super I, ? extends O>	Transformer<? super I, ? extends O>
 decl	org.apache.commons.collections15.set.TransformedSet#decorate(java.util.Set,org.apache.commons.collections15.Transformer)#return	rewritable	Set<O>	Set<O>
 decl	org.apache.commons.collections15.set.TransformedSortedSet#<init>(java.util.SortedSet,org.apache.commons.collections15.Transformer)#param0	rewritable	SortedSet	SortedSet
 decl	org.apache.commons.collections15.set.TransformedSortedSet#<init>(java.util.SortedSet,org.apache.commons.collections15.Transformer)#param1	rewritable	Transformer	Transformer
 decl	org.apache.commons.collections15.set.TransformedSortedSet#comparator()#return	fixed	Comparator	Comparator
-decl	org.apache.commons.collections15.set.TransformedSortedSet#decorate(java.util.SortedSet,org.apache.commons.collections15.Transformer)#param0	rewritable	SortedSet<I>	SortedSet<I>
-decl	org.apache.commons.collections15.set.TransformedSortedSet#decorate(java.util.SortedSet,org.apache.commons.collections15.Transformer)#param1	rewritable	Transformer<? super I, ? extends O>	Transformer<? super I, ? extends O>
+decl	org.apache.commons.collections15.set.TransformedSortedSet#decorate(java.util.SortedSet,org.apache.commons.collections15.Transformer)#param0	fixed	SortedSet<I>	SortedSet<I>
+decl	org.apache.commons.collections15.set.TransformedSortedSet#decorate(java.util.SortedSet,org.apache.commons.collections15.Transformer)#param1	fixed	Transformer<? super I, ? extends O>	Transformer<? super I, ? extends O>
 decl	org.apache.commons.collections15.set.TransformedSortedSet#decorate(java.util.SortedSet,org.apache.commons.collections15.Transformer)#return	rewritable	SortedSet<O>	SortedSet<O>
 decl	org.apache.commons.collections15.set.TransformedSortedSet#getSortedSet()#return	fixed	SortedSet	SortedSet
 decl	org.apache.commons.collections15.set.TransformedSortedSet#headSet(java.lang.Object)#local:set@103	rewritable	SortedSet	SortedSet

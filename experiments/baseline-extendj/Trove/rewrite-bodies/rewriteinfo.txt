@@ -42,7 +42,6 @@ analyzed_libs/trove-2.1.0/src/gnu/trove/TShortByteHashMap.java|-1|-1|-1|-1| |
 analyzed_libs/trove-2.1.0/src/gnu/trove/TShortObjectProcedure.java|-1|-1|-1|-1| | 
 analyzed_libs/trove-2.1.0/src/gnu/trove/TIntIntProcedure.java|-1|-1|-1|-1| | 
 analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectIntProcedure.java|-1|-1|-1|-1| | 
-analyzed_libs/trove-2.1.0/src/gnu/trove/THashMap.java|52|21|52|45|TObjectHashingStrategy<K>|TObjectHashingStrategy<? super K>
 analyzed_libs/trove-2.1.0/src/gnu/trove/THashMap.java|75|42|75|66|TObjectHashingStrategy<K>|TObjectHashingStrategy<? super K>
 analyzed_libs/trove-2.1.0/src/gnu/trove/THashMap.java|100|60|100|84|TObjectHashingStrategy<K>|TObjectHashingStrategy<? super K>
 analyzed_libs/trove-2.1.0/src/gnu/trove/THashMap.java|122|35|122|59|TObjectHashingStrategy<K>|TObjectHashingStrategy<? super K>
@@ -354,7 +353,6 @@ analyzed_libs/trove-2.1.0/src/gnu/trove/TIntShortProcedure.java|-1|-1|-1|-1| |
 analyzed_libs/trove-2.1.0/src/gnu/trove/TFloatIntHashMap.java|-1|-1|-1|-1| | 
 analyzed_libs/trove-2.1.0/src/gnu/trove/TDoubleByteIterator.java|-1|-1|-1|-1| | 
 analyzed_libs/trove-2.1.0/src/gnu/trove/TIntFunction.java|-1|-1|-1|-1| | 
-analyzed_libs/trove-2.1.0/src/gnu/trove/THashSet.java|57|21|57|45|TObjectHashingStrategy<E>|TObjectHashingStrategy<? super E>
 analyzed_libs/trove-2.1.0/src/gnu/trove/THashSet.java|80|42|80|66|TObjectHashingStrategy<E>|TObjectHashingStrategy<? super E>
 analyzed_libs/trove-2.1.0/src/gnu/trove/THashSet.java|105|60|105|84|TObjectHashingStrategy<E>|TObjectHashingStrategy<? super E>
 analyzed_libs/trove-2.1.0/src/gnu/trove/THashSet.java|127|57|127|81|TObjectHashingStrategy<E>|TObjectHashingStrategy<? super E>

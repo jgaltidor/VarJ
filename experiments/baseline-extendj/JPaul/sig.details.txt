@@ -167,10 +167,10 @@ decl	jpaul.Constraints.SetConstraints.SetConstraints#addEquality(jpaul.Constrain
 decl	jpaul.Constraints.SetConstraints.SetConstraints#addInclusion(jpaul.Constraints.SetConstraints.SVar,jpaul.Constraints.SetConstraints.SVar)#param0	rewritable	SVar<T>	SVar<T>
 decl	jpaul.Constraints.SetConstraints.SetConstraints#addInclusion(jpaul.Constraints.SetConstraints.SVar,jpaul.Constraints.SetConstraints.SVar)#param1	rewritable	SVar<T>	SVar<T>
 decl	jpaul.DataStructs.AbstractMapEntry#equals(java.lang.Object)#local:e2@39	rewritable	Map.Entry<K, V>	Map.Entry<? extends K, V>
-decl	jpaul.DataStructs.ArraySet#<init>(java.util.Collection)#param0	rewritable	Collection<T>	Collection<T>
+decl	jpaul.DataStructs.ArraySet#<init>(java.util.Collection)#param0	fixed	Collection<T>	Collection<T>
 decl	jpaul.DataStructs.ArraySet#<init>(java.util.Collection,@primitive.boolean)#local:collDistinctElements@101	rewritable	Collection<T>	Collection<T>
-decl	jpaul.DataStructs.ArraySet#<init>(java.util.Collection,@primitive.boolean)#param0	rewritable	Collection<T>	Collection<T>
-decl	jpaul.DataStructs.ArraySet#<init>(java.util.Set)#param0	rewritable	Set<T>	Set<T>
+decl	jpaul.DataStructs.ArraySet#<init>(java.util.Collection,@primitive.boolean)#param0	fixed	Collection<T>	Collection<T>
+decl	jpaul.DataStructs.ArraySet#<init>(java.util.Set)#param0	fixed	Set<T>	Set<T>
 decl	jpaul.DataStructs.ArraySet#checkHasDistinctElements(java.util.Collection)#local:seenElems@116	rewritable	NonIterableSet<T>	NonIterableSet<T>
 decl	jpaul.DataStructs.ArraySet#checkHasDistinctElements(java.util.Collection)#param0	rewritable	Collection<T>	Collection<T>
 decl	jpaul.DataStructs.ArraySet#iterator()#return	fixed	Iterator<T>	Iterator<T>
@@ -215,7 +215,7 @@ decl	jpaul.DataStructs.COWRelationFactory.COWRelation#keys()#return	rewritable	S
 decl	jpaul.DataStructs.COWRelationFactory.COWRelation#removeAll(java.lang.Object,java.util.Collection)#param1	rewritable	Collection<V>	Collection<V>
 decl	jpaul.DataStructs.COWRelationFactory.COWRelation#removeKeys(jpaul.Misc.Predicate)#param0	rewritable	Predicate<K>	Predicate<? super K>
 decl	jpaul.DataStructs.COWRelationFactory.COWRelation#removeValues(jpaul.Misc.Predicate)#param0	rewritable	Predicate<V>	Predicate<? super V>
-decl	jpaul.DataStructs.COWRelationFactory.COWRelation#underRel	rewritable	RelWithCount<K, V>	RelWithCount<K, V>
+decl	jpaul.DataStructs.COWRelationFactory.COWRelation#underRel	fixed	RelWithCount<K, V>	RelWithCount<K, V>
 decl	jpaul.DataStructs.COWRelationFactory.COWRelation#underRelFact	rewritable	RelationFactory<K, V>	RelationFactory<K, V>
 decl	jpaul.DataStructs.COWRelationFactory.COWRelation#union(jpaul.DataStructs.Relation)#local:cowRel2@159	rewritable	COWRelation<K, V>	COWRelation<K, V>
 decl	jpaul.DataStructs.COWRelationFactory.COWRelation#union(jpaul.DataStructs.Relation)#param0	rewritable	Relation<K, V>	Relation<K, V>
@@ -264,13 +264,13 @@ decl	jpaul.DataStructs.DSUtil#iterableSizeGt(java.lang.Iterable,@primitive.int)#
 decl	jpaul.DataStructs.DSUtil#iterableToString(java.lang.Iterable)#param0	rewritable	Iterable<E>	Iterable<? extends E>
 decl	jpaul.DataStructs.DSUtil#map2fun(java.util.Map)#param0	rewritable	Map<K, V>	Map<K, V>
 decl	jpaul.DataStructs.DSUtil#map2fun(java.util.Map)#return	fixed	Function<K, V>	Function<K, V>
-decl	jpaul.DataStructs.DSUtil#mapColl(java.lang.Iterable,java.util.Map,java.util.Collection)#param0	rewritable	Iterable<E1>	Iterable<? extends E1>
-decl	jpaul.DataStructs.DSUtil#mapColl(java.lang.Iterable,java.util.Map,java.util.Collection)#param1	rewritable	Map<E1, E2>	Map<E1, E2>
-decl	jpaul.DataStructs.DSUtil#mapColl(java.lang.Iterable,java.util.Map,java.util.Collection)#param2	rewritable	Collection<E2>	Collection<E2>
+decl	jpaul.DataStructs.DSUtil#mapColl(java.lang.Iterable,java.util.Map,java.util.Collection)#param0	fixed	Iterable<E1>	Iterable<E1>
+decl	jpaul.DataStructs.DSUtil#mapColl(java.lang.Iterable,java.util.Map,java.util.Collection)#param1	fixed	Map<E1, E2>	Map<E1, E2>
+decl	jpaul.DataStructs.DSUtil#mapColl(java.lang.Iterable,java.util.Map,java.util.Collection)#param2	fixed	Collection<E2>	Collection<E2>
 decl	jpaul.DataStructs.DSUtil#mapColl(java.lang.Iterable,java.util.Map,java.util.Collection)#return	rewritable	Collection<E2>	Collection<E2>
-decl	jpaul.DataStructs.DSUtil#mapColl(java.lang.Iterable,jpaul.Misc.Function,java.util.Collection)#param0	rewritable	Iterable<E1>	Iterable<? extends E1>
+decl	jpaul.DataStructs.DSUtil#mapColl(java.lang.Iterable,jpaul.Misc.Function,java.util.Collection)#param0	fixed	Iterable<E1>	Iterable<E1>
 decl	jpaul.DataStructs.DSUtil#mapColl(java.lang.Iterable,jpaul.Misc.Function,java.util.Collection)#param1	fixed	Function<E1, E2>	Function<E1, E2>
-decl	jpaul.DataStructs.DSUtil#mapColl(java.lang.Iterable,jpaul.Misc.Function,java.util.Collection)#param2	rewritable	Collection<E2>	Collection<E2>
+decl	jpaul.DataStructs.DSUtil#mapColl(java.lang.Iterable,jpaul.Misc.Function,java.util.Collection)#param2	fixed	Collection<E2>	Collection<E2>
 decl	jpaul.DataStructs.DSUtil#mapColl(java.lang.Iterable,jpaul.Misc.Function,java.util.Collection)#return	rewritable	Collection<E2>	Collection<E2>
 decl	jpaul.DataStructs.DSUtil#mapColl2(java.lang.Iterable,jpaul.Misc.Function,java.util.Collection)#param0	rewritable	Iterable<E1>	Iterable<? extends E1>
 decl	jpaul.DataStructs.DSUtil#mapColl2(java.lang.Iterable,jpaul.Misc.Function,java.util.Collection)#param1	rewritable	Function<E1, E2>	Function<? super E1, ? extends E2>
@@ -437,11 +437,11 @@ decl	jpaul.DataStructs.NoCompTreeMap#equals(java.lang.Object)#local:set2@384	rew
 decl	jpaul.DataStructs.NoCompTreeMap#extract_next(jpaul.DataStructs.NoCompTreeMap.BinTreeNode)#local:curr@245	rewritable	BinTreeNode<K, V>	BinTreeNode<K, V>
 decl	jpaul.DataStructs.NoCompTreeMap#extract_next(jpaul.DataStructs.NoCompTreeMap.BinTreeNode)#local:prev@244	rewritable	BinTreeNode<K, V>	BinTreeNode<K, V>
 decl	jpaul.DataStructs.NoCompTreeMap#extract_next(jpaul.DataStructs.NoCompTreeMap.BinTreeNode)#param0	rewritable	BinTreeNode<K, V>	BinTreeNode<K, V>
-decl	jpaul.DataStructs.NoCompTreeMap#extract_next(jpaul.DataStructs.NoCompTreeMap.BinTreeNode)#return	rewritable	BinTreeNode<K, V>	BinTreeNode<K, V>
+decl	jpaul.DataStructs.NoCompTreeMap#extract_next(jpaul.DataStructs.NoCompTreeMap.BinTreeNode)#return	fixed	BinTreeNode<K, V>	BinTreeNode<K, V>
 decl	jpaul.DataStructs.NoCompTreeMap#extract_prev(jpaul.DataStructs.NoCompTreeMap.BinTreeNode)#local:curr@265	rewritable	BinTreeNode<K, V>	BinTreeNode<K, V>
 decl	jpaul.DataStructs.NoCompTreeMap#extract_prev(jpaul.DataStructs.NoCompTreeMap.BinTreeNode)#local:prev@264	rewritable	BinTreeNode<K, V>	BinTreeNode<K, V>
 decl	jpaul.DataStructs.NoCompTreeMap#extract_prev(jpaul.DataStructs.NoCompTreeMap.BinTreeNode)#param0	rewritable	BinTreeNode<K, V>	BinTreeNode<K, V>
-decl	jpaul.DataStructs.NoCompTreeMap#extract_prev(jpaul.DataStructs.NoCompTreeMap.BinTreeNode)#return	rewritable	BinTreeNode<K, V>	BinTreeNode<K, V>
+decl	jpaul.DataStructs.NoCompTreeMap#extract_prev(jpaul.DataStructs.NoCompTreeMap.BinTreeNode)#return	fixed	BinTreeNode<K, V>	BinTreeNode<K, V>
 decl	jpaul.DataStructs.NoCompTreeMap#finish_removal(jpaul.DataStructs.NoCompTreeMap.BinTreeNode,jpaul.DataStructs.NoCompTreeMap.BinTreeNode,@primitive.int,jpaul.DataStructs.NoCompTreeMap.BinTreeNode)#param0	rewritable	BinTreeNode<K, V>	BinTreeNode<K, V>
 decl	jpaul.DataStructs.NoCompTreeMap#finish_removal(jpaul.DataStructs.NoCompTreeMap.BinTreeNode,jpaul.DataStructs.NoCompTreeMap.BinTreeNode,@primitive.int,jpaul.DataStructs.NoCompTreeMap.BinTreeNode)#param1	rewritable	BinTreeNode<K, V>	BinTreeNode<K, V>
 decl	jpaul.DataStructs.NoCompTreeMap#finish_removal(jpaul.DataStructs.NoCompTreeMap.BinTreeNode,jpaul.DataStructs.NoCompTreeMap.BinTreeNode,@primitive.int,jpaul.DataStructs.NoCompTreeMap.BinTreeNode)#param3	rewritable	BinTreeNode<K, V>	BinTreeNode<K, V>
@@ -638,8 +638,8 @@ decl	jpaul.DataStructs.WorkSet#addAll(java.util.Collection)#param0	rewritable	Co
 decl	jpaul.DataStructs.WorkSetAbstr#addAll(java.util.Collection)#param0	rewritable	Collection<T>	Collection<T>
 decl	jpaul.DataStructs.WorkSetAbstr#set	rewritable	NonIterableSet<T>	NonIterableSet<T>
 decl	jpaul.DataStructs.WorkSetAbstr#underlyingOrder()#return	rewritable	Collection<T>	Collection<T>
-decl	jpaul.Graphs.ArcBasedDiGraph#<init>(java.util.Collection)#param0	rewritable	Collection<Pair<Vertex, Vertex>>	Collection<Pair<Vertex, Vertex>>
-decl	jpaul.Graphs.ArcBasedDiGraph#<init>(jpaul.DataStructs.Relation)#param0	rewritable	Relation<Vertex, Vertex>	Relation<Vertex, Vertex>
+decl	jpaul.Graphs.ArcBasedDiGraph#<init>(java.util.Collection)#param0	fixed	Collection<Pair<Vertex, Vertex>>	Collection<Pair<Vertex, Vertex>>
+decl	jpaul.Graphs.ArcBasedDiGraph#<init>(jpaul.DataStructs.Relation)#param0	fixed	Relation<Vertex, Vertex>	Relation<Vertex, Vertex>
 decl	jpaul.Graphs.ArcBasedDiGraph#edgeColl2Relation(java.util.Collection)#local:arc@46	fixed	Pair<Vertex, Vertex>	Pair<Vertex, Vertex>
 decl	jpaul.Graphs.ArcBasedDiGraph#edgeColl2Relation(java.util.Collection)#local:succs@45	rewritable	Relation<Vertex, Vertex>	Relation<Vertex, Vertex>
 decl	jpaul.Graphs.ArcBasedDiGraph#edgeColl2Relation(java.util.Collection)#param0	rewritable	Collection<Pair<Vertex, Vertex>>	Collection<Pair<Vertex, Vertex>>
@@ -719,25 +719,25 @@ decl	jpaul.Graphs.DiGraph#dfs(jpaul.Misc.Action,jpaul.Misc.Action)#return	rewrit
 decl	jpaul.Graphs.DiGraph#dfs2(jpaul.Misc.ActionPredicate,jpaul.Misc.Action)#param0	rewritable	ActionPredicate<Vertex>	ActionPredicate<? super Vertex>
 decl	jpaul.Graphs.DiGraph#dfs2(jpaul.Misc.ActionPredicate,jpaul.Misc.Action)#param1	rewritable	Action<Vertex>	Action<? super Vertex>
 decl	jpaul.Graphs.DiGraph#dfs2(jpaul.Misc.ActionPredicate,jpaul.Misc.Action)#return	rewritable	Set<Vertex>	Set<Vertex>
-decl	jpaul.Graphs.DiGraph#diGraph(java.util.Collection,jpaul.Graphs.BiDiNavigator)#param0	rewritable	Collection<Vertex>	Collection<Vertex>
-decl	jpaul.Graphs.DiGraph#diGraph(java.util.Collection,jpaul.Graphs.BiDiNavigator)#param1	rewritable	BiDiNavigator<Vertex>	BiDiNavigator<Vertex>
+decl	jpaul.Graphs.DiGraph#diGraph(java.util.Collection,jpaul.Graphs.BiDiNavigator)#param0	fixed	Collection<Vertex>	Collection<Vertex>
+decl	jpaul.Graphs.DiGraph#diGraph(java.util.Collection,jpaul.Graphs.BiDiNavigator)#param1	fixed	BiDiNavigator<Vertex>	BiDiNavigator<Vertex>
 decl	jpaul.Graphs.DiGraph#diGraph(java.util.Collection,jpaul.Graphs.BiDiNavigator)#return	rewritable	DiGraph<Vertex>	DiGraph<Vertex>
-decl	jpaul.Graphs.DiGraph#diGraph(java.util.Collection,jpaul.Graphs.ForwardNavigator)#param0	rewritable	Collection<Vertex>	Collection<Vertex>
-decl	jpaul.Graphs.DiGraph#diGraph(java.util.Collection,jpaul.Graphs.ForwardNavigator)#param1	rewritable	ForwardNavigator<Vertex>	ForwardNavigator<Vertex>
+decl	jpaul.Graphs.DiGraph#diGraph(java.util.Collection,jpaul.Graphs.ForwardNavigator)#param0	fixed	Collection<Vertex>	Collection<Vertex>
+decl	jpaul.Graphs.DiGraph#diGraph(java.util.Collection,jpaul.Graphs.ForwardNavigator)#param1	fixed	ForwardNavigator<Vertex>	ForwardNavigator<Vertex>
 decl	jpaul.Graphs.DiGraph#diGraph(java.util.Collection,jpaul.Graphs.ForwardNavigator)#return	rewritable	DiGraph<Vertex>	DiGraph<Vertex>
 decl	jpaul.Graphs.DiGraph#findPath(java.lang.Object,java.lang.Object)#return	rewritable	List<Vertex>	List<Vertex>
-decl	jpaul.Graphs.DiGraph#findPath(java.lang.Object,java.lang.Object,jpaul.Graphs.ForwardNavigator)#param2	rewritable	ForwardNavigator<Vertex>	ForwardNavigator<Vertex>
+decl	jpaul.Graphs.DiGraph#findPath(java.lang.Object,java.lang.Object,jpaul.Graphs.ForwardNavigator)#param2	fixed	ForwardNavigator<Vertex>	ForwardNavigator<Vertex>
 decl	jpaul.Graphs.DiGraph#findPath(java.lang.Object,java.lang.Object,jpaul.Graphs.ForwardNavigator)#return	rewritable	List<Vertex>	List<Vertex>
-decl	jpaul.Graphs.DiGraph#findPath(java.util.Collection,jpaul.Misc.Predicate)#param0	rewritable	Collection<Vertex>	Collection<Vertex>
-decl	jpaul.Graphs.DiGraph#findPath(java.util.Collection,jpaul.Misc.Predicate)#param1	rewritable	Predicate<Vertex>	Predicate<? super Vertex>
+decl	jpaul.Graphs.DiGraph#findPath(java.util.Collection,jpaul.Misc.Predicate)#param0	fixed	Collection<Vertex>	Collection<Vertex>
+decl	jpaul.Graphs.DiGraph#findPath(java.util.Collection,jpaul.Misc.Predicate)#param1	fixed	Predicate<Vertex>	Predicate<Vertex>
 decl	jpaul.Graphs.DiGraph#findPath(java.util.Collection,jpaul.Misc.Predicate)#return	rewritable	List<Vertex>	List<Vertex>
 decl	jpaul.Graphs.DiGraph#findPath(java.util.Collection,jpaul.Misc.Predicate,jpaul.Graphs.ForwardNavigator)#local:path@392	rewritable	LinkedList<Vertex>	LinkedList<Vertex>
 decl	jpaul.Graphs.DiGraph#findPath(java.util.Collection,jpaul.Misc.Predicate,jpaul.Graphs.ForwardNavigator)#local:pred@352	rewritable	NonIterableMap<Vertex, Vertex>	NonIterableMap<? super Vertex, Vertex>
 decl	jpaul.Graphs.DiGraph#findPath(java.util.Collection,jpaul.Misc.Predicate,jpaul.Graphs.ForwardNavigator)#local:reachables@353	rewritable	NonIterableSet<Vertex>	NonIterableSet<Vertex>
 decl	jpaul.Graphs.DiGraph#findPath(java.util.Collection,jpaul.Misc.Predicate,jpaul.Graphs.ForwardNavigator)#local:w@354	rewritable	LinkedList<Vertex>	LinkedList<Vertex>
-decl	jpaul.Graphs.DiGraph#findPath(java.util.Collection,jpaul.Misc.Predicate,jpaul.Graphs.ForwardNavigator)#param0	rewritable	Collection<Vertex>	Collection<Vertex>
-decl	jpaul.Graphs.DiGraph#findPath(java.util.Collection,jpaul.Misc.Predicate,jpaul.Graphs.ForwardNavigator)#param1	rewritable	Predicate<Vertex>	Predicate<? super Vertex>
-decl	jpaul.Graphs.DiGraph#findPath(java.util.Collection,jpaul.Misc.Predicate,jpaul.Graphs.ForwardNavigator)#param2	rewritable	ForwardNavigator<Vertex>	ForwardNavigator<Vertex>
+decl	jpaul.Graphs.DiGraph#findPath(java.util.Collection,jpaul.Misc.Predicate,jpaul.Graphs.ForwardNavigator)#param0	fixed	Collection<Vertex>	Collection<Vertex>
+decl	jpaul.Graphs.DiGraph#findPath(java.util.Collection,jpaul.Misc.Predicate,jpaul.Graphs.ForwardNavigator)#param1	fixed	Predicate<Vertex>	Predicate<Vertex>
+decl	jpaul.Graphs.DiGraph#findPath(java.util.Collection,jpaul.Misc.Predicate,jpaul.Graphs.ForwardNavigator)#param2	fixed	ForwardNavigator<Vertex>	ForwardNavigator<Vertex>
 decl	jpaul.Graphs.DiGraph#findPath(java.util.Collection,jpaul.Misc.Predicate,jpaul.Graphs.ForwardNavigator)#return	rewritable	List<Vertex>	List<Vertex>
 decl	jpaul.Graphs.DiGraph#forAllVertices(jpaul.Misc.Action)#param0	rewritable	Action<Vertex>	Action<? super Vertex>
 decl	jpaul.Graphs.DiGraph#getBiDiNavigator()#local:navigator@149	rewritable	BiDiNavigator<Vertex>	BiDiNavigator<Vertex>
@@ -751,19 +751,19 @@ decl	jpaul.Graphs.DiGraph#reachableVertices(java.util.Collection,jpaul.Graphs.Fo
 decl	jpaul.Graphs.DiGraph#reverseDiGraph()#local:origDiGraph@682	rewritable	DiGraph<Vertex>	DiGraph<Vertex>
 decl	jpaul.Graphs.DiGraph#reverseDiGraph()#return	rewritable	DiGraph<Vertex>	DiGraph<Vertex>
 decl	jpaul.Graphs.DiGraph#subDiGraph(java.util.Collection)#local:origNav@697	rewritable	BiDiNavigator<Vertex>	BiDiNavigator<Vertex>
-decl	jpaul.Graphs.DiGraph#subDiGraph(java.util.Collection)#param0	rewritable	Collection<Vertex>	Collection<Vertex>
+decl	jpaul.Graphs.DiGraph#subDiGraph(java.util.Collection)#param0	fixed	Collection<Vertex>	Collection<Vertex>
 decl	jpaul.Graphs.DiGraph#subDiGraph(java.util.Collection)#return	rewritable	DiGraph<Vertex>	DiGraph<Vertex>
 decl	jpaul.Graphs.DiGraph#toString()#local:fwdNav@774	rewritable	ForwardNavigator<Vertex>	ForwardNavigator<Vertex>
 decl	jpaul.Graphs.DiGraph#toString()#local:roots@775	rewritable	Collection<Vertex>	Collection<Vertex>
 decl	jpaul.Graphs.DiGraph#toString()#local:succs@778	rewritable	List<Vertex>	List<Vertex>
 decl	jpaul.Graphs.DiGraph#transitivePred(java.lang.Object)#return	rewritable	Set<Vertex>	Set<Vertex>
-decl	jpaul.Graphs.DiGraph#transitivePred(java.util.Collection)#param0	rewritable	Collection<Vertex>	Collection<Vertex>
+decl	jpaul.Graphs.DiGraph#transitivePred(java.util.Collection)#param0	fixed	Collection<Vertex>	Collection<Vertex>
 decl	jpaul.Graphs.DiGraph#transitivePred(java.util.Collection)#return	rewritable	Set<Vertex>	Set<Vertex>
 decl	jpaul.Graphs.DiGraph#transitivePredWithFrontier(java.util.Collection,jpaul.Misc.Predicate,@primitive.boolean)#param0	rewritable	Collection<Vertex>	Collection<Vertex>
 decl	jpaul.Graphs.DiGraph#transitivePredWithFrontier(java.util.Collection,jpaul.Misc.Predicate,@primitive.boolean)#param1	rewritable	Predicate<Vertex>	Predicate<? super Vertex>
 decl	jpaul.Graphs.DiGraph#transitivePredWithFrontier(java.util.Collection,jpaul.Misc.Predicate,@primitive.boolean)#return	rewritable	Set<Vertex>	Set<Vertex>
 decl	jpaul.Graphs.DiGraph#transitiveSucc(java.lang.Object)#return	rewritable	Set<Vertex>	Set<Vertex>
-decl	jpaul.Graphs.DiGraph#transitiveSucc(java.util.Collection)#param0	rewritable	Collection<Vertex>	Collection<Vertex>
+decl	jpaul.Graphs.DiGraph#transitiveSucc(java.util.Collection)#param0	fixed	Collection<Vertex>	Collection<Vertex>
 decl	jpaul.Graphs.DiGraph#transitiveSucc(java.util.Collection)#return	rewritable	Set<Vertex>	Set<Vertex>
 decl	jpaul.Graphs.DiGraph#transitiveSuccWithFrontier(java.util.Collection,jpaul.Misc.Predicate,@primitive.boolean)#local:origFwdNav@273	rewritable	ForwardNavigator<Vertex>	ForwardNavigator<Vertex>
 decl	jpaul.Graphs.DiGraph#transitiveSuccWithFrontier(java.util.Collection,jpaul.Misc.Predicate,@primitive.boolean)#local:reachable2@285	rewritable	Set<Vertex>	Set<Vertex>
@@ -927,7 +927,7 @@ decl	jpaul.Misc.CachedFunction#func	rewritable	Function<TArg, TRes>	Function<? s
 decl	jpaul.Misc.Debug#sortedCollection(java.util.Collection)#local:list@29	rewritable	List<T>	List<T>
 decl	jpaul.Misc.Debug#sortedCollection(java.util.Collection)#param0	rewritable	Collection<T>	Collection<T>
 decl	jpaul.Misc.Debug#sortedCollection(java.util.Collection)#return	rewritable	List<T>	List<T>
-decl	jpaul.Misc.Debug#stringImg(java.util.Collection)#param0	rewritable	Collection<T>	Collection<T>
+decl	jpaul.Misc.Debug#stringImg(java.util.Collection)#param0	fixed	Collection<T>	Collection<T>
 decl	jpaul.Misc.Function#comp(jpaul.Misc.Function,jpaul.Misc.Function)#param0	fixed	Function<T2, T3>	Function<T2, T3>
 decl	jpaul.Misc.Function#comp(jpaul.Misc.Function,jpaul.Misc.Function)#param1	fixed	Function<T1, T2>	Function<T1, T2>
 decl	jpaul.Misc.Function#comp(jpaul.Misc.Function,jpaul.Misc.Function)#return	rewritable	Function<T1, T3>	Function<? super T1, ? extends T3>
@@ -953,11 +953,11 @@ decl	jpaul.RegExps.NFA#_acceptStates()#return	rewritable	Collection<State>	Colle
 decl	jpaul.RegExps.NFA#acceptStates	rewritable	Collection<State>	Collection<State>
 decl	jpaul.RegExps.NFA#acceptStates()#local:states@60	rewritable	Collection<State>	Collection<State>
 decl	jpaul.RegExps.NFA#acceptStates()#return	rewritable	Collection<State>	Collection<State>
-decl	jpaul.RegExps.NFA#create(java.lang.Object,java.util.Collection,jpaul.Graphs.LabeledDiGraph.LabeledBiDiNavigator)#param1	rewritable	Collection<State>	Collection<State>
-decl	jpaul.RegExps.NFA#create(java.lang.Object,java.util.Collection,jpaul.Graphs.LabeledDiGraph.LabeledBiDiNavigator)#param2	rewritable	LabeledBiDiNavigator<State, A>	LabeledBiDiNavigator<State, A>
+decl	jpaul.RegExps.NFA#create(java.lang.Object,java.util.Collection,jpaul.Graphs.LabeledDiGraph.LabeledBiDiNavigator)#param1	fixed	Collection<State>	Collection<State>
+decl	jpaul.RegExps.NFA#create(java.lang.Object,java.util.Collection,jpaul.Graphs.LabeledDiGraph.LabeledBiDiNavigator)#param2	fixed	LabeledBiDiNavigator<State, A>	LabeledBiDiNavigator<State, A>
 decl	jpaul.RegExps.NFA#create(java.lang.Object,java.util.Collection,jpaul.Graphs.LabeledDiGraph.LabeledBiDiNavigator)#return	rewritable	NFA<State, A>	NFA<State, A>
-decl	jpaul.RegExps.NFA#create(java.lang.Object,java.util.Collection,jpaul.Graphs.LabeledDiGraph.LabeledForwardNavigator)#param1	rewritable	Collection<State>	Collection<State>
-decl	jpaul.RegExps.NFA#create(java.lang.Object,java.util.Collection,jpaul.Graphs.LabeledDiGraph.LabeledForwardNavigator)#param2	rewritable	LabeledForwardNavigator<State, A>	LabeledForwardNavigator<State, A>
+decl	jpaul.RegExps.NFA#create(java.lang.Object,java.util.Collection,jpaul.Graphs.LabeledDiGraph.LabeledForwardNavigator)#param1	fixed	Collection<State>	Collection<State>
+decl	jpaul.RegExps.NFA#create(java.lang.Object,java.util.Collection,jpaul.Graphs.LabeledDiGraph.LabeledForwardNavigator)#param2	fixed	LabeledForwardNavigator<State, A>	LabeledForwardNavigator<State, A>
 decl	jpaul.RegExps.NFA#create(java.lang.Object,java.util.Collection,jpaul.Graphs.LabeledDiGraph.LabeledForwardNavigator)#return	rewritable	NFA<State, A>	NFA<State, A>
 decl	jpaul.RegExps.NFA#getRoots()#return	rewritable	Collection<State>	Collection<State>
 decl	jpaul.RegExps.NFA#simplify()#return	rewritable	NFA<BigState<State>, A>	NFA<BigState<State>, A>
@@ -1045,9 +1045,9 @@ decl	jpaul.RegExps.RegExp.#Anonymous.#Anonymous#visit(jpaul.RegExps.RegExp)#para
 decl	jpaul.RegExps.RegExp.#Anonymous.#Anonymous#visit(jpaul.RegExps.RegExp)#param0	rewritable	RegExp<A>	RegExp<A>
 decl	jpaul.RegExps.RegExp.#Anonymous.#Anonymous#visit(jpaul.RegExps.RegExp)#return	fixed	List<RegExp<A>>	List<RegExp<A>>
 decl	jpaul.RegExps.RegExp.#Anonymous.#Anonymous#visit(jpaul.RegExps.RegExp)#return	fixed	List<RegExp<A>>	List<RegExp<A>>
-decl	jpaul.RegExps.RegExp.#Anonymous.#Anonymous#visit(jpaul.RegExps.RegExp.Concat)#param0	rewritable	Concat<A>	Concat<A>
+decl	jpaul.RegExps.RegExp.#Anonymous.#Anonymous#visit(jpaul.RegExps.RegExp.Concat)#param0	fixed	Concat<A>	Concat<A>
 decl	jpaul.RegExps.RegExp.#Anonymous.#Anonymous#visit(jpaul.RegExps.RegExp.Concat)#return	fixed	List<RegExp<A>>	List<RegExp<A>>
-decl	jpaul.RegExps.RegExp.#Anonymous.#Anonymous#visit(jpaul.RegExps.RegExp.Union)#param0	rewritable	Union<A>	Union<A>
+decl	jpaul.RegExps.RegExp.#Anonymous.#Anonymous#visit(jpaul.RegExps.RegExp.Union)#param0	fixed	Union<A>	Union<A>
 decl	jpaul.RegExps.RegExp.#Anonymous.#Anonymous#visit(jpaul.RegExps.RegExp.Union)#return	fixed	List<RegExp<A>>	List<RegExp<A>>
 decl	jpaul.RegExps.RegExp.Atomic#accept(jpaul.RegExps.RegExp.Visitor)#param0	fixed	Visitor<A, Res>	Visitor<A, Res>
 decl	jpaul.RegExps.RegExp.Concat#<init>(jpaul.RegExps.RegExp,jpaul.RegExps.RegExp)#param0	rewritable	RegExp<A>	RegExp<A>
@@ -1073,17 +1073,17 @@ decl	jpaul.RegExps.RegExp.SimplifyContext.#Anonymous#visit(jpaul.RegExps.RegExp)
 decl	jpaul.RegExps.RegExp.SimplifyContext.#Anonymous#visit(jpaul.RegExps.RegExp)#return	fixed	RegExp<A>	RegExp<A>
 decl	jpaul.RegExps.RegExp.SimplifyContext.#Anonymous#visit(jpaul.RegExps.RegExp.Concat)#local:left@555	rewritable	RegExp<A>	RegExp<A>
 decl	jpaul.RegExps.RegExp.SimplifyContext.#Anonymous#visit(jpaul.RegExps.RegExp.Concat)#local:right@556	rewritable	RegExp<A>	RegExp<A>
-decl	jpaul.RegExps.RegExp.SimplifyContext.#Anonymous#visit(jpaul.RegExps.RegExp.Concat)#param0	rewritable	Concat<A>	Concat<A>
+decl	jpaul.RegExps.RegExp.SimplifyContext.#Anonymous#visit(jpaul.RegExps.RegExp.Concat)#param0	fixed	Concat<A>	Concat<A>
 decl	jpaul.RegExps.RegExp.SimplifyContext.#Anonymous#visit(jpaul.RegExps.RegExp.Concat)#return	fixed	RegExp<A>	RegExp<A>
 decl	jpaul.RegExps.RegExp.SimplifyContext.#Anonymous#visit(jpaul.RegExps.RegExp.Star)#local:starred@575	rewritable	RegExp<A>	RegExp<A>
-decl	jpaul.RegExps.RegExp.SimplifyContext.#Anonymous#visit(jpaul.RegExps.RegExp.Star)#param0	rewritable	Star<A>	Star<A>
+decl	jpaul.RegExps.RegExp.SimplifyContext.#Anonymous#visit(jpaul.RegExps.RegExp.Star)#param0	fixed	Star<A>	Star<A>
 decl	jpaul.RegExps.RegExp.SimplifyContext.#Anonymous#visit(jpaul.RegExps.RegExp.Star)#return	fixed	RegExp<A>	RegExp<A>
 decl	jpaul.RegExps.RegExp.SimplifyContext.#Anonymous#visit(jpaul.RegExps.RegExp.Union)#local:last@541	rewritable	RegExp<A>	RegExp<A>
 decl	jpaul.RegExps.RegExp.SimplifyContext.#Anonymous#visit(jpaul.RegExps.RegExp.Union)#local:simplTerm@522	rewritable	RegExp<A>	RegExp<A>
 decl	jpaul.RegExps.RegExp.SimplifyContext.#Anonymous#visit(jpaul.RegExps.RegExp.Union)#local:term@521	rewritable	RegExp<A>	RegExp<A>
 decl	jpaul.RegExps.RegExp.SimplifyContext.#Anonymous#visit(jpaul.RegExps.RegExp.Union)#local:term@542	rewritable	RegExp<A>	RegExp<A>
 decl	jpaul.RegExps.RegExp.SimplifyContext.#Anonymous#visit(jpaul.RegExps.RegExp.Union)#local:terms@520	rewritable	Set<RegExp<A>>	Set<RegExp<A>>
-decl	jpaul.RegExps.RegExp.SimplifyContext.#Anonymous#visit(jpaul.RegExps.RegExp.Union)#param0	rewritable	Union<A>	Union<A>
+decl	jpaul.RegExps.RegExp.SimplifyContext.#Anonymous#visit(jpaul.RegExps.RegExp.Union)#param0	fixed	Union<A>	Union<A>
 decl	jpaul.RegExps.RegExp.SimplifyContext.#Anonymous#visit(jpaul.RegExps.RegExp.Union)#return	fixed	RegExp<A>	RegExp<A>
 decl	jpaul.RegExps.RegExp.Star#<init>(jpaul.RegExps.RegExp)#param0	rewritable	RegExp<A>	RegExp<A>
 decl	jpaul.RegExps.RegExp.Star#accept(jpaul.RegExps.RegExp.Visitor)#param0	fixed	Visitor<A, Res>	Visitor<A, Res>
@@ -1099,12 +1099,12 @@ decl	jpaul.RegExps.RegExp.Union#left	rewritable	RegExp<A>	RegExp<A>
 decl	jpaul.RegExps.RegExp.Union#right	rewritable	RegExp<A>	RegExp<A>
 decl	jpaul.RegExps.RegExp.Union.#Anonymous#action(jpaul.RegExps.RegExp)#param0	fixed	RegExp<A>	RegExp<A>
 decl	jpaul.RegExps.RegExp.Visitor#visit(jpaul.RegExps.RegExp)#param0	rewritable	RegExp<A>	RegExp<A>
-decl	jpaul.RegExps.RegExp.Visitor#visit(jpaul.RegExps.RegExp.Atomic)#param0	rewritable	Atomic<A>	Atomic<A>
-decl	jpaul.RegExps.RegExp.Visitor#visit(jpaul.RegExps.RegExp.Concat)#param0	rewritable	Concat<A>	Concat<A>
-decl	jpaul.RegExps.RegExp.Visitor#visit(jpaul.RegExps.RegExp.EmptyStr)#param0	rewritable	EmptyStr<A>	EmptyStr<A>
-decl	jpaul.RegExps.RegExp.Visitor#visit(jpaul.RegExps.RegExp.None)#param0	rewritable	None<A>	None<A>
-decl	jpaul.RegExps.RegExp.Visitor#visit(jpaul.RegExps.RegExp.Star)#param0	rewritable	Star<A>	Star<A>
-decl	jpaul.RegExps.RegExp.Visitor#visit(jpaul.RegExps.RegExp.Union)#param0	rewritable	Union<A>	Union<A>
+decl	jpaul.RegExps.RegExp.Visitor#visit(jpaul.RegExps.RegExp.Atomic)#param0	fixed	Atomic<A>	Atomic<A>
+decl	jpaul.RegExps.RegExp.Visitor#visit(jpaul.RegExps.RegExp.Concat)#param0	fixed	Concat<A>	Concat<A>
+decl	jpaul.RegExps.RegExp.Visitor#visit(jpaul.RegExps.RegExp.EmptyStr)#param0	fixed	EmptyStr<A>	EmptyStr<A>
+decl	jpaul.RegExps.RegExp.Visitor#visit(jpaul.RegExps.RegExp.None)#param0	fixed	None<A>	None<A>
+decl	jpaul.RegExps.RegExp.Visitor#visit(jpaul.RegExps.RegExp.Star)#param0	fixed	Star<A>	Star<A>
+decl	jpaul.RegExps.RegExp.Visitor#visit(jpaul.RegExps.RegExp.Union)#param0	fixed	Union<A>	Union<A>
 variance	jpaul.Constraints.Constraint#Info	o
 variance	jpaul.Constraints.Constraint#V	o
 variance	jpaul.Constraints.Constraint.CostComparator#Info	o

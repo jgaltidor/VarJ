@@ -4,7 +4,7 @@ decl	gnu.trove.Decorators#wrap(gnu.trove.TByteFloatHashMap)#return	rewritable	Ma
 decl	gnu.trove.Decorators#wrap(gnu.trove.TByteHashSet)#return	rewritable	Set<Byte>	Set<Byte>
 decl	gnu.trove.Decorators#wrap(gnu.trove.TByteIntHashMap)#return	rewritable	Map<Byte, Integer>	Map<Byte, Integer>
 decl	gnu.trove.Decorators#wrap(gnu.trove.TByteLongHashMap)#return	rewritable	Map<Byte, Long>	Map<Byte, Long>
-decl	gnu.trove.Decorators#wrap(gnu.trove.TByteObjectHashMap)#param0	rewritable	TByteObjectHashMap<T>	TByteObjectHashMap<T>
+decl	gnu.trove.Decorators#wrap(gnu.trove.TByteObjectHashMap)#param0	fixed	TByteObjectHashMap<T>	TByteObjectHashMap<T>
 decl	gnu.trove.Decorators#wrap(gnu.trove.TByteObjectHashMap)#return	rewritable	Map<Byte, T>	Map<Byte, T>
 decl	gnu.trove.Decorators#wrap(gnu.trove.TByteShortHashMap)#return	rewritable	Map<Byte, Short>	Map<Byte, Short>
 decl	gnu.trove.Decorators#wrap(gnu.trove.TDoubleByteHashMap)#return	rewritable	Map<Double, Byte>	Map<Double, Byte>
@@ -13,7 +13,7 @@ decl	gnu.trove.Decorators#wrap(gnu.trove.TDoubleFloatHashMap)#return	rewritable	
 decl	gnu.trove.Decorators#wrap(gnu.trove.TDoubleHashSet)#return	rewritable	Set<Double>	Set<Double>
 decl	gnu.trove.Decorators#wrap(gnu.trove.TDoubleIntHashMap)#return	rewritable	Map<Double, Integer>	Map<Double, Integer>
 decl	gnu.trove.Decorators#wrap(gnu.trove.TDoubleLongHashMap)#return	rewritable	Map<Double, Long>	Map<Double, Long>
-decl	gnu.trove.Decorators#wrap(gnu.trove.TDoubleObjectHashMap)#param0	rewritable	TDoubleObjectHashMap<T>	TDoubleObjectHashMap<T>
+decl	gnu.trove.Decorators#wrap(gnu.trove.TDoubleObjectHashMap)#param0	fixed	TDoubleObjectHashMap<T>	TDoubleObjectHashMap<T>
 decl	gnu.trove.Decorators#wrap(gnu.trove.TDoubleObjectHashMap)#return	rewritable	Map<Double, T>	Map<Double, T>
 decl	gnu.trove.Decorators#wrap(gnu.trove.TDoubleShortHashMap)#return	rewritable	Map<Double, Short>	Map<Double, Short>
 decl	gnu.trove.Decorators#wrap(gnu.trove.TFloatByteHashMap)#return	rewritable	Map<Float, Byte>	Map<Float, Byte>
@@ -22,7 +22,7 @@ decl	gnu.trove.Decorators#wrap(gnu.trove.TFloatFloatHashMap)#return	rewritable	M
 decl	gnu.trove.Decorators#wrap(gnu.trove.TFloatHashSet)#return	rewritable	Set<Float>	Set<Float>
 decl	gnu.trove.Decorators#wrap(gnu.trove.TFloatIntHashMap)#return	rewritable	Map<Float, Integer>	Map<Float, Integer>
 decl	gnu.trove.Decorators#wrap(gnu.trove.TFloatLongHashMap)#return	rewritable	Map<Float, Long>	Map<Float, Long>
-decl	gnu.trove.Decorators#wrap(gnu.trove.TFloatObjectHashMap)#param0	rewritable	TFloatObjectHashMap<T>	TFloatObjectHashMap<T>
+decl	gnu.trove.Decorators#wrap(gnu.trove.TFloatObjectHashMap)#param0	fixed	TFloatObjectHashMap<T>	TFloatObjectHashMap<T>
 decl	gnu.trove.Decorators#wrap(gnu.trove.TFloatObjectHashMap)#return	rewritable	Map<Float, T>	Map<Float, T>
 decl	gnu.trove.Decorators#wrap(gnu.trove.TFloatShortHashMap)#return	rewritable	Map<Float, Short>	Map<Float, Short>
 decl	gnu.trove.Decorators#wrap(gnu.trove.TIntByteHashMap)#return	rewritable	Map<Integer, Byte>	Map<Integer, Byte>
@@ -31,7 +31,7 @@ decl	gnu.trove.Decorators#wrap(gnu.trove.TIntFloatHashMap)#return	rewritable	Map
 decl	gnu.trove.Decorators#wrap(gnu.trove.TIntHashSet)#return	rewritable	Set<Integer>	Set<Integer>
 decl	gnu.trove.Decorators#wrap(gnu.trove.TIntIntHashMap)#return	rewritable	Map<Integer, Integer>	Map<Integer, Integer>
 decl	gnu.trove.Decorators#wrap(gnu.trove.TIntLongHashMap)#return	rewritable	Map<Integer, Long>	Map<Integer, Long>
-decl	gnu.trove.Decorators#wrap(gnu.trove.TIntObjectHashMap)#param0	rewritable	TIntObjectHashMap<T>	TIntObjectHashMap<T>
+decl	gnu.trove.Decorators#wrap(gnu.trove.TIntObjectHashMap)#param0	fixed	TIntObjectHashMap<T>	TIntObjectHashMap<T>
 decl	gnu.trove.Decorators#wrap(gnu.trove.TIntObjectHashMap)#return	rewritable	Map<Integer, T>	Map<Integer, T>
 decl	gnu.trove.Decorators#wrap(gnu.trove.TIntShortHashMap)#return	rewritable	Map<Integer, Short>	Map<Integer, Short>
 decl	gnu.trove.Decorators#wrap(gnu.trove.TLongByteHashMap)#return	rewritable	Map<Long, Byte>	Map<Long, Byte>
@@ -40,20 +40,20 @@ decl	gnu.trove.Decorators#wrap(gnu.trove.TLongFloatHashMap)#return	rewritable	Ma
 decl	gnu.trove.Decorators#wrap(gnu.trove.TLongHashSet)#return	rewritable	Set<Long>	Set<Long>
 decl	gnu.trove.Decorators#wrap(gnu.trove.TLongIntHashMap)#return	rewritable	Map<Long, Integer>	Map<Long, Integer>
 decl	gnu.trove.Decorators#wrap(gnu.trove.TLongLongHashMap)#return	rewritable	Map<Long, Long>	Map<Long, Long>
-decl	gnu.trove.Decorators#wrap(gnu.trove.TLongObjectHashMap)#param0	rewritable	TLongObjectHashMap<T>	TLongObjectHashMap<T>
+decl	gnu.trove.Decorators#wrap(gnu.trove.TLongObjectHashMap)#param0	fixed	TLongObjectHashMap<T>	TLongObjectHashMap<T>
 decl	gnu.trove.Decorators#wrap(gnu.trove.TLongObjectHashMap)#return	rewritable	Map<Long, T>	Map<Long, T>
 decl	gnu.trove.Decorators#wrap(gnu.trove.TLongShortHashMap)#return	rewritable	Map<Long, Short>	Map<Long, Short>
-decl	gnu.trove.Decorators#wrap(gnu.trove.TObjectByteHashMap)#param0	rewritable	TObjectByteHashMap<T>	TObjectByteHashMap<T>
+decl	gnu.trove.Decorators#wrap(gnu.trove.TObjectByteHashMap)#param0	fixed	TObjectByteHashMap<T>	TObjectByteHashMap<T>
 decl	gnu.trove.Decorators#wrap(gnu.trove.TObjectByteHashMap)#return	rewritable	Map<T, Byte>	Map<T, Byte>
-decl	gnu.trove.Decorators#wrap(gnu.trove.TObjectDoubleHashMap)#param0	rewritable	TObjectDoubleHashMap<T>	TObjectDoubleHashMap<T>
+decl	gnu.trove.Decorators#wrap(gnu.trove.TObjectDoubleHashMap)#param0	fixed	TObjectDoubleHashMap<T>	TObjectDoubleHashMap<T>
 decl	gnu.trove.Decorators#wrap(gnu.trove.TObjectDoubleHashMap)#return	rewritable	Map<T, Double>	Map<T, Double>
-decl	gnu.trove.Decorators#wrap(gnu.trove.TObjectFloatHashMap)#param0	rewritable	TObjectFloatHashMap<T>	TObjectFloatHashMap<T>
+decl	gnu.trove.Decorators#wrap(gnu.trove.TObjectFloatHashMap)#param0	fixed	TObjectFloatHashMap<T>	TObjectFloatHashMap<T>
 decl	gnu.trove.Decorators#wrap(gnu.trove.TObjectFloatHashMap)#return	rewritable	Map<T, Float>	Map<T, Float>
-decl	gnu.trove.Decorators#wrap(gnu.trove.TObjectIntHashMap)#param0	rewritable	TObjectIntHashMap<T>	TObjectIntHashMap<T>
+decl	gnu.trove.Decorators#wrap(gnu.trove.TObjectIntHashMap)#param0	fixed	TObjectIntHashMap<T>	TObjectIntHashMap<T>
 decl	gnu.trove.Decorators#wrap(gnu.trove.TObjectIntHashMap)#return	rewritable	Map<T, Integer>	Map<T, Integer>
-decl	gnu.trove.Decorators#wrap(gnu.trove.TObjectLongHashMap)#param0	rewritable	TObjectLongHashMap<T>	TObjectLongHashMap<T>
+decl	gnu.trove.Decorators#wrap(gnu.trove.TObjectLongHashMap)#param0	fixed	TObjectLongHashMap<T>	TObjectLongHashMap<T>
 decl	gnu.trove.Decorators#wrap(gnu.trove.TObjectLongHashMap)#return	rewritable	Map<T, Long>	Map<T, Long>
-decl	gnu.trove.Decorators#wrap(gnu.trove.TObjectShortHashMap)#param0	rewritable	TObjectShortHashMap<T>	TObjectShortHashMap<T>
+decl	gnu.trove.Decorators#wrap(gnu.trove.TObjectShortHashMap)#param0	fixed	TObjectShortHashMap<T>	TObjectShortHashMap<T>
 decl	gnu.trove.Decorators#wrap(gnu.trove.TObjectShortHashMap)#return	rewritable	Map<T, Short>	Map<T, Short>
 decl	gnu.trove.Decorators#wrap(gnu.trove.TShortByteHashMap)#return	rewritable	Map<Short, Byte>	Map<Short, Byte>
 decl	gnu.trove.Decorators#wrap(gnu.trove.TShortDoubleHashMap)#return	rewritable	Map<Short, Double>	Map<Short, Double>
@@ -61,7 +61,7 @@ decl	gnu.trove.Decorators#wrap(gnu.trove.TShortFloatHashMap)#return	rewritable	M
 decl	gnu.trove.Decorators#wrap(gnu.trove.TShortHashSet)#return	rewritable	Set<Short>	Set<Short>
 decl	gnu.trove.Decorators#wrap(gnu.trove.TShortIntHashMap)#return	rewritable	Map<Short, Integer>	Map<Short, Integer>
 decl	gnu.trove.Decorators#wrap(gnu.trove.TShortLongHashMap)#return	rewritable	Map<Short, Long>	Map<Short, Long>
-decl	gnu.trove.Decorators#wrap(gnu.trove.TShortObjectHashMap)#param0	rewritable	TShortObjectHashMap<T>	TShortObjectHashMap<T>
+decl	gnu.trove.Decorators#wrap(gnu.trove.TShortObjectHashMap)#param0	fixed	TShortObjectHashMap<T>	TShortObjectHashMap<T>
 decl	gnu.trove.Decorators#wrap(gnu.trove.TShortObjectHashMap)#return	rewritable	Map<Short, T>	Map<Short, T>
 decl	gnu.trove.Decorators#wrap(gnu.trove.TShortShortHashMap)#return	rewritable	Map<Short, Short>	Map<Short, Short>
 decl	gnu.trove.TByteObjectHashMap#PUT_ALL_PROC	rewritable	TByteObjectProcedure<V>	TByteObjectProcedure<? super V>
@@ -110,8 +110,8 @@ decl	gnu.trove.THashIterator#<init>(gnu.trove.TObjectHash)#param0	rewritable	TOb
 decl	gnu.trove.THashIterator#_object_hash	rewritable	TObjectHash	TObjectHash
 decl	gnu.trove.THashMap#<init>(@primitive.int,@primitive.float,gnu.trove.TObjectHashingStrategy)#param2	rewritable	TObjectHashingStrategy<K>	TObjectHashingStrategy<? super K>
 decl	gnu.trove.THashMap#<init>(@primitive.int,gnu.trove.TObjectHashingStrategy)#param1	rewritable	TObjectHashingStrategy<K>	TObjectHashingStrategy<? super K>
-decl	gnu.trove.THashMap#<init>(gnu.trove.TObjectHashingStrategy)#param0	rewritable	TObjectHashingStrategy<K>	TObjectHashingStrategy<? super K>
-decl	gnu.trove.THashMap#<init>(java.util.Map)#param0	rewritable	Map<K, V>	Map<K, V>
+decl	gnu.trove.THashMap#<init>(gnu.trove.TObjectHashingStrategy)#param0	fixed	TObjectHashingStrategy<K>	TObjectHashingStrategy<K>
+decl	gnu.trove.THashMap#<init>(java.util.Map)#param0	fixed	Map<K, V>	Map<K, V>
 decl	gnu.trove.THashMap#<init>(java.util.Map,gnu.trove.TObjectHashingStrategy)#param0	rewritable	Map<K, V>	Map<K, V>
 decl	gnu.trove.THashMap#<init>(java.util.Map,gnu.trove.TObjectHashingStrategy)#param1	rewritable	TObjectHashingStrategy<K>	TObjectHashingStrategy<? super K>
 decl	gnu.trove.THashMap#clone()#local:m@131	rewritable	THashMap<K, V>	THashMap<K, V>
@@ -150,8 +150,8 @@ decl	gnu.trove.THashMap.MapBackedView#toArray(Object[])#local:it@675	rewritable	
 decl	gnu.trove.THashMap.ValueView#iterator()#return	fixed	Iterator<V>	Iterator<V>
 decl	gnu.trove.THashSet#<init>(@primitive.int,@primitive.float,gnu.trove.TObjectHashingStrategy)#param2	rewritable	TObjectHashingStrategy<E>	TObjectHashingStrategy<? super E>
 decl	gnu.trove.THashSet#<init>(@primitive.int,gnu.trove.TObjectHashingStrategy)#param1	rewritable	TObjectHashingStrategy<E>	TObjectHashingStrategy<? super E>
-decl	gnu.trove.THashSet#<init>(gnu.trove.TObjectHashingStrategy)#param0	rewritable	TObjectHashingStrategy<E>	TObjectHashingStrategy<? super E>
-decl	gnu.trove.THashSet#<init>(java.util.Collection)#param0	rewritable	Collection<? extends E>	Collection<? extends E>
+decl	gnu.trove.THashSet#<init>(gnu.trove.TObjectHashingStrategy)#param0	fixed	TObjectHashingStrategy<E>	TObjectHashingStrategy<E>
+decl	gnu.trove.THashSet#<init>(java.util.Collection)#param0	fixed	Collection<? extends E>	Collection<? extends E>
 decl	gnu.trove.THashSet#<init>(java.util.Collection,gnu.trove.TObjectHashingStrategy)#param0	rewritable	Collection<? extends E>	Collection<? extends E>
 decl	gnu.trove.THashSet#<init>(java.util.Collection,gnu.trove.TObjectHashingStrategy)#param1	rewritable	TObjectHashingStrategy<E>	TObjectHashingStrategy<? super E>
 decl	gnu.trove.THashSet#addAll(java.util.Collection)#local:it@306	rewritable	Iterator<? extends E>	Iterator<? extends E>

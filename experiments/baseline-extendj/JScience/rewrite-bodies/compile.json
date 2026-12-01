@@ -1,9 +1,5 @@
 {
  "originalErrors": [],
- "rewrittenErrors": [
-  "org/jscience/mathematics/function/Interpolator.java:57: Linear is not abstract and does not override abstract method interpolate(F,SortedMap<?,?>) in Interpolator"
- ],
- "newErrors": [
-  "org/jscience/mathematics/function/Interpolator.java:57: Linear is not abstract and does not override abstract method interpolate(F,SortedMap<?,?>) in Interpolator"
- ]
+ "rewrittenErrors": [],
+ "newErrors": []
 }

@@ -1,11 +1,5 @@
 {
  "originalErrors": [],
- "rewrittenErrors": [
-  "com/google/common/base/Predicates.java:176: incompatible types: Predicate<? extends Object> cannot be converted to Predicate<? super T>",
-  "com/google/common/util/concurrent/Futures.java:398: reference to compose is ambiguous"
- ],
- "newErrors": [
-  "com/google/common/base/Predicates.java:176: incompatible types: Predicate<? extends Object> cannot be converted to Predicate<? super T>",
-  "com/google/common/util/concurrent/Futures.java:398: reference to compose is ambiguous"
- ]
+ "rewrittenErrors": [],
+ "newErrors": []
 }
