@@ -55,6 +55,9 @@ echo "Gradle will run on JDK ${version:-unknown} ($java_cmd)."
 ./gradlew installDist
 
 echo
-echo "Built. The launcher is build/install/varj/bin/varj. Next:"
+echo "Built. The launcher is build/install/varj/bin/varj."
+echo "(The \"Include pattern does not match anything\" and \"no contributions for this"
+echo "collection attribute\" warnings are expected; see DEVELOPMENT.md, \"Expected warnings\".)"
+echo "Next:"
 echo "  scripts/demo.sh   # see varj run on examples/"
 echo "  ./gradlew test    # all the checks (needs python3)"
