@@ -146,8 +146,10 @@ Pieces:
 
 The rewrite-then-compile check (Phase 6) found rewrites from the 2014 analysis that break compilation. Details, examples and the planned fix are in `docs/known-unsafe-rewrites.md`; `ui.KnownUnsafeRewritesTest` reproduces each one.
 - [x] **`? extends E[]` breaks indexing** (method-body analysis; JPaul). **Done 2026-11-30** (branch `array-index-invariant`; `IndexedArrayAccess` in `AnalyzeMethodBody.jrag`). Decided fix: when a use-site variable's type argument is an array type and the method body indexes the value directly, treat that use as invariant. It goes in `AnalyzeMethodBody.jrag` (the bounds from `getMemberAccesses`).
-- [ ] **Conditional expression's type** (both analyses; Guava `Predicates.equalTo`). No fix decided.
-- [ ] **Ambiguous overload** (signature analysis; Guava `Futures.compose`). No fix decided.
+- [ ] **Conditional expression's type** (both analyses; Guava `Predicates.equalTo`). **Fix decided (2026-12-01), the conservative option:** declarations whose type determines the type of a conditional expression's branch (`nodesAffectingType()` of its second and third operands) stay fixed. Mostly this keeps return types specific, which doesn't reduce reusability.
+- [ ] **Ambiguous overload** (signature analysis; Guava `Futures.compose`). **Fix decided (2026-12-01):** a parameter of an overloaded method may be generalized only if every competing overload is strictly more specific than that method (original signatures; ExtendJ's `moreSpecificThan`). Sound under the closed-world assumption.
+
+Principle (2026-12-01): VarJ's refactoring makes code more general in a type-safe way. Fixes may give up rewrites but must not allow ones that break compilation; prefer giving up return-type generalizations, which don't make methods more reusable. Rationale, soundness arguments and rejected alternatives are in `docs/known-unsafe-rewrites.md`.
 
 Each fix changes results, so it gets its own branch and PR after Phase 6, with the change explained and the affected libraries' reference results (`experiments/baseline-extendj/`) updated. `wildj` should avoid all three.
 
@@ -236,5 +238,5 @@ IntelliJ uses its own Java model (PSI), not JDT. Later options: run repo 2's CLI
 ---
 
 ## Next steps
-1. The remaining unsafe-rewrite fixes (the to-do list under "Experiment harness"), each on its own branch: the conditional expression's type and the ambiguous overload (no fix decided yet).
+1. The remaining unsafe-rewrite fixes (the to-do list under "Experiment harness"), each on its own branch: the conditional expression's type and the ambiguous overload (both decided; not implemented yet).
 2. Repo 2 (`wildj`), Phase 1: the JDT spike.
