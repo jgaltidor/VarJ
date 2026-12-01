@@ -8,33 +8,24 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
-import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
-import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import javax.tools.DiagnosticCollector;
-import javax.tools.JavaCompiler;
-import javax.tools.JavaFileObject;
-import javax.tools.StandardJavaFileManager;
-import javax.tools.ToolProvider;
 
 /**
  * The legacy src/VarJFrontend/test.sh as JUnit tests: runs each command-line
@@ -43,29 +34,16 @@ import javax.tools.ToolProvider;
  * explained differences in baseline-differences.json. Rewritten sources must
  * also compile.
  *
- * Each tool runs in its own JVM, as in test.sh: the analysis settings are
- * global, and the tools call System.exit on bad arguments. Like the baseline,
- * the tools analyze against JDK 7's class library (system property
- * varj.jdk7rt, set by build.gradle).
+ * Each tool runs in its own JVM, as in test.sh, against JDK 7's class library
+ * like the baseline (see TestSupport.runTool).
  */
 class EndToEndTest
 {
-	static Path root;
-	static Path resources;
-	static Path baseline;
-	static String jdk7rt;
+	static final Path resources = TestSupport.RESOURCES;
+	static final Path baseline = TestSupport.ROOT.resolve("experiments/baseline-legacy/test");
 
 	@TempDir
 	static Path out;
-
-	@BeforeAll
-	static void setUp() {
-		root = Paths.get(System.getProperty("varj.root", ".")).toAbsolutePath();
-		resources = root.resolve("src/test/resources");
-		baseline = root.resolve("experiments/baseline-legacy/test");
-		jdk7rt = System.getProperty("varj.jdk7rt");
-		assertTrue(jdk7rt != null && new File(jdk7rt).isFile(), "JDK 7 rt.jar not found: " + jdk7rt);
-	}
 
 	// ------------------------------------------------------------ smoke runs
 
@@ -169,36 +147,13 @@ class EndToEndTest
 
 	/** Runs ui.TOOL ARGS... in a new JVM from src/test/resources. */
 	static void run(List<String> toolAndArgs) throws IOException, InterruptedException {
-		List<String> cmd = new ArrayList<>();
-		cmd.add(Paths.get(System.getProperty("java.home"), "bin", "java").toString());
-		cmd.addAll(Arrays.asList("-ea", "-cp", System.getProperty("java.class.path")));
-		cmd.add("ui." + toolAndArgs.get(0));
-		List<String> args = toolAndArgs.subList(1, toolAndArgs.size());
-		if (!toolAndArgs.get(0).equals("TexTable")) {
-			cmd.addAll(Arrays.asList("-j", "-bootclasspath", "-j", jdk7rt));
-		}
-		cmd.addAll(args);
-		Path log = Files.createTempFile(out, toolAndArgs.get(0), ".log");
-		Process p = new ProcessBuilder(cmd).directory(resources.toFile())
-			.redirectErrorStream(true).redirectOutput(log.toFile()).start();
-		int exit = p.waitFor();
-		assertEquals(0, exit, "ui." + String.join(" ", toolAndArgs) + " failed:\n" + read(log));
+		TestSupport.runTool(resources, out, toolAndArgs);
 	}
 
 	static void assertCompiles(Path dir) throws IOException {
-		JavaCompiler javac = ToolProvider.getSystemJavaCompiler();
-		DiagnosticCollector<JavaFileObject> diagnostics = new DiagnosticCollector<>();
-		Path classes = Files.createTempDirectory(out, "classes");
-		try (StandardJavaFileManager fm = javac.getStandardFileManager(diagnostics, null, StandardCharsets.UTF_8)) {
-			List<File> files;
-			try (Stream<Path> s = Files.walk(dir)) {
-				files = s.filter(f -> f.toString().endsWith(".java")).map(Path::toFile).collect(Collectors.toList());
-			}
-			boolean ok = javac.getTask(null, fm, diagnostics,
-				Arrays.asList("-nowarn", "-d", classes.toString()), null,
-				fm.getJavaFileObjectsFromFiles(files)).call();
-			assertTrue(ok, "rewritten sources don't compile: " + diagnostics.getDiagnostics());
-		}
+		List<String> errors = TestSupport.javacErrors(dir, Files.createTempDirectory(out, "classes"),
+			Collections.<String>emptyList());
+		assertTrue(errors.isEmpty(), "rewritten sources don't compile: " + errors);
 	}
 
 	/** Relative path -> contents of each .java file under dir. */
@@ -213,14 +168,11 @@ class EndToEndTest
 	}
 
 	static List<String> sortedLines(Path f) throws IOException {
-		List<String> lines = new ArrayList<>(Files.readAllLines(f, StandardCharsets.UTF_8));
-		lines.removeIf(String::isEmpty);
-		Collections.sort(lines);
-		return lines;
+		return TestSupport.sortedLines(f);
 	}
 
 	static String read(Path f) throws IOException {
-		return new String(Files.readAllBytes(f), StandardCharsets.UTF_8);
+		return TestSupport.read(f);
 	}
 
 	static JsonElement parse(Path f) throws IOException {

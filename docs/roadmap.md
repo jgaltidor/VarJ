@@ -139,6 +139,15 @@ Pieces:
 - The JDK 1.6 row can only be compared when the user supplies the source.
 - Design the config and output formats to be tool-independent, and share `analyzed_libs/` with `wildj` (git submodule or download) so `wildj` can use the same harness.
 
+### To do: unsafe rewrites (analysis bugs)
+
+The rewrite-then-compile check (Phase 6) found rewrites from the 2014 analysis that break compilation. Details, examples and the planned fix are in `docs/known-unsafe-rewrites.md`; `ui.KnownUnsafeRewritesTest` reproduces each one.
+- [ ] **`? extends E[]` breaks indexing** (method-body analysis; JPaul). **Fix decided (2026-11-30):** when a use-site variable's type argument is an array type and the method body indexes the value directly, treat that use as invariant. It goes in `AnalyzeMethodBody.jrag` (the bounds from `getMemberAccesses`).
+- [ ] **Conditional expression's type** (both analyses; Guava `Predicates.equalTo`). No fix decided.
+- [ ] **Ambiguous overload** (signature analysis; Guava `Futures.compose`). No fix decided.
+
+Each fix changes results, so it gets its own branch and PR after Phase 6, with the reference run (`experiments/baseline-extendj/`) updated and the change explained. `wildj` should avoid all three.
+
 ---
 
 ## Repo 2: JDT-based core (library + CLI)
