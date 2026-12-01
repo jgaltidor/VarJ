@@ -29,7 +29,7 @@ decl	jpaul.Constraints.ConstraintSystem#debugPrintSolverStructs(java.io.PrintStr
 decl	jpaul.Constraints.ConstraintSystem#debugPrintSolverStructs(java.io.PrintStream)#local:scc@798	rewritable	SCComponent<V>	SCComponent<V>
 decl	jpaul.Constraints.ConstraintSystem#debugPrintSolverStructs(java.io.PrintStream)#local:vRules@808	rewritable	Collection<Constraint<V, Info>>	Collection<Constraint<V, Info>>
 decl	jpaul.Constraints.ConstraintSystem#debugPrintUnifiedVars(java.io.PrintStream)#local:maj2vars@470	rewritable	Relation<V, V>	Relation<V, V>
-decl	jpaul.Constraints.ConstraintSystem#debugPrintV2incCount(jpaul.DataStructs.NonIterableMap)#param0	rewritable	NonIterableMap<V, int[]>	NonIterableMap<? super V, ? extends int[]>
+decl	jpaul.Constraints.ConstraintSystem#debugPrintV2incCount(jpaul.DataStructs.NonIterableMap)#param0	rewritable	NonIterableMap<V, int[]>	NonIterableMap<? super V, int[]>
 decl	jpaul.Constraints.ConstraintSystem#debugUniqueVars()#local:res@845	rewritable	Collection<V>	Collection<V>
 decl	jpaul.Constraints.ConstraintSystem#debugUniqueVars()#return	rewritable	Collection<V>	Collection<V>
 decl	jpaul.Constraints.ConstraintSystem#dependencies(java.util.Collection)#local:c@498	rewritable	Constraint<V, Info>	Constraint<V, Info>
