@@ -4,7 +4,8 @@
     "Sources and classpaths are the ones the legacy scripts used (src/VarJFrontend/scripts/setenv.sh and analyze_*.sh, at the VarJ-pre-modernization tag): every library but Apache got the shared classpath.",
     "classLibrary: the JDK class library to analyze against. 'jdk7' is JDK 7's rt.jar (tools/fetch-jdk7-rt.sh), which the paper and the legacy baseline used.",
     "The legacy scripts also put a Java 5 classes.jar (JAVA5_CLASSES) on Guava's classpath; with JDK 7's rt.jar as the boot class path it isn't needed.",
-    "Java is JDK 1.6.0_06's source, which can't be redistributed: it runs only if you place it in analyzed_libs/jdk1.6.0_06_src/."
+    "Java is JDK 1.6.0_06's source, which can't be redistributed: it runs only if you place it in analyzed_libs/jdk1.6.0_06_src/.",
+    "encoding (optional, per library): the source encoding for the compile check's javac, by default UTF-8, which is right for every committed library. Set it for the JDK 6 source if it isn't UTF-8."
   ],
   "classLibrary": "jdk7",
   "sharedClasspath": [

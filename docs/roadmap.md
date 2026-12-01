@@ -242,5 +242,5 @@ IntelliJ uses its own Java model (PSI), not JDT. Later options: run repo 2's CLI
 ---
 
 ## Next steps
-1. The remaining unsafe-rewrite fixes (the to-do list under "Experiment harness"), each on its own branch: the conditional expression's type and the ambiguous overload (both decided; not implemented yet).
+1. Finish branch `unsafe-rewrite-fixes` (the unsafe-rewrite fixes under "Experiment harness" are done on it): rerun all libraries, explain the differences, save the reference results, and open the PR.
 2. Repo 2 (`wildj`), Phase 1: the JDT spike.

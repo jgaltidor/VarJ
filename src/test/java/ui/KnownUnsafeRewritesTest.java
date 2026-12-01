@@ -139,8 +139,8 @@ class KnownUnsafeRewritesTest
 		assertEquals(Arrays.asList(
 			"17: Future<? extends Number>",
 			"19: Future<? extends Number>",
-			"42: List<? extends Number>",
-			"43: List<? extends Number>"), edits());
+			"47: List<? extends Number>",
+			"48: List<? extends Number>"), edits());
 	}
 
 	/**
