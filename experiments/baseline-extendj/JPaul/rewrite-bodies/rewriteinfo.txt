@@ -1,0 +1,243 @@
+analyzed_libs/jpaul-2.5.1/src/jpaul/Misc/EqualityPredicate.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/Misc/CachedFunction.java|22|27|22|45|Function<TArg, TRes>|Function<? super TArg, ? extends TRes>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Misc/CachedFunction.java|26|19|26|37|Function<TArg, TRes>|Function<? super TArg, ? extends TRes>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Misc/CachedFunction.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/Misc/MCell.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/Misc/ActionPredicate.java|40|23|40|40|ActionPredicate<T>|ActionPredicate<? super T>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Misc/ActionPredicate.java|41|9|41|17|Action<T>|Action<? super T>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Misc/ActionPredicate.java|56|23|56|40|ActionPredicate<T>|ActionPredicate<? super T>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Misc/ActionPredicate.java|56|62|56|73|Predicate<T>|Predicate<? super T>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Misc/ActionPredicate.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/Misc/IdFunction.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/Misc/IdentityWrapper.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/Misc/IntMCell.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/Misc/Predicate.java|22|23|22|34|Predicate<T>|Predicate<? super T>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Misc/Predicate.java|30|23|30|34|Predicate<T>|Predicate<? super T>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Misc/Predicate.java|39|23|39|34|Predicate<T>|Predicate<? super T>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Misc/Predicate.java|39|46|39|57|Predicate<T>|Predicate<? super T>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Misc/Predicate.java|52|23|52|34|Predicate<T>|Predicate<? super T>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Misc/Predicate.java|52|46|52|57|Predicate<T>|Predicate<? super T>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Misc/Predicate.java|52|68|52|79|Predicate<T>|Predicate<? super T>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Misc/Predicate.java|65|23|65|34|Predicate<T>|Predicate<? super T>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Misc/Predicate.java|65|45|65|56|Predicate<T>|Predicate<? super T>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Misc/Predicate.java|65|67|65|78|Predicate<T>|Predicate<? super T>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Misc/Predicate.java|77|23|77|34|Predicate<T>|Predicate<? super T>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Misc/Predicate.java|77|51|77|62|Predicate<T>|Predicate<? super T>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Misc/Predicate.java|77|73|77|84|Predicate<T>|Predicate<? super T>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Misc/Predicate.java|89|23|89|34|Predicate<T>|Predicate<? super T>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Misc/Predicate.java|89|50|89|61|Predicate<T>|Predicate<? super T>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Misc/Predicate.java|89|72|89|83|Predicate<T>|Predicate<? super T>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Misc/Predicate.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/Misc/Debug.java|28|48|28|60|Collection<T>|Collection<? extends T>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Misc/Debug.java|37|40|37|52|Collection<T>|Collection<? extends T>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Misc/Debug.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/Misc/Action.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/Misc/LongMCell.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/Misc/SetMembership.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/Misc/Function.java|20|30|20|44|Function<T1, T3>|Function<? super T1, ? extends T3>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Misc/Function.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/Misc/UComp.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/Misc/BoolMCell.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/ReverseListView.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/UnionFind.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/COWRelationFactory.java|120|34|120|46|Collection<V>|Collection<?>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/COWRelationFactory.java|135|28|135|39|Predicate<K>|Predicate<? super K>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/COWRelationFactory.java|142|30|142|41|Predicate<V>|Predicate<? super V>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/COWRelationFactory.java|155|12|155|22|Iterable<V>|Iterable<? extends V>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/COWRelationFactory.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/WorkPriorityQueue.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/UIter.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/InterruptTraversalException.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/Relation3.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/Pair.java|46|25|46|45|Function<Pair<A, B>, A>|Function<? super Pair<A, B>, ? extends A>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/Pair.java|54|25|54|45|Function<Pair<A, B>, B>|Function<? super Pair<A, B>, ? extends B>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/Pair.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/SetFactory.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/ReverseListIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/CollectionFactory.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/RelFacts.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/WorkSetAbstr.java|21|19|21|35|NonIterableSet<T>|NonIterableSet<? super T>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/WorkSetAbstr.java|52|27|52|39|Collection<T>|Collection<? extends T>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/WorkSetAbstr.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/VerboseWorkSet.java|46|27|46|39|Collection<T>|Collection<? extends T>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/VerboseWorkSet.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/RelationFactory.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/NonIterableMap.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/MapFacts.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/Factory.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/MapBasedSet.java|103|6|103|16|Iterator<E>|Iterator<? extends E>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/MapBasedSet.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/WorkQueue.java|40|2|40|8|Node<T>|Node<?>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/WorkQueue.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/ArrayIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/MapSetRelationFactory.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/MapSetRelation.java|110|37|110|49|Collection<V>|Collection<?>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/MapSetRelation.java|129|31|129|42|Predicate<K>|Predicate<? super K>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/MapSetRelation.java|131|6|131|16|Iterator<K>|Iterator<? extends K>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/MapSetRelation.java|142|41|142|52|Predicate<V>|Predicate<? super V>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/MapSetRelation.java|145|6|145|16|Iterator<V>|Iterator<? extends V>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/MapSetRelation.java|159|33|159|44|Predicate<V>|Predicate<? super V>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/MapSetRelation.java|194|12|194|22|Iterable<V>|Iterable<? extends V>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/MapSetRelation.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/NonIterableSet.java|55|27|55|39|Collection<T>|Collection<? extends T>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/NonIterableSet.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/COWSetFactory.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/BijMap.java|98|3|98|16|Map.Entry<A, B>|Map.Entry<? extends A, B>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/BijMap.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/ImmutableCompoundIterable.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/Relation3MapRelImpl.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/ArraySet.java|114|43|114|55|Collection<T>|Collection<? extends T>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/ArraySet.java|116|2|116|18|NonIterableSet<T>|NonIterableSet<? super T>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/ArraySet.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/MapWrapper.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/WorkList.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/WorkListAbstr.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/WorkSet.java|40|27|40|39|Collection<T>|Collection<? extends T>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/WorkSet.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/SetFacts.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/NoCompTreeMap.java|436|6|436|19|Map.Entry<K, V>|Map.Entry<? extends K, V>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/NoCompTreeMap.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/MapWithDefault.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/DSUtil.java|66|23|66|33|Iterable<E>|Iterable<? extends E>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/DSUtil.java|78|40|78|50|Iterable<E>|Iterable<? extends E>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/DSUtil.java|80|7|80|17|Iterator<E>|Iterator<? extends E>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/DSUtil.java|97|46|97|56|Iterable<E>|Iterable<? extends E>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/DSUtil.java|99|2|99|12|Iterator<E>|Iterator<? extends E>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/DSUtil.java|118|46|118|56|Iterable<E>|Iterable<? extends E>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/DSUtil.java|120|2|120|12|Iterator<E>|Iterator<? extends E>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/DSUtil.java|132|48|132|58|Iterable<E>|Iterable<? extends E>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/DSUtil.java|223|23|223|33|Iterable<E>|Iterable<? extends E>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/DSUtil.java|230|23|230|33|Iterable<E>|Iterable<? extends E>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/DSUtil.java|240|48|240|58|Iterable<E>|Iterable<? extends E>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/DSUtil.java|241|13|241|24|Predicate<E>|Predicate<? super E>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/DSUtil.java|254|50|254|61|Iterable<E1>|Iterable<? extends E1>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/DSUtil.java|265|51|265|62|Iterable<E1>|Iterable<? extends E1>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/DSUtil.java|265|70|265|84|Function<E1, E2>|Function<? super E1, ? extends E2>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/DSUtil.java|279|50|279|61|Iterable<E1>|Iterable<? extends E1>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/DSUtil.java|319|25|319|35|Iterable<B>|Iterable<? extends B>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/DSUtil.java|351|66|351|78|Collection<A>|Collection<? extends A>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/DSUtil.java|351|84|351|96|Collection<B>|Collection<? extends B>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/DSUtil.java|362|38|362|44|List<E>|List<? extends E>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/DSUtil.java|362|52|362|64|List<Integer>|List<? extends Integer>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/DSUtil.java|363|2|363|18|Iterator<Integer>|Iterator<? extends Integer>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/DSUtil.java|391|47|391|57|Iterable<E>|Iterable<? extends E>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/DSUtil.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/WorkStack.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/Relation.java|103|46|103|58|Collection<V>|Collection<?>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/Relation.java|111|40|111|51|Predicate<K>|Predicate<? super K>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/Relation.java|115|42|115|53|Predicate<V>|Predicate<? super V>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/Relation.java|125|39|125|61|Collection<? extends V>|Collection<?>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/Relation.java|166|21|166|31|Iterable<V>|Iterable<? extends V>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/Relation.java|189|31|189|47|EntryVisitor<K, V>|EntryVisitor<? super K, ? super V>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/Relation.java|357|34|357|46|Collection<V>|Collection<?>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/Relation.java|363|28|363|39|Predicate<K>|Predicate<? super K>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/Relation.java|366|30|366|41|Predicate<V>|Predicate<? super V>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/Relation.java|385|9|385|19|Iterable<V>|Iterable<? extends V>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/Relation.java|390|28|390|44|EntryVisitor<K, V>|EntryVisitor<? super K, ? super V>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/Relation.java|455|47|455|59|Collection<V>|Collection<?>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/Relation.java|461|41|461|52|Predicate<K>|Predicate<? super K>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/Relation.java|464|43|464|54|Predicate<V>|Predicate<? super V>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/Relation.java|485|22|485|32|Iterable<V>|Iterable<? extends V>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/Relation.java|497|41|497|57|EntryVisitor<K, V>|EntryVisitor<? super K, ? super V>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/Relation.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/MapFactory.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/AbstractMapEntry.java|39|2|39|15|Map.Entry<K, V>|Map.Entry<? extends K, V>
+analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/AbstractMapEntry.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/SolReader.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/SolAccessor.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/Var.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/Constraint.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/SetConstraints/SVar.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/SetConstraints/CtDiffConstraint.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/SetConstraints/IntersectConstraint.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/SetConstraints/FilterConstraint.java|43|42|43|53|Predicate<T>|Predicate<? super T>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/SetConstraints/FilterConstraint.java|52|21|52|32|Predicate<T>|Predicate<? super T>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/SetConstraints/FilterConstraint.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/SetConstraints/SetConstraints.java|32|29|32|41|Collection<T>|Collection<? extends T>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/SetConstraints/SetConstraints.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/LtConstraint.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/CtConstraint.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/ConstraintSystem.java|201|6|201|33|Iterator<Constraint<V, Info>>|Iterator<? extends Constraint<V, Info>>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/ConstraintSystem.java|231|2|231|18|NonIterableSet<V>|NonIterableSet<? super V>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/ConstraintSystem.java|292|62|292|74|Relation<V, V>|Relation<? super V, ? super V>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/ConstraintSystem.java|292|81|292|93|Relation<V, V>|Relation<? super V, ? super V>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/ConstraintSystem.java|293|6|293|22|NonIterableSet<V>|NonIterableSet<? super V>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/ConstraintSystem.java|313|44|313|56|Relation<V, V>|Relation<? super V, V>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/ConstraintSystem.java|313|63|313|75|Relation<V, V>|Relation<? super V, ? super V>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/ConstraintSystem.java|340|2|340|24|NonIterableMap<V, int[]>|NonIterableMap<? super V, int[]>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/ConstraintSystem.java|361|2|361|18|NonIterableSet<V>|NonIterableSet<? super V>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/ConstraintSystem.java|376|6|376|22|NonIterableSet<V>|NonIterableSet<? super V>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/ConstraintSystem.java|378|10|378|37|Iterator<Constraint<V, Info>>|Iterator<? extends Constraint<V, Info>>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/ConstraintSystem.java|404|39|404|61|NonIterableMap<V, int[]>|NonIterableMap<? super V, ? extends int[]>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/ConstraintSystem.java|535|25|535|41|SolReader<V, Info>|SolReader<? super V, Info>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/ConstraintSystem.java|549|2|549|18|SolReader<V, Info>|SolReader<? super V, Info>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/ConstraintSystem.java|629|13|629|35|NonIterableMap<V, int[]>|NonIterableMap<? super V, int[]>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/ConstraintSystem.java|634|13|634|52|NonIterableMap<Constraint<V, Info>, int[]>|NonIterableMap<? super Constraint<V, Info>, int[]>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/ConstraintSystem.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/DiGraph.java|180|8|180|42|NonIterableMap<Vertex, List<Vertex>>|NonIterableMap<? super Vertex, List<Vertex>>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/DiGraph.java|256|39|256|56|Collection<Vertex>|Collection<? extends Vertex>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/DiGraph.java|271|15|271|31|Predicate<Vertex>|Predicate<? super Vertex>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/DiGraph.java|307|39|307|56|Collection<Vertex>|Collection<? extends Vertex>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/DiGraph.java|324|15|324|31|Predicate<Vertex>|Predicate<? super Vertex>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/DiGraph.java|336|3|336|20|Collection<Vertex>|Collection<? extends Vertex>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/DiGraph.java|350|3|350|20|Collection<Vertex>|Collection<? extends Vertex>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/DiGraph.java|350|31|350|47|Predicate<Vertex>|Predicate<? super Vertex>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/DiGraph.java|352|2|352|30|NonIterableMap<Vertex, Vertex>|NonIterableMap<? super Vertex, Vertex>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/DiGraph.java|353|2|353|23|NonIterableSet<Vertex>|NonIterableSet<? super Vertex>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/DiGraph.java|434|34|434|51|Collection<Vertex>|Collection<? extends Vertex>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/DiGraph.java|434|62|434|78|Predicate<Vertex>|Predicate<? super Vertex>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/DiGraph.java|456|28|456|41|Action<Vertex>|Action<? super Vertex>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/DiGraph.java|457|7|457|20|Action<Vertex>|Action<? super Vertex>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/DiGraph.java|513|29|513|51|ActionPredicate<Vertex>|ActionPredicate<? super Vertex>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/DiGraph.java|514|8|514|21|Action<Vertex>|Action<? super Vertex>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/DiGraph.java|523|10|523|23|Action<Vertex>|Action<? super Vertex>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/DiGraph.java|524|10|524|23|Action<Vertex>|Action<? super Vertex>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/DiGraph.java|527|26|527|43|Collection<Vertex>|Collection<? extends Vertex>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/DiGraph.java|529|5|529|18|Action<Vertex>|Action<? super Vertex>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/DiGraph.java|530|5|530|18|Action<Vertex>|Action<? super Vertex>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/DiGraph.java|573|10|573|32|ActionPredicate<Vertex>|ActionPredicate<? super Vertex>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/DiGraph.java|574|10|574|23|Action<Vertex>|Action<? super Vertex>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/DiGraph.java|577|26|577|43|Collection<Vertex>|Collection<? extends Vertex>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/DiGraph.java|579|5|579|27|ActionPredicate<Vertex>|ActionPredicate<? super Vertex>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/DiGraph.java|580|5|580|18|Action<Vertex>|Action<? super Vertex>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/DiGraph.java|632|32|632|45|Action<Vertex>|Action<? super Vertex>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/DiGraph.java|712|34|712|44|Iterable<T>|Iterable<? extends T>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/DiGraph.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/BinTreeNavigator.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/LabeledDiGraph.java|102|10|102|27|Pair<Vertex, Label>|Pair<? extends Vertex, ? extends Label>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/LabeledDiGraph.java|162|11|162|28|Pair<Vertex, Label>|Pair<? extends Vertex, ? extends Label>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/LabeledDiGraph.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/SCComponent.java|108|13|108|30|Collection<Vertex>|Collection<? extends Vertex>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/SCComponent.java|128|32|128|49|Collection<Vertex>|Collection<? extends Vertex>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/SCComponent.java|260|55|260|72|Collection<Vertex>|Collection<? extends Vertex>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/SCComponent.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/GraphUtil.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/BasicBlockDiGraph.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/ArcBasedDiGraph.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/BasicBlock.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/TopSortedCompDiGraph.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/ForwardNavigator.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/BinTreeUtil.java|35|76|35|84|Action<T>|Action<? super T>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/BinTreeUtil.java|36|6|36|16|Iterator<T>|Iterator<? extends T>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/BinTreeUtil.java|52|77|52|85|Action<T>|Action<? super T>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/BinTreeUtil.java|53|6|53|16|Iterator<T>|Iterator<? extends T>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/BinTreeUtil.java|69|78|69|86|Action<T>|Action<? super T>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/BinTreeUtil.java|70|6|70|16|Iterator<T>|Iterator<? extends T>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/BinTreeUtil.java|118|37|118|47|Iterator<T>|Iterator<? extends T>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/BinTreeUtil.java|136|37|136|47|Iterator<T>|Iterator<? extends T>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/BinTreeUtil.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/BiDiNavigator.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/RegExps/NFA.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/RegExps/NFASimplifier.java|293|7|293|19|Pair<State, A>|Pair<? extends State, ? extends A>
+analyzed_libs/jpaul-2.5.1/src/jpaul/RegExps/NFASimplifier.java|311|10|311|22|Pair<State, A>|Pair<? extends State, ? extends A>
+analyzed_libs/jpaul-2.5.1/src/jpaul/RegExps/NFASimplifier.java|333|13|333|45|SolReader<SVar<State>, Set<State>>|SolReader<? super SVar<State>, Set<State>>
+analyzed_libs/jpaul-2.5.1/src/jpaul/RegExps/NFASimplifier.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/RegExps/RegExp.java|204|45|204|53|RegExp<A>|RegExp<?>
+analyzed_libs/jpaul-2.5.1/src/jpaul/RegExps/RegExp.java|243|45|243|59|List<RegExp<A>>|List<? extends RegExp<A>>
+analyzed_libs/jpaul-2.5.1/src/jpaul/RegExps/RegExp.java|247|2|247|20|Iterator<RegExp<A>>|Iterator<? extends RegExp<A>>
+analyzed_libs/jpaul-2.5.1/src/jpaul/RegExps/RegExp.java|264|44|264|57|Set<RegExp<A>>|Set<? extends RegExp<A>>
+analyzed_libs/jpaul-2.5.1/src/jpaul/RegExps/RegExp.java|268|2|268|20|Iterator<RegExp<A>>|Iterator<? extends RegExp<A>>
+analyzed_libs/jpaul-2.5.1/src/jpaul/RegExps/RegExp.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/RegExps/NFARegExpConverter.java|64|10|64|22|Pair<State, A>|Pair<? extends State, ? extends A>
+analyzed_libs/jpaul-2.5.1/src/jpaul/RegExps/NFARegExpConverter.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/Version.java|-1|-1|-1|-1| | 

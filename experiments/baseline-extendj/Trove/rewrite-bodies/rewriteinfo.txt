@@ -1,0 +1,387 @@
+analyzed_libs/trove-2.1.0/src/gnu/trove/TLinkable.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TIntHashingStrategy.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TFloatByteProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/benchmark/XMLReporter.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/benchmark/Repeater.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/benchmark/CompactionBenchmark.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/benchmark/MemoryUsage.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/benchmark/Operation.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/benchmark/Timer.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/benchmark/Test.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/benchmark/Main.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/benchmark/Reporter.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/benchmark/TextReporter.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/benchmark/Result.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TLongHash.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TFloatFloatProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TFloatShortHashMap.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TShortHash.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectFloatProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/Decorators.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TFloatObjectHashMap.java|43|16|43|39|TFloatObjectProcedure<V>|TFloatObjectProcedure<? super V>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TFloatObjectHashMap.java|205|24|205|45|TFloatObjectHashMap<V>|TFloatObjectHashMap<? extends V>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TFloatObjectHashMap.java|505|33|505|51|TObjectProcedure<V>|TObjectProcedure<? super V>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TFloatObjectHashMap.java|524|33|524|56|TFloatObjectProcedure<V>|TFloatObjectProcedure<? super V>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TFloatObjectHashMap.java|543|34|543|57|TFloatObjectProcedure<V>|TFloatObjectProcedure<? super V>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TFloatObjectHashMap.java|571|33|571|52|TObjectFunction<V, V>|TObjectFunction<? super V, ? extends V>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TFloatObjectHashMap.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectShortIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/ToObjectArrayProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TDoubleIntProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TByteShortHashMap.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TLongShortIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TIntObjectIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TPrimitiveHash.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TByteDoubleProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TFloatFloatHashMap.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TByteByteHashMap.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TFloatDoubleProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TShortByteHashMap.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TShortObjectProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TIntIntProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectIntProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/THashMap.java|52|21|52|45|TObjectHashingStrategy<K>|TObjectHashingStrategy<? super K>
+analyzed_libs/trove-2.1.0/src/gnu/trove/THashMap.java|75|42|75|66|TObjectHashingStrategy<K>|TObjectHashingStrategy<? super K>
+analyzed_libs/trove-2.1.0/src/gnu/trove/THashMap.java|100|60|100|84|TObjectHashingStrategy<K>|TObjectHashingStrategy<? super K>
+analyzed_libs/trove-2.1.0/src/gnu/trove/THashMap.java|122|35|122|59|TObjectHashingStrategy<K>|TObjectHashingStrategy<? super K>
+analyzed_libs/trove-2.1.0/src/gnu/trove/THashMap.java|279|31|279|49|TObjectProcedure<K>|TObjectProcedure<? super K>
+analyzed_libs/trove-2.1.0/src/gnu/trove/THashMap.java|290|33|290|51|TObjectProcedure<V>|TObjectProcedure<? super V>
+analyzed_libs/trove-2.1.0/src/gnu/trove/THashMap.java|311|33|311|59|TObjectObjectProcedure<K, V>|TObjectObjectProcedure<? super K, ? super V>
+analyzed_libs/trove-2.1.0/src/gnu/trove/THashMap.java|331|34|331|60|TObjectObjectProcedure<K, V>|TObjectObjectProcedure<? super K, ? super V>
+analyzed_libs/trove-2.1.0/src/gnu/trove/THashMap.java|360|33|360|52|TObjectFunction<V, V>|TObjectFunction<? super V, ? extends V>
+analyzed_libs/trove-2.1.0/src/gnu/trove/THashMap.java|675|13|675|23|Iterator<E>|Iterator<? extends E>
+analyzed_libs/trove-2.1.0/src/gnu/trove/THashMap.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TDoubleByteHashMap.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TIntDoubleHashMap.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TLongFloatIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TByteFloatHashMap.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectFloatIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TDoubleDoubleHashMap.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TDoubleByteProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TDoubleLongHashMap.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TShortIntProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TShortShortIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TIntObjectHashMap.java|43|16|43|37|TIntObjectProcedure<V>|TIntObjectProcedure<? super V>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TIntObjectHashMap.java|205|24|205|43|TIntObjectHashMap<V>|TIntObjectHashMap<? extends V>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TIntObjectHashMap.java|505|33|505|51|TObjectProcedure<V>|TObjectProcedure<? super V>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TIntObjectHashMap.java|524|33|524|54|TIntObjectProcedure<V>|TIntObjectProcedure<? super V>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TIntObjectHashMap.java|543|34|543|55|TIntObjectProcedure<V>|TIntObjectProcedure<? super V>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TIntObjectHashMap.java|571|33|571|52|TObjectFunction<V, V>|TObjectFunction<? super V, ? extends V>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TIntObjectHashMap.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TByteFunction.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TIntByteProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TDoubleObjectHashMap.java|43|16|43|40|TDoubleObjectProcedure<V>|TDoubleObjectProcedure<? super V>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TDoubleObjectHashMap.java|205|24|205|46|TDoubleObjectHashMap<V>|TDoubleObjectHashMap<? extends V>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TDoubleObjectHashMap.java|505|33|505|51|TObjectProcedure<V>|TObjectProcedure<? super V>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TDoubleObjectHashMap.java|524|33|524|57|TDoubleObjectProcedure<V>|TDoubleObjectProcedure<? super V>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TDoubleObjectHashMap.java|543|34|543|58|TDoubleObjectProcedure<V>|TDoubleObjectProcedure<? super V>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TDoubleObjectHashMap.java|571|33|571|52|TObjectFunction<V, V>|TObjectFunction<? super V, ? extends V>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TDoubleObjectHashMap.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TLongShortHashMap.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TLongShortProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TByteFloatIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TByteLongHashMap.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TShortLongHashMap.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TShortObjectIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TLongFloatHashMap.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TShortFloatIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TIntIntHashMap.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TFloatProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TObjectShortHashMapDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TByteObjectHashMapDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TDoubleObjectHashMapDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TLongByteHashMapDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TIntLongHashMapDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TFloatObjectHashMapDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TLongDoubleHashMapDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TDoubleLongHashMapDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TObjectLongHashMapDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TShortByteHashMapDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TByteByteHashMapDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TLongIntHashMapDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TIntHashSetDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TObjectFloatHashMapDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TShortObjectHashMapDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TShortIntHashMapDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TDoubleByteHashMapDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TLongLongHashMapDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TIntByteHashMapDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TObjectByteHashMapDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TShortLongHashMapDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TDoubleIntHashMapDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TIntObjectHashMapDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TByteLongHashMapDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TLongHashSetDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TDoubleShortHashMapDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TIntShortHashMapDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TLongShortHashMapDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TFloatShortHashMapDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TObjectDoubleHashMapDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TShortFloatHashMapDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TByteFloatHashMapDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TObjectIntHashMapDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TShortHashSetDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TByteDoubleHashMapDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TLongObjectHashMapDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TDoubleDoubleHashMapDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TFloatDoubleHashMapDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TByteIntHashMapDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TFloatLongHashMapDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TDoubleFloatHashMapDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TIntDoubleHashMapDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TByteHashSetDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TLongFloatHashMapDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TFloatFloatHashMapDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TDoubleHashSetDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TIntFloatHashMapDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TIntIntHashMapDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TFloatHashSetDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TShortDoubleHashMapDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TShortShortHashMapDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TFloatIntHashMapDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TByteShortHashMapDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/decorator/TFloatByteHashMapDecorator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TLongObjectProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TLongDoubleIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TDoubleFunction.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TByteFloatProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TLinkableAdapter.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectObjectProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TFloatDoubleHashMap.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TByteShortIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TLongStack.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TIntDoubleProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TFloatLongHashMap.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TDoubleStack.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TPrimitiveIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TLongLongProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TIntStack.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TDoubleIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TIntLongHashMap.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectIdentityHashingStrategy.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectLongProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TDoubleLongIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TLongFloatProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TIntArrayList.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TLongByteIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TByteDoubleIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/PrimeFinder.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/THashIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TByteHashingStrategy.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TFloatHashingStrategy.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TDoubleArrayList.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TShortProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TDoubleObjectIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectLongIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TIntLongIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TByteIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TByteShortProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TLongByteHashMap.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectHash.java|45|15|45|39|TObjectHashingStrategy<T>|TObjectHashingStrategy<? super T>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectHash.java|64|24|64|48|TObjectHashingStrategy<T>|TObjectHashingStrategy<? super T>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectHash.java|90|45|90|69|TObjectHashingStrategy<T>|TObjectHashingStrategy<? super T>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectHash.java|118|63|118|87|TObjectHashingStrategy<T>|TObjectHashingStrategy<? super T>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectHash.java|163|28|163|46|TObjectProcedure<T>|TObjectProcedure<? super T>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectHash.java|192|15|192|39|TObjectHashingStrategy<T>|TObjectHashingStrategy<? super T>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectHash.java|231|15|231|39|TObjectHashingStrategy<T>|TObjectHashingStrategy<? super T>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectHash.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TFloatShortProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TShortIntHashMap.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TDoubleObjectProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TByteByteIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectShortProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectIntIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TLongLongHashMap.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TFloatByteIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TShortLongIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TShortLongProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TByteLongProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TFloatDoubleIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectDoubleIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TLongArrayList.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TFloatByteHashMap.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TShortStack.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TIntByteHashMap.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TByteProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TShortFunction.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TByteObjectProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TFloatObjectProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TByteHashSet.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TShortDoubleProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TByteObjectIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TByteDoubleHashMap.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TFloatShortIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TIntProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TLongByteProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TShortFloatProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TLongObjectHashMap.java|43|16|43|38|TLongObjectProcedure<V>|TLongObjectProcedure<? super V>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TLongObjectHashMap.java|205|24|205|44|TLongObjectHashMap<V>|TLongObjectHashMap<? extends V>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TLongObjectHashMap.java|505|33|505|51|TObjectProcedure<V>|TObjectProcedure<? super V>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TLongObjectHashMap.java|524|33|524|55|TLongObjectProcedure<V>|TLongObjectProcedure<? super V>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TLongObjectHashMap.java|543|34|543|56|TLongObjectProcedure<V>|TLongObjectProcedure<? super V>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TLongObjectHashMap.java|571|33|571|52|TObjectFunction<V, V>|TObjectFunction<? super V, ? extends V>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TLongObjectHashMap.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TDoubleShortProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TShortFloatHashMap.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectByteHashMap.java|43|19|43|41|TObjectByteProcedure<K>|TObjectByteProcedure<? super K>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectByteHashMap.java|89|31|89|55|TObjectHashingStrategy<K>|TObjectHashingStrategy<? super K>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectByteHashMap.java|101|52|101|76|TObjectHashingStrategy<K>|TObjectHashingStrategy<? super K>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectByteHashMap.java|114|70|114|94|TObjectHashingStrategy<K>|TObjectHashingStrategy<? super K>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectByteHashMap.java|193|24|193|44|TObjectByteHashMap<K>|TObjectByteHashMap<? extends K>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectByteHashMap.java|426|31|426|49|TObjectProcedure<K>|TObjectProcedure<? super K>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectByteHashMap.java|457|33|457|55|TObjectByteProcedure<K>|TObjectByteProcedure<? super K>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectByteHashMap.java|477|34|477|56|TObjectByteProcedure<K>|TObjectByteProcedure<? super K>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectByteHashMap.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectByteProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TFloatFloatIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TFloatIntIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TDoubleIntHashMap.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TShortArrayList.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TIntIntIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TDoubleProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TFloatFunction.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/HashFunctions.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TIntIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TShortDoubleHashMap.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TShortShortHashMap.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TDoubleDoubleIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectIntHashMap.java|43|19|43|40|TObjectIntProcedure<K>|TObjectIntProcedure<? super K>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectIntHashMap.java|89|30|89|54|TObjectHashingStrategy<K>|TObjectHashingStrategy<? super K>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectIntHashMap.java|101|51|101|75|TObjectHashingStrategy<K>|TObjectHashingStrategy<? super K>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectIntHashMap.java|114|69|114|93|TObjectHashingStrategy<K>|TObjectHashingStrategy<? super K>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectIntHashMap.java|193|24|193|43|TObjectIntHashMap<K>|TObjectIntHashMap<? extends K>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectIntHashMap.java|426|31|426|49|TObjectProcedure<K>|TObjectProcedure<? super K>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectIntHashMap.java|457|33|457|54|TObjectIntProcedure<K>|TObjectIntProcedure<? super K>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectIntHashMap.java|477|34|477|55|TObjectIntProcedure<K>|TObjectIntProcedure<? super K>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectIntHashMap.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TLongIntProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TDoubleHash.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TIntShortIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TShortObjectHashMap.java|43|16|43|39|TShortObjectProcedure<V>|TShortObjectProcedure<? super V>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TShortObjectHashMap.java|205|24|205|45|TShortObjectHashMap<V>|TShortObjectHashMap<? extends V>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TShortObjectHashMap.java|505|33|505|51|TObjectProcedure<V>|TObjectProcedure<? super V>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TShortObjectHashMap.java|524|33|524|56|TShortObjectProcedure<V>|TShortObjectProcedure<? super V>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TShortObjectHashMap.java|543|34|543|57|TShortObjectProcedure<V>|TShortObjectProcedure<? super V>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TShortObjectHashMap.java|571|33|571|52|TObjectFunction<V, V>|TObjectFunction<? super V, ? extends V>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TShortObjectHashMap.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TDoubleFloatHashMap.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TShortByteProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TLongDoubleProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TDoubleShortIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TIntShortHashMap.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectDoubleProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectShortHashMap.java|43|19|43|42|TObjectShortProcedure<K>|TObjectShortProcedure<? super K>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectShortHashMap.java|89|32|89|56|TObjectHashingStrategy<K>|TObjectHashingStrategy<? super K>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectShortHashMap.java|101|53|101|77|TObjectHashingStrategy<K>|TObjectHashingStrategy<? super K>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectShortHashMap.java|114|71|114|95|TObjectHashingStrategy<K>|TObjectHashingStrategy<? super K>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectShortHashMap.java|193|24|193|45|TObjectShortHashMap<K>|TObjectShortHashMap<? extends K>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectShortHashMap.java|426|31|426|49|TObjectProcedure<K>|TObjectProcedure<? super K>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectShortHashMap.java|457|33|457|56|TObjectShortProcedure<K>|TObjectShortProcedure<? super K>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectShortHashMap.java|477|34|477|57|TObjectShortProcedure<K>|TObjectShortProcedure<? super K>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectShortHashMap.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TByteIntProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TDoubleShortHashMap.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TDoubleFloatIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectDoubleHashMap.java|43|19|43|43|TObjectDoubleProcedure<K>|TObjectDoubleProcedure<? super K>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectDoubleHashMap.java|89|33|89|57|TObjectHashingStrategy<K>|TObjectHashingStrategy<? super K>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectDoubleHashMap.java|101|54|101|78|TObjectHashingStrategy<K>|TObjectHashingStrategy<? super K>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectDoubleHashMap.java|114|72|114|96|TObjectHashingStrategy<K>|TObjectHashingStrategy<? super K>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectDoubleHashMap.java|193|24|193|46|TObjectDoubleHashMap<K>|TObjectDoubleHashMap<? extends K>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectDoubleHashMap.java|426|31|426|49|TObjectProcedure<K>|TObjectProcedure<? super K>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectDoubleHashMap.java|457|33|457|57|TObjectDoubleProcedure<K>|TObjectDoubleProcedure<? super K>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectDoubleHashMap.java|477|34|477|58|TObjectDoubleProcedure<K>|TObjectDoubleProcedure<? super K>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectDoubleHashMap.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TDoubleHashSet.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TLongDoubleHashMap.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/generate/Generate.java|263|14|263|39|Map.Entry<Integer, String>|Map.Entry<? extends Integer, String>
+analyzed_libs/trove-2.1.0/src/gnu/trove/generate/Generate.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TIntFloatIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TIntFloatProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TLongIntHashMap.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TDoubleHashingStrategy.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TFloatStack.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectLongHashMap.java|43|19|43|41|TObjectLongProcedure<K>|TObjectLongProcedure<? super K>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectLongHashMap.java|89|31|89|55|TObjectHashingStrategy<K>|TObjectHashingStrategy<? super K>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectLongHashMap.java|101|52|101|76|TObjectHashingStrategy<K>|TObjectHashingStrategy<? super K>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectLongHashMap.java|114|70|114|94|TObjectHashingStrategy<K>|TObjectHashingStrategy<? super K>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectLongHashMap.java|193|24|193|44|TObjectLongHashMap<K>|TObjectLongHashMap<? extends K>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectLongHashMap.java|426|31|426|49|TObjectProcedure<K>|TObjectProcedure<? super K>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectLongHashMap.java|457|33|457|55|TObjectLongProcedure<K>|TObjectLongProcedure<? super K>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectLongHashMap.java|477|34|477|56|TObjectLongProcedure<K>|TObjectLongProcedure<? super K>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectLongHashMap.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TLongProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TLongIntIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TFloatObjectIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TByteByteProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TLongHashSet.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectFloatHashMap.java|43|19|43|42|TObjectFloatProcedure<K>|TObjectFloatProcedure<? super K>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectFloatHashMap.java|89|32|89|56|TObjectHashingStrategy<K>|TObjectHashingStrategy<? super K>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectFloatHashMap.java|101|53|101|77|TObjectHashingStrategy<K>|TObjectHashingStrategy<? super K>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectFloatHashMap.java|114|71|114|95|TObjectHashingStrategy<K>|TObjectHashingStrategy<? super K>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectFloatHashMap.java|193|24|193|45|TObjectFloatHashMap<K>|TObjectFloatHashMap<? extends K>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectFloatHashMap.java|426|31|426|49|TObjectProcedure<K>|TObjectProcedure<? super K>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectFloatHashMap.java|457|33|457|56|TObjectFloatProcedure<K>|TObjectFloatProcedure<? super K>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectFloatHashMap.java|477|34|477|57|TObjectFloatProcedure<K>|TObjectFloatProcedure<? super K>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectFloatHashMap.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TIntFloatHashMap.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TLongFunction.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TLinkedList.java|498|33|498|51|TObjectProcedure<T>|TObjectProcedure<? super T>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TLinkedList.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TFloatIntProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TByteObjectHashMap.java|43|16|43|38|TByteObjectProcedure<V>|TByteObjectProcedure<? super V>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TByteObjectHashMap.java|205|24|205|44|TByteObjectHashMap<V>|TByteObjectHashMap<? extends V>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TByteObjectHashMap.java|505|33|505|51|TObjectProcedure<V>|TObjectProcedure<? super V>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TByteObjectHashMap.java|524|33|524|55|TByteObjectProcedure<V>|TByteObjectProcedure<? super V>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TByteObjectHashMap.java|543|34|543|56|TByteObjectProcedure<V>|TByteObjectProcedure<? super V>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TByteObjectHashMap.java|571|33|571|52|TObjectFunction<V, V>|TObjectFunction<? super V, ? extends V>
+analyzed_libs/trove-2.1.0/src/gnu/trove/TByteObjectHashMap.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TByteArrayList.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TIntByteIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TShortHashSet.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectByteIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TIntDoubleIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TShortHashingStrategy.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TFloatHash.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TLongIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TFloatLongProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectHashIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TLongLongIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TIntObjectProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TFloatHashSet.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TIntShortProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TFloatIntHashMap.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TDoubleByteIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TIntFunction.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/THashSet.java|57|21|57|45|TObjectHashingStrategy<E>|TObjectHashingStrategy<? super E>
+analyzed_libs/trove-2.1.0/src/gnu/trove/THashSet.java|80|42|80|66|TObjectHashingStrategy<E>|TObjectHashingStrategy<? super E>
+analyzed_libs/trove-2.1.0/src/gnu/trove/THashSet.java|105|60|105|84|TObjectHashingStrategy<E>|TObjectHashingStrategy<? super E>
+analyzed_libs/trove-2.1.0/src/gnu/trove/THashSet.java|127|57|127|81|TObjectHashingStrategy<E>|TObjectHashingStrategy<? super E>
+analyzed_libs/trove-2.1.0/src/gnu/trove/THashSet.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TLongHashingStrategy.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TDoubleLongProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TByteIntHashMap.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/SerializationProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TShortShortProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TByteHash.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TIntHashSet.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TDoubleFloatProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TIntLongProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TFloatIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectHashingStrategy.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TDoubleIntIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TLongObjectIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TFloatLongIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TFloatArrayList.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TDoubleDoubleProcedure.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/THash.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TShortByteIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TObjectFunction.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TShortIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TShortDoubleIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TByteIntIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TByteStack.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TShortIntIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TByteLongIterator.java|-1|-1|-1|-1| | 
+analyzed_libs/trove-2.1.0/src/gnu/trove/TIntHash.java|-1|-1|-1|-1| | 

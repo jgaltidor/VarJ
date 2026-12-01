@@ -1,0 +1,13 @@
+{
+ "originalErrors": [
+  "org/apache/commons/collections15/list/FastArrayList.java:1028: incompatible types: Object cannot be converted to E",
+  "org/apache/commons/collections15/list/FastArrayList.java:1045: incompatible types: Object cannot be converted to E",
+  "org/apache/commons/collections15/map/FastHashMap.java:642: incompatible types: Object cannot be converted to E"
+ ],
+ "rewrittenErrors": [
+  "org/apache/commons/collections15/list/FastArrayList.java:1028: incompatible types: Object cannot be converted to E",
+  "org/apache/commons/collections15/list/FastArrayList.java:1045: incompatible types: Object cannot be converted to E",
+  "org/apache/commons/collections15/map/FastHashMap.java:642: incompatible types: Object cannot be converted to E"
+ ],
+ "newErrors": []
+}

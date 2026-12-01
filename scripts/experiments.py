@@ -6,12 +6,20 @@ and the current build.
   scripts/experiments.py run [--lib NAME ...] [--mode sig|bodies|rewrite ...] [--out DIR]
   scripts/experiments.py compare [--current DIR] [--baseline DIR] [--paper FILE] [--lib NAME ...]
   scripts/experiments.py check [--lib NAME ...] [--baseline DIR]
+  scripts/experiments.py save-reference --run DIR [--lib NAME ...]
 
 `check` runs the selected libraries (default: JPaul, which takes seconds) into
 a temporary directory and exits with status 1 if any result differs from the
 baseline run (experiments/baseline-extendj/): any stats value but runningTime,
 any per-item line, any rewrite, or the set of new javac errors. The JUnit
 test ui.LibraryRegressionTest runs it.
+
+`save-reference` copies a run's results (not its logs or LaTeX tables) into
+the reference run, experiments/baseline-extendj/, for the selected libraries
+(default: all in the run), with the run's run-info.json in each library's
+directory. Use it when a change alters results on purpose, after explaining
+the differences in experiments/explained-differences.md.
+scripts/analyze-all-libraries.sh runs all libraries, compares, and can save.
 
 `run` writes, for each library, to DIR/<Library>/ (default DIR:
 build/experiments/current):
@@ -245,6 +253,31 @@ def check(args):
         print("No differences from %s" % args.baseline)
 
 
+REFERENCE = os.path.join(ROOT, "experiments", "baseline-extendj")
+KEEP = ["sig.json", "bodies.json", "sig.details.txt", "bodies.details.txt",
+        "rewrite-sig/rewriteinfo.txt", "rewrite-sig/compile.json",
+        "rewrite-bodies/rewriteinfo.txt", "rewrite-bodies/compile.json"]
+
+
+def save_reference(args):
+    """Copies a run's results into the reference run, per library."""
+    names = args.lib or sorted(d for d in os.listdir(args.run)
+                               if os.path.isdir(os.path.join(args.run, d)))
+    info = os.path.join(args.run, "run-info.json")
+    for name in names:
+        src, dst = os.path.join(args.run, name), os.path.join(REFERENCE, name)
+        missing = [f for f in KEEP if not os.path.isfile(os.path.join(src, f))]
+        if missing:
+            sys.exit("%s: the run lacks %s (run all modes: sig, bodies, rewrite)"
+                     % (name, ", ".join(missing)))
+        shutil.rmtree(dst, ignore_errors=True)
+        for f in KEEP:
+            os.makedirs(os.path.dirname(os.path.join(dst, f)), exist_ok=True)
+            shutil.copyfile(os.path.join(src, f), os.path.join(dst, f))
+        shutil.copyfile(info, os.path.join(dst, "run-info.json"))
+        print("Saved %s to %s" % (name, os.path.relpath(dst, ROOT)))
+
+
 def compare(args):
     config = load_config()
     with open(args.paper) as f:
@@ -404,6 +437,9 @@ def main():
     k = sub.add_parser("check", help="run libraries and fail on any difference from the baseline")
     k.add_argument("--lib", nargs="*", default=["JPaul"])
     k.add_argument("--baseline", default=os.path.join(ROOT, "experiments", "baseline-extendj"))
+    s = sub.add_parser("save-reference", help="copy a run's results into the reference run")
+    s.add_argument("--run", required=True, help="the run directory")
+    s.add_argument("--lib", nargs="*", help="library names (default: all in the run)")
     for p in (r, k):
         p.add_argument("--no-build", action="store_true", help="don't run ./gradlew installDist")
         p.add_argument("--classpath", help="VarJ's classpath (default: build/install/varj/lib/*)")
@@ -413,7 +449,7 @@ def main():
     c.add_argument("--paper", default=PAPER)
     c.add_argument("--lib", nargs="*")
     args = parser.parse_args()
-    {"run": run, "compare": compare, "check": check}[args.cmd](args)
+    {"run": run, "compare": compare, "check": check, "save-reference": save_reference}[args.cmd](args)
 
 
 if __name__ == "__main__":

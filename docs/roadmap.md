@@ -81,7 +81,7 @@ Phase 0 was done in PR #1 and Phase 1 on the `extendj-port` branch. Each later p
 - Lambda parameters, multi-catch, and enum constants have equations, and a Java 8 smoke test passes.
 - `src/JastAddJ_R9401/` is deleted.
 - Rewrites match `experiments/baseline-legacy/`: identical on unittests and jpaul, 4/3 lines different on Apache (sig/bodies), at raw-type sites where ExtendJ's type checker differs. **This requires analyzing against JDK 7's `rt.jar`.** On JDK 8's library, `Iterable` gets a different variance (it gained `forEach`/`spliterator`).
-- `tools/compare-baseline/compare.sh` reruns the comparison. It's temporary: Phase 6 replaces it.
+- `tools/compare-baseline/compare.sh` reran the comparison until Phase 6 replaced it with `./gradlew test` and `scripts/experiments.py`.
 
 **Phase 4: Dependencies.** **Done 2026-11-30** (branch `java-cli`). See `docs/phase4-java-cli.md`. Scala is replaced by Java; JCommander 1.82 and Gson 2.11.0 come from Maven; `src/3rd_party_libs/` is deleted; `./gradlew installDist` builds the tools. On unittests, every output matches the baseline. The library stats show differences in declaration and flows-to counts that come from `Stats.jrag` on ExtendJ, not from the CLI; they're open for Phase 6.
 - **Rewrite `ui/*.scala` (about 1.4k lines) in Java and drop Scala** (decided over Scala 2.13 or 3). This removes a second toolchain, and the stats and reporting code can then be carried into `wildj` almost unchanged. Use a maintained JSON library (e.g., Jackson or Gson).
@@ -99,7 +99,7 @@ Original plan:
 - Decide how to handle the non-redistributable JDK 1.6.0_06 source used for the "Java" analysis: a bind mount or a documented manual step.
 - `devcontainer.json`: Java and Gradle extensions, `postCreateCommand: ./gradlew build`, and a Gradle cache volume.
 
-**Phase 6: Tests.**
+**Phase 6: Tests.** **Done 2026-11-30** (branch `tests-harness`). See `docs/phase6-tests-harness.md`. `./gradlew test` (about a minute) runs `test.sh` as JUnit tests, the known unsafe rewrites, and JPaul against the reference run; `scripts/experiments.py` is the harness (all libraries in about 16 minutes). Each declaration is now counted once. Phased evaluation made the analysis about 4 times faster (`docs/jastadd-performance.md`). The rewrite-then-compile check found three kinds of unsafe rewrite (to-do items below). Every difference from the paper and the legacy tool is explained in `experiments/explained-differences.md`.
 - Port `test.sh` to JUnit 5: run each entry point, compile the rewritten sources with `javax.tools.JavaCompiler`, and diff against the Phase 0 golden files.
 - Every difference must be explained, since ExtendJ's type checking differs from R9401's.
 - Replace the ~40 per-library scripts in `scripts/` with an **experiment harness** (see "Experiment harness" below).
@@ -124,7 +124,7 @@ Purpose: compare **variance inference results**, not runtime, across:
 
 Pieces:
 - **Config file**: for each library, its name, source path, classpath, and modes (signatures only, with method bodies, rewrite then compile).
-- **Driver script**: `scripts/run-experiments.sh --lib <name>|--all --mode sig|bodies|rewrite`. A thin `./gradlew experiments` wrapper is optional.
+- **Driver script**: `scripts/experiments.py run [--lib <name>...] [--mode sig bodies rewrite]` (done in Phase 6, in Python rather than shell).
 - **Two outputs per run**:
   1. *Totals*: the existing `InferStats` JSON (`ui/VarStats.java`). It has variance counts per type parameter and per generic type, plus wildcard and rewrite metrics, split into classes and interfaces. `runningTime` is ignored in comparisons.
   2. *Per type parameter* (new): one line per type parameter with its inferred variance (e.g., `java.util.Iterator#E  +`), and one per rewritable declaration with the wildcard it received. IDs must be identical across implementations: fully qualified type name + type parameter name, and for method parameters, the method signature with erased parameter types + parameter index.
@@ -135,6 +135,7 @@ Pieces:
   - known, explained differences go in a checked-in notes file
 - **Normalize before comparing.** Ignore `runningTime`, and compare rewrite logs and other per-item lists as sorted lines. The legacy tool's results are deterministic, but its output order follows hash-set iteration and changes between runs (see `experiments/baseline-legacy/README.md`). New tools (the ExtendJ port, `wildj`) should emit their per-item outputs in sorted order.
 - **Rewrite then compile** is kept only as a pass/fail check.
+- **When to run what (decided 2026-11-30).** `./gradlew test` (about a minute) on every change; it includes JPaul against the reference run. While working on an analysis change, run the libraries it affects (`scripts/experiments.py run --lib <name>`). All libraries (`scripts/analyze-all-libraries.sh`, about 16 minutes) run only when requested, not for every PR that changes results. When results change on purpose, explain them and update the affected libraries' reference results.
 - **No timing for now.** Runtime performance comparisons are deferred. The harness can add timing later (median of a few runs against a baseline on the same machine), so keep the run-output format extensible.
 - The JDK 1.6 row can only be compared when the user supplies the source.
 - Design the config and output formats to be tool-independent, and share `analyzed_libs/` with `wildj` (git submodule or download) so `wildj` can use the same harness.
@@ -146,7 +147,7 @@ The rewrite-then-compile check (Phase 6) found rewrites from the 2014 analysis t
 - [ ] **Conditional expression's type** (both analyses; Guava `Predicates.equalTo`). No fix decided.
 - [ ] **Ambiguous overload** (signature analysis; Guava `Futures.compose`). No fix decided.
 
-Each fix changes results, so it gets its own branch and PR after Phase 6, with the reference run (`experiments/baseline-extendj/`) updated and the change explained. `wildj` should avoid all three.
+Each fix changes results, so it gets its own branch and PR after Phase 6, with the change explained and the affected libraries' reference results (`experiments/baseline-extendj/`) updated. `wildj` should avoid all three.
 
 ---
 
@@ -233,5 +234,5 @@ IntelliJ uses its own Java model (PSI), not JDT. Later options: run repo 2's CLI
 ---
 
 ## Next steps
-1. Repo 1 Phase 6 (JUnit tests from `test.sh`, the experiment harness) on a new branch off `main`.
-2. The experiment harness (Phase 6) must record which class library was analyzed, explain the remaining Apache rewrite differences, and fix the stats so **each declaration is counted once** (decided 2026-11-30): nested types are currently counted twice (`docs/phase4-java-cli.md`). No legacy-compatible count is kept.
+1. Repo 1 Phase 7 (docs and cleanup) on a new branch off `main`.
+2. The unsafe-rewrite fixes (the to-do list under "Experiment harness"), each on its own branch, starting with the decided `? extends E[]` fix.

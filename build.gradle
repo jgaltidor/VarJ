@@ -96,6 +96,13 @@ test {
   dependsOn 'fetchJdk7Rt'
   systemProperty 'varj.jdk7rt', jdk7Rt
   systemProperty 'varj.root', projectDir
+  // Files the tests read outside src/test/resources, so that Gradle reruns
+  // them when these change.
+  inputs.dir('experiments/baseline-legacy/test')
+  inputs.dir('experiments/baseline-extendj')
+  inputs.file('experiments/libraries.json')
+  inputs.dir('scripts')
+  inputs.dir('analyzed_libs/jpaul-2.5.1/src')
   maxHeapSize = '1g'
   testLogging {
     events 'passed', 'skipped', 'failed'
