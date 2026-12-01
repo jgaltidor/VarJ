@@ -1,1 +1,9 @@
+plugins {
+  // If no installed JDK 8 is found for the compile toolchain, Gradle
+  // downloads one (into ~/.gradle/jdks/), choosing a distribution through the
+  // foojay Disco API (foojay.io) for this OS and CPU. 1.0.0 needs Gradle 7.6+
+  // running on Java 17+.
+  id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
 rootProject.name = 'varj'

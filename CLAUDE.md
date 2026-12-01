@@ -17,7 +17,7 @@ VarJ code is in the standard Gradle layout:
 
 - `build.gradle` fetches the ExtendJ submodule while configuring if `extendj/` is missing (it can't be a task: the jastadd block needs ExtendJ's modules at configuration time), so a clone without submodules builds and imports into an IDE directly.
 - `scripts/build.sh` fetches ExtendJ (`git submodule update --init`) if `extendj/` is missing, checks the JDK running Gradle, and runs `./gradlew installDist`. It never changes an existing `extendj/` checkout (it warns if it isn't at the pinned commit).
-- Gradle runs on JDK 21 (Gradle 8.14 can't run on JDK 25+) and compiles with a JDK 8 toolchain, which Gradle finds itself (e.g., through SDKMAN).
+- Gradle runs on JDK 21 (17 to 24 work; Gradle 8.14 can't run on JDK 25+) and compiles with a JDK 8 toolchain, which Gradle finds itself (e.g., through SDKMAN) or else downloads (the Foojay plugin in `settings.gradle`; on Apple silicon an Intel build, which needs Rosetta).
 - IntelliJ and Eclipse import the Gradle project (README, "In an IDE"). `build.gradle` adds ExtendJ's Java sources and the generated `build/generated-src/` directories to the main source set, because the JastAdd plugin adds them only to `compileJava`, which IDEs don't see.
 - Or use the devcontainer (`.devcontainer/`). It has JDK 21, JDK 8, and JDK 7's `rt.jar`, with `JDK7_RT` pointing to it.
 - Results depend on the analyzed class library. For the paper's results, analyze against JDK 7's `rt.jar`: `tools/fetch-jdk7-rt.sh` downloads it (checksum-pinned, with a fallback to the `jdk7-rt-mirror` GitHub release). To analyze against a JDK 9+ library, run on that JDK without `-bootclasspath`, or pass its `jimage extract`ed modules (see `docs/phase5-devcontainer.md`).

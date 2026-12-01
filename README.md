@@ -34,8 +34,8 @@ scripts/build.sh && ./gradlew test
 ### On your own machine
 
 You need:
-- **JDK 21** to run Gradle (Gradle 8.14 can't run on JDK 25+).
-- **JDK 8**, which Gradle uses to compile VarJ; it finds an installed one itself, e.g. through SDKMAN.
+- **JDK 21** to run Gradle (any JDK 17 to 24 works; Gradle 8.14 can't run on JDK 25+).
+- **JDK 8**, which Gradle uses to compile VarJ. It finds an installed one itself (e.g. through SDKMAN); if there's none, it downloads one into `~/.gradle/jdks/` (the Foojay plugin, `settings.gradle`). On Apple silicon the downloaded JDK 8 is an Intel build, which needs Rosetta; to avoid that, install a native JDK 8 such as Azul Zulu.
 - **Python 3**, for the experiment harness.
 
 Then:
@@ -45,7 +45,7 @@ scripts/build.sh                 # the tools, in build/install/varj/
 ./gradlew test                   # about a minute and a half
 ```
 
-`scripts/build.sh` fetches the ExtendJ submodule (`extendj/`) if it's missing (so does any Gradle run, e.g. an IDE's import), checks that the JDK running Gradle isn't 25 or later, and runs `./gradlew installDist`. It never changes an existing `extendj/` checkout; if it isn't at the pinned commit, it warns. (Without the script: `git submodule update --init`, then `./gradlew installDist`.)
+`scripts/build.sh` fetches the ExtendJ submodule (`extendj/`) if it's missing (so does any Gradle run, e.g. an IDE's import), checks that the JDK running Gradle is 17 to 24, and runs `./gradlew installDist`. It never changes an existing `extendj/` checkout; if it isn't at the pinned commit, it warns. (Without the script: `git submodule update --init`, then `./gradlew installDist`.)
 
 CI runs `./gradlew test` on every pull request and push to `main` (`.github/workflows/test.yml`).
 

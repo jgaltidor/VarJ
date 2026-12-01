@@ -1,6 +1,8 @@
 # Development container for VarJ on ExtendJ (Roadmap: Repo 1, Phase 5).
-# - JDK 21 (the base image's default) runs Gradle; Gradle 8.14 can't run on 25+.
-# - JDK 8 is the toolchain that compiles VarJ and ExtendJ, and runs the tools.
+# - JDK 21 (the base image's, /usr/lib/jvm/msopenjdk-current, which JAVA_HOME
+#   points to) runs Gradle; Gradle 8.14 can't run on 25+.
+# - JDK 8 (installed through SDKMAN, which also makes it the `java` on PATH) is
+#   the toolchain that compiles VarJ and ExtendJ. The tools run on either.
 # - JDK 7's rt.jar is the class library the paper and the legacy baseline
 #   analyzed against; JDK7_RT points to it (see tools/fetch-jdk7-rt.sh).
 FROM mcr.microsoft.com/devcontainers/java:1-21-bookworm
