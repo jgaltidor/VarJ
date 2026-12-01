@@ -11,6 +11,7 @@ Versions before 1.0.0 are only in git: the `VarLang_0_1` to `VarLang_0_15` tags 
 ### Added
 
 - `examples/app/` and `scripts/demo-app.sh`: a small program with a `main` method, compiled and run before and after `varj` rewrites it (the output is the same), and client code that javac rejects against the original program and that compiles and runs against the rewritten one.
+- CI also runs `scripts/demo.sh` and `scripts/demo-app.sh`.
 
 ## [1.0.0] - 2026-12-01
 

@@ -47,7 +47,7 @@ scripts/build.sh                 # the tools, in build/install/varj/
 
 `scripts/build.sh` fetches the ExtendJ submodule (`extendj/`) if it's missing (so does any Gradle run, e.g. an IDE's import), checks that the JDK running Gradle is 17 to 24, and runs `./gradlew installDist`. It never changes an existing `extendj/` checkout; if it isn't at the pinned commit, it warns. (Without the script: `git submodule update --init`, then `./gradlew installDist`.)
 
-CI runs `./gradlew test` on every pull request and push to `main` (`.github/workflows/test.yml`).
+CI runs `./gradlew test` and the demo scripts on every pull request and push to `main` (`.github/workflows/test.yml`).
 
 ### In an IDE
 
