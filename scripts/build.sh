@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+# Builds VarJ: fetches the ExtendJ submodule if it's missing, checks the JDK
+# that will run Gradle, then runs ./gradlew installDist, which puts the varj
+# launcher in build/install/varj/bin/.
+#
+# Usage: scripts/build.sh
+#
+# An existing extendj/ checkout is never changed: if it isn't at the commit
+# this repository pins, the script warns and builds with it anyway.
+set -euo pipefail
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+cd "$ROOT"
+
+# 1. The ExtendJ submodule.
+if [ ! -e extendj/jastadd_modules ]; then
+  if ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+    echo "extendj/ is missing, and this isn't a git checkout, so it can't be fetched." >&2
+    echo "Clone the repository with: git clone --recurse-submodules https://github.com/jgaltidor/VarJ.git" >&2
+    exit 1
+  fi
+  echo "Fetching the ExtendJ submodule (git submodule update --init)..."
+  git submodule update --init
+else
+  status=$(git submodule status extendj 2>/dev/null || true)
+  case "$status" in
+    +*) echo "Warning: extendj/ isn't at the commit this repository pins; building with it anyway." >&2
+        echo "         To use the pinned commit: git submodule update extendj" >&2 ;;
+  esac
+fi
+
+# 2. The JDK that runs Gradle: JAVA_HOME's, or else the java on PATH.
+# Gradle 8.14 can't run on JDK 25 or later; VarJ's docs and CI use JDK 21.
+java_cmd=${JAVA_HOME:+$JAVA_HOME/bin/}java
+if ! command -v "$java_cmd" >/dev/null 2>&1; then
+  echo "No JDK found: install JDK 21 and set JAVA_HOME (or put its java on PATH)." >&2
+  exit 1
+fi
+version=$("$java_cmd" -version 2>&1 | sed -n 's/.*version "\([^"]*\)".*/\1/p' | head -1)
+major=${version%%.*}
+[ "$major" = 1 ] && major=$(echo "$version" | cut -d. -f2)   # 1.8.0_x -> 8
+if [ -n "$major" ] && [ "$major" -ge 25 ]; then
+  echo "Gradle runs on JDK $major here, and Gradle 8.14 can't run on JDK 25 or later." >&2
+  echo "Set JAVA_HOME to a JDK 21 (VarJ itself compiles with a JDK 8, which Gradle finds)." >&2
+  exit 1
+fi
+echo "Gradle will run on JDK ${version:-unknown} ($java_cmd)."
+
+# 3. Build.
+./gradlew installDist
+
+echo
+echo "Built. The launcher is build/install/varj/bin/varj. Next:"
+echo "  scripts/demo.sh   # see varj run on examples/"
+echo "  ./gradlew test    # all the checks (needs python3)"

@@ -8,7 +8,7 @@
   "mounts": [
     "source=varj-gradle-cache,target=/home/vscode/.gradle,type=volume"
   ],
-  "postCreateCommand": "git submodule update --init && ./gradlew installDist",
+  "postCreateCommand": "scripts/build.sh",
   "customizations": {
     "vscode": {
       "extensions": [

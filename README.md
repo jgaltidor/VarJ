@@ -19,7 +19,7 @@ The devcontainer has everything: JDK 21 (to run Gradle), JDK 8 (to compile VarJ)
 
 1. Clone with the ExtendJ submodule: `git clone --recurse-submodules https://github.com/jgaltidor/VarJ.git`
 2. Open the folder in VS Code and choose **Reopen in Container** (requires Docker and the Dev Containers extension). Or use any tool that supports [devcontainers](https://containers.dev).
-3. The container builds VarJ when it's created (`./gradlew installDist`). Check it with `./gradlew test`. VS Code gets the Java, Gradle, Python, ShellCheck and GitHub Actions extensions, set up for both JDKs.
+3. The container builds VarJ when it's created (`scripts/build.sh`). Check it with `./gradlew test`. VS Code gets the Java, Gradle, Python, ShellCheck and GitHub Actions extensions, set up for both JDKs.
 
 ### With Docker, without an editor
 
@@ -28,7 +28,7 @@ git clone --recurse-submodules https://github.com/jgaltidor/VarJ.git && cd VarJ
 docker build -t varj-dev -f .devcontainer/Dockerfile .
 docker run --rm -it -u vscode -v "$PWD":/workspace -w /workspace varj-dev bash
 # inside the container:
-./gradlew installDist test
+scripts/build.sh && ./gradlew test
 ```
 
 ### On your own machine
@@ -41,10 +41,11 @@ You need:
 Then:
 
 ```bash
-git submodule update --init      # if you didn't clone with --recurse-submodules
-./gradlew installDist            # the tools, in build/install/varj/
+scripts/build.sh                 # the tools, in build/install/varj/
 ./gradlew test                   # about a minute and a half
 ```
+
+`scripts/build.sh` fetches the ExtendJ submodule (`extendj/`) if it's missing, checks that the JDK running Gradle isn't 25 or later, and runs `./gradlew installDist`. It never changes an existing `extendj/` checkout; if it isn't at the pinned commit, it warns. (Without the script: `git submodule update --init`, then `./gradlew installDist`.)
 
 CI runs `./gradlew test` on every pull request and push to `main` (`.github/workflows/test.yml`).
 
