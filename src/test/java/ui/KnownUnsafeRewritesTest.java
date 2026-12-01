@@ -3,12 +3,14 @@ package ui;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -34,11 +36,10 @@ class KnownUnsafeRewritesTest
 	 *  JDKs), or empty. See docs/known-unsafe-rewrites.md. */
 	@ParameterizedTest(name = "{0} {1}")
 	@CsvSource(delimiter = '|', value = {
-		// From jpaul's ConstraintSystem: "? extends E[]" breaks indexing the value directly.
+		// From jpaul's ConstraintSystem: "? extends E[]" broke indexing the value
+		// directly. Fixed; arrayIndexKeepsTypeArgumentFixed checks the rewrites.
 		"arraycapture | sig    | ",
-		"arraycapture | bodies | arraycapture/ArrayCapture.java:16: array required;"
-			+ " arraycapture/ArrayCapture.java:20: array required;"
-			+ " arraycapture/ArrayCapture.java:24: array required",
+		"arraycapture | bodies | ",
 		// From Guava's Predicates.equalTo: the conditional expression's type.
 		"conditional  | sig    | conditional/Preds.java:25: incompatible types",
 		"conditional  | bodies | conditional/Preds.java:25: incompatible types",
@@ -47,11 +48,51 @@ class KnownUnsafeRewritesTest
 		"overload     | bodies | ",
 	})
 	void rewriteThenCompile(String input, String mode, String expectedErrors) throws Exception {
+		Path rewritten = rewrite(input, mode);
+		List<String> errors = TestSupport.javacErrors(rewritten, Files.createTempDirectory(out, "classes"),
+			JAVAC_OPTIONS);
+		String[] expected = expectedErrors == null ? new String[0] : expectedErrors.split(";");
+		assertEquals(expected.length, errors.size(), "javac errors in the rewritten sources: " + errors);
+		for (int i = 0; i < expected.length; i++) {
+			String location = expected[i].trim().substring(0, expected[i].trim().indexOf(": ") + 2);
+			String phrase = expected[i].trim().substring(location.length());
+			assertTrue(errors.get(i).startsWith(location) && errors.get(i).contains(phrase),
+				"expected an error at " + location + "containing \"" + phrase + "\"; got " + errors);
+		}
+	}
+
+	/**
+	 * The array fix keeps V fixed only where the value is indexed directly
+	 * (method result, field, field then a call on the element); a value read
+	 * through a local variable, or only for .length, still gets "? extends".
+	 */
+	@Test
+	void arrayIndexKeepsTypeArgumentFixed() throws Exception {
+		rewrite("arraycapture", "bodies");
+		List<String> edits = new ArrayList<>();
+		for (String line : TestSupport.sortedLines(out.resolve("log.txt"))) {
+			String[] f = line.split("\\|");
+			if (!f[1].equals("-1")) {
+				edits.add(f[1] + ": " + f[6]);
+			}
+		}
+		Collections.sort(edits, (a, b) -> Integer.parseInt(a.split(":")[0]) - Integer.parseInt(b.split(":")[0]));
+		assertEquals(Arrays.asList(
+			"22: Table<? super String, int[]>",
+			"26: Table<? super String, Integer[]>",
+			"30: Table<? super String, Number[]>",
+			"42: Table<? super String, ? extends Integer[]>",
+			"47: Table<? super String, ? extends Integer[]>"), edits);
+	}
+
+	private static final List<String> JAVAC_OPTIONS = Arrays.asList("-source", "1.6", "-target", "1.6",
+		"-bootclasspath", TestSupport.jdk7rt());
+
+	/** Checks that the input compiles, rewrites it, and returns the -d directory. */
+	private Path rewrite(String input, String mode) throws Exception {
 		Path inputs = TestSupport.RESOURCES.resolve("knownissues");
-		List<String> javacOptions = Arrays.asList("-source", "1.6", "-target", "1.6",
-			"-bootclasspath", TestSupport.jdk7rt());
 		assertEquals(Collections.emptyList(), TestSupport.javacErrors(inputs.resolve(input),
-			Files.createTempDirectory(out, "classes"), javacOptions), "the original doesn't compile");
+			Files.createTempDirectory(out, "classes"), JAVAC_OPTIONS), "the original doesn't compile");
 
 		Path rewritten = out.resolve("rewritten");
 		List<String> args = Arrays.asList("RewriteAllSources", "-m", out.resolve("log.txt").toString(),
@@ -61,16 +102,6 @@ class KnownUnsafeRewritesTest
 			args.add(1, "--bodies");
 		}
 		TestSupport.runTool(inputs, out, args);
-
-		List<String> errors = TestSupport.javacErrors(rewritten, Files.createTempDirectory(out, "classes"),
-			javacOptions);
-		String[] expected = expectedErrors == null ? new String[0] : expectedErrors.split(";");
-		assertEquals(expected.length, errors.size(), "javac errors in the rewritten sources: " + errors);
-		for (int i = 0; i < expected.length; i++) {
-			String location = expected[i].trim().substring(0, expected[i].trim().indexOf(": ") + 2);
-			String phrase = expected[i].trim().substring(location.length());
-			assertTrue(errors.get(i).startsWith(location) && errors.get(i).contains(phrase),
-				"expected an error at " + location + "containing \"" + phrase + "\"; got " + errors);
-		}
+		return rewritten;
 	}
 }

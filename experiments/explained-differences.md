@@ -16,7 +16,7 @@ The correctness criterion is that rewritten code still compiles: more wildcards 
 | JPaul vs. legacy | variance counts; rewrite logs (identical, sig and bodies) | declaration counts | [counting](#1-each-declaration-is-counted-once) |
 | Apache vs. legacy | variance counts | declaration counts; 4 (sig) and 3 (bodies) rewrites | [counting](#1-each-declaration-is-counted-once); [raw types](#2-raw-types-apache-rewrites) |
 | All libraries vs. paper | — | declaration counts | [counting](#1-each-declaration-is-counted-once), plus the above |
-| Rewrite then compile | JScience, Apache, Trove: pass | JPaul bodies, Guava: fail | [unsafe rewrites](#4-rewrites-that-dont-compile) |
+| Rewrite then compile | JScience, Apache, Trove, JPaul: pass | Guava: fail | [unsafe rewrites](#4-rewrites-that-dont-compile) |
 
 The legacy baseline exists only for unittests, JPaul and Apache, since those are the libraries `docker/legacy/run-baseline.sh` ran. For the paper's Apache and JPaul rows, the paper's numbers equal the legacy baseline's (except `averageFlowsToSize`, which differs in the second decimal).
 
@@ -64,7 +64,7 @@ The rewrite-then-compile check (javac 8, Java 6 source, JDK 7's `rt.jar`) passes
 
 | Library | Mode | New errors | Cause |
 |---|---|---|---|
-| JPaul | bodies | `jpaul/Constraints/ConstraintSystem.java:407: array required, but CAP#1 found` | `? extends int[]` (unsafe rewrite 1) |
+| JPaul | bodies | `jpaul/Constraints/ConstraintSystem.java:407: array required, but CAP#1 found` | `? extends int[]` (unsafe rewrite 1). **Fixed** (branch `array-index-invariant`): the parameter is now rewritten to `NonIterableMap<? super V, int[]>`, and JPaul's rewritten sources compile. JPaul's reference results were updated; the totals didn't change. |
 | Guava | sig, bodies | `com/google/common/base/Predicates.java:176: incompatible types` | conditional expression's type (unsafe rewrite 2) |
 | Guava | sig, bodies | `com/google/common/util/concurrent/Futures.java:398: reference to compose is ambiguous` | ambiguous overload (unsafe rewrite 3) |
 
