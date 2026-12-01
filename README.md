@@ -19,7 +19,7 @@ The devcontainer has everything: JDK 21 (to run Gradle), JDK 8 (to compile VarJ)
 
 1. Clone with the ExtendJ submodule: `git clone --recurse-submodules https://github.com/jgaltidor/VarJ.git`
 2. Open the folder in VS Code and choose **Reopen in Container** (requires Docker and the Dev Containers extension). Or use any tool that supports [devcontainers](https://containers.dev).
-3. The container builds VarJ when it's created (`./gradlew installDist`). Check it with `./gradlew test`.
+3. The container builds VarJ when it's created (`./gradlew installDist`). Check it with `./gradlew test`. VS Code gets the Java, Gradle, Python, ShellCheck and GitHub Actions extensions, set up for both JDKs.
 
 ### With Docker, without an editor
 
@@ -54,7 +54,7 @@ VarJ is a Gradle project, so IntelliJ IDEA (**Open** the folder) and Eclipse (**
 
 1. Set the JDK that runs Gradle to **JDK 21**: in IntelliJ, *Settings > Build Tools > Gradle > Gradle JVM*; in Eclipse, *Preferences > Gradle > Java home*. A **JDK 8** must also be installed, for compiling; Gradle finds it. Eclipse also needs it registered as the `JavaSE-1.8` execution environment (*Preferences > Java > Installed JREs*).
 2. Run `./gradlew compileJava` once (or build in the IDE), then refresh the Gradle project. Much of the code the tools use (`org.extendj.ast`) is generated into `build/generated-src/` from ExtendJ and VarJ's JastAdd aspects; until it exists, the IDE shows those references as errors.
-3. The analysis itself is in `src/main/jastadd/` (`.jrag`, `.jadd` and `.ast` files), which the IDEs treat as plain text. After editing them, build again to regenerate the Java. Never edit the generated Java.
+3. The analysis itself is in `src/main/jastadd/` (`.jrag`, `.jadd` and `.ast` files), which the IDEs treat as plain text. (Eclipse has a JastAdd syntax-highlighting plugin, last updated in 2019, from the update site `https://jastadd.cs.lth.se/update-site/eclipse-syntax/`. VS Code has none; mapping the files to Java gives highlighting, but the Java extension may then report JastAdd syntax as errors.) After editing them, build again to regenerate the Java. Never edit the generated Java.
 4. Run the tests through Gradle (IntelliJ does by default; in Eclipse, from the *Gradle Tasks* view). They need system properties that Gradle sets, and JDK 7's `rt.jar`, which Gradle downloads.
 
 ## Using VarJ
