@@ -23,6 +23,11 @@ RUN su vscode -c ". /usr/local/sdkman/bin/sdkman-init.sh \
 ENV SDKMAN_CANDIDATES_DIR=/usr/local/sdkman/candidates \
     JAVA8_HOME=/usr/local/sdkman/candidates/java/${JDK8_VERSION}
 
+# devcontainer.json mounts a named volume at ~/.gradle (Gradle's cache). Docker
+# creates a new volume with the ownership of the directory in the image, and
+# as root if it doesn't exist, which would stop Gradle with "permission denied".
+RUN mkdir -p /home/vscode/.gradle && chown vscode:vscode /home/vscode/.gradle
+
 COPY tools/fetch-jdk7-rt.sh /tmp/fetch-jdk7-rt.sh
 RUN /tmp/fetch-jdk7-rt.sh /opt/jdk7/rt.jar && rm /tmp/fetch-jdk7-rt.sh
 ENV JDK7_RT=/opt/jdk7/rt.jar
