@@ -43,7 +43,7 @@ Three facts about JastAdd 2.3, the version ExtendJ uses:
    This is for correctness: a value computed mid-fixpoint may have read unfinished values of circular attributes.
 3. **Every circular attribute reached during a fixpoint joins one cycle.** JastAdd doesn't split the evaluation into independent fixpoints. All of them are iterated together until nothing changes, and only then are the values final.
 
-In VarJ, the rewrite check (`isRewritable`) and the influence graph (`reachableINodes`) are circular, and they were the first to need variance results. So the whole variance fixpoint (`VVar.eval`) ran inside their cycle, and with it everything the variance analysis calls: constraint generation (`VVar.bounds`, `getMemberAccesses`, which walks a method body), the overriding lookups (`findSubtypes`, which walks the whole program and isn't cached at all), and ExtendJ's own circular `subtype()`. All of that was redone on every iteration of the outer fixpoint, and Guava, with the most types and the deepest hierarchies, needs many iterations.
+In VarJ, the rewrite check (`isRewritable`) and the influence graph (`reachableINodes`) were circular (neither is now; see "Attribute audit"), and they were the first to need variance results. So the whole variance fixpoint (`VVar.eval`) ran inside their cycle, and with it everything the variance analysis calls: constraint generation (`VVar.bounds`, `getMemberAccesses`, which walks a method body), the overriding lookups (`findSubtypes`, which walks the whole program and isn't cached at all), and ExtendJ's own circular `subtype()`. All of that was redone on every iteration of the outer fixpoint, and Guava, with the most types and the deepest hierarchies, needs many iterations.
 
 The 2012 JastAdd behind the legacy build kept lazy values computed inside a circle. That's unsound in general, but it's why the 2014 tool was fast.
 
@@ -66,9 +66,9 @@ The 2012 JastAdd behind the legacy build kept lazy values computed inside a circ
 
 1. **Structure:** fix 1's lookups, and `VVar.bounds()` for every variance variable reachable from the source: the type parameters of generic types, the use-site variables of method parameters (method-body analysis only), and every variable their constraints mention (a worklist).
 2. **Variance:** `VVar.eval()` for each of those variables. Each top-level call runs its own fixpoint to completion, so every variance result is final.
-3. **Influence graph:** `succ()` for every influence node reachable from the source (a worklist), then `reachableINodes()` for each.
+3. **Influence graph:** `succ()` for every influence node reachable from the source (a worklist), then their transitive closures (`reachableINodes()`, computed for all of them at once in `Reachability.jrag`).
 
-After that, the tools only read cached values. `isRewritable` is the one fixpoint left to compute on demand, and it's cheap because everything it reads is final.
+After that, the tools only read cached values. (When phases were introduced, `isRewritable` was a fixpoint left to compute on demand; since the audit it isn't circular.)
 
 ### A correctness bug it also fixed
 
@@ -78,7 +78,7 @@ With phases, every variance result is final before the graph is built. Across th
 
 ## Rules for new attributes
 
-- **Know which attributes run inside a fixpoint.** Anything reachable from a circular attribute (`VVar.eval`, `isRewritable`, `reachableINodes`, `varBoundClosure`, `typedefClosure`, and ExtendJ's own, such as `subtype`) is recomputed on every iteration unless it was already computed outside the circle.
+- **Know which attributes run inside a fixpoint.** Anything reachable from a circular attribute (`VVar.eval`, `varBoundClosure`, `typedefClosure`, and ExtendJ's own, such as `subtype`) is recomputed on every iteration unless it was already computed outside the circle.
 - **Separate structural attributes from fixpoint-dependent ones.** If a value depends only on the program (types, hierarchy, method bodies), compute it in phase 1, or make sure something does before any circle starts. If it depends on variance results, compute it after phase 2.
 - **Collection attributes are collected once.** A `coll` whose contributions (or `when` conditions) read fixpoint results must first be evaluated after those results are final.
 - **Don't fix speed by making attributes `lazy` or `circular`.** Inside a circle neither keeps values across iterations. Change *when* attributes are evaluated instead.
@@ -106,10 +106,13 @@ Two exceptions are fine in attributes, because nothing the analysis computes dep
 - **Reading final, read-only global settings.** `VVar.bounds()` and `isRewritable()` read `settings()` (the analysis and rewrite strategies). `AnalysisSettings`'s fields are `final` and set once per run, so cached values stay valid.
 - **it must run every time it's called**: for example, a traversal that fills a collection passed in (`collectConditionalBranchNodes(Set nodes)`).
 
-**Read inside a fixpoint? Use a method with a memo field, filled in a phase.** A value that's a pure function of the tree, expensive, and read inside a circular evaluation (e.g., from `isRewritable` or `VVar.eval`) gets no lasting benefit from being an attribute: evaluated inside the circle, it's cached only for the current iteration and recomputed on the next. Instead, write a method that keeps its result in a plain field, and fill it in `Program.evaluateInPhases()`, outside any circle, for every node the fixpoint can ask about. Store the result only when `!state().inCircle()`: a plain field keeps whatever it's given for good, so a value first computed during a circular evaluation, possibly from unfinished values of circular attributes such as ExtendJ's `subtype()`, must be computed without being stored (like an attribute cached for one iteration). Examples:
+**Read inside a fixpoint? A `lazy` attribute, evaluated in a phase.** A value that's a pure function of the tree, expensive, and read inside a circular evaluation (e.g., from `VVar.eval`) is cached only for the current iteration if it's first evaluated inside the circle, and recomputed on the next. So evaluate it in `Program.evaluateInPhases()`, outside any circle, for every node the fixpoint can ask about; from then on the fixpoint reads the cached value. With `--safeLazy`, JastAdd never keeps a value computed inside a circle (possibly from unfinished values of circular attributes, such as ExtendJ's `subtype()`) beyond its iteration, so this is also correct for values first asked for later, inside a circle. Examples:
 - `MethodDecl.overridingMethods()` / `overriddenMethods()` (phase 1)
-- `Program.subtypesOf(TypeDecl)` (phase 1, for the host types of source methods; other types on first use)
-- `Program.conditionalBranchNodes()`, `Program.unresolvedCallNodes()`, `MethodDecl.parametersMayGeneralize()` (after phase 3; the rewrite check reads them inside the `isRewritable` fixpoint)
+- `Program.conditionalBranchNodes()`, `Program.unresolvedCallNodes()`, `parametersMayGeneralize()` (after phase 3)
+
+Use a method with a memo field, guarded by `!state().inCircle()` (so it behaves like a lazy attribute), only when an attribute isn't allowed: `Program.subtypesOf(TypeDecl)` (`findSubtypes` can add compilation units to the tree), and `reachableINodes()` (`Reachability.jrag`, computed for all nodes at once).
+
+(Until the audit, this rule said to use memo methods for every such value, because a lazy attribute "gets no lasting benefit" inside a circle. That was wrong: the benefit comes from evaluating in a phase, which works the same for a lazy attribute, as its generated code shows.)
 
 **Also weigh:**
 - **Parameterized attributes** (`rewriteCheck(RewriteStrategy)`) are cached per argument value in a map, so the argument needs proper `equals`/`hashCode`, and many distinct arguments use memory.
@@ -117,7 +120,7 @@ Two exceptions are fine in attributes, because nothing the analysis computes dep
 - **Equations are generated into each subclass.** Code in a `syn` body declared on an interface such as `InfluenceNode` is compiled in every implementing class, so a cast like `(MethodDecl) this` fails to compile in `ParameterDeclaration`'s copy; cast through `Object` or use an equation on the specific class.
 - **Debugging** generated attribute code is harder than stepping through a method; a minor reason to keep imperative traversals as methods.
 
-Rule of thumb: an attribute if it's declarative and depends only on the tree (and final settings), especially for inherited context, fixpoints or contributions from across the tree; a method if it changes anything other than the log or depends on anything else; and in VarJ, a memo field filled in a phase, and stored only outside circles, if the value is read inside a circle.
+Rule of thumb: an attribute if it's declarative and depends only on the tree (and final settings), especially for inherited context, fixpoints or contributions from across the tree; a method if it changes anything other than the log or depends on anything else; and in VarJ, if the value is read inside a circle, an attribute evaluated in a phase (a memo method only where an attribute isn't allowed).
 
 ## What JastAdd made easy, and what it didn't (2026-12-01)
 
@@ -125,7 +128,7 @@ Written after the unsafe-rewrite fixes (`docs/known-unsafe-rewrites.md`), which 
 
 **What it made easy.** Each fix was small because the facts it needed were already available as attributes, each a single declaration on the right node type: `decl()` (which method a call resolves to), `destinationNode()` (an inherited attribute: an argument asks its call which parameter it flows to, with no visitor carrying a context or a symbol table), `nodesAffectingType()`, and ExtendJ's `overriddenMethods()`, `memberMethods(name)`, `moreSpecificThan()`, `boxed()` and `erasure()`, already correct for generics. So each rule reads close to how it was stated. The unresolved-call condition, for example, is "for each call whose `decl()` is unknown, collect `nodesAffectingType()` of its arguments and receiver". Traversal order, scopes and caching don't appear in it.
 
-**What it didn't hide.** Caching and evaluation order leaked back in. Most of the new logic is methods with memo fields, filled in phases and guarded by `state().inCircle()`, not attributes, because JastAdd 2.3 caches values computed inside a circular evaluation only per iteration (see "Performance" and "Attribute or method?"). The rules themselves stayed pure functions of the tree, which kept them readable, but deciding *when* they're evaluated was our job. And the discipline that attributes are side-effect free is kept by hand: `Program.findSubtypes` was a `syn` attribute that could add compilation units to the tree, until a review caught it.
+**What it didn't hide.** Caching and evaluation order leaked back in. Values read inside fixpoints had to be evaluated in phases, because JastAdd 2.3 caches values computed inside a circular evaluation only per iteration (see "Performance" and "Attribute or method?"). At first we wrote most of the new logic as methods with memo fields guarded by `state().inCircle()`; the audit found that lazy attributes evaluated in the same phases do the same, and converted them. The rules themselves stayed pure functions of the tree, which kept them readable, but deciding *when* they're evaluated was our job. And the discipline that attributes are side-effect free is kept by hand: `Program.findSubtypes` was a `syn` attribute that could add compilation units to the tree, until a review caught it.
 
 **What carries over to `wildj`.** `wildj` uses a plain Java solver, not JastAdd (`docs/roadmap.md`, "Decisions (Repo 2)"). What made the rules readable here is the separation, not the tool: write each rule as a pure function over the program's facts (JDT bindings there), keep caching and evaluation phases explicit and outside the rules, and settle new rules first in VarJ, where they're quick to express and to test on the libraries, recording each as a specification (rule, soundness argument, examples, tests) as `docs/known-unsafe-rewrites.md` does.
 
@@ -146,6 +149,11 @@ An audit of the attributes in `src/main/jastadd/` (about 180 declarations: 6 cir
 1. **`reachableINodes()` is ~95% of the run time.** A JFR profile of Guava's method-body analysis (351 s under the profiler): nearly all samples are `HashMap` iteration and insertion inside `reachableINodes_compute`. The circular attribute unions its successors' closures, and on a graph with cycles it re-unions large sets on every iteration (`totalFlowsTo` is 709,240, about 185 per declaration). Everything else, including ExtendJ's compilation and the variance fixpoint, is about 5%; no non-lazy attribute shows up. The closures are needed (the flows-to statistics count their sizes), but they can be computed once per strongly connected component of the influence graph, in reverse topological order, sharing one set per component.
 2. **`isRewritable` is `circular` without depending on itself.** Its body reads `rewriteCheck` and `reachableINodes()`, and nothing they call reads `isRewritable`. Being circular puts the rewrite check inside a cycle, which is why `conditionalBranchNodes`, `unresolvedCallNodes` and `parametersMayGeneralize` had to be memo methods filled in a phase rather than `lazy` attributes. Alternatively, it could be defined over `succ()` (rewritable if its own check passes and every successor is rewritable, a greatest fixpoint from `true`), which is equivalent and needs no closure.
 3. **Minor:** `DVar` and `UVar` compute `equals` and `hashCode` by formatting a string each time; a parameter in a substituted copy gets its own `UVar` node, whose fixpoint is computed separately from the source parameter's; `lazy` on the circular `VVar.eval` and `varBoundClosure` is redundant (circular attributes are always cached). None shows up in the profile.
+
+**Fixed** (each its own commit; `./gradlew test` and `experiments.py check` on Guava, JScience, Apache and Trove show no differences):
+1. `reachableINodes()` is computed once per strongly connected component (`Reachability.jrag`, Tarjan's algorithm). Guava and JScience, both modes, with rewriting and compiling, now take 18 seconds in all; Guava's method-body analysis alone took 715.
+2. `isRewritable` is a `lazy` attribute, not a circular one.
+3. The memo methods that were pure became `lazy` attributes, still evaluated in phases (see "Attribute or method?").
 
 **Lessons:**
 - **JastAdd's cycle check can't be turned on for VarJ.** With `--visitCheck=true`, the generated code throws "Circular definition of attribute" when an attribute that isn't declared `circular` is re-entered. ExtendJ itself re-enters `Expr.type()`, `MethodAccess.applicableCandidates()` and `applicableByStrictInvocation()` (Java 8 poly expressions) during compilation, so every tool fails before VarJ's analysis starts, which is presumably why ExtendJ turns the check off. So an undeclared cycle among VarJ's attributes wouldn't be reported; it would recurse until a `StackOverflowError`, or silently use an intermediate value. Check new attributes for cycles by reading their dependencies.
