@@ -1,0 +1,132 @@
+# Development
+
+How to work on VarJ: the build, where the code is, the tests and the experiment harness, and the conventions for changes and releases. The [README](README.md) covers installing and using VarJ; `CLAUDE.md` summarizes the architecture and commands for Claude Code; [`docs/roadmap.md`](docs/roadmap.md) is the plan for the modernization and the record of its decisions.
+
+## Quick start
+
+Set up with the devcontainer, Docker or your own JDKs as in the README's [Quick start](README.md#quick-start). Then the loop is:
+
+```bash
+./gradlew installDist     # build build/install/varj/bin/varj (scripts/build.sh does this the first time)
+./gradlew test            # all the checks, about a minute and a half
+scripts/demo.sh           # varj on examples/, a smoke test of the command line
+```
+
+`./gradlew test` is what CI runs (`.github/workflows/test.yml`), so a change that passes it locally passes CI.
+
+## How the build works
+
+VarJ is a set of [JastAdd](https://jastadd.org) aspects woven into the [ExtendJ](https://extendj.org) Java compiler. The build has three steps:
+
+1. **Weave** (`./gradlew generateAst`): the JastAdd Gradle plugin combines ExtendJ's `java11` modules (`extendj/jastadd_modules`) with VarJ's aspects (`src/main/jastadd/`) and generates the compiler's Java source into `build/generated-src/` (package `org.extendj.ast`).
+2. **Compile** (`./gradlew compileJava`): the generated compiler, ExtendJ's hand-written classes, and VarJ's Java code (`src/main/java/`), with a JDK 8 toolchain.
+3. **Install** (`./gradlew installDist`): the `varj` launcher in `build/install/varj/bin/` and all the jars in `build/install/varj/lib/`.
+
+Versions:
+- **Gradle** runs on JDK 17 to 24 (Gradle 8.14 can't run on JDK 25+); the devcontainer uses JDK 21.
+- **JDK 8** compiles VarJ and ExtendJ, and the tests run on it. Gradle finds an installed one or downloads it (the Foojay plugin in `settings.gradle`). The tools run on JDK 8 through 21.
+- **Gradle, the JastAdd plugin and JastAdd** are the versions ExtendJ uses. Keep them in step with ExtendJ, not with the latest releases (Dependabot ignores them).
+- **JCommander, Gson and JUnit** are the newest versions that still run on Java 8.
+
+`extendj/` is a git submodule pinned to one commit. Don't modify it: put replacements for JastAddJ APIs that ExtendJ removed in `src/main/jastadd/ExtendJCompat.jrag`. To move to a newer ExtendJ commit, check it out in `extendj/`, commit the submodule change, and run `./gradlew test`; any change in results needs an explanation (see [Changing results](#changing-results)).
+
+## Code layout
+
+| Path | Contents |
+|---|---|
+| `src/main/jastadd/` | The analysis, as JastAdd aspects (`.ast`, `.jrag`, `.jadd`). |
+| `src/main/java/ui/` | The command-line tools. `Varj` is the `varj` launcher (JCommander commands `rewrite` and `variance`); the tools share `BaseCLParser`, and the rewriting tools `RewriteCLParser`. |
+| `src/main/java/backend/` | The variance lattice (`Val`) and the text rewriter (`txtreplace/`). |
+| `src/test/java/ui/` | JUnit tests. |
+| `src/test/resources/` | Test inputs: `unittests/` (the legacy `test.sh` inputs), `knownissues/` (reduced unsafe-rewrite examples), `baseline-differences.json`. |
+| `examples/` | Inputs for `scripts/demo.sh` and the README. |
+| `experiments/` | The harness configuration (`libraries.json`), the paper's numbers, the legacy and reference runs, and the explained differences. |
+| `analyzed_libs/` | The libraries analyzed in the paper: inputs, kept verbatim. Don't edit or reformat them. |
+| `scripts/` | `build.sh`, `demo.sh`, `experiments.py` (the harness), `analyze-all-libraries.sh`. |
+| `tools/` | `fetch-jdk7-rt.sh`; `tex-tables/` renders the LaTeX tables. |
+| `docker/legacy/` | Builds and runs the 2014 version from a git tag, in a JDK 7 container. |
+| `docs/` | The roadmap, design notes, the phase reports, and the 2014 artifact guide. |
+
+The aspects follow the analysis pipeline (CLAUDE.md, "Architecture", has more detail):
+1. Variance expressions: `VExpr.ast`, `VExpr.jrag`, `VExprJ.ast`, `VExprJ.jrag`.
+2. Constraint generation: `AnalysisBase.jrag`, `AnalyzeSig.jrag`, `AnalyzeMethodBody.jrag`, `VirtualMethods.jrag`, `FBound.jrag`.
+3. Solving: `ConstraintSystem.jrag`, run by `PhasedEvaluation.jrag`.
+4. Influence analysis: `InfluenceAnalysis.jrag`, `Reachability.jrag`, and the rules that keep rewrites type-safe (`ConditionalBranches.jrag`, `Overloads.jrag`, `UnresolvedCalls.jrag`).
+5. Rewriting: `RewriteWildcardsBase.jadd`, `RewritesSelected.jadd`.
+6. Statistics: `Stats.jrag`, `Details.jrag`.
+
+## Working on the aspects
+
+- **Read [`docs/jastadd-lessons.md`](docs/jastadd-lessons.md) before adding attributes.** Inside a circular evaluation, JastAdd 2.3 caches even `lazy` attributes only per iteration, so the analysis is evaluated in phases after compilation (`Program.evaluateInPhases()`). Prefer lazy attributes evaluated in a phase over memo fields in methods.
+- Circular attributes compare values with `Object.equals`, so value classes need `equals` and `hashCode`.
+- `ASTNode.toString()` is for debugging; use `prettyPrint()` for source text.
+- Never edit the generated Java in `build/generated-src/`; change the aspects and build again.
+- `GenericTypeDecl` is package-private in ExtendJ, so code in `ui/` uses `TypeDecl.typeParamDVars()` and `TypeDecl.printGenericInfo()` (in `ExtendJCompat.jrag`).
+- IDEs treat the aspect files as plain text, and show references to `org.extendj.ast` as errors until `./gradlew compileJava` has generated it. The README's [In an IDE](README.md#in-an-ide) section has the setup.
+
+**The correctness criterion for rewrites:** VarJ makes code more general in a type-safe way. A fix may give up rewrites but must not allow one that breaks compilation. Give up return-type generalizations first, since they don't make methods more reusable, and prefer rules that users can understand. `docs/known-unsafe-rewrites.md` has the cases found so far.
+
+## Working on the command line
+
+- Add a `varj` command by registering it in `ui.Varj` and giving the tool a `run()` method.
+- The other tools run with `java -cp 'build/install/varj/lib/*' ui.<Tool> ...`.
+- `ui.CommandLineTest` tests the options and messages, and `ui.ShowVarianceTest` tests `varj variance`.
+- If you change `examples/`, update the expected results in `scripts/demo.sh` and `examples/README.md`.
+
+## Tests
+
+`./gradlew test` runs:
+
+| Test | Checks |
+|---|---|
+| `EndToEndTest` | The legacy `test.sh`: each tool on `src/test/resources/unittests/`, compared with `experiments/baseline-legacy/test/`. Differences from the legacy tool are listed, with reasons, in `src/test/resources/baseline-differences.json`. |
+| `KnownUnsafeRewritesTest` | The reduced examples in `src/test/resources/knownissues/`: the rewritten code compiles. |
+| `LibraryRegressionTest` | The harness's `check` on each paper library with a reference run (JScience, Apache, Guava, Trove, JPaul): the results match `experiments/baseline-extendj/`. |
+| `CommandLineTest`, `ShowVarianceTest` | The `varj` commands and the rewriting tools' options. |
+
+The tests analyze against JDK 7's `rt.jar`, as the baselines did: `$JDK7_RT` if set (the devcontainer and CI set it), or else Gradle downloads it into `build/jdk7/`. They also need `python3`. When running the tools by hand to compare with a baseline, pass `--bootclasspath <rt.jar>`.
+
+Test reports are in `build/reports/tests/test/`; CI uploads them when a run fails. Run one test class with `./gradlew test --tests ui.ShowVarianceTest`.
+
+## The experiment harness
+
+`scripts/experiments.py` runs VarJ on the libraries in `experiments/libraries.json` (signatures only, with method bodies, and rewrite then compile) and compares results:
+
+```bash
+scripts/experiments.py run --lib JPaul                     # one library
+scripts/experiments.py compare --lib JPaul                 # paper -> baseline -> current, per metric, and per-item diffs
+scripts/experiments.py check                               # fail on any difference from the reference run
+scripts/analyze-all-libraries.sh                           # all libraries and the comparison with the paper, under a minute
+```
+
+The "Java" row of the paper needs the JDK 1.6.0_06 source, which can't be redistributed; place it in `analyzed_libs/jdk1.6.0_06_src/` (gitignored) to run it.
+
+### Changing results
+
+When a change alters inferred variances, rewrites or statistics on purpose:
+1. Explain the differences in `experiments/explained-differences.md` (and in `src/test/resources/baseline-differences.json` if the unit-test outputs change).
+2. Update the affected libraries' reference results: `scripts/experiments.py save-reference --run <run dir>` for one library, or `scripts/analyze-all-libraries.sh --save` for all ([`experiments/baseline-extendj/README.md`](experiments/baseline-extendj/README.md)).
+3. Note the change in `CHANGELOG.md`.
+
+Differences from the paper or the legacy tool must be explained, not necessarily eliminated.
+
+## Conventions
+
+- **Branches and pull requests.** Each change gets its own branch off `main` and its own pull request; CI must pass before merging. For modernization work, read `docs/roadmap.md` first and update its status when a phase finishes.
+- **Changelog.** Add notable changes to the `[Unreleased]` section of `CHANGELOG.md` in the same pull request: new or changed options and output, changed results, and fixes.
+- **Formatting.** `.editorconfig` sets the whitespace rules most editors follow: tabs in the Java and JastAdd sources under `src/main/` and `src/test/java/`, two spaces in shell scripts, Gradle, YAML and JSON, four in Python and in `examples/`. It leaves `analyzed_libs/`, test inputs and baselines alone. `.gitattributes` checks text files out with LF line endings on every OS (except `gradlew.bat`, CRLF), so scripts run in the devcontainer from a Windows checkout.
+- **Dependencies.** Dependabot opens weekly pull requests for GitHub Actions and the Maven dependencies (`.github/dependabot.yml`). Merge them only if CI passes, which also checks that a new version still runs on Java 8.
+- **The devcontainer image** is built from the repository root, but `.dockerignore` sends only the files the Dockerfile copies. If you add a `COPY` to `.devcontainer/Dockerfile`, add its source to `.dockerignore`'s allowlist.
+
+## Releasing
+
+1. Move the `[Unreleased]` entries in `CHANGELOG.md` to a new version section with the date, choosing the version by [Semantic Versioning](https://semver.org): major for incompatible changes to the command line or output formats, minor for new features, and patch for fixes. Update the comparison links at the end of the file.
+2. Merge that change to `main` through a pull request.
+3. Tag the merge commit and push the tag:
+
+   ```bash
+   git tag -a v1.2.3 -m "VarJ 1.2.3"
+   git push origin v1.2.3
+   ```
+
+4. Optionally create a GitHub release from the tag, with the changelog section as its notes: `gh release create v1.2.3 --notes-from-tag` or `--notes-file`.

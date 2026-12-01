@@ -1,0 +1,44 @@
+# EditorConfig: baseline whitespace rules that most editors follow, matching
+# the existing code. https://editorconfig.org
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+# VarJ's Java and JastAdd sources are indented with tabs.
+[{src/main,src/test/java}/**.{java,jrag,jadd,ast}]
+indent_style = tab
+indent_size = 4
+
+[*.py]
+indent_size = 4
+
+# The examples are Java written for readers, with 4-space indents.
+[examples/**.java]
+indent_size = 4
+
+[{Makefile,makefile}]
+indent_style = tab
+
+# Markdown uses two trailing spaces for a line break.
+[*.md]
+trim_trailing_whitespace = false
+
+[*.bat]
+end_of_line = crlf
+
+# Inputs and recorded outputs, kept verbatim: the analyzed libraries, the test
+# inputs (which the baselines' line numbers and edits refer to), and the
+# baselines. The extendj/ submodule is ExtendJ's code.
+[{analyzed_libs,src/test/resources,experiments/baseline-legacy,experiments/baseline-extendj,extendj}/**]
+charset = unset
+end_of_line = unset
+insert_final_newline = unset
+trim_trailing_whitespace = unset
+indent_style = unset
+indent_size = unset

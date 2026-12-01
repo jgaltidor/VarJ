@@ -1,0 +1,29 @@
+# Weekly pull requests for dependency updates. CI (.github/workflows/test.yml)
+# tests each one, including on the JDK 8 toolchain, so an update that no
+# longer runs on Java 8 fails there. Major versions are ignored: look at them
+# by hand.
+version: 2
+updates:
+  # The actions in .github/workflows/test.yml.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+
+  # build.gradle and settings.gradle: JCommander, Gson, JUnit, the Foojay plugin.
+  - package-ecosystem: "gradle"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    ignore:
+      # The JastAdd Gradle plugin and the Gradle wrapper stay at the versions
+      # ExtendJ uses (docs/roadmap.md, Repo 1 "Target"); update them together
+      # with the extendj/ submodule.
+      - dependency-name: "org.jastadd"
+      - dependency-name: "org.jastadd:*"
+      - dependency-name: "gradle-wrapper"
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]

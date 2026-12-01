@@ -1,6 +1,6 @@
 # Reference run (VarJ on ExtendJ)
 
-The results of `scripts/experiments.py run` on every library in `experiments/libraries.json` except Java (its source can't be redistributed). Each library's `run-info.json` records the commit it was run from, the class library (JDK 7's `rt.jar`) and the JDK; libraries can be updated separately. This is the default baseline of `scripts/experiments.py compare` and `check`, and `ui.LibraryRegressionTest` checks JPaul against it.
+The results of `scripts/experiments.py run` on every library in `experiments/libraries.json` except Java (its source can't be redistributed). Each library's `run-info.json` records the commit it was run from, the class library (JDK 7's `rt.jar`) and the JDK; libraries can be updated separately. This is the default baseline of `scripts/experiments.py compare` and `check`, and `ui.LibraryRegressionTest` checks every library in it against it.
 
 For each library, in `<Library>/`:
 - `sig.json`, `bodies.json`: totals (`InferStats --json`); `runningTime` is ignored when comparing
