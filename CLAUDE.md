@@ -62,6 +62,8 @@ Pipeline:
 
 Read it before starting modernization work, and update its status when a phase finishes. Each phase gets its own branch off `main` and its own PR.
 
+`DEVELOPMENT.md` is the developer guide (build, layout, tests, conventions, releasing). Add notable changes (options, output, results, fixes) to the `[Unreleased]` section of `CHANGELOG.md` in the same PR. Releases are SemVer tags (`v1.0.0` is the first); `.editorconfig` matches the code's whitespace (tabs in `src/main/` and `src/test/java/`), and `.dockerignore` allows only the files `.devcontainer/Dockerfile` copies.
+
 - Tags: `VarJ-oopsla14-aec` is the 2014 artifact-evaluation version; `VarJ-pre-modernization` is the last commit before modernization.
 - `docker/legacy/run-baseline.sh` rebuilds the legacy VarJ from a git ref (default `VarJ-pre-modernization`) in a JDK 7 container (amd64, emulated on Apple silicon) and runs its `test.sh` plus the jpaul/Apache analyses.
 - `experiments/baseline-legacy/` holds those outputs. They are the reference that ported versions are diffed against; differences must be explained, not necessarily eliminated.

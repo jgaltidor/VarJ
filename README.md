@@ -207,11 +207,13 @@ The numbers differ from the paper's, mostly because each declaration is now coun
 3. **Influence analysis.** Generalizing one declaration's type can force others to change, for example a variable it's assigned to. VarJ builds a graph of these dependencies and rewrites a declaration only if everything it reaches can be rewritten too, so the result still type-checks.
 4. **Rewriting.** The new types are applied as text edits to copies of the sources.
 
-`CLAUDE.md` describes the code in more detail. [`docs/jastadd-lessons.md`](docs/jastadd-lessons.md) explains how the analysis is evaluated, when to use an attribute or a method, and what to know before adding attributes.
+[`DEVELOPMENT.md`](DEVELOPMENT.md) explains how to work on VarJ: the build, the code layout, the tests and the conventions; `CLAUDE.md` describes the code in more detail. [`docs/jastadd-lessons.md`](docs/jastadd-lessons.md) explains how the analysis is evaluated, when to use an attribute or a method, and what to know before adding attributes.
 
 ## Status
 
 VarJ is being modernized ([`docs/roadmap.md`](docs/roadmap.md)). This repository has been ported to ExtendJ, with a Gradle build, a devcontainer, and tests. Planned next: a reimplementation on Eclipse JDT (supporting current Java), and IDE plugins.
+
+Changes are listed in [`CHANGELOG.md`](CHANGELOG.md); 1.0.0 is the first version after the modernization.
 
 ## License
 

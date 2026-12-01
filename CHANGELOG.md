@@ -1,0 +1,69 @@
+# Changelog
+
+All notable changes to VarJ are documented here.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and VarJ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html) from 1.0.0 on. For VarJ, the public interface is the `varj` command line and its output formats: the rewritten sources, the modification log, and the `varj variance` and `InferStats` output. Changes to inferred variances or rewrites that fix analysis bugs are listed under **Fixed** and explained in `experiments/explained-differences.md`.
+
+Versions before 1.0.0 are only in git: the `VarLang_0_1` to `VarLang_0_15` tags (2012 to 2014, before the tool was renamed VarJ), `VarJ-oopsla14-aec` (the version the OOPSLA 2014 artifact evaluation saw), and `VarJ-pre-modernization` (the 2014 code with a README, license and setup instructions, 2026-11-29).
+
+## [Unreleased]
+
+## [1.0.0] - 2026-12-01
+
+The modernized VarJ: the 2014 analysis on the ExtendJ compiler, with a Gradle build, a devcontainer, a `varj` command, tests and CI. The roadmap (`docs/roadmap.md`) has the plan and the decisions behind it; each change below links to its pull request.
+
+### Changed
+
+- **Ported from JastAddJ R9401 to [ExtendJ](https://extendj.org)** (its `java11` module, pinned as the `extendj/` git submodule), so VarJ reads Java up to 11 and runs on JDK 8 through 21. Replacements for removed JastAddJ APIs are in `src/main/jastadd/ExtendJCompat.jrag` ([#2], [#4]).
+- **Gradle build** replaces Ant, with the standard source layout (`src/main/jastadd/`, `src/main/java/`, `src/test/`). Gradle runs on JDK 17 to 24 and compiles with a JDK 8 toolchain ([#3]).
+- **The command-line tools are in Java**, not Scala. JCommander and Gson come from Maven; the vendored libraries (`src/3rd_party_libs/`) are gone ([#5]).
+- **The analysis is evaluated in phases after compilation** (`PhasedEvaluation.jrag`). This fixes JastAdd 2.3's per-iteration caching inside circular attributes and made the analysis about 4 times faster ([#7]). The attribute audit then made it about 25 times faster again: all the paper's libraries run in under a minute, down from 16 minutes ([#12]).
+- **Each declaration is counted once** in the statistics, so the numbers differ from the paper's; see `experiments/explained-differences.md` ([#7]).
+- The README is rewritten for users ([#8]).
+
+### Added
+
+- **`varj` command** (`build/install/varj/bin/varj`, from `./gradlew installDist`):
+  - `varj rewrite PATH...`, the default, so `varj src/` works: writes rewritten copies to `varj-out/` with paths relative to each input. It refuses an output directory that isn't empty (unless `--force`) or that contains an input. It also has `--dry-run`, `-cp`, `--bootclasspath`, a summary with the `diff` command to run, and clear messages for option errors, compile errors and analysis failures ([#13], [#15]).
+  - `varj variance TYPE... [PATH...]` prints each type parameter's inferred variance, for library types (`varj variance java.util.Iterator`) or types in the given sources ([#15]).
+- `examples/` and `scripts/demo.sh`, a demonstration and smoke test of `varj` ([#13]).
+- **Devcontainer** with JDK 21, JDK 8 and JDK 7's `rt.jar` ([#6], [#14]).
+- `tools/fetch-jdk7-rt.sh`: downloads JDK 7's `rt.jar`, the class library the paper analyzed against, checksum-pinned, with a fallback to the `jdk7-rt-mirror` GitHub release ([#6]). VarJ can also analyze against JDK 9+ class libraries.
+- **Tests** (`./gradlew test`): the legacy `test.sh` as JUnit tests (`EndToEndTest`), the known unsafe rewrites (`KnownUnsafeRewritesTest`), each paper library against a reference run (`LibraryRegressionTest`), and the command line (`CommandLineTest`, `ShowVarianceTest`) ([#7], [#12], [#13], [#15]).
+- **Experiment harness** (`scripts/experiments.py`): runs VarJ on the paper's libraries (`experiments/libraries.json`) and compares the results with the paper's tables, the legacy tool's output and a reference run. The rewrite-then-compile check compares javac's errors before and after rewriting ([#7]).
+- `experiments/baseline-legacy/` (the 2014 tool's output, rebuilt by `docker/legacy/run-baseline.sh`) and `experiments/baseline-extendj/` (the reference run) ([#1], [#7]).
+- **CI** (`.github/workflows/test.yml`) runs `./gradlew test` on pull requests and pushes to `main` ([#11]).
+- `scripts/build.sh`: fetches the ExtendJ submodule if it's missing, checks the JDK and builds. Gradle also fetches a missing submodule (for IDE imports) and downloads a missing JDK 8 (Foojay). IntelliJ and Eclipse import the project ([#13], [#14]).
+- This changelog, `DEVELOPMENT.md`, `.editorconfig`, `.gitattributes`, `.dockerignore` and a Dependabot configuration.
+
+### Fixed
+
+- **Rewrites that didn't compile** (`docs/known-unsafe-rewrites.md`). The rewritten sources of every paper library now compile with no new errors:
+  - `? extends E[]` on an array that the method indexes directly (JPaul) ([#9]).
+  - Declarations whose types determine a conditional expression's type (Guava `Predicates.equalTo`) ([#10]).
+  - Ambiguous overloads: a parameter of an overloaded method or constructor is generalized only if every competing overload is more specific (Guava `Futures.compose`) ([#10]).
+  - Calls that ExtendJ can't resolve, which had no influence edges ([#10]).
+  - Overrides missed when the erasures differ (JScience `Interpolator.Linear`) ([#10]).
+- The rewrite-then-compile check read sources as ISO-8859-1 instead of UTF-8 and stopped type-checking after syntax errors, which hid errors ([#10]).
+
+### Removed
+
+- The Ant build, `test.sh`, the per-library shell scripts, the vendored JastAddJ, and Scala. They're at the `VarJ-pre-modernization` tag ([#3], [#4], [#5], [#8]).
+
+[Unreleased]: https://github.com/jgaltidor/VarJ/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/jgaltidor/VarJ/compare/VarJ-pre-modernization...v1.0.0
+[#1]: https://github.com/jgaltidor/VarJ/pull/1
+[#2]: https://github.com/jgaltidor/VarJ/pull/2
+[#3]: https://github.com/jgaltidor/VarJ/pull/3
+[#4]: https://github.com/jgaltidor/VarJ/pull/4
+[#5]: https://github.com/jgaltidor/VarJ/pull/5
+[#6]: https://github.com/jgaltidor/VarJ/pull/6
+[#7]: https://github.com/jgaltidor/VarJ/pull/7
+[#8]: https://github.com/jgaltidor/VarJ/pull/8
+[#9]: https://github.com/jgaltidor/VarJ/pull/9
+[#10]: https://github.com/jgaltidor/VarJ/pull/10
+[#11]: https://github.com/jgaltidor/VarJ/pull/11
+[#12]: https://github.com/jgaltidor/VarJ/pull/12
+[#13]: https://github.com/jgaltidor/VarJ/pull/13
+[#14]: https://github.com/jgaltidor/VarJ/pull/14
+[#15]: https://github.com/jgaltidor/VarJ/pull/15

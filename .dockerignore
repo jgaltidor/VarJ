@@ -1,0 +1,11 @@
+# The devcontainer image is built with the repository root as its context
+# (devcontainer.json "context": "..", and the README's docker build command),
+# but .devcontainer/Dockerfile copies only tools/fetch-jdk7-rt.sh. Without
+# this file, Docker would send the whole checkout to the daemon on every
+# build, including build/ and .git/ (hundreds of MB).
+#
+# So exclude everything and allow only what the Dockerfile copies. If you add a
+# COPY to .devcontainer/Dockerfile, add its source here.
+# (docker/legacy/ is built with its own directory as the context.)
+*
+!tools/fetch-jdk7-rt.sh
