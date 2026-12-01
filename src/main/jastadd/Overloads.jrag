@@ -12,8 +12,13 @@ import java.util.Set;
  *   this one in its host type, in a source subtype of it (calls on a subtype
  *   see both), or in a source type variable with an intersection bound whose
  *   members include this method (with <X extends Host & Other>, x.m(a) sees
- *   Host's and Other's methods), that could take the same number of arguments (the same
- *   number of parameters, or either has varargs). Methods that override this
+ *   Host's and Other's methods), that could take the same arguments: the same
+ *   number of parameters (or either has varargs), and no position where one
+ *   parameter is primitive and the other a reference type that the
+ *   primitive's box class isn't a subtype of (THashMap(int) and
+ *   THashMap(TObjectHashingStrategy<K>) never apply to the same call). A
+ *   wildcard rewrite doesn't change a type's erasure, so such methods still
+ *   can't apply to the same call afterwards. Methods that override this
  *   one, or that it overrides, are the same method, not overloads.
  * - Strictly more specific: ExtendJ's MethodDecl.moreSpecificThan, on the
  *   original signatures, comparing this method as seen from the same type as
@@ -128,10 +133,84 @@ aspect Overloads
 		return false;
 	}
 
-	/** True if a call could have both methods applicable: same number of
-	 *  parameters, or either is varargs. */
+	/** True if a call could have both methods applicable (see mayTakeSameArguments). */
 	public boolean MethodDecl.arityMayCompete(MethodDecl c) {
-		return c.getNumParameter() == getNumParameter() || c.isVariableArity() || isVariableArity();
+		return mayTakeSameArguments(paramTypes(), isVariableArity(),
+			c.paramTypes(), c.isVariableArity());
+	}
+
+	public TypeDecl[] MethodDecl.paramTypes() {
+		TypeDecl[] types = new TypeDecl[getNumParameter()];
+		for (int i = 0; i < types.length; i++) {
+			types[i] = getParameter(i).type();
+		}
+		return types;
+	}
+
+	public TypeDecl[] ConstructorDecl.paramTypes() {
+		TypeDecl[] types = new TypeDecl[getNumParameter()];
+		for (int i = 0; i < types.length; i++) {
+			types[i] = getParameter(i).type();
+		}
+		return types;
+	}
+
+	/** False if no call can have both parameter lists applicable: their
+	 *  numbers of parameters differ (and neither is varargs), or at some
+	 *  position before any varargs parameter no argument can be passed to
+	 *  both parameters. */
+	public static boolean ASTNode.mayTakeSameArguments(TypeDecl[] a, boolean aVarargs,
+			TypeDecl[] b, boolean bVarargs) {
+		if (a.length != b.length && !aVarargs && !bVarargs) {
+			return false;
+		}
+		int fixed = Math.min(aVarargs ? a.length - 1 : a.length,
+		                     bVarargs ? b.length - 1 : b.length);
+		for (int i = 0; i < fixed; i++) {
+			if (cannotTakeSameArgument(a[i], b[i])) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	/** True if one type is primitive and the other is a reference type that
+	 *  the primitive's box class isn't a subtype of (compared by erasure,
+	 *  which wildcard rewrites don't change). int vs Object, Number,
+	 *  Comparable or Integer can take the same argument (by boxing). */
+	public static boolean ASTNode.cannotTakeSameArgument(TypeDecl p, TypeDecl q) {
+		if (p.isPrimitiveType() == q.isPrimitiveType()) {
+			return false;
+		}
+		TypeDecl primitive = p.isPrimitiveType() ? p : q;
+		TypeDecl reference = p.isPrimitiveType() ? q : p;
+		TypeDecl box = primitive.boxed();
+		if (box.isUnknown()) {
+			return false;
+		}
+		TypeDecl target = reference.erasure();
+		for (TypeDecl t : box.erasedSupertypesAndSelf()) {
+			if (t == target) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	/** This type's erasure and the erasures of all its supertypes. */
+	public java.util.Set<TypeDecl> TypeDecl.erasedSupertypesAndSelf() {
+		java.util.Set<TypeDecl> types = new LinkedHashSet<TypeDecl>();
+		java.util.Deque<TypeDecl> work = new java.util.ArrayDeque<TypeDecl>();
+		work.add(this);
+		while (!work.isEmpty()) {
+			TypeDecl t = work.poll().erasure();
+			if (!types.add(t)) {
+				continue;
+			}
+			work.addAll(t.superTypes());
+		}
+		types.add(typeObject());
+		return types;
 	}
 
 	/** True if this method wins over m wherever both apply. */
@@ -152,8 +231,8 @@ aspect Overloads
 		}
 		boolean result = true;
 		for (ConstructorDecl c : hostType().constructors()) {
-			if (c == this || !(c.getNumParameter() == getNumParameter()
-					|| c.isVariableArity() || isVariableArity())) {
+			if (c == this || !mayTakeSameArguments(paramTypes(), isVariableArity(),
+					c.paramTypes(), c.isVariableArity())) {
 				continue;
 			}
 			boolean beats = c.isVariableArity() != isVariableArity()

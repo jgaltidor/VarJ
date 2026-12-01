@@ -53,6 +53,10 @@ class KnownUnsafeRewritesTest
 		// overloadsAndOverridesInEveryScope checks the rewrites.
 		"scopes       | sig    | ",
 		"scopes       | bodies | ",
+		// Overloads that never take the same arguments don't compete
+		// (primitiveOverloadsDontCompete checks the rewrites).
+		"primitive    | sig    | ",
+		"primitive    | bodies | ",
 		// The overload rule's design cases (overloadRuleKeepsTheLeastSpecific
 		// checks the rewrites).
 		"overloadrule | sig    | ",
@@ -173,6 +177,23 @@ class KnownUnsafeRewritesTest
 		assertEquals(Arrays.asList(
 			"67: Src<? extends Number>",
 			"69: Src<? extends Number>"), edits());
+	}
+
+	/**
+	 * A primitive parameter doesn't compete with a reference type its box class
+	 * isn't a subtype of (int vs Dst, Src), so those overloads are generalized;
+	 * int vs Comparable<Integer> competes (boxing), so c stays fixed.
+	 */
+	@ParameterizedTest(name = "{0}")
+	@CsvSource({"sig", "bodies"})
+	void primitiveOverloadsDontCompete(String mode) throws Exception {
+		rewrite("primitive", mode);
+		assertEquals(Arrays.asList(
+			"14: Dst<? super Number>",
+			"16: Dst<? super Number>",
+			"19: Src<? extends Number>",
+			"25: Dst<? super Number>",
+			"25: Src<? extends Number>"), edits());
 	}
 
 	/** The rewrites in the -m file, as "line: new type", by line. */
