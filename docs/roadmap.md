@@ -245,5 +245,5 @@ IntelliJ uses its own Java model (PSI), not JDT. Later options: run repo 2's CLI
 
 ## Next steps
 1. CI (2026-12-01, branch `ci-workflow`): `.github/workflows/test.yml` runs `./gradlew test` on pull requests and pushes to `main`. Once it has proven reliable, consider requiring it before merging (a branch protection setting). The run of all libraries stays manual.
-2. An audit of VarJ's remaining attribute choices (on its own branch): the circular attributes' monotonicity and start values, the arguments of parameterized attributes, the inherited attributes' equations, and non-lazy attributes that look expensive (`docs/jastadd-lessons.md`).
+2. Attribute audit (2026-12-01, branch `attribute-audit`): done, pending the run of all libraries. Findings and lessons in `docs/jastadd-lessons.md`, "Attribute audit". Fixed: `reachableINodes()` (about 95% of the run time) is computed once per strongly connected component, `isRewritable` isn't circular, the pure memo methods are lazy attributes evaluated in phases, and minor tidying. Results are unchanged on Guava, JScience, Apache and Trove. Since the full run may now take a minute or two, consider adding all libraries to CI (or running them in parallel) and dropping the "only on request" rule.
 3. Repo 2 (`wildj`), Phase 1: the JDT spike.
