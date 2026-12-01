@@ -76,6 +76,36 @@ With phases, every variance result is final before the graph is built. Across th
 - **Don't fix speed by making attributes `lazy` or `circular`.** Inside a circle neither keeps values across iterations. Change *when* attributes are evaluated instead.
 - **Read the generated code** when unsure what an attribute declaration does.
 
+## Attribute or method?
+
+Aspects can add either JastAdd attributes (`syn`, `inh`, `coll`, `circular`, optionally `lazy`), whose evaluation and caching JastAdd controls, or ordinary Java methods and fields (intertype declarations), which run in full every time they're called. Choose by what the computation is and where it will be evaluated.
+
+**Use an attribute when:**
+- **it's a pure function of the AST**: no side effects, the same answer every time for the same tree. JastAdd may evaluate attributes in any order and any number of times, so even a non-`lazy` `syn` must not write output or change state. Example: `Expr.nodesAffectingType()`.
+- **it needs context from an ancestor**: an inherited attribute (`inh`, with `eq Parent.getChild().attr() = ...`). A method can't easily ask "what does my parent define for me?". Examples: `Expr.destinationNode()` (an argument asks its call for its parameter), ExtendJ's `program()` and `unknownConstructor()`.
+- **it needs a fixpoint**: a circular attribute, which JastAdd iterates from its start value. Examples: `VVar.eval()`, `InfluenceNode.isRewritable()`. A method would recurse forever or need hand-written iteration.
+- **it gathers contributions from across the tree**: a collection attribute (`coll` with `contributes`). Example: `InfluenceNode.assignedTo()`, the influence graph's edges.
+- **it's expensive and read many times, outside any circle**: make it `lazy`. Example: `MethodDecl.sourceMethodDecl()`.
+
+A non-`lazy` `syn` is recomputed on every call, so it's essentially a method with per-subclass equations; it's still bound by the no-side-effects rule.
+
+**Use a method when:**
+- **it has side effects**: printing, writing files, logging. `prettyPrint()` writes to a stream, and `rewriteTypesInSig()` writes edits to the `-m` file. Caching or reordering them would be wrong.
+- **it depends on state outside the tree**: settings, files, or anything that changes during a run.
+- **it must run every time it's called**: for example, a traversal that fills a collection passed in (`collectConditionalBranchNodes(Set nodes)`).
+
+**Read inside a fixpoint? Use a method with a memo field, filled in a phase.** A value that's a pure function of the tree, expensive, and read inside a circular evaluation (e.g., from `isRewritable` or `VVar.eval`) gets no lasting benefit from being an attribute: evaluated inside the circle, it's cached only for the current iteration and recomputed on the next. Instead, write a method that keeps its result in a plain field, and fill it in `Program.evaluateInPhases()`, outside any circle. Examples:
+- `MethodDecl.overridingMethods()` / `overriddenMethods()` (phase 1)
+- `Program.conditionalBranchNodes()`, `Program.unresolvedCallNodes()`, `MethodDecl.parametersMayGeneralize()` (after phase 3; the rewrite check reads them inside the `isRewritable` fixpoint)
+
+**Also weigh:**
+- **Parameterized attributes** (`rewriteCheck(RewriteStrategy)`) are cached per argument value in a map, so the argument needs proper `equals`/`hashCode`, and many distinct arguments use memory.
+- **Circular attributes** need values that move monotonically on a finite lattice, and the fixpoint is detected with `Object.equals`.
+- **Equations are generated into each subclass.** Code in a `syn` body declared on an interface such as `InfluenceNode` is compiled in every implementing class, so a cast like `(MethodDecl) this` fails to compile in `ParameterDeclaration`'s copy; cast through `Object` or use an equation on the specific class.
+- **Debugging** generated attribute code is harder than stepping through a method; a minor reason to keep imperative traversals as methods.
+
+Rule of thumb: an attribute if it's declarative and the tree is all it needs, especially for inherited context, fixpoints or contributions from across the tree; a method if it does anything or depends on anything else; and in VarJ, a memo field filled in a phase if the value is read inside a circle.
+
 ## Checking that an optimization doesn't change results
 
 1. `./gradlew test`: the unit tests compare with the legacy baseline, and the known-issue and JPaul regression tests run in seconds.
