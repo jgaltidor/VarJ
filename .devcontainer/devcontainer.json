@@ -8,7 +8,7 @@
   "mounts": [
     "source=varj-gradle-cache,target=/home/vscode/.gradle,type=volume"
   ],
-  "postCreateCommand": "git submodule update --init && ./gradlew installDist",
+  "postCreateCommand": "scripts/build.sh",
   "customizations": {
     "vscode": {
       "extensions": [
@@ -24,12 +24,13 @@
         "github.vscode-github-actions"
       ],
       "settings": {
-        // Gradle runs on JDK 21 (the image's default); VarJ compiles with JDK 8.
-        // The JDK 8 path matches JDK8_VERSION in the Dockerfile.
-        "java.import.gradle.java.home": "/usr/local/sdkman/candidates/java/current",
+        // Gradle runs on the base image's JDK 21 ($JAVA_HOME, SDKMAN's default);
+        // VarJ compiles with JDK 8 (also installed through SDKMAN). The JDK 8
+        // path matches JDK8_VERSION in the Dockerfile.
+        "java.import.gradle.java.home": "/usr/lib/jvm/msopenjdk-current",
         "java.configuration.runtimes": [
           { "name": "JavaSE-1.8", "path": "/usr/local/sdkman/candidates/java/8.0.512.0+9-zulu" },
-          { "name": "JavaSE-21", "path": "/usr/local/sdkman/candidates/java/current", "default": true }
+          { "name": "JavaSE-21", "path": "/usr/lib/jvm/msopenjdk-current", "default": true }
         ],
         // Don't watch or search the build output and the analyzed libraries.
         "files.watcherExclude": {
