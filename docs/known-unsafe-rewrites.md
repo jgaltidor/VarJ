@@ -10,6 +10,18 @@ VarJ's rewrites are meant to make code more general while keeping it compiling. 
 
 **The principle behind the fixes (decided 2026-12-01).** VarJ's refactoring makes code more general *in a type-safe way*: a fix may give up rewrites, but it must not let VarJ make a rewrite that breaks compilation. Where a fix has to give up something, prefer giving up return-type generalizations: a method whose return type stays more specific is no less reusable, since its callers can still use the result anywhere they could before. Generalizing parameter types is what makes a method accept more arguments.
 
+A second consideration: **rules that users can understand make the tool more practical.** When a simple sound rule and a more precise but complicated rule are both available, prefer the simple one, so users can predict why a declaration was or wasn't rewritten.
+
+## The rewrite conditions these fixes add
+
+On top of the variance and influence analyses, a declaration is rewritten only if these conditions hold:
+
+1. **Directly indexed arrays (issue 1, implemented).** In method-body analysis, if the value of a parameter's member is indexed directly (`p.get(k)[i]`, `p.f[i]`) and its type is the parameter's array type argument, that type argument gets no wildcard.
+2. **Conditional branches (issue 2, decided).** A declaration whose type determines the type of a branch of a conditional expression `c ? a : b` (the declarations in `nodesAffectingType()` of `a` or `b`) is not generalized. Typically this keeps the return type of a method called in a branch as it is.
+3. **Overloads (issue 3, decided).** A parameter of an overloaded method may be generalized only if every competing overload is strictly more specific than that method. In each overload set, only the least specific method's parameters can change.
+
+Sections 1 to 3 below define them precisely and explain why they're sound.
+
 ## 1. `? extends E[]` breaks indexing (fixed)
 
 Example (`knownissues/arraycapture/`):
@@ -75,6 +87,27 @@ Example (`knownissues/overload/`): `compose(Future<I>, ...)` calls `compose((LFu
 - *Strictly more specific:* Java's rule (JLS 15.12.2.5), which ExtendJ implements as `MethodDecl.moreSpecificThan`, applied to the existing, unrewritten methods.
 - So at most one method per overload set can change: the least specific one, which every competitor beats. Return types aren't affected (overload resolution doesn't use them).
 
+**Why only the least specific overload: a motivating example.** It's tempting to also allow generalizing a more specific overload, as long as it stays more specific. But generalizing a method's parameters makes it accept more arguments, and if it's the more specific overload, it can take over calls that used to go to the other one:
+
+```java
+interface LFut<V> extends Future<V> { ... }
+
+static String  m(Future<? extends Number> f) { return "general"; }   // less specific
+static Integer m(LFut<Number> f)             { return 1; }           // more specific
+
+static void call(LFut<Integer> f) { String s = m(f); }
+```
+
+Suppose `m(LFut<Number>)` is generalized to `m(LFut<? extends Number>)`. It's still more specific (`LFut<? extends Number>` is a subtype of `Future<? extends Number>`), and both overloads were "rewritten together". Checked with javac (Java 6 rules):
+
+| | The call picks | Result |
+|---|---|---|
+| Before | `m(Future<? extends Number>)`: `LFut<Integer>` isn't an `LFut<Number>` | compiles |
+| After, the call uses the result | `m(LFut<? extends Number>)`, which now applies and is more specific | **error:** `Integer cannot be converted to String` |
+| After, the call ignores the result | `m(LFut<? extends Number>)` | **compiles, but runs the other method** (confirmed in the bytecode) |
+
+The silent case is the worse one: a refactoring must not change which code runs. Generalizing only the least specific method can't do this: it can gain only calls that no other overload accepted.
+
 Why it's sound (no call that compiled resolves differently): let M be the least specific method, generalized to M*. A call that chose a competitor M′ still does: M′ is unchanged and applicable, and its parameter types fit M's parameters, so they fit M*'s more general ones, which keeps M′ more specific than M*. A call that chose M had no applicable competitor (one would have won), and competitors don't change, so it chooses M*. Two methods can't both be least specific. Arguments to overloaded calls are already covered by the influence edges: an argument's declaration is generalized only if the chosen parameter can take the new type, and a more general argument type fits fewer parameter types, not more. Like all of VarJ's guarantees, this assumes the analyzed code is the whole program (closed world).
 
 Checked with javac (Java 6 rules) on the cases that defeat weaker rules; each compiles under this rule, with calls resolving to each overload:
@@ -89,11 +122,24 @@ Checked with javac (Java 6 rules) on the cases that defeat weaker rules; each co
 
 Rejected alternatives:
 - *An influence edge from each parameter of the more specific overload to the same-position parameter of the less specific one* (rewrite the first only if the second is rewritten too). It fixes Guava's case, but it isn't sound: when both are rewritten, their wildcards are still chosen separately, which breaks the different-kinds and nested cases, and it can't prevent an overload from becoming newly applicable. Making the edge bidirectional fixes none of those and blocks safe rewrites of the less specific overload.
-- *Also checking that the rewritten parameter types keep their subtype relation.* It would cover the first two cases, but VarJ only has the rewritten types as text, and generic methods need Java's inference-based specificity rule, so it would mean building rewritten method declarations inside the compiler. It still wouldn't cover newly applicable overloads.
+- *The edge plus a check that the rewritten parameter types keep their subtype relation* (so the more specific overload stays more specific). It allows more rewrites, but it still isn't sound: the motivating example above passes both the edge and the check, and breaks compilation or silently changes which method runs. Making it sound would need another condition, that generalizing the more specific overload doesn't make it accept any argument it didn't accept before. That defeats the purpose, since accepting more arguments is what makes a method more reusable. It's also costly in VarJ: the rewritten types exist only as text, and generic methods need Java's inference-based specificity rule, so it would mean building rewritten method declarations inside the compiler. Rejected in favor of the simpler rule (decided 2026-12-01).
 
-What it costs: the more specific overloads' parameters are never generalized, even where rewriting both would have been safe. Guava has many overloads; the harness will measure the lost rewrites. A simpler sound fallback, if `moreSpecificThan` is awkward to use: never generalize the parameters of a method that has a competing overload.
+What it costs: the more specific overloads' parameters are never generalized. Little real reusability is lost: a generalization of the more specific overload is either one that accepts no new arguments, which is safe but adds no reusability (like Guava's generic `<I> compose(LFut<I>)`, which already accepts every `LFut<X>`), or one that does accept new arguments, which can take over calls as in the example. Guava has many overloads; the harness will measure the lost rewrites. A simpler sound fallback, if `moreSpecificThan` is awkward to use: never generalize the parameters of a method that has a competing overload.
 
 Where: the parameter's `rewriteCheck` in `RewriteWildcardsBase.jadd` (it doesn't touch the `isRewritable` fixpoint).
+
+## Lessons learned (2026-12-01 design discussion)
+
+- **An influence edge makes declarations change together, not compatibly.** Each declaration's wildcards are still chosen from its own variance, so two declarations rewritten "together" can still end up with incompatible types (different wildcard kinds; a type argument nested in the supertype).
+- **Keeping the specificity order isn't enough for overloads.** A generalized parameter accepts more arguments, so a generalized more specific overload can take over calls from a less specific one: a compile error, or worse, a silent change in which method runs.
+- **For the more specific overload, reusability and safety conflict.** The new arguments it would accept are exactly the calls it could take over. Only the least specific overload can be generalized safely.
+- **Generalizing only the less specific side is always safe for a pair.** So two-way edges between overloads add nothing and block safe rewrites.
+- **Direction is per method, not per parameter.** Where both overloads have the same parameter type (`Sink<I>` in both), which side may change depends on which method is more specific overall.
+- **Overload resolution ignores return types,** and a more general argument type fits fewer parameter types, never more. So the overload rule only needs to constrain parameters, and the existing influence edges cover arguments.
+- **Java 8+ fixes issue 2 but not issue 3:** a conditional in an assignment or return context is typed by its target, but overload resolution works as before.
+- **Return types can be given up cheaply:** keeping a return type specific doesn't make a method less reusable, so conservative rules should give up return-type rewrites first.
+- **Prefer simple, sound rules.** A rule users can understand makes the tool more practical than a more precise but complicated one.
+- **Test ideas with javac on small cases first.** Each claim above was checked by compiling a few lines (and the bytecode, for the silent case) before deciding.
 
 ## For `wildj`
 
