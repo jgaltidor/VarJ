@@ -220,6 +220,32 @@ In method-body analysis, `A.m` became `List<? extends Number>`, which made `m(in
 - **Make sure a check can fail.** The compile check "passed" JScience for months without type-checking it: an encoding mismatch turned its sources into syntax errors, and javac stops before type-checking after syntax errors. Checking the originals' error kinds exposed it, and fixing it found issue 4.
 - **Test ideas with javac on small cases first.** Each claim above was checked by compiling a few lines (and the bytecode, for the silent case) before deciding.
 
+### A rewrite that compiles but calls a different method (2026-12-01, code review)
+
+Found while fixing issue 5 (`knownissues/scopes/`):
+
+```java
+class Host      { void m(List<Number> xs) { xs.get(0); } }
+interface Other { void m(Collection<Integer> c); }
+
+static <X extends Host & Other> void f(X x, ArrayList<Integer> a) { x.m(a); }
+```
+
+Through `X`, the call `x.m(a)` sees both methods. Java picks one in two steps: find the applicable methods, then choose the most specific of them.
+
+| | `Host.m` applicable? | `Other.m` applicable? | Most specific | Called |
+|---|---|---|---|---|
+| Before: `m(List<Number>)`, `m(Collection<Integer>)` | no (`ArrayList<Integer>` isn't a `List<Number>`) | yes | (only one applies) | `Other.m` |
+| After (method-body mode, before the fix): `m(List<? extends Number>)`, `m(Collection<?>)` | yes | yes | `Host.m` (`List<? extends Number>` is a subtype of `Collection<?>`) | **`Host.m`** |
+
+The rewritten code compiles, so the compile check can't catch it, but `f` now runs a different method. The overload rule missed it because `Host.m` and `Other.m` meet only through the type variable: the rule looked for competitors in `Host` and its subtypes, so each method seemed to have none. In the original signatures neither method is more specific, so with the fix both stay fixed.
+
+Lessons:
+- **Generalizing a parameter can redirect a call without any error.** It's the `steal` example again: the generalized method becomes applicable to calls it couldn't take before, and if it's also the most specific one there, it takes them. The compile check only catches the ambiguous cases.
+- **Find every place where a call sees methods together.** The overload rule is only as sound as its set of competitors: the host type, its subtypes (including local and anonymous classes), and type variables with intersection bounds. Each scope it missed was a hole.
+- **A refactoring preserves which method a call resolves to, even when the new target is more specific (decided 2026-12-01).** One can argue the more specific method is the better target, since it has more type information. But here `Host.m` and `Other.m` are unrelated methods that only happen to share a name, and nobody chose the redirect: it's a side effect of the rewrite. Whether a redirect is an improvement is the user's judgment, so VarJ never makes one; `wildj` could report it as a suggestion (`docs/roadmap.md`, "Decisions (Repo 2)").
+- **A silent behavior change is worse than a compile error.** An error is visible right away; a changed call passes the compile check and any review of the diff, and shows up only when the program behaves differently.
+
 ## For `wildj`
 
 The JDT reimplementation should avoid all five. The rules above are a sound starting point; JDT's type bindings also allow a more precise check, re-resolving the affected expressions or calls after a candidate rewrite, which could recover some of the rewrites these rules give up.
