@@ -52,7 +52,7 @@ CI runs `./gradlew test` on every pull request and push to `main` (`.github/work
 
 Build the launcher once with `./gradlew installDist`. To run it as `varj` from anywhere, link it into a directory on your `PATH`, e.g. `ln -s "$PWD/build/install/varj/bin/varj" ~/.local/bin/varj`.
 
-To see it work first, run `scripts/demo.sh`: it builds the launcher if needed, runs `varj` on a small example in a temporary directory, and shows the diff.
+To see it work first, run `scripts/demo.sh`: it builds the launcher if needed, runs `varj` on the inputs in [`examples/`](examples/) (a source directory and a single file), and shows the diffs. The rewritten copies go to `build/demo/`.
 
 Give it Java source files or directories:
 
@@ -137,6 +137,7 @@ The numbers differ from the paper's, mostly because each declaration is now coun
 | `src/main/jastadd/` | the analysis: JastAdd aspects |
 | `src/main/java/` | the command-line tools (`ui/`) and the text rewriter (`backend/`) |
 | `src/test/` | JUnit tests and their inputs |
+| `examples/` | small inputs for trying `varj` (`scripts/demo.sh` runs it on them) |
 | `extendj/` | the ExtendJ compiler (a git submodule) |
 | `analyzed_libs/` | the libraries analyzed in the paper |
 | `experiments/` | the harness's configuration, the paper's numbers, reference results, and explained differences |
