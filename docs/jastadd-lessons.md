@@ -8,7 +8,7 @@ What we learned about writing VarJ's analysis as JastAdd aspects woven into Exte
 
 ## Performance
 
-During Phase 6, the experiment harness took over an hour on all libraries; Guava's method-body analysis alone ran for over 30 minutes. With two changes the full run takes 16 minutes, with identical stats, rewrites and compile results. This section records what caused it, how it was found, and what changed.
+During Phase 6, the experiment harness took over an hour on all libraries; Guava's method-body analysis alone ran for over 30 minutes. Two changes brought the full run to 16 minutes, and a third, in the attribute audit, to 37 seconds: about 100 times faster in all, with identical stats, rewrites and compile results. This section records what caused it, how it was found, and what changed.
 
 ### Results
 
@@ -17,6 +17,11 @@ During Phase 6, the experiment harness took over an hour on all libraries; Guava
 | Before | over 1 hour (stopped) | ~30 min (sig rewrite: 29 min; bodies `InferStats`: still running at 33 min) | — |
 | Fix 1: overriding lookups precomputed | 40 min | 6–16 min | identical |
 | Fix 2: phased evaluation | 16 min | ~3.5 min | stats, rewrites and compile results identical; some per-declaration "fixed" became "rewritable" (see below) |
+| Fix 3: reachability by strongly connected component (attribute audit) | 37 s (818–1023 s before it) | ~3 s (bodies `InferStats`, including JVM startup) | identical, including every per-declaration result |
+
+Totals are wall-clock times of `scripts/analyze-all-libraries.sh` (or its predecessor), not the harness's `runningTime`, which times only the statistics loop.
+
+**Fixes 1 and 2 changed *when* attributes are evaluated; fix 3 changed the algorithm.** The transitive closure of the influence graph (`reachableINodes()`) was a circular attribute that united its successors' closures. That's the natural way to write a fixpoint in JastAdd, and it was correct, but on a graph with cycles every iteration re-united large sets (the closures average about 185 nodes in Guava), and it took about 95% of the run time after fix 2. A standard graph algorithm (Tarjan's strongly connected components, `Reachability.jrag`) computes each component's closure once, from the closures already computed for the components it reaches. Lesson: a circular attribute isn't always an efficient way to solve a graph problem, and the cost isn't always caching; profile first (a JFR recording found this in one run; see "Attribute audit").
 
 JPaul (all modes) takes 7 seconds, which makes it usable as a fast regression check (`ui.LibraryRegressionTest`).
 
