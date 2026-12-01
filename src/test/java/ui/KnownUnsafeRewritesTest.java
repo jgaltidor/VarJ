@@ -48,6 +48,10 @@ class KnownUnsafeRewritesTest
 		// Fixed; overloadsKeepTheMoreSpecificFixed checks the rewrites.
 		"overload     | sig    | ",
 		"overload     | bodies | ",
+		// Overloads and overrides outside the host type's member subtypes
+		// (code review, 2026-12-01). Constructor overloads aren't checked yet.
+		"scopes       | sig    | scopes/Scopes.java:59: reference to Ctor is ambiguous",
+		"scopes       | bodies | scopes/Scopes.java:59: reference to Ctor is ambiguous",
 		// The overload rule's design cases (overloadRuleKeepsTheLeastSpecific
 		// checks the rewrites).
 		"overloadrule | sig    | ",

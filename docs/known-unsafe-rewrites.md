@@ -8,6 +8,7 @@ VarJ's rewrites are meant to make code more general while keeping it compiling. 
 | 2. Conditional expression's type | both | Guava (`Predicates.java:176`) | **fixed** (branch `unsafe-rewrite-fixes`) |
 | 3. Ambiguous overload | signatures | Guava (`Futures.java:398`) | **fixed** (branch `unsafe-rewrite-fixes`) |
 | 4. Missed override (erasures differ) | method bodies | JScience (`Interpolator.java:57`) | **fixed** (branch `unsafe-rewrite-fixes`) |
+| 5. Overloads and overrides VarJ didn't look for (local and anonymous classes; intersection bounds; constructors) | both | code review (reduced examples; not seen in the libraries) | local and anonymous classes **fixed**; the others to do (below) |
 
 **The principle behind the fixes (decided 2026-12-01).** VarJ's refactoring makes code more general *in a type-safe way*: a fix may give up rewrites, but it must not let VarJ make a rewrite that breaks compilation. Where a fix has to give up something, prefer giving up return-type generalizations: a method whose return type stays more specific is no less reusable, since its callers can still use the result anywhere they could before. Generalizing parameter types is what makes a method accept more arguments.
 
@@ -179,6 +180,30 @@ The 2014 code has the same lookup (`localMd.overrides(this)`), so this is presum
 **Fix (decided and done 2026-12-01):** find overriding methods from the subtype's side as well: a method in a subtype overrides M if M's source declaration is among the source declarations of that method's `overriddenMethods()`, which handles generics (`MethodDecl.overridesThroughSupertype`, used by `overridingMethodsIn` in `VirtualMethods.jrag`). Then the existing constraints and influence edges apply, so both methods' parameters get the same type. It corrects an existing rule rather than adding a new one.
 
 **Effect.** In the reduced example, each interface method and its implementation get the same rewrite and everything compiles (`ui.KnownUnsafeRewritesTest.overridesGetTheSameRewrite`).
+
+## 5. Overloads and overrides VarJ didn't look for
+
+Found 2026-12-01 in a code review of the fixes, and confirmed with a reduced example (`knownissues/scopes/`). None was seen in the five libraries. Rules 3 and 4 and the override constraints are only as good as the methods they're given: VarJ must see every overload and every override that a call or a subclass can see.
+
+**Local and anonymous classes (fixed).** `Program.findSubtypes`, which both the override lookups and the overload rule use, scanned only top-level types and their member types. So an anonymous or local subclass was never considered:
+
+```java
+class A {
+    void m(List<Number> xs) { xs.get(0); }
+    void put(List<Number> xs) { xs.get(0); }
+}
+... new A() {
+    void m(Collection<Integer> c) { ... }
+    void g() { m(ints); }                        // ints: ArrayList<Integer>
+    @Override void put(List<Number> xs) { xs.add(1); }
+};
+```
+
+In method-body analysis, `A.m` became `List<? extends Number>`, which made `m(ints)` ambiguous, and `A.put` became `List<? extends Number>`, so the anonymous class's `put` no longer overrode it (a name clash; without `@Override`, it silently becomes an overload). The same holds for local classes. This is presumably a 2014 bug, since the 2014 lookup is the same. Fix: `CompilationUnit.declaredTypes()` lists every class and interface declared in a source unit, including local and anonymous classes, and `findSubtypes` scans those.
+
+**Type variables with an intersection bound (to do).** With `<X extends Host & Other>`, a call `x.m(a)` sees both `Host.m` and `Other.m`, but the overload rule looked only in `Host` and its subtypes. Generalizing both made `x.m(a)` resolve to `Host.m` instead of `Other.m`: it still compiles, but calls a different method.
+
+**Constructors (to do).** Overloaded constructors can become ambiguous the same way (`new Ctor(b)` with `Ctor(Src<Number>)` and `Ctor(Dst<Integer>)`, where `Src` is covariant and `Dst` contravariant, so both parameters take wildcards by definition-site variance alone). Constructor parameters get their wildcards that way, for example `NullComparator(Comparator<T>)` in Apache.
 
 ## Lessons learned (2026-12-01 design discussion)
 

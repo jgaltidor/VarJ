@@ -104,19 +104,45 @@ aspect VirtualMethods
 		java.util.List<TypeDecl> subtypeList = ASTUtils.createList();
 		for(Iterator cuIt = compilationUnitIterator(); cuIt.hasNext(); ) {
 			CompilationUnit cu = (CompilationUnit) cuIt.next();
-			for(TypeDecl td : cu.getTypeDeclList()) {
+			for(TypeDecl td : cu.declaredTypes()) {
 				if(td.subtype(superType)) {
 					subtypeList.add(td);
-				}
-				// scan through nested types
-				for(TypeDecl nestedType : td.getNestedTypeDecls()) {
-					if(nestedType.subtype(superType)) {
-						subtypeList.add(nestedType);
-					}
 				}
 			}
 		}
 		return subtypeList;
+	}
+
+	/** The classes and interfaces declared in this compilation unit. For a
+	 *  source unit, all of them, including local and anonymous classes (an
+	 *  anonymous class can override or overload its superclass's methods);
+	 *  for a library unit, the top-level types and their member types. */
+	syn lazy java.util.List<TypeDecl> CompilationUnit.declaredTypes() {
+		java.util.List<TypeDecl> types = ASTUtils.createList();
+		for (TypeDecl td : getTypeDeclList()) {
+			if (fromSource()) {
+				td.collectDeclaredTypes(types);
+			} else {
+				types.add(td);
+				types.addAll(td.getNestedTypeDecls());
+			}
+		}
+		return types;
+	}
+
+	public void ASTNode.collectDeclaredTypes(java.util.List<TypeDecl> types) {
+		for (int i = 0; i < getNumChild(); i++) {
+			getChild(i).collectDeclaredTypes(types);
+		}
+	}
+
+	public void TypeDecl.collectDeclaredTypes(java.util.List<TypeDecl> types) {
+		types.add(this);
+		super.collectDeclaredTypes(types);
+	}
+
+	/** Type variables aren't declared classes (and have no methods of their own). */
+	public void TypeVariable.collectDeclaredTypes(java.util.List<TypeDecl> types) {
 	}
 	
 	private boolean Program.sourceFilesLoaded = false;
