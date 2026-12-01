@@ -1,6 +1,7 @@
-# Runs ./gradlew test (CLAUDE.md "Commands") on pull requests and on pushes to
-# main. It includes ui.LibraryRegressionTest, which checks every library with a
-# reference run (all but Java) against experiments/baseline-extendj/.
+# Runs ./gradlew test (CLAUDE.md "Commands") and the two demo scripts on pull
+# requests and on pushes to main. The tests include ui.LibraryRegressionTest,
+# which checks every library with a reference run (all but Java) against
+# experiments/baseline-extendj/.
 name: test
 
 on:
@@ -51,6 +52,19 @@ jobs:
         # setup-java exports JAVA_HOME_8_X64; this tells Gradle's toolchain
         # detection to look there for the JDK 8 toolchain.
         run: ./gradlew test -Porg.gradle.java.installations.fromEnv=JAVA_HOME_8_X64
+
+      # The demo scripts double as smoke tests of the varj launcher and the
+      # examples. They'd build the launcher themselves, but without the
+      # toolchain property above, so build it here first. They run varj, javac
+      # and java on JDK 21 (JAVA_HOME and the PATH).
+      - name: Build the varj launcher
+        run: ./gradlew installDist -Porg.gradle.java.installations.fromEnv=JAVA_HOME_8_X64
+
+      - name: Demo (scripts/demo.sh)
+        run: scripts/demo.sh
+
+      - name: Demo app (scripts/demo-app.sh)
+        run: scripts/demo-app.sh
 
       - name: Upload test reports
         if: failure()

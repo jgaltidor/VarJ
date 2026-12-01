@@ -60,6 +60,13 @@ aspect InfluenceAnalysis
 	syn lazy boolean Expr.hasDestinationNode() = (destinationNode() != null);
 
 
+	// JastAdd prints "no contributions for this collection attribute" for this
+	// line on every build, once per class that implements InfluenceNode (four).
+	// It copies a collection declared on an interface into each implementing
+	// class, and the copies have no contributions aimed at them: the
+	// contributions below target InfluenceNode.assignedTo(). The warning is
+	// harmless: the generated code collects them, and the library results that
+	// ./gradlew test checks depend on it. See docs/jastadd-lessons.md.
 	coll Set<InfluenceNode> InfluenceNode.assignedTo() [ASTUtils.createSet()]
 		with addAll root Program;
 	

@@ -28,12 +28,13 @@ The modernized VarJ: the 2014 analysis on the ExtendJ compiler, with a Gradle bu
   - `varj rewrite PATH...`, the default, so `varj src/` works: writes rewritten copies to `varj-out/` with paths relative to each input. It refuses an output directory that isn't empty (unless `--force`) or that contains an input. It also has `--dry-run`, `-cp`, `--bootclasspath`, a summary with the `diff` command to run, and clear messages for option errors, compile errors and analysis failures ([#13], [#15]).
   - `varj variance TYPE... [PATH...]` prints each type parameter's inferred variance, for library types (`varj variance java.util.Iterator`) or types in the given sources ([#15]).
 - `examples/` and `scripts/demo.sh`, a demonstration and smoke test of `varj` ([#13]).
+- `examples/app/` and `scripts/demo-app.sh`: a small program with a `main` method, compiled and run before and after `varj` rewrites it (the output is the same), and client code that javac rejects against the original program and that compiles and runs against the rewritten one ([#21]).
 - **Devcontainer** with JDK 21, JDK 8 and JDK 7's `rt.jar` ([#6], [#14]).
 - `tools/fetch-jdk7-rt.sh`: downloads JDK 7's `rt.jar`, the class library the paper analyzed against, checksum-pinned, with a fallback to the `jdk7-rt-mirror` GitHub release ([#6]). VarJ can also analyze against JDK 9+ class libraries.
 - **Tests** (`./gradlew test`): the legacy `test.sh` as JUnit tests (`EndToEndTest`), the known unsafe rewrites (`KnownUnsafeRewritesTest`), each paper library against a reference run (`LibraryRegressionTest`), and the command line (`CommandLineTest`, `ShowVarianceTest`) ([#7], [#12], [#13], [#15]).
 - **Experiment harness** (`scripts/experiments.py`): runs VarJ on the paper's libraries (`experiments/libraries.json`) and compares the results with the paper's tables, the legacy tool's output and a reference run. The rewrite-then-compile check compares javac's errors before and after rewriting ([#7]).
 - `experiments/baseline-legacy/` (the 2014 tool's output, rebuilt by `docker/legacy/run-baseline.sh`) and `experiments/baseline-extendj/` (the reference run) ([#1], [#7]).
-- **CI** (`.github/workflows/test.yml`) runs `./gradlew test` on pull requests and pushes to `main` ([#11]).
+- **CI** (`.github/workflows/test.yml`) runs `./gradlew test` on pull requests and pushes to `main` ([#11]), then both demo scripts ([#21]).
 - `scripts/build.sh`: fetches the ExtendJ submodule if it's missing, checks the JDK and builds. Gradle also fetches a missing submodule (for IDE imports) and downloads a missing JDK 8 (Foojay). IntelliJ and Eclipse import the project ([#13], [#14]).
 - This changelog, `DEVELOPMENT.md`, `.editorconfig`, `.gitattributes`, `.dockerignore` and a Dependabot configuration ([#16]).
 
@@ -73,3 +74,4 @@ The modernized VarJ: the 2014 analysis on the ExtendJ compiler, with a Gradle bu
 [#17]: https://github.com/jgaltidor/VarJ/pull/17
 [#18]: https://github.com/jgaltidor/VarJ/pull/18
 [#19]: https://github.com/jgaltidor/VarJ/pull/19
+[#21]: https://github.com/jgaltidor/VarJ/pull/21

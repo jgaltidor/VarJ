@@ -47,7 +47,7 @@ scripts/build.sh                 # the tools, in build/install/varj/
 
 `scripts/build.sh` fetches the ExtendJ submodule (`extendj/`) if it's missing (so does any Gradle run, e.g. an IDE's import), checks that the JDK running Gradle is 17 to 24, and runs `./gradlew installDist`. It never changes an existing `extendj/` checkout; if it isn't at the pinned commit, it warns. (Without the script: `git submodule update --init`, then `./gradlew installDist`.)
 
-CI runs `./gradlew test` on every pull request and push to `main` (`.github/workflows/test.yml`).
+CI runs `./gradlew test` and the demo scripts on every pull request and push to `main` (`.github/workflows/test.yml`).
 
 ### In an IDE
 
@@ -63,6 +63,8 @@ VarJ is a Gradle project, so IntelliJ IDEA (**Open** the folder) and Eclipse (**
 Build the launcher once with `./gradlew installDist`. To run it as `varj` from anywhere, link it into a directory on your `PATH`, e.g. `ln -s "$PWD/build/install/varj/bin/varj" ~/.local/bin/varj`.
 
 To see it work first, run `scripts/demo.sh`: it builds the launcher if needed, runs `varj` on the inputs in [`examples/`](examples/) (a source directory and a single file), shows the diffs, and prints the variances of a few types. The rewritten copies go to `build/demo/`.
+
+To see what a rewrite buys you, run `scripts/demo-app.sh`. It compiles and runs a small program ([`examples/app/`](examples/app/)) before and after `varj` rewrites it, with the same output. Then it shows client code that javac rejects against the original program and that compiles and runs against the rewritten one. It needs `javac` and `java` on your `PATH`.
 
 `varj` has two commands:
 

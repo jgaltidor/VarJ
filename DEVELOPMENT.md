@@ -10,9 +10,10 @@ Set up with the devcontainer, Docker or your own JDKs as in the README's [Quick 
 ./gradlew installDist     # build build/install/varj/bin/varj (scripts/build.sh does this the first time)
 ./gradlew test            # all the checks, about a minute and a half
 scripts/demo.sh           # varj on examples/, a smoke test of the command line
+scripts/demo-app.sh       # a program before and after the rewrite: it runs the same, and a client now compiles
 ```
 
-`./gradlew test` is what CI runs (`.github/workflows/test.yml`), so a change that passes it locally passes CI.
+CI (`.github/workflows/test.yml`) runs `./gradlew test` and both demo scripts, so a change that passes them locally passes CI.
 
 ## How the build works
 
@@ -28,6 +29,19 @@ Versions:
 - **Gradle, the JastAdd plugin and JastAdd** are the versions ExtendJ uses. Keep them in step with ExtendJ, not with the latest releases (Dependabot ignores them).
 - **JCommander, Gson and JUnit** are the newest versions that still run on Java 8.
 
+### Expected warnings in the build output
+
+A build prints warnings that are all expected; none of them means something is wrong:
+
+| Warning | Where it comes from |
+|---|---|
+| `Include pattern does not match anything: "frontend/*.jadd"` (and `grammar/*.ast`, `parser/*.parser`), seven lines | ExtendJ's module definitions (`extendj/java9`, `java10`, `java11`/`jastadd_modules`) list files those modules don't have: one in `java9`, three each in `java10` and `java11`. |
+| `Warning at .../InfluenceAnalysis.jrag:<line>: no contributions for this collection attribute`, four lines | A false warning from JastAdd for a collection attribute declared on an interface (`InfluenceNode.assignedTo()`), once per implementing class. The contributions are collected. See the comment there and [`docs/jastadd-lessons.md`](docs/jastadd-lessons.md). |
+| `Note: Some input files use or override a deprecated API` and `... unchecked or unsafe operations` | javac, mostly on ExtendJ's generated and hand-written code. |
+| `Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0` | The JastAdd Gradle plugin, which stays at ExtendJ's version. `./gradlew help --warning-mode all` lists the two deprecations. |
+| `Old file ".../OriginalScanner.java" saved as ".../OriginalScanner.java~"` | JFlex keeps a backup of the generated scanner in `build/`. |
+| `Warning: attempting to parse classfile version 65.0 ... up to 55.x (Java 11) are supported` (from `varj`, not the build) | ExtendJ reads class files up to Java 11; on JDK 12 or later it warns when reading the JDK's own classes. The analysis still works. |
+
 `extendj/` is a git submodule pinned to one commit. Don't modify it: put replacements for JastAddJ APIs that ExtendJ removed in `src/main/jastadd/ExtendJCompat.jrag`. To move to a newer ExtendJ commit, check it out in `extendj/`, commit the submodule change, and run `./gradlew test`; any change in results needs an explanation (see [Changing results](#changing-results)).
 
 ## Code layout
@@ -39,10 +53,10 @@ Versions:
 | `src/main/java/backend/` | The variance lattice (`Val`) and the text rewriter (`txtreplace/`). |
 | `src/test/java/ui/` | JUnit tests. |
 | `src/test/resources/` | Test inputs: `unittests/` (the legacy `test.sh` inputs), `knownissues/` (reduced unsafe-rewrite examples), `baseline-differences.json`. |
-| `examples/` | Inputs for `scripts/demo.sh` and the README. |
+| `examples/` | Inputs for `scripts/demo.sh`, `scripts/demo-app.sh` (`app/`) and the README. |
 | `experiments/` | The harness configuration (`libraries.json`), the paper's numbers, the legacy and reference runs, and the explained differences. |
 | `analyzed_libs/` | The libraries analyzed in the paper: inputs, kept verbatim. Don't edit or reformat them. |
-| `scripts/` | `build.sh`, `demo.sh`, `experiments.py` (the harness), `analyze-all-libraries.sh`. |
+| `scripts/` | `build.sh`, `demo.sh`, `demo-app.sh`, `experiments.py` (the harness), `analyze-all-libraries.sh`. |
 | `tools/` | `fetch-jdk7-rt.sh`; `tex-tables/` renders the LaTeX tables. |
 | `docker/legacy/` | Builds and runs the 2014 version from a git tag, in a JDK 7 container. |
 | `docs/` | The roadmap, design notes, the phase reports, and the 2014 artifact guide. |
@@ -71,7 +85,7 @@ The aspects follow the analysis pipeline (CLAUDE.md, "Architecture", has more de
 - Add a `varj` command by registering it in `ui.Varj` and giving the tool a `run()` method.
 - The other tools run with `java -cp 'build/install/varj/lib/*' ui.<Tool> ...`.
 - `ui.CommandLineTest` tests the options and messages, and `ui.ShowVarianceTest` tests `varj variance`.
-- If you change `examples/`, update the expected results in `scripts/demo.sh` and `examples/README.md`.
+- If you change `examples/`, update the expected results in `scripts/demo.sh` or `scripts/demo-app.sh` and `examples/README.md`.
 
 ## Tests
 
