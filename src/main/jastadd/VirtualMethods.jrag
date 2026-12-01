@@ -25,11 +25,13 @@ aspect VirtualMethods
 	 *  circular evaluation (see PhasedEvaluation.jrag). */
 	public void Program.precomputeMethodHierarchy() {
 		for (CompilationUnit unit : ASTUtils.getDefaultProgramQuery().getSrcCompilationUnits(this)) {
-			unit.precomputeMethodHierarchy(subtypesMemo);
+			unit.precomputeMethodHierarchy();
 		}
 	}
 
-	/** findSubtypes, cached per type (plain map; filled outside circular evaluation). */
+	/** findSubtypes, cached per type in a plain map. Filled outside circular
+	 *  evaluation for the host types of source methods (phase 1); other types
+	 *  are added on first use. */
 	private java.util.Map<TypeDecl, java.util.List<TypeDecl>> Program.subtypesMemo =
 		new java.util.HashMap<TypeDecl, java.util.List<TypeDecl>>();
 
@@ -37,27 +39,27 @@ aspect VirtualMethods
 		java.util.List<TypeDecl> sts = subtypesMemo.get(type);
 		if (sts == null) {
 			sts = findSubtypes(type);
-			subtypesMemo.put(type, sts);
+			if (!state().inCircle()) { // see PhasedEvaluation.jrag, "Memo fields"
+				subtypesMemo.put(type, sts);
+			}
 		}
 		return sts;
 	}
 
-	public void ASTNode.precomputeMethodHierarchy(
-			java.util.Map<TypeDecl, java.util.List<TypeDecl>> subtypes) {
+	public void ASTNode.precomputeMethodHierarchy() {
 		for (int i = 0; i < getNumChild(); i++) {
-			getChild(i).precomputeMethodHierarchy(subtypes);
+			getChild(i).precomputeMethodHierarchy();
 		}
 	}
 
-	public void MethodDecl.precomputeMethodHierarchy(
-			java.util.Map<TypeDecl, java.util.List<TypeDecl>> subtypes) {
+	public void MethodDecl.precomputeMethodHierarchy() {
 		overridingMethodsMemo = overridingMethodsIn(program().subtypesOf(hostType()));
 		overriddenMethodsMemo = overriddenMethodsAttr();
-		super.precomputeMethodHierarchy(subtypes);
+		super.precomputeMethodHierarchy();
 	}
 
 	syn lazy java.util.List<MethodDecl> MethodDecl.overridingMethodsAttr() =
-		overridingMethodsIn(program().findSubtypes(hostType()));
+		overridingMethodsIn(program().subtypesOf(hostType()));
 
 	/** The methods in the given types (this method's host type and its
 	 *  subtypes) that override this method, including this method.
@@ -94,7 +96,10 @@ aspect VirtualMethods
 		return false;
 	}
 
-	syn java.util.List<TypeDecl> Program.findSubtypes(TypeDecl superType) {
+	/** The source types that are subtypes of superType. A method, not an
+	 *  attribute: loadAllSourceFiles() can add compilation units to the tree.
+	 *  Use subtypesOf, which caches it. */
+	private java.util.List<TypeDecl> Program.findSubtypes(TypeDecl superType) {
 		loadAllSourceFiles();
 		java.util.List<TypeDecl> subtypeList = ASTUtils.createList();
 		for(Iterator cuIt = compilationUnitIterator(); cuIt.hasNext(); ) {

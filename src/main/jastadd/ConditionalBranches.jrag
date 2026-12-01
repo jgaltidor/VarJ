@@ -20,14 +20,17 @@ aspect ConditionalBranches
 	/** The source declarations whose types determine the type of a branch of
 	 *  a conditional expression in the source compilation units. */
 	public Set<InfluenceNode> Program.conditionalBranchNodes() {
-		if (conditionalBranchNodes == null) {
-			Set<InfluenceNode> nodes = ASTUtils.createSet();
-			for (CompilationUnit unit : ASTUtils.getDefaultProgramQuery().getSrcCompilationUnits(this)) {
-				unit.collectConditionalBranchNodes(nodes);
-			}
+		if (conditionalBranchNodes != null) {
+			return conditionalBranchNodes;
+		}
+		Set<InfluenceNode> nodes = ASTUtils.createSet();
+		for (CompilationUnit unit : ASTUtils.getDefaultProgramQuery().getSrcCompilationUnits(this)) {
+			unit.collectConditionalBranchNodes(nodes);
+		}
+		if (!state().inCircle()) { // see PhasedEvaluation.jrag, "Memo fields"
 			conditionalBranchNodes = nodes;
 		}
-		return conditionalBranchNodes;
+		return nodes;
 	}
 
 	public void ASTNode.collectConditionalBranchNodes(Set<InfluenceNode> nodes) {

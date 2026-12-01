@@ -36,6 +36,14 @@ import java.util.Set;
  * (conditionalBranchNodes, unresolvedCallNodes,
  * MethodDecl.parametersMayGeneralize). The tools then read these cached values;
  * isRewritable is the only fixpoint left to compute on demand.
+ *
+ * Memo fields. Values that a fixpoint reads are kept in plain fields, filled
+ * here (the methods above, Program.subtypesOf, and the overriding lookups).
+ * A plain field would keep a value computed during a circular evaluation
+ * for good, even one computed from unfinished values of circular attributes
+ * (such as ExtendJ's subtype()). So each memo method stores its result only
+ * when state().inCircle() is false; inside a circle it computes the value
+ * without storing it, like an attribute cached for one iteration.
  */
 aspect PhasedEvaluation
 {

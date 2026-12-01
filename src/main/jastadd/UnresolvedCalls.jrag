@@ -20,14 +20,17 @@ aspect UnresolvedCalls
 	/** The source declarations whose types determine the type of an argument
 	 *  or the receiver of a call ExtendJ couldn't resolve. */
 	public Set<InfluenceNode> Program.unresolvedCallNodes() {
-		if (unresolvedCallNodes == null) {
-			Set<InfluenceNode> nodes = ASTUtils.createSet();
-			for (CompilationUnit unit : ASTUtils.getDefaultProgramQuery().getSrcCompilationUnits(this)) {
-				unit.collectUnresolvedCallNodes(nodes);
-			}
+		if (unresolvedCallNodes != null) {
+			return unresolvedCallNodes;
+		}
+		Set<InfluenceNode> nodes = ASTUtils.createSet();
+		for (CompilationUnit unit : ASTUtils.getDefaultProgramQuery().getSrcCompilationUnits(this)) {
+			unit.collectUnresolvedCallNodes(nodes);
+		}
+		if (!state().inCircle()) { // see PhasedEvaluation.jrag, "Memo fields"
 			unresolvedCallNodes = nodes;
 		}
-		return unresolvedCallNodes;
+		return nodes;
 	}
 
 	public void ASTNode.collectUnresolvedCallNodes(Set<InfluenceNode> nodes) {

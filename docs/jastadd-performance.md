@@ -90,12 +90,17 @@ Aspects can add either JastAdd attributes (`syn`, `inh`, `coll`, `circular`, opt
 A non-`lazy` `syn` is recomputed on every call, so it's essentially a method with per-subclass equations; it's still bound by the no-side-effects rule.
 
 **Use a method when:**
-- **it has side effects**: printing, writing files, logging. `prettyPrint()` writes to a stream, and `rewriteTypesInSig()` writes edits to the `-m` file. Caching or reordering them would be wrong.
-- **it depends on state outside the tree**: settings, files, or anything that changes during a run.
+- **it has side effects that matter**: writing output files, or changing the tree. `prettyPrint()` writes to a stream, `rewriteTypesInSig()` writes edits to the `-m` file, and `Program.findSubtypes` calls `loadAllSourceFiles()`, which can add compilation units (it was a `syn` until 2026-12-01). Caching or reordering them would be wrong.
+- **it depends on state that changes during a run.**
+
+Two exceptions are fine in attributes, because nothing the analysis computes depends on them:
+- **Log messages.** Several attributes (`varBounds`, `getMemberAccesses`, ...) log at `-v` levels. How often a message appears depends on caching, but no result does.
+- **Reading final, read-only global settings.** `VVar.bounds()` and `isRewritable()` read `settings()` (the analysis and rewrite strategies). `AnalysisSettings`'s fields are `final` and set once per run, so cached values stay valid.
 - **it must run every time it's called**: for example, a traversal that fills a collection passed in (`collectConditionalBranchNodes(Set nodes)`).
 
-**Read inside a fixpoint? Use a method with a memo field, filled in a phase.** A value that's a pure function of the tree, expensive, and read inside a circular evaluation (e.g., from `isRewritable` or `VVar.eval`) gets no lasting benefit from being an attribute: evaluated inside the circle, it's cached only for the current iteration and recomputed on the next. Instead, write a method that keeps its result in a plain field, and fill it in `Program.evaluateInPhases()`, outside any circle. Examples:
+**Read inside a fixpoint? Use a method with a memo field, filled in a phase.** A value that's a pure function of the tree, expensive, and read inside a circular evaluation (e.g., from `isRewritable` or `VVar.eval`) gets no lasting benefit from being an attribute: evaluated inside the circle, it's cached only for the current iteration and recomputed on the next. Instead, write a method that keeps its result in a plain field, and fill it in `Program.evaluateInPhases()`, outside any circle, for every node the fixpoint can ask about. Store the result only when `!state().inCircle()`: a plain field keeps whatever it's given for good, so a value first computed during a circular evaluation, possibly from unfinished values of circular attributes such as ExtendJ's `subtype()`, must be computed without being stored (like an attribute cached for one iteration). Examples:
 - `MethodDecl.overridingMethods()` / `overriddenMethods()` (phase 1)
+- `Program.subtypesOf(TypeDecl)` (phase 1, for the host types of source methods; other types on first use)
 - `Program.conditionalBranchNodes()`, `Program.unresolvedCallNodes()`, `MethodDecl.parametersMayGeneralize()` (after phase 3; the rewrite check reads them inside the `isRewritable` fixpoint)
 
 **Also weigh:**
@@ -104,7 +109,7 @@ A non-`lazy` `syn` is recomputed on every call, so it's essentially a method wit
 - **Equations are generated into each subclass.** Code in a `syn` body declared on an interface such as `InfluenceNode` is compiled in every implementing class, so a cast like `(MethodDecl) this` fails to compile in `ParameterDeclaration`'s copy; cast through `Object` or use an equation on the specific class.
 - **Debugging** generated attribute code is harder than stepping through a method; a minor reason to keep imperative traversals as methods.
 
-Rule of thumb: an attribute if it's declarative and the tree is all it needs, especially for inherited context, fixpoints or contributions from across the tree; a method if it does anything or depends on anything else; and in VarJ, a memo field filled in a phase if the value is read inside a circle.
+Rule of thumb: an attribute if it's declarative and depends only on the tree (and final settings), especially for inherited context, fixpoints or contributions from across the tree; a method if it changes anything other than the log or depends on anything else; and in VarJ, a memo field filled in a phase, and stored only outside circles, if the value is read inside a circle.
 
 ## Checking that an optimization doesn't change results
 

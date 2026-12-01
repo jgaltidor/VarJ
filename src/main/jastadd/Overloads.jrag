@@ -28,10 +28,14 @@ aspect Overloads
 
 	/** False if some competing overload isn't strictly more specific than this method. */
 	public boolean MethodDecl.parametersMayGeneralize() {
-		if (parametersMayGeneralizeMemo == null) {
-			parametersMayGeneralizeMemo = computeParametersMayGeneralize();
+		if (parametersMayGeneralizeMemo != null) {
+			return parametersMayGeneralizeMemo;
 		}
-		return parametersMayGeneralizeMemo;
+		boolean result = computeParametersMayGeneralize();
+		if (!state().inCircle()) { // see PhasedEvaluation.jrag, "Memo fields"
+			parametersMayGeneralizeMemo = result;
+		}
+		return result;
 	}
 
 	private boolean MethodDecl.computeParametersMayGeneralize() {
@@ -96,8 +100,10 @@ aspect Overloads
 		return moreSpecificThan(m);
 	}
 
-	/** Computes parametersMayGeneralize for every source method that has a
-	 *  parameter of parameterized type (the only ones it can matter for). */
+	/** Computes parametersMayGeneralize for every source method, outside any
+	 *  circular evaluation: ParameterDeclaration.rewriteCheck reads it for
+	 *  every method parameter, from inside the isRewritable fixpoint, and the
+	 *  computation uses ExtendJ's circular subtype(). */
 	public void ASTNode.precomputeOverloads() {
 		for (int i = 0; i < getNumChild(); i++) {
 			getChild(i).precomputeOverloads();
@@ -105,11 +111,8 @@ aspect Overloads
 	}
 
 	public void MethodDecl.precomputeOverloads() {
-		for (int i = 0; i < getNumParameter(); i++) {
-			if (getParameter(i).type() instanceof ParTypeDecl) {
-				parametersMayGeneralize();
-				break;
-			}
+		if (getNumParameter() > 0) {
+			parametersMayGeneralize();
 		}
 		super.precomputeOverloads();
 	}
