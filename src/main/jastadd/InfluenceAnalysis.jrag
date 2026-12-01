@@ -220,10 +220,13 @@ aspect InfluenceAnalysis
 	eq ArrayDecl.involvesGeneric() = componentType().involvesGeneric();
 	
 	// mayPromoteWildcard
-	// no longer use lazy (cache) modifier with this attribute
-	// because JastAdd was caching the incorrect value
-	// (the initial circular attribute value for VVar.eval())
-	syn boolean InfluenceNode.mayPromoteWildcard() =
+	// The 2014 code removed lazy here because JastAdd was caching an
+	// incorrect value (the initial circular value of VVar.eval()): the 2012
+	// JastAdd kept values computed inside a circle. Lazy is safe again: with
+	// --safeLazy a value computed inside a circle is kept only for that
+	// iteration, and evaluateInPhases() finishes VVar.eval in phase 2, before
+	// anything reads this (docs/jastadd-lessons.md).
+	syn lazy boolean InfluenceNode.mayPromoteWildcard() =
 		isFromSource() ?
 			getTypeAccess().mayPromoteWildcard() :
 			type().isVariantType();
@@ -403,16 +406,7 @@ aspect InfluenceAnalysis
 		return nodes;
 	}
 
-	// reachableINodes
-	
-	syn Set<InfluenceNode> InfluenceNode.reachableINodes() circular [succ()] {
-		Set<InfluenceNode> nodes = ASTUtils.createSet();
-		for(InfluenceNode node : succ()) {
-			nodes.add(node);
-			nodes.addAll(node.reachableINodes());
-		}
-		return nodes;
-	}
+	// reachableINodes: Reachability.jrag
 
 	syn lazy boolean BodyDecl.isFromSource() = hostType().compilationUnit().fromSource();
 	

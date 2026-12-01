@@ -15,8 +15,15 @@ aspect VExprJ
 		return dvars;
 	}
 	
+	/** The use-site variable of this parameter's index-th type argument. A
+	  * parameter of a substituted copy of a method uses its source parameter's
+	  * node, so each variable is evaluated once.
+	  */
+	syn UVar ParameterDeclaration.uvar(int index) =
+		((ParameterDeclaration) sourceDecl()).getUVar(index);
+
 	/** Returns a UVar only if this parameter is declared with a parameterized
-	  * type.
+	  * type. Use uvar(index), which shares the source parameter's node.
 	  */
 	syn nta UVar ParameterDeclaration.getUVar(int index) {
 		TypeDecl typ = type();
@@ -29,27 +36,28 @@ aspect VExprJ
 		return new UVar((ParameterDeclaration) sourceDecl(), index);
 	}
 
-	eq DVar.toString() = String.format("DVar(%s, %s)",
+	/** The variable's identity, by name: equals and hashCode compare it. */
+	syn lazy String DVar.key() = String.format("DVar(%s, %s)",
 		getGenericTypeDecl().fullName(), getTypeVariable().name());
 
-	eq UVar.toString() = String.format("UVar(%s, %d)",
+	syn lazy String UVar.key() = String.format("UVar(%s, %d)",
 		getParam().fullName(), getIndex());
 
+	eq DVar.toString() = key();
+
+	eq UVar.toString() = key();
+
 	public boolean DVar.equals(Object other) {
-		return (other instanceof DVar) ?
-			toString().equals(other.toString())
-			: false;
+		return other instanceof DVar && key().equals(((DVar) other).key());
 	}
 
 	public boolean UVar.equals(Object other) {
-		return (other instanceof UVar) ?
-			toString().equals(other.toString())
-			: false;
+		return other instanceof UVar && key().equals(((UVar) other).key());
 	}
 
-	public int DVar.hashCode() { return toString().hashCode(); }
-	
-	public int UVar.hashCode() { return toString().hashCode(); }
+	public int DVar.hashCode() { return key().hashCode(); }
+
+	public int UVar.hashCode() { return key().hashCode(); }
 
 
 	/** Returns the set of VVars in a variance expression. */

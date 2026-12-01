@@ -14,5 +14,5 @@ Differences from the paper and from the legacy tool are explained in `experiment
 ## Updating it
 
 When a change alters results on purpose, explain the differences in `experiments/explained-differences.md`, then update the affected libraries:
-- **One library**, e.g. after a fix that changes JPaul (needed for `ui.LibraryRegressionTest` to pass): `scripts/experiments.py run --lib JPaul --out build/experiments/jpaul`, then `scripts/experiments.py save-reference --run build/experiments/jpaul`.
-- **All libraries**, only when asked (about 16 minutes): `scripts/analyze-all-libraries.sh --save`.
+- **One library**, e.g. after a fix that changes JPaul (`ui.LibraryRegressionTest` checks every library against it): `scripts/experiments.py run --lib JPaul --out build/experiments/jpaul`, then `scripts/experiments.py save-reference --run build/experiments/jpaul`.
+- **All libraries** (under a minute): `scripts/analyze-all-libraries.sh --save`.

@@ -5,33 +5,23 @@ import java.util.Set;
 aspect VirtualMethods
 {
 	// The overriding and overridden methods of each source method are
-	// computed once, in phase 1 of Program.evaluateInPhases()
-	// (PhasedEvaluation.jrag), and kept in plain fields: subtype() is circular
-	// in ExtendJ, and findSubtypes walks the whole program. Methods not
-	// precomputed (outside the source) fall back to the attributes.
+	// computed in phase 1 of Program.evaluateInPhases() (PhasedEvaluation.jrag),
+	// outside any circular evaluation, so that the variance fixpoint reads
+	// cached values: subtype() is circular in ExtendJ, and findSubtypes walks
+	// the whole program.
 
-	private java.util.List<MethodDecl> MethodDecl.overridingMethodsMemo = null;
-	private java.util.List<MethodDecl> MethodDecl.overriddenMethodsMemo = null;
-
-	public java.util.List<MethodDecl> MethodDecl.overridingMethods() {
-		return overridingMethodsMemo != null ? overridingMethodsMemo : overridingMethodsAttr();
-	}
-
-	public java.util.List<MethodDecl> MethodDecl.overriddenMethods() {
-		return overriddenMethodsMemo != null ? overriddenMethodsMemo : overriddenMethodsAttr();
-	}
-
-	/** Fills the memo fields of every method in the source. Runs outside any
-	 *  circular evaluation (see PhasedEvaluation.jrag). */
+	/** Evaluates the overriding and overridden methods of every method in the
+	 *  source (see PhasedEvaluation.jrag). */
 	public void Program.precomputeMethodHierarchy() {
 		for (CompilationUnit unit : ASTUtils.getDefaultProgramQuery().getSrcCompilationUnits(this)) {
 			unit.precomputeMethodHierarchy();
 		}
 	}
 
-	/** findSubtypes, cached per type in a plain map. Filled outside circular
-	 *  evaluation for the host types of source methods (phase 1); other types
-	 *  are added on first use. */
+	/** findSubtypes, cached per type in a plain map. A method, not an
+	 *  attribute, because findSubtypes can add compilation units to the tree.
+	 *  Filled outside circular evaluation for the host types of source methods
+	 *  (phase 1); other types are added on first use. */
 	private java.util.Map<TypeDecl, java.util.List<TypeDecl>> Program.subtypesMemo =
 		new java.util.HashMap<TypeDecl, java.util.List<TypeDecl>>();
 
@@ -53,12 +43,12 @@ aspect VirtualMethods
 	}
 
 	public void MethodDecl.precomputeMethodHierarchy() {
-		overridingMethodsMemo = overridingMethodsIn(program().subtypesOf(hostType()));
-		overriddenMethodsMemo = overriddenMethodsAttr();
+		overridingMethods();
+		overriddenMethods();
 		super.precomputeMethodHierarchy();
 	}
 
-	syn lazy java.util.List<MethodDecl> MethodDecl.overridingMethodsAttr() =
+	syn lazy java.util.List<MethodDecl> MethodDecl.overridingMethods() =
 		overridingMethodsIn(program().subtypesOf(hostType()));
 
 	/** The methods in the given types (this method's host type and its
@@ -166,7 +156,7 @@ aspect VirtualMethods
 		sourceFilesLoaded = true;
 	}
 
-	syn lazy java.util.List<MethodDecl> MethodDecl.overriddenMethodsAttr() {
+	syn lazy java.util.List<MethodDecl> MethodDecl.overriddenMethods() {
 		java.util.List<MethodDecl> overriddenMeths = ASTUtils.createList();
 		Iterator itr = hostType().ancestorMethods(signature()).iterator();
 		while(itr.hasNext()) {

@@ -44,7 +44,7 @@ aspect AnalyzeMethodBody
 				hierarchyParam = (ParameterDeclaration) hierarchyParam.sourceDecl();
 				if(hierarchyParam != param)
 				{
-					bounds.add(hierarchyParam.getUVar(index));
+					bounds.add(hierarchyParam.uvar(index));
 				}
 			}
 			ASTNode.LOG.log(ASTNode.INFO, String.format(
@@ -56,7 +56,7 @@ aspect AnalyzeMethodBody
 		public VExpr inferredUseSite(ParTypeAccess access, int index) {
 			VExpr sigOnlyInferred = super.inferredUseSite(access, index);
 			return access.isMethodParamType() ?
-				new Join(sigOnlyInferred, access.getParamDecl().getUVar(index))
+				new Join(sigOnlyInferred, access.getParamDecl().uvar(index))
 				: sigOnlyInferred;
 		}
 		
@@ -144,7 +144,7 @@ aspect AnalyzeMethodBody
 					specifiedUseSite = INVARIANT;
 					innerType = typeArg;
 				}
-				UVar uvar = param.getUVar(i);
+				UVar uvar = param.uvar(i);
 				VExpr inferredUseSite = new Join(defSiteVar,
 					new Join(specifiedUseSite, uvar));
 				// we don't generate uvars in inner types,

@@ -31,19 +31,23 @@ import java.util.Set;
  *    from the source.
  * 2. Variance: VVar.eval for each of those variables.
  * 3. Influence graph: succ of every influence node reachable from the
- *    source, then reachableINodes of each.
+ *    source, then their transitive closures (reachableINodes,
+ *    Reachability.jrag).
  * Then the inputs of the rewrite check that need the whole program
- * (conditionalBranchNodes, unresolvedCallNodes,
- * MethodDecl.parametersMayGeneralize). The tools then read these cached values;
- * isRewritable is the only fixpoint left to compute on demand.
+ * (conditionalBranchNodes, unresolvedCallNodes, parametersMayGeneralize).
+ * The tools then read these cached values. The rewrite check (isRewritable)
+ * is no longer circular, and the only fixpoints left are the variance
+ * analysis (VVar.eval, varBoundClosure) and typedefClosure.
  *
- * Memo fields. Values that a fixpoint reads are kept in plain fields, filled
- * here (the methods above, Program.subtypesOf, and the overriding lookups).
- * A plain field would keep a value computed during a circular evaluation
- * for good, even one computed from unfinished values of circular attributes
- * (such as ExtendJ's subtype()). So each memo method stores its result only
- * when state().inCircle() is false; inside a circle it computes the value
- * without storing it, like an attribute cached for one iteration.
+ * Lazy attributes, not memo fields. With --safeLazy (ExtendJ's default), a
+ * lazy attribute first evaluated outside a circle is cached for good, and one
+ * evaluated inside a circle only for that iteration, so a value computed from
+ * unfinished values of circular attributes (such as ExtendJ's subtype()) is
+ * never kept. Evaluated here, in a phase, it's then cached for the fixpoints
+ * that read it. Hand-written memo fields guarded by state().inCircle() do
+ * the same, so they're used only where an attribute isn't allowed:
+ * Program.subtypesOf (findSubtypes can add compilation units to the tree)
+ * and reachableINodes (computed for all nodes at once).
  */
 aspect PhasedEvaluation
 {
@@ -80,9 +84,7 @@ aspect PhasedEvaluation
 				if (nodes.add(n)) nodeWork.add(n);
 			}
 		}
-		for (InfluenceNode n : nodes) {
-			n.reachableINodes();
-		}
+		computeReachability(nodes);
 
 		// Inputs of the rewrite check (isRewritable).
 		conditionalBranchNodes();
@@ -117,7 +119,7 @@ aspect PhasedEvaluation
 		if (uvars && isMethodParam() && type() instanceof ParTypeDecl) {
 			ParTypeDecl ptype = (ParTypeDecl) type();
 			for (int i = 0; i < ptype.numTypeArgs(); i++) {
-				vars.add(getUVar(i));
+				vars.add(uvar(i));
 			}
 		}
 		super.collectAnalysisRoots(vars, nodes, uvars);

@@ -10,25 +10,17 @@ import java.util.Set;
  * javac accepts, mostly between generic overloads ("several most specific
  * methods").
  *
- * Like ConditionalBranches, the set is computed once, outside any circular
- * evaluation, and kept in a plain field read by minimalRewriteCheck.
+ * Like ConditionalBranches, the set is a lazy attribute, evaluated after
+ * phase 3 of Program.evaluateInPhases().
  */
 aspect UnresolvedCalls
 {
-	private Set<InfluenceNode> Program.unresolvedCallNodes = null;
-
 	/** The source declarations whose types determine the type of an argument
 	 *  or the receiver of a call ExtendJ couldn't resolve. */
-	public Set<InfluenceNode> Program.unresolvedCallNodes() {
-		if (unresolvedCallNodes != null) {
-			return unresolvedCallNodes;
-		}
+	syn lazy Set<InfluenceNode> Program.unresolvedCallNodes() {
 		Set<InfluenceNode> nodes = ASTUtils.createSet();
 		for (CompilationUnit unit : ASTUtils.getDefaultProgramQuery().getSrcCompilationUnits(this)) {
 			unit.collectUnresolvedCallNodes(nodes);
-		}
-		if (!state().inCircle()) { // see PhasedEvaluation.jrag, "Memo fields"
-			unresolvedCallNodes = nodes;
 		}
 		return nodes;
 	}

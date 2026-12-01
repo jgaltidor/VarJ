@@ -76,7 +76,11 @@ aspect RewriteWildcardsBase
 	syn boolean InfluenceNode.isRewritable() =
 		isRewritable(settings().rewriteStrategy);
 
-	syn boolean InfluenceNode.isRewritable(RewriteStrategy strategy) circular [true] {
+	/** Rewritable if this node and every node it reaches (reachableINodes)
+	  * pass the strategy's rewrite check. Not circular: rewriteCheck doesn't
+	  * read isRewritable, and reachableINodes is computed in phase 3 of
+	  * evaluateInPhases(). */
+	syn lazy boolean InfluenceNode.isRewritable(RewriteStrategy strategy) {
 		if(!strategy.rewriteCheck(this)) {
 			return false;
 		}

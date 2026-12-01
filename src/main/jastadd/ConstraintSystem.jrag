@@ -9,7 +9,7 @@ aspect ConstraintSystem
 	syn Value GenericTypeDecl.computeVar(TypeVariable tv)
 		= getDVar(tv).eval();
 
-	syn lazy Value VVar.eval() circular [BIVARIANT]  {
+	syn Value VVar.eval() circular [BIVARIANT]  {
 		Value var = BIVARIANT;
 		for(VExpr bound : bounds()) {			
 			var = var.meet(bound.eval());
@@ -31,7 +31,7 @@ aspect ConstraintSystem
 
 	// varBoundClosure
 
-	syn lazy Set<VVar> VVar.varBoundClosure() circular [Collections.emptySet()]
+	syn Set<VVar> VVar.varBoundClosure() circular [Collections.emptySet()]
 	{
 		Set<VVar> vars = ASTUtils.createSet();
 		for(VExpr bound : bounds()) {
