@@ -24,11 +24,22 @@ aspect VirtualMethods
 	/** Fills the memo fields of every method in the source. Runs outside any
 	 *  circular evaluation (see PhasedEvaluation.jrag). */
 	public void Program.precomputeMethodHierarchy() {
-		java.util.Map<TypeDecl, java.util.List<TypeDecl>> subtypes =
-			new java.util.HashMap<TypeDecl, java.util.List<TypeDecl>>();
 		for (CompilationUnit unit : ASTUtils.getDefaultProgramQuery().getSrcCompilationUnits(this)) {
-			unit.precomputeMethodHierarchy(subtypes);
+			unit.precomputeMethodHierarchy(subtypesMemo);
 		}
+	}
+
+	/** findSubtypes, cached per type (plain map; filled outside circular evaluation). */
+	private java.util.Map<TypeDecl, java.util.List<TypeDecl>> Program.subtypesMemo =
+		new java.util.HashMap<TypeDecl, java.util.List<TypeDecl>>();
+
+	public java.util.List<TypeDecl> Program.subtypesOf(TypeDecl type) {
+		java.util.List<TypeDecl> sts = subtypesMemo.get(type);
+		if (sts == null) {
+			sts = findSubtypes(type);
+			subtypesMemo.put(type, sts);
+		}
+		return sts;
 	}
 
 	public void ASTNode.precomputeMethodHierarchy(
@@ -40,12 +51,7 @@ aspect VirtualMethods
 
 	public void MethodDecl.precomputeMethodHierarchy(
 			java.util.Map<TypeDecl, java.util.List<TypeDecl>> subtypes) {
-		java.util.List<TypeDecl> sts = subtypes.get(hostType());
-		if (sts == null) {
-			sts = program().findSubtypes(hostType());
-			subtypes.put(hostType(), sts);
-		}
-		overridingMethodsMemo = overridingMethodsIn(sts);
+		overridingMethodsMemo = overridingMethodsIn(program().subtypesOf(hostType()));
 		overriddenMethodsMemo = overriddenMethodsAttr();
 		super.precomputeMethodHierarchy(subtypes);
 	}

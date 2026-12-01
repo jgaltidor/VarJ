@@ -33,7 +33,7 @@ import java.util.Set;
  * 3. Influence graph: succ of every influence node reachable from the
  *    source, then reachableINodes of each.
  * Then the inputs of the rewrite check that need the whole program
- * (conditionalBranchNodes). The tools then read these cached values;
+ * (conditionalBranchNodes, MethodDecl.parametersMayGeneralize). The tools then read these cached values;
  * isRewritable is the only fixpoint left to compute on demand.
  */
 aspect PhasedEvaluation
@@ -77,6 +77,9 @@ aspect PhasedEvaluation
 
 		// Inputs of the rewrite check (isRewritable).
 		conditionalBranchNodes();
+		for (CompilationUnit unit : units) {
+			unit.precomputeOverloads();
+		}
 	}
 
 	/** Adds the variance variables and influence nodes declared in this subtree:

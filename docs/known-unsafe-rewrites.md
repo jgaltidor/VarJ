@@ -6,7 +6,7 @@ VarJ's rewrites are meant to make code more general while keeping it compiling. 
 |---|---|---|---|
 | 1. `? extends E[]` breaks indexing | method bodies | JPaul (`ConstraintSystem.java:407`) | **fixed** (branch `array-index-invariant`) |
 | 2. Conditional expression's type | both | Guava (`Predicates.java:176`) | **fixed** (branch `unsafe-rewrite-fixes`) |
-| 3. Ambiguous overload | signatures | Guava (`Futures.java:398`) | to do; fix decided (below) |
+| 3. Ambiguous overload | signatures | Guava (`Futures.java:398`) | **fixed** (branch `unsafe-rewrite-fixes`) |
 | 4. Missed override (erasures differ) | method bodies | JScience (`Interpolator.java:57`) | open; fix proposed, not decided (below) |
 
 **The principle behind the fixes (decided 2026-12-01).** VarJ's refactoring makes code more general *in a type-safe way*: a fix may give up rewrites, but it must not let VarJ make a rewrite that breaks compilation. Where a fix has to give up something, prefer giving up return-type generalizations: a method whose return type stays more specific is no less reusable, since its callers can still use the result anywhere they could before. Generalizing parameter types is what makes a method accept more arguments.
@@ -19,7 +19,7 @@ On top of the variance and influence analyses, a declaration is rewritten only i
 
 1. **Directly indexed arrays (issue 1, implemented).** In method-body analysis, if the value of a parameter's member is indexed directly (`p.get(k)[i]`, `p.f[i]`) and its type is the parameter's array type argument, that type argument gets no wildcard.
 2. **Conditional branches (issue 2, implemented).** A declaration whose type determines the type of a reference-typed branch of a conditional expression `c ? a : b` (the declarations in `nodesAffectingType()` of `a` or `b`) is not generalized. Typically this keeps the return type of a method called in a branch as it is.
-3. **Overloads (issue 3, decided).** A parameter of an overloaded method may be generalized only if every competing overload is strictly more specific than that method. In each overload set, only the least specific method's parameters can change.
+3. **Overloads (issue 3, implemented).** A parameter of an overloaded method may be generalized only if every competing overload is strictly more specific than that method. In each overload set, only the least specific method's parameters can change.
 
 Sections 1 to 3 below define them precisely and explain why they're sound.
 
@@ -78,7 +78,7 @@ What it costs: mostly return-type generalizations of methods called in a branch,
 
 **Effect.** The reduced example (`knownissues/conditional/`, extended with a parameter as a branch, a nested conditional, a field and a method that isn't used in a conditional) compiles in both modes; `ui.KnownUnsafeRewritesTest.conditionalBranchesKeepTheirTypes` checks the exact rewrites. JPaul: no rewrite changes; four declarations whose rewritten type equals the original anyway become "fixed" instead of "rewritable" (`totalRewritablePDecls` −4 in each mode). A first version also skipped declarations used only in `boolean` branches, which lost a real rewrite in JPaul (`NoCompTreeMap.java:436`); skipping primitive branches fixed that.
 
-## 3. Ambiguous overload (fix decided)
+## 3. Ambiguous overload (fixed)
 
 Example (`knownissues/overload/`): `compose(Future<I>, ...)` calls `compose((LFut<I>) future, ...)`, where `LFut<V> extends Future<V>`. VarJ rewrites the second overload's parameter to `LFut<? extends I>`, but keeps the first's as `Future<I>` (an anonymous class captures it). Before, the second overload was more specific. After, neither is: `LFut<? extends I>` isn't a subtype of `Future<I>`, and `Future<I>` isn't a subtype of `LFut<? extends I>`. So the call is ambiguous. VarJ checks each rewrite on its own and doesn't consider overload resolution. Java 8+ rules don't help.
 
@@ -129,7 +129,13 @@ Rejected alternatives:
 
 What it costs: the more specific overloads' parameters are never generalized. Little real reusability is lost: a generalization of the more specific overload is either one that accepts no new arguments, which is safe but adds no reusability (like Guava's generic `<I> compose(LFut<I>)`, which already accepts every `LFut<X>`), or one that does accept new arguments, which can take over calls as in the example. Guava has many overloads; the harness will measure the lost rewrites. A simpler sound fallback, if `moreSpecificThan` is awkward to use: never generalize the parameters of a method that has a competing overload.
 
-Where: the parameter's `rewriteCheck` in `RewriteWildcardsBase.jadd` (it doesn't touch the `isRewritable` fixpoint).
+**Implementation.** `Overloads.jrag`: `MethodDecl.parametersMayGeneralize()` looks for competing overloads in the method's host type and in each source subtype (`Program.subtypesOf`, the cache `precomputeMethodHierarchy` also uses). In each such type it compares the method as seen from that type (itself, its substituted copy, or an override) with every other member method of the same name whose arity can compete. Methods in the same family (`inSameMethodFamily`: the method, its copies, its overrides and the methods it overrides, found with `overriddenMethods()`, which handles generics) aren't overloads. A competitor must beat the method (`beatsInOverloadResolution`): `moreSpecificThan` for two fixed-arity or two varargs methods; for a fixed-arity and a varargs method, the fixed-arity one wins. The result is computed once per source method in `Program.evaluateInPhases()` and kept in a plain field; `ParameterDeclaration.rewriteCheck` (`RewriteWildcardsBase.jadd`) uses it for method parameters.
+
+**Effect.** The Guava example compiles in both modes: `compose(LFut<I>, ...)`'s parameter stays fixed, and its return type and the other declarations still change (`ui.KnownUnsafeRewritesTest.overloadsKeepTheMoreSpecificFixed`). The design cases above are a test input too (`knownissues/overloadrule/`).
+
+**A limitation of ExtendJ.** ExtendJ can't decide which of two *generic* overloads is more specific: for a call like `compose((LFut<I>) future, fn)`, which javac resolves to the `LFut` overload, it reports `several most specific methods` and treats the call as unresolved. `moreSpecificThan` uses the same logic, so for generic overload pairs neither method looks more specific, and both keep their parameters. That's sound, but it gives up the least specific overload's rewrites in those sets. The unresolved calls themselves need a condition of their own (next section).
+
+**Not covered: constructors.** Overloaded constructors can have the same problem (`new Foo(x)` becoming ambiguous). The decided rule is about methods, so constructor parameters aren't checked yet.
 
 ## 4. A missed override when the erasures differ (fix proposed)
 

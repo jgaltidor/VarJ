@@ -44,9 +44,14 @@ class KnownUnsafeRewritesTest
 		// Fixed; conditionalBranchesKeepTheirTypes checks the rewrites.
 		"conditional  | sig    | ",
 		"conditional  | bodies | ",
-		// From Guava's Futures.compose: overload resolution becomes ambiguous.
-		"overload     | sig    | overload/Futs.java:25: reference to compose is ambiguous",
+		// From Guava's Futures.compose: overload resolution became ambiguous.
+		// Fixed; overloadsKeepTheMoreSpecificFixed checks the rewrites.
+		"overload     | sig    | ",
 		"overload     | bodies | ",
+		// The overload rule's design cases. callSame's argument f is passed to a
+		// call ExtendJ can't resolve, so nothing keeps it fixed (sig mode).
+		"overloadrule | sig    | overloadrule/Cases.java:34: no suitable method found",
+		"overloadrule | bodies | ",
 		// From JScience's Interpolator.Linear: an override VarJ misses when the
 		// erasures differ, so the interface method is generalized on its own.
 		"bridge       | sig    | ",
@@ -98,6 +103,20 @@ class KnownUnsafeRewritesTest
 			"32: Pred<? super T>",
 			"43: Pred<? super T>",
 			"51: Pred<? super String>"), edits());
+	}
+
+	/**
+	 * The overload fix keeps compose(LFut<I>, ...)'s parameter fixed (its
+	 * return type and the other declarations still change).
+	 */
+	@ParameterizedTest(name = "{0}")
+	@CsvSource({"sig", "bodies"})
+	void overloadsKeepTheMoreSpecificFixed(String mode) throws Exception {
+		rewrite("overload", mode);
+		assertEquals(Arrays.asList(
+			"20: Future<? extends T>",
+			"23: Future<? extends O>",
+			"32: LFut<? extends O>"), edits());
 	}
 
 	/** The rewrites in the -m file, as "line: new type", by line. */

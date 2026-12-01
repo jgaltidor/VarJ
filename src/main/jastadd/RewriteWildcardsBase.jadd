@@ -114,7 +114,9 @@ aspect RewriteWildcardsBase
 		if(isMethodParam()) {
 			MethodDecl meth = (MethodDecl) enclosingBodyDecl();
 			return (!meth.isStatic() && type().isTypeVariable()) ?
-				false : minimalRewriteCheck(this);
+				false : minimalRewriteCheck(this)
+				        // unsafe rewrite 3: see Overloads.jrag
+				        && meth.parametersMayGeneralize();
 		}
 		else return minimalRewriteCheck(this);
 	}

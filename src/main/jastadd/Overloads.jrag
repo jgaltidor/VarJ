@@ -1,0 +1,116 @@
+import java.util.LinkedHashSet;
+import java.util.Set;
+
+/**
+ * Unsafe rewrite 3 (docs/known-unsafe-rewrites.md): a parameter of an
+ * overloaded method may be generalized only if every competing overload is
+ * strictly more specific than that method. So in each overload set only the
+ * least specific method's parameters can change, and no call that compiled
+ * resolves to a different method afterwards.
+ *
+ * - Competing overload: another method with the same name, seen together with
+ *   this one in its host type or in a source subtype of it (calls on a
+ *   subtype see both), that could take the same number of arguments (the same
+ *   number of parameters, or either has varargs). Methods that override this
+ *   one, or that it overrides, are the same method, not overloads.
+ * - Strictly more specific: ExtendJ's MethodDecl.moreSpecificThan, on the
+ *   original signatures, comparing this method as seen from the same type as
+ *   the competitor. For a fixed-arity and a varargs method, Java prefers the
+ *   fixed-arity one whenever it applies, so it counts as more specific.
+ *
+ * The result is computed once per source method, outside any circular
+ * evaluation (Program.evaluateInPhases), and kept in a plain field: the rewrite
+ * check reads it from inside the isRewritable fixpoint.
+ */
+aspect Overloads
+{
+	private Boolean MethodDecl.parametersMayGeneralizeMemo = null;
+
+	/** False if some competing overload isn't strictly more specific than this method. */
+	public boolean MethodDecl.parametersMayGeneralize() {
+		if (parametersMayGeneralizeMemo == null) {
+			parametersMayGeneralizeMemo = computeParametersMayGeneralize();
+		}
+		return parametersMayGeneralizeMemo;
+	}
+
+	private boolean MethodDecl.computeParametersMayGeneralize() {
+		MethodDecl self = sourceMethodDecl();
+		java.util.List<TypeDecl> scopes = new java.util.ArrayList<TypeDecl>();
+		scopes.add(hostType());
+		scopes.addAll(program().subtypesOf(hostType()));
+		for (TypeDecl scope : scopes) {
+			Collection<MethodDecl> members = scope.memberMethods(name());
+			// This method as seen from scope: itself, its substituted copy, or an override.
+			MethodDecl view = this;
+			for (MethodDecl m : members) {
+				if (self.inSameMethodFamily(m)) {
+					view = m;
+					break;
+				}
+			}
+			for (MethodDecl c : members) {
+				if (c == view || self.inSameMethodFamily(c) || !self.arityMayCompete(c)) {
+					continue;
+				}
+				if (!c.beatsInOverloadResolution(view)) {
+					return false;
+				}
+			}
+		}
+		return true;
+	}
+
+	/** True if m is this source method, a copy of it, an override of it, or a
+	 *  method it overrides. Uses overriddenMethods(), which looks methods up
+	 *  through parameterized supertypes. */
+	public boolean MethodDecl.inSameMethodFamily(MethodDecl m) {
+		MethodDecl ms = m.sourceMethodDecl();
+		if (ms == this) {
+			return true;
+		}
+		for (MethodDecl o : m.overriddenMethods()) {
+			if (o.sourceMethodDecl() == this) {
+				return true;
+			}
+		}
+		for (MethodDecl o : overriddenMethods()) {
+			if (o.sourceMethodDecl() == ms) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/** True if a call could have both methods applicable: same number of
+	 *  parameters, or either is varargs. */
+	public boolean MethodDecl.arityMayCompete(MethodDecl c) {
+		return c.getNumParameter() == getNumParameter() || c.isVariableArity() || isVariableArity();
+	}
+
+	/** True if this method wins over m wherever both apply. */
+	public boolean MethodDecl.beatsInOverloadResolution(MethodDecl m) {
+		if (isVariableArity() != m.isVariableArity()) {
+			return !isVariableArity(); // the fixed-arity method is chosen first
+		}
+		return moreSpecificThan(m);
+	}
+
+	/** Computes parametersMayGeneralize for every source method that has a
+	 *  parameter of parameterized type (the only ones it can matter for). */
+	public void ASTNode.precomputeOverloads() {
+		for (int i = 0; i < getNumChild(); i++) {
+			getChild(i).precomputeOverloads();
+		}
+	}
+
+	public void MethodDecl.precomputeOverloads() {
+		for (int i = 0; i < getNumParameter(); i++) {
+			if (getParameter(i).type() instanceof ParTypeDecl) {
+				parametersMayGeneralize();
+				break;
+			}
+		}
+		super.precomputeOverloads();
+	}
+}
