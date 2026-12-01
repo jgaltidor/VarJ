@@ -48,9 +48,9 @@ class KnownUnsafeRewritesTest
 		// Fixed; overloadsKeepTheMoreSpecificFixed checks the rewrites.
 		"overload     | sig    | ",
 		"overload     | bodies | ",
-		// The overload rule's design cases. callSame's argument f is passed to a
-		// call ExtendJ can't resolve, so nothing keeps it fixed (sig mode).
-		"overloadrule | sig    | overloadrule/Cases.java:34: no suitable method found",
+		// The overload rule's design cases (overloadRuleKeepsTheLeastSpecific
+		// checks the rewrites).
+		"overloadrule | sig    | ",
 		"overloadrule | bodies | ",
 		// From JScience's Interpolator.Linear: an override VarJ misses when the
 		// erasures differ, so the interface method is generalized on its own.
@@ -117,6 +117,26 @@ class KnownUnsafeRewritesTest
 			"20: Future<? extends T>",
 			"23: Future<? extends O>",
 			"32: LFut<? extends O>"), edits());
+	}
+
+	/**
+	 * Only the least specific overload changes (steal(Future<Number>)); generic
+	 * overload pairs, which ExtendJ can't compare, keep both fixed; methods of
+	 * different arity don't compete. callSame's argument f stays fixed because
+	 * ExtendJ can't resolve the call it's passed to (UnresolvedCalls.jrag).
+	 */
+	@Test
+	void overloadRuleKeepsTheLeastSpecific() throws Exception {
+		rewrite("overloadrule", "sig");
+		assertEquals(Arrays.asList(
+			"17: Future<? extends Number>",
+			"19: Future<? extends Number>"), edits());
+		rewrite("overloadrule", "bodies");
+		assertEquals(Arrays.asList(
+			"17: Future<? extends Number>",
+			"19: Future<? extends Number>",
+			"42: List<? extends Number>",
+			"43: List<? extends Number>"), edits());
 	}
 
 	/** The rewrites in the -m file, as "line: new type", by line. */

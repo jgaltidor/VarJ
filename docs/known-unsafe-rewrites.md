@@ -20,8 +20,9 @@ On top of the variance and influence analyses, a declaration is rewritten only i
 1. **Directly indexed arrays (issue 1, implemented).** In method-body analysis, if the value of a parameter's member is indexed directly (`p.get(k)[i]`, `p.f[i]`) and its type is the parameter's array type argument, that type argument gets no wildcard.
 2. **Conditional branches (issue 2, implemented).** A declaration whose type determines the type of a reference-typed branch of a conditional expression `c ? a : b` (the declarations in `nodesAffectingType()` of `a` or `b`) is not generalized. Typically this keeps the return type of a method called in a branch as it is.
 3. **Overloads (issue 3, implemented).** A parameter of an overloaded method may be generalized only if every competing overload is strictly more specific than that method. In each overload set, only the least specific method's parameters can change.
+4. **Unresolved calls (implemented).** If ExtendJ can't resolve a method or constructor call, the declarations whose types determine the types of its arguments or its receiver are not generalized.
 
-Sections 1 to 3 below define them precisely and explain why they're sound.
+Sections 1 to 3 and "Unresolved calls" below define them precisely and explain why they're sound.
 
 ## 1. `? extends E[]` breaks indexing (fixed)
 
@@ -137,6 +138,20 @@ What it costs: the more specific overloads' parameters are never generalized. Li
 
 **Not covered: constructors.** Overloaded constructors can have the same problem (`new Foo(x)` becoming ambiguous). The decided rule is about methods, so constructor parameters aren't checked yet.
 
+## Unresolved calls (condition added 2026-12-01)
+
+Found while implementing issue 3. VarJ keeps an argument's declaration from being generalized beyond what the called method's parameter accepts through an influence edge from the argument to the parameter, so it needs to know which method is called. ExtendJ fails to resolve some calls that javac accepts: it reports an error and resolves the call to an unknown method, which has no parameters, so there's no edge, and the declarations passed to the call are unconstrained. In the design cases, `callSame(LFut<I> f, ...)` passes `f` to `same(f, s)`, which javac resolves to the `LFut` overload; ExtendJ reports `several most specific methods`, so `f` was generalized to `LFut<? extends I>` while that overload kept `LFut<I>`, and the call broke.
+
+ExtendJ reports such errors on all five libraries, which javac compiles (apart from Apache's 3 known errors): 62 in total, 44 of them `several most specific methods` (Guava 35, JScience 22, Apache 4, JPaul 1). The hole predates this work; issue 3's rule made it visible, as the first rule that keeps a parameter fixed while the arguments passed to it could still change.
+
+**Condition:** if a method or constructor call can't be resolved, the declarations whose types determine the types of its arguments or its receiver are not generalized (`nodesAffectingType()` of each argument and of the qualifier, skipping primitive-typed ones).
+
+Why it's sound: nothing that flows into an unresolved call changes type, so the call type-checks as before.
+
+**Implementation.** `UnresolvedCalls.jrag`, in the same style as `ConditionalBranches.jrag`: `Program.unresolvedCallNodes()` collects the declarations from every `MethodAccess` whose `decl()` is an `UnknownMethodDecl`, and every `ClassInstanceExpr` or `ConstructorAccess` whose constructor is unknown. It's computed once in `Program.evaluateInPhases()`, and `minimalRewriteCheck` rejects a declaration in the set. The design cases now compile in both modes (`ui.KnownUnsafeRewritesTest.overloadRuleKeepsTheLeastSpecific`).
+
+ExtendJ's resolution can't be fixed here (`extendj/` isn't modified). `wildj`, built on JDT, shouldn't have these false errors.
+
 ## 4. A missed override when the erasures differ (fix proposed)
 
 Found 2026-12-01, once the compile check type-checked JScience. Example (`knownissues/bridge/`):
@@ -174,6 +189,7 @@ The 2014 code has the same lookup (`localMd.overrides(this)`), so this is presum
 - **Java 8+ fixes issue 2 but not issue 3:** a conditional in an assignment or return context is typed by its target, but overload resolution works as before.
 - **Return types can be given up cheaply:** keeping a return type specific doesn't make a method less reusable, so conservative rules should give up return-type rewrites first.
 - **Prefer simple, sound rules.** A rule users can understand makes the tool more practical than a more precise but complicated one.
+- **Check what the compiler couldn't resolve.** Soundness arguments that rely on influence edges assume every call is resolved. ExtendJ silently treats some valid calls as unresolved, which removes their edges; the overload rule exposed it.
 - **Make sure a check can fail.** The compile check "passed" JScience for months without type-checking it: an encoding mismatch turned its sources into syntax errors, and javac stops before type-checking after syntax errors. Checking the originals' error kinds exposed it, and fixing it found issue 4.
 - **Test ideas with javac on small cases first.** Each claim above was checked by compiling a few lines (and the bytecode, for the silent case) before deciding.
 

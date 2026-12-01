@@ -128,7 +128,9 @@ aspect RewriteWildcardsBase
 		return node.isFromSource() &&
 		       node.getTypeAccess().inferredTypeKeepsMethodVars() &&
 		       // unsafe rewrite 2: see ConditionalBranches.jrag
-		       !node.affectsConditionalBranchType();
+		       !node.affectsConditionalBranchType() &&
+		       // calls ExtendJ can't resolve: see UnresolvedCalls.jrag
+		       !node.affectsUnresolvedCall();
 	}
 
 	syn boolean Access.inferredTypeKeepsMethodVars() =
