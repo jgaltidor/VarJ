@@ -50,25 +50,52 @@ CI runs `./gradlew test` on every pull request and push to `main` (`.github/work
 
 ## Using VarJ
 
-`build/install/varj/bin/varj` runs `ui.RewriteAllSources`, which rewrites every declaration it can generalize. Pass source files or directories, a file for the list of edits (`-m`), and a directory for the rewritten copies (`-d`). Your sources aren't modified.
+Build the launcher once with `./gradlew installDist`. To run it as `varj` from anywhere, link it into a directory on your `PATH`, e.g. `ln -s "$PWD/build/install/varj/bin/varj" ~/.local/bin/varj`.
+
+Give it Java source files or directories:
 
 ```bash
-build/install/varj/bin/varj -m edits.txt -d rewritten src/test/resources/unittests/PaperExample.java
+varj src/                    # every .java file under src/
+varj src/com/x/Example.java  # one file
 ```
 
+VarJ never modifies your sources. It writes a copy of every input file, with the wildcards it adds, to `varj-out/`, at the same path relative to the input (`src/com/x/A.java` becomes `varj-out/com/x/A.java`), and prints a summary:
+
 ```
-$ cat edits.txt
-src/test/resources/unittests/PaperExample.java|19|28|19|38|Iterator<T>|Iterator<? extends T>
-src/test/resources/unittests/PaperExample.java|-1|-1|-1|-1| | 
+$ varj src/
+  PaperExample.java: 1 change
+  Seller.java: 5 changes
+  ...
+26 changes in 5 of 7 files. Copies of all 7 files are in varj-out
+The list of rewrites is in varj-out/varj-edits.txt
+To see the changes: diff -r -x varj-edits.txt src/ varj-out
 ```
 
-Each edit is `file|line|column|end line|end column|old type|new type`; a line with `-1`s ends each file's edits. The rewritten copy is under `rewritten/`, at the same relative path.
+For example, in `PaperExample.java`:
 
-Common options (all tools):
-- `--bodies`: also analyze method bodies, which finds more wildcards (see the paper).
-- `--allprivate`: also analyze private members.
-- `-j <arg>`: pass an argument to the compiler, e.g. `-j -classpath -j lib/a.jar:lib/b.jar` for your code's dependencies.
-- `-v 1..3`: more logging.
+```java
+static <T> void addAndLog(Iterator<T> itr, List<T> dest)              // before
+static <T> void addAndLog(Iterator<? extends T> itr, List<T> dest)    // after
+```
+
+Options:
+
+| Option | |
+|---|---|
+| `-d`, `--outdir <dir>` | where to write the copies (default `varj-out`). VarJ refuses a directory that isn't empty, and never writes into one that contains an input. |
+| `--force` | write into a non-empty output directory (files are overwritten, others kept) |
+| `-n`, `--dry-run` | list the changes (`file:line: old -> new`) without writing anything |
+| `-cp`, `--classpath <path>` | jars or class directories your code depends on, separated by `:` (`;` on Windows); can be repeated |
+| `--bootclasspath <path>` | the Java class library to analyze against (default: the classes of the JDK running VarJ); see "Limits" |
+| `--bodies` | also analyze method bodies, which finds more wildcards (see the paper) |
+| `--allprivate` | also analyze private members |
+| `-m`, `--modfile <file>` | where to write the list of edits (default `<outdir>/varj-edits.txt`) |
+| `-v 1..3` | more logging |
+| `-j <arg>` | pass an argument to the ExtendJ compiler |
+
+Each line of the edits file is `file|line|column|end line|end column|old type|new type`; a line with `-1`s ends each file's edits.
+
+VarJ analyzes code that compiles. If the compiler reports errors, for example because a dependency is missing from `-cp`, VarJ says so after its summary, and some declarations may not be analyzed. If the errors stop the analysis, it says that instead (exit status 2).
 
 The other tools run with `java -cp 'build/install/varj/lib/*' ui.<Tool>`:
 
@@ -81,12 +108,12 @@ The other tools run with `java -cp 'build/install/varj/lib/*' ui.<Tool>`:
 | `FilesCLParser`, `PrintFBoundInfo` | Parse the inputs; print F-bounded type information. |
 | `TexTable` | Builds the paper's tables from `InferStats` JSON files. |
 
-Each tool prints its options with `--help`.
+Each tool prints its options with `--help`. `RewriteClasses` and `RewriteSelected` take the same output options as `varj`, and every tool takes `-cp` and `--bootclasspath`.
 
 ### Limits
 
 - **Java 11 and older.** ExtendJ parses Java up to 11, so VarJ can't read sources that use newer features: records, sealed types, switch expressions, text blocks, pattern matching, and so on.
-- **The class library matters.** VarJ analyzes the library classes your code uses. By default these are the classes of the JVM running VarJ (any JDK 8 to 21). Results can differ between JDK versions: from Java 8 on, default methods make `Iterable`, `Consumer` and `Comparator` invariant under the paper's rules. To analyze against a specific library, pass it with `-j -bootclasspath -j <rt.jar>`. The paper used JDK 7's, which `tools/fetch-jdk7-rt.sh` downloads (the devcontainer sets `JDK7_RT` to it).
+- **The class library matters.** VarJ analyzes the library classes your code uses. By default these are the classes of the JVM running VarJ (any JDK 8 to 21). Results can differ between JDK versions: from Java 8 on, default methods make `Iterable`, `Consumer` and `Comparator` invariant under the paper's rules. Running on JDK 12 or later, ExtendJ prints a warning that it supports class files up to Java 11; the analysis still works. To analyze against a specific library, pass it with `--bootclasspath <rt.jar>`. The paper used JDK 7's, which `tools/fetch-jdk7-rt.sh` downloads (the devcontainer sets `JDK7_RT` to it).
 - **Some rewrites don't compile.** In rare cases the analysis generalizes a declaration in a way javac rejects. [`docs/known-unsafe-rewrites.md`](docs/known-unsafe-rewrites.md) lists the known cases, so compile the rewritten sources before using them.
 
 ## Reproducing the paper's experiments
