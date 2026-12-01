@@ -80,9 +80,7 @@ aspect PhasedEvaluation
 				if (nodes.add(n)) nodeWork.add(n);
 			}
 		}
-		for (InfluenceNode n : nodes) {
-			n.reachableINodes();
-		}
+		computeReachability(nodes);
 
 		// Inputs of the rewrite check (isRewritable).
 		conditionalBranchNodes();

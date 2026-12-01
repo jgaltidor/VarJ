@@ -403,16 +403,7 @@ aspect InfluenceAnalysis
 		return nodes;
 	}
 
-	// reachableINodes
-	
-	syn Set<InfluenceNode> InfluenceNode.reachableINodes() circular [succ()] {
-		Set<InfluenceNode> nodes = ASTUtils.createSet();
-		for(InfluenceNode node : succ()) {
-			nodes.add(node);
-			nodes.addAll(node.reachableINodes());
-		}
-		return nodes;
-	}
+	// reachableINodes: Reachability.jrag
 
 	syn lazy boolean BodyDecl.isFromSource() = hostType().compilationUnit().fromSource();
 	

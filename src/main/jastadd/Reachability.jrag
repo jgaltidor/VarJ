@@ -1,0 +1,123 @@
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.Deque;
+import java.util.IdentityHashMap;
+import java.util.Iterator;
+import java.util.Map;
+import java.util.Set;
+
+/**
+ * The influence graph's transitive closure: reachableINodes() is the set of
+ * nodes reachable from a node through one or more succ() edges (so it
+ * contains the node itself only if the node is on a cycle).
+ *
+ * It used to be a circular attribute that united its successors' closures.
+ * On graphs with cycles that re-united large sets on every iteration, and it
+ * took about 95% of the run time (docs/jastadd-lessons.md, "Attribute
+ * audit"). Now the closures are computed once per strongly connected
+ * component (Tarjan's algorithm, iteratively), in reverse topological order:
+ * a component's closure is its successors plus their components' closures,
+ * and every member of a component shares that set (unmodifiable). The
+ * result is the same relation.
+ *
+ * A method with a map on Program, not an attribute: it's filled once for
+ * every node reachable from the source, in phase 3 of evaluateInPhases()
+ * (succ() must be final first); a node asked about later is added on demand.
+ */
+aspect Reachability
+{
+	private Map<InfluenceNode, Set<InfluenceNode>> Program.reachable =
+		new IdentityHashMap<InfluenceNode, Set<InfluenceNode>>();
+
+	public Set<InfluenceNode> InfluenceNode.reachableINodes() {
+		return program().reachableFrom(this);
+	}
+
+	public Set<InfluenceNode> Program.reachableFrom(InfluenceNode node) {
+		Set<InfluenceNode> nodes = reachable.get(node);
+		if (nodes == null) {
+			computeReachability(Collections.singletonList(node));
+			nodes = reachable.get(node);
+		}
+		return nodes;
+	}
+
+	/** Computes the closure of every node reachable from the roots that
+	 *  doesn't have one yet. */
+	public void Program.computeReachability(Collection<? extends InfluenceNode> roots) {
+		Map<InfluenceNode, Integer> index = new IdentityHashMap<InfluenceNode, Integer>();
+		Map<InfluenceNode, Integer> low = new IdentityHashMap<InfluenceNode, Integer>();
+		Set<InfluenceNode> onStack = Collections.newSetFromMap(new IdentityHashMap<InfluenceNode, Boolean>());
+		Deque<InfluenceNode> stack = new ArrayDeque<InfluenceNode>();
+		// The DFS path: each node with the successors it has yet to visit.
+		Deque<InfluenceNode> path = new ArrayDeque<InfluenceNode>();
+		Deque<Iterator<InfluenceNode>> pending = new ArrayDeque<Iterator<InfluenceNode>>();
+		int next = 0;
+		for (InfluenceNode root : roots) {
+			if (reachable.containsKey(root) || index.containsKey(root)) {
+				continue;
+			}
+			index.put(root, next); low.put(root, next); next++;
+			stack.push(root); onStack.add(root);
+			path.push(root); pending.push(root.succ().iterator());
+			while (!path.isEmpty()) {
+				InfluenceNode v = path.peek();
+				Iterator<InfluenceNode> it = pending.peek();
+				if (it.hasNext()) {
+					InfluenceNode w = it.next();
+					if (reachable.containsKey(w)) {
+						continue; // a component finished earlier
+					}
+					if (!index.containsKey(w)) {
+						index.put(w, next); low.put(w, next); next++;
+						stack.push(w); onStack.add(w);
+						path.push(w); pending.push(w.succ().iterator());
+					} else if (onStack.contains(w)) {
+						low.put(v, Math.min(low.get(v), index.get(w)));
+					}
+					continue;
+				}
+				// v's successors are done.
+				path.pop(); pending.pop();
+				if (!path.isEmpty()) {
+					InfluenceNode parent = path.peek();
+					low.put(parent, Math.min(low.get(parent), low.get(v)));
+				}
+				if (low.get(v).equals(index.get(v))) {
+					// v is the root of a strongly connected component.
+					java.util.List<InfluenceNode> members = new ArrayList<InfluenceNode>();
+					InfluenceNode w;
+					do {
+						w = stack.pop();
+						onStack.remove(w);
+						members.add(w);
+					} while (w != v);
+					finishComponent(members);
+				}
+			}
+		}
+	}
+
+	/** Every successor of the component's members, plus the closures of the
+	 *  successors outside it (already computed: Tarjan's algorithm finishes a
+	 *  component after every component it reaches). */
+	private void Program.finishComponent(java.util.List<InfluenceNode> members) {
+		Set<InfluenceNode> memberSet = Collections.newSetFromMap(new IdentityHashMap<InfluenceNode, Boolean>());
+		memberSet.addAll(members);
+		Set<InfluenceNode> nodes = ASTUtils.createSet();
+		for (InfluenceNode m : members) {
+			for (InfluenceNode s : m.succ()) {
+				nodes.add(s);
+				if (!memberSet.contains(s)) {
+					nodes.addAll(reachable.get(s));
+				}
+			}
+		}
+		Set<InfluenceNode> shared = Collections.unmodifiableSet(nodes);
+		for (InfluenceNode m : members) {
+			reachable.put(m, shared);
+		}
+	}
+}
