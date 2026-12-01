@@ -218,7 +218,7 @@ class KnownUnsafeRewritesTest
 		assertEquals(Collections.emptyList(), TestSupport.javacErrors(inputs.resolve(input),
 			Files.createTempDirectory(out, "classes"), JAVAC_OPTIONS), "the original doesn't compile");
 
-		Path rewritten = out.resolve("rewritten");
+		Path rewritten = Files.createTempDirectory(out, "rewritten");
 		List<String> args = Arrays.asList("RewriteAllSources", "-m", out.resolve("log.txt").toString(),
 			"-d", rewritten.toString(), input);
 		if (mode.equals("bodies")) {

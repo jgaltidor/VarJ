@@ -126,9 +126,10 @@ class EndToEndTest
 		// The legacy tool's log order varies between runs: compare sorted lines.
 		assertEquals(sortedLines(baseline.resolve("rewriteinfo" + name + ".txt")), sortedLines(log),
 			"rewrite log");
-		assertEquals(javaSources(baseline.resolve("rewrittenSources" + name)), javaSources(dir),
-			"rewritten sources");
-		assertCompiles(dir.resolve("unittests"));
+		// The legacy tool wrote unittests/X.java; paths are now relative to the input.
+		assertEquals(javaSources(baseline.resolve("rewrittenSources" + name).resolve("unittests")),
+			javaSources(dir), "rewritten sources");
+		assertCompiles(dir);
 	}
 
 	static Stream<Arguments> rewrite() {

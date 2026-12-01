@@ -29,6 +29,14 @@ public class ReplaceInfo
 		this.newText  = newText;
 	}
 	
+	public String filename() { return filename; }
+	public int startLine() { return startLine; }
+	public String oldText() { return oldText; }
+	public String newText() { return newText; }
+
+	/** False for the marker line (-1s) that ends each file's entries. */
+	public boolean isChange() { return !FileLines.isFakeReplacement(startLine); }
+
 	public String toString() {
 		return String.format("%s|%d|%d|%d|%d|%s|%s",
 			filename,

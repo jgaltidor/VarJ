@@ -1,6 +1,7 @@
 package backend.txtreplace;
 import java.util.*;
 import java.io.*;
+import java.util.function.Function;
 import java.util.regex.Pattern;
 
 
@@ -45,6 +46,44 @@ public class ReplaceText
 			System.out.println();
 			fileMod.rewriteFile(outputFile);
 		}
+	}
+
+	/** Writes each source file, with its rewrites applied, to
+	  * outputDir/outputPath(source), and returns the modifications sorted by
+	  * file name. Checks first that no two sources map to the same output
+	  * file; if they do, it throws before writing anything. */
+	public static List<FileModification> rewriteFiles(File replaceSpecFile, File outputDir,
+		Function<String, String> outputPath) throws IOException
+	{
+		List<FileModification> fileMods = sortedFileModifications(replaceSpecFile);
+		Map<File, String> sources = new HashMap<File, String>();
+		for (FileModification fileMod : fileMods) {
+			File outputFile = new File(outputDir, outputPath.apply(fileMod.filename));
+			String other = sources.put(outputFile.getAbsoluteFile(), fileMod.filename);
+			if (other != null) {
+				throw new IOException(String.format(
+					"%s and %s would both be written to %s", other, fileMod.filename, outputFile));
+			}
+		}
+		for (FileModification fileMod : fileMods) {
+			File outputFile = new File(outputDir, outputPath.apply(fileMod.filename));
+			ensureParentDirExists(outputFile);
+			fileMod.rewriteFile(outputFile);
+		}
+		return fileMods;
+	}
+
+	/** The modifications in the spec, sorted by file name. */
+	public static List<FileModification> sortedFileModifications(File replaceSpec)
+		throws IOException
+	{
+		List<FileModification> fileMods = new ArrayList<FileModification>(getFileModifications(replaceSpec));
+		Collections.sort(fileMods, new Comparator<FileModification>() {
+			public int compare(FileModification a, FileModification b) {
+				return a.filename.compareTo(b.filename);
+			}
+		});
+		return fileMods;
 	}
 
 	public static Collection<FileModification> getFileModifications(File replaceSpec)

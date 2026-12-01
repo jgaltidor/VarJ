@@ -17,6 +17,7 @@ VarJ code is in the standard Gradle layout:
 
 - `git submodule update --init` (fetches ExtendJ).
 - Gradle runs on JDK 21 (Gradle 8.14 can't run on JDK 25+) and compiles with a JDK 8 toolchain, which Gradle finds itself (e.g., through SDKMAN).
+- IntelliJ and Eclipse import the Gradle project (README, "In an IDE"). `build.gradle` adds ExtendJ's Java sources and the generated `build/generated-src/` directories to the main source set, because the JastAdd plugin adds them only to `compileJava`, which IDEs don't see.
 - Or use the devcontainer (`.devcontainer/`). It has JDK 21, JDK 8, and JDK 7's `rt.jar`, with `JDK7_RT` pointing to it.
 - Results depend on the analyzed class library. For the paper's results, analyze against JDK 7's `rt.jar`: `tools/fetch-jdk7-rt.sh` downloads it (checksum-pinned, with a fallback to the `jdk7-rt-mirror` GitHub release). To analyze against a JDK 9+ library, run on that JDK without `-bootclasspath`, or pass its `jimage extract`ed modules (see `docs/phase5-devcontainer.md`).
 - JDK 1.6.0_06 source is not redistributable; to reproduce the "Java" analysis, place it in `analyzed_libs/jdk1.6.0_06_src/` (gitignored).
@@ -27,14 +28,15 @@ Gradle, from the repo root:
 - `./gradlew generateAst`: weave the aspects into ExtendJ `java11`. Generated Java goes to `build/generated-src/`.
 - `./gradlew compileJava`: compile.
 - `./gradlew installDist`: puts a launcher for `ui.RewriteAllSources` in `build/install/varj/bin/varj`, and the jars in `build/install/varj/lib/`. Run the other tools with `java -cp 'build/install/varj/lib/*' ui.<Tool> ...` (`FilesCLParser`, `LookupVar`, `AnalyzeType`, `InferStats`, `TexTable`, `RewriteClasses`, `RewriteSelected`, `PrintFBoundInfo`). They run on JDK 8 through 21.
+- `scripts/demo.sh`: a usage demonstration and smoke test of `varj` on the inputs in `examples/` (a directory and a single file; `--dry-run`, `--bodies`, then the diffs), writing to `build/demo/`; fails if an expected wildcard is missing. If you change the examples, update the expected rewrites in the script and `examples/README.md`.
 - `./gradlew test`: all the checks, about a minute and a half. `EndToEndTest` is the legacy `test.sh` (each tool on `src/test/resources/unittests`, compared with `experiments/baseline-legacy/test/` plus the explained differences in `src/test/resources/baseline-differences.json`); `KnownUnsafeRewritesTest` checks the reduced examples in `src/test/resources/knownissues/`; `LibraryRegressionTest` runs the harness's `check` on each library with a reference run (JScience, Apache, Guava, Trove, JPaul; not Java). Needs JDK 7's `rt.jar` (`JDK7_RT`, or a Gradle task downloads it) and `python3`. CI (`.github/workflows/test.yml`) runs it on every pull request and push to `main`.
 - `scripts/experiments.py run|compare|check|save-reference`: the experiment harness, on the libraries in `experiments/libraries.json`. `run --lib <name>` runs one library; `compare` prints paper → baseline → current per metric, plus per-item diffs; `check` fails on any difference from the reference run in `experiments/baseline-extendj/`; `save-reference` copies a run into it. Differences from the paper and the legacy tool are explained in `experiments/explained-differences.md`. When a change alters results on purpose, explain them there and update the affected libraries' reference results (see `experiments/baseline-extendj/README.md`).
 - `scripts/analyze-all-libraries.sh [--save]`: all libraries, then the comparison with the paper (under a minute). `./gradlew test` already checks every library against the reference run; use this script for the comparison with the paper and to save references (`--save`).
-- The baselines used JDK 7's `rt.jar`: pass it with `-j -bootclasspath -j <rt.jar>` when running the tools by hand (the tests and harness do).
+- The baselines used JDK 7's `rt.jar`: pass it with `--bootclasspath <rt.jar>` when running the tools by hand (the tests and harness do).
 
 `tools/tex-tables/` renders the LaTeX tables that `InferStats --texout` and `TexTable` write. The legacy Ant build and its scripts are only at the `VarJ-pre-modernization` tag; `docker/legacy/run-baseline.sh` builds and runs them there.
 
-Common CLI flags (`ui/BaseCLParser.java`): `--bodies` (analyze method bodies, not just signatures), `-v 1..3`, `--allprivate`, `-j <arg>` (pass an argument through to the ExtendJ compiler, e.g. `-j -classpath -j $LIBCP`). Inputs are files/dirs; `InferStats` takes `path:Label` pairs.
+Common CLI flags (`ui/BaseCLParser.java`): `--bodies` (analyze method bodies, not just signatures), `-v 1..3`, `--allprivate`, `-cp <path>` and `--bootclasspath <path>`, `-j <arg>` (pass an argument through to the ExtendJ compiler). Inputs are files/dirs; `InferStats` takes `path:Label` pairs. The rewriting tools (`ui/RewriteCLParser.java`; `varj` is `RewriteAllSources`) write copies to `-d` (default `varj-out`, paths relative to each input) and take `--force`, `--dry-run` and `-m` (default `<outdir>/varj-edits.txt`); `ui.CommandLineTest` tests them.
 
 ## Architecture
 

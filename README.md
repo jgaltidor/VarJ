@@ -19,7 +19,7 @@ The devcontainer has everything: JDK 21 (to run Gradle), JDK 8 (to compile VarJ)
 
 1. Clone with the ExtendJ submodule: `git clone --recurse-submodules https://github.com/jgaltidor/VarJ.git`
 2. Open the folder in VS Code and choose **Reopen in Container** (requires Docker and the Dev Containers extension). Or use any tool that supports [devcontainers](https://containers.dev).
-3. The container builds VarJ when it's created (`./gradlew installDist`). Check it with `./gradlew test`.
+3. The container builds VarJ when it's created (`./gradlew installDist`). Check it with `./gradlew test`. VS Code gets the Java, Gradle, Python, ShellCheck and GitHub Actions extensions, set up for both JDKs.
 
 ### With Docker, without an editor
 
@@ -48,27 +48,65 @@ git submodule update --init      # if you didn't clone with --recurse-submodules
 
 CI runs `./gradlew test` on every pull request and push to `main` (`.github/workflows/test.yml`).
 
+### In an IDE
+
+VarJ is a Gradle project, so IntelliJ IDEA (**Open** the folder) and Eclipse (**File > Import > Existing Gradle Project**, with Buildship) can import it without Docker:
+
+1. Set the JDK that runs Gradle to **JDK 21**: in IntelliJ, *Settings > Build Tools > Gradle > Gradle JVM*; in Eclipse, *Preferences > Gradle > Java home*. A **JDK 8** must also be installed, for compiling; Gradle finds it. Eclipse also needs it registered as the `JavaSE-1.8` execution environment (*Preferences > Java > Installed JREs*).
+2. Run `./gradlew compileJava` once (or build in the IDE), then refresh the Gradle project. Much of the code the tools use (`org.extendj.ast`) is generated into `build/generated-src/` from ExtendJ and VarJ's JastAdd aspects; until it exists, the IDE shows those references as errors.
+3. The analysis itself is in `src/main/jastadd/` (`.jrag`, `.jadd` and `.ast` files), which the IDEs treat as plain text. (Eclipse has a JastAdd syntax-highlighting plugin, last updated in 2019, from the update site `https://jastadd.cs.lth.se/update-site/eclipse-syntax/`. VS Code has none; mapping the files to Java gives highlighting, but the Java extension may then report JastAdd syntax as errors.) After editing them, build again to regenerate the Java. Never edit the generated Java.
+4. Run the tests through Gradle (IntelliJ does by default; in Eclipse, from the *Gradle Tasks* view). They need system properties that Gradle sets, and JDK 7's `rt.jar`, which Gradle downloads.
+
 ## Using VarJ
 
-`build/install/varj/bin/varj` runs `ui.RewriteAllSources`, which rewrites every declaration it can generalize. Pass source files or directories, a file for the list of edits (`-m`), and a directory for the rewritten copies (`-d`). Your sources aren't modified.
+Build the launcher once with `./gradlew installDist`. To run it as `varj` from anywhere, link it into a directory on your `PATH`, e.g. `ln -s "$PWD/build/install/varj/bin/varj" ~/.local/bin/varj`.
+
+To see it work first, run `scripts/demo.sh`: it builds the launcher if needed, runs `varj` on the inputs in [`examples/`](examples/) (a source directory and a single file), and shows the diffs. The rewritten copies go to `build/demo/`.
+
+Give it Java source files or directories:
 
 ```bash
-build/install/varj/bin/varj -m edits.txt -d rewritten src/test/resources/unittests/PaperExample.java
+varj src/                    # every .java file under src/
+varj src/com/x/Example.java  # one file
 ```
 
+VarJ never modifies your sources. It writes a copy of every input file, with the wildcards it adds, to `varj-out/`, at the same path relative to the input (`src/com/x/A.java` becomes `varj-out/com/x/A.java`), and prints a summary:
+
 ```
-$ cat edits.txt
-src/test/resources/unittests/PaperExample.java|19|28|19|38|Iterator<T>|Iterator<? extends T>
-src/test/resources/unittests/PaperExample.java|-1|-1|-1|-1| | 
+$ varj src/
+  PaperExample.java: 1 change
+  Seller.java: 5 changes
+  ...
+26 changes in 5 of 7 files. Copies of all 7 files are in varj-out
+The list of rewrites is in varj-out/varj-edits.txt
+To see the changes: diff -r -x varj-edits.txt src/ varj-out
 ```
 
-Each edit is `file|line|column|end line|end column|old type|new type`; a line with `-1`s ends each file's edits. The rewritten copy is under `rewritten/`, at the same relative path.
+For example, in `PaperExample.java`:
 
-Common options (all tools):
-- `--bodies`: also analyze method bodies, which finds more wildcards (see the paper).
-- `--allprivate`: also analyze private members.
-- `-j <arg>`: pass an argument to the compiler, e.g. `-j -classpath -j lib/a.jar:lib/b.jar` for your code's dependencies.
-- `-v 1..3`: more logging.
+```java
+static <T> void addAndLog(Iterator<T> itr, List<T> dest)              // before
+static <T> void addAndLog(Iterator<? extends T> itr, List<T> dest)    // after
+```
+
+Options:
+
+| Option | |
+|---|---|
+| `-d`, `--outdir <dir>` | where to write the copies (default `varj-out`). VarJ refuses a directory that isn't empty, and never writes into one that contains an input. |
+| `--force` | write into a non-empty output directory (files are overwritten, others kept) |
+| `-n`, `--dry-run` | list the changes (`file:line: old -> new`) without writing anything |
+| `-cp`, `--classpath <path>` | jars or class directories your code depends on, separated by `:` (`;` on Windows); can be repeated |
+| `--bootclasspath <path>` | the Java class library to analyze against (default: the classes of the JDK running VarJ); see "Limits" |
+| `--bodies` | also analyze method bodies, which finds more wildcards (see the paper) |
+| `--allprivate` | also analyze private members |
+| `-m`, `--modfile <file>` | where to write the list of edits (default `<outdir>/varj-edits.txt`) |
+| `-v 1..3` | more logging |
+| `-j <arg>` | pass an argument to the ExtendJ compiler |
+
+Each line of the edits file is `file|line|column|end line|end column|old type|new type`; a line with `-1`s ends each file's edits.
+
+VarJ analyzes code that compiles. If the compiler reports errors, for example because a dependency is missing from `-cp`, VarJ says so after its summary, and some declarations may not be analyzed. If the errors stop the analysis, it says that instead (exit status 2).
 
 The other tools run with `java -cp 'build/install/varj/lib/*' ui.<Tool>`:
 
@@ -81,12 +119,12 @@ The other tools run with `java -cp 'build/install/varj/lib/*' ui.<Tool>`:
 | `FilesCLParser`, `PrintFBoundInfo` | Parse the inputs; print F-bounded type information. |
 | `TexTable` | Builds the paper's tables from `InferStats` JSON files. |
 
-Each tool prints its options with `--help`.
+Each tool prints its options with `--help`. `RewriteClasses` and `RewriteSelected` take the same output options as `varj`, and every tool takes `-cp` and `--bootclasspath`.
 
 ### Limits
 
 - **Java 11 and older.** ExtendJ parses Java up to 11, so VarJ can't read sources that use newer features: records, sealed types, switch expressions, text blocks, pattern matching, and so on.
-- **The class library matters.** VarJ analyzes the library classes your code uses. By default these are the classes of the JVM running VarJ (any JDK 8 to 21). Results can differ between JDK versions: from Java 8 on, default methods make `Iterable`, `Consumer` and `Comparator` invariant under the paper's rules. To analyze against a specific library, pass it with `-j -bootclasspath -j <rt.jar>`. The paper used JDK 7's, which `tools/fetch-jdk7-rt.sh` downloads (the devcontainer sets `JDK7_RT` to it).
+- **The class library matters.** VarJ analyzes the library classes your code uses. By default these are the classes of the JVM running VarJ (any JDK 8 to 21). Results can differ between JDK versions: from Java 8 on, default methods make `Iterable`, `Consumer` and `Comparator` invariant under the paper's rules. Running on JDK 12 or later, ExtendJ prints a warning that it supports class files up to Java 11; the analysis still works. To analyze against a specific library, pass it with `--bootclasspath <rt.jar>`. The paper used JDK 7's, which `tools/fetch-jdk7-rt.sh` downloads (the devcontainer sets `JDK7_RT` to it).
 - **Some rewrites don't compile.** In rare cases the analysis generalizes a declaration in a way javac rejects. [`docs/known-unsafe-rewrites.md`](docs/known-unsafe-rewrites.md) lists the known cases, so compile the rewritten sources before using them.
 
 ## Reproducing the paper's experiments
@@ -108,6 +146,7 @@ The numbers differ from the paper's, mostly because each declaration is now coun
 | `src/main/jastadd/` | the analysis: JastAdd aspects |
 | `src/main/java/` | the command-line tools (`ui/`) and the text rewriter (`backend/`) |
 | `src/test/` | JUnit tests and their inputs |
+| `examples/` | small inputs for trying `varj` (`scripts/demo.sh` runs it on them) |
 | `extendj/` | the ExtendJ compiler (a git submodule) |
 | `analyzed_libs/` | the libraries analyzed in the paper |
 | `experiments/` | the harness's configuration, the paper's numbers, reference results, and explained differences |

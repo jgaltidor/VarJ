@@ -160,7 +160,7 @@ def run(args):
                     "-d", os.path.join(rdir, "sources"), src],
                     os.path.join(rdir, "rewrite.log"))
                 check = compile_check(jdk, rt, classpath, os.path.join(ROOT, src),
-                                      os.path.join(rdir, "sources", src),
+                                      os.path.join(rdir, "sources"),
                                       lib.get("encoding", "UTF-8"))
                 write_json(os.path.join(rdir, "compile.json"), check)
                 print("  %s: %d javac errors in the original, %d in the rewritten sources, %d new"

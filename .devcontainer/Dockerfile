@@ -5,6 +5,7 @@
 #   analyzed against; JDK7_RT points to it (see tools/fetch-jdk7-rt.sh).
 FROM mcr.microsoft.com/devcontainers/java:1-21-bookworm
 
+# If you change it, change the JDK 8 path in devcontainer.json too.
 ARG JDK8_VERSION=8.0.512.0+9-zulu
 
 # The base image's Yarn apt source has a key that no longer verifies, and

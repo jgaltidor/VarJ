@@ -78,10 +78,17 @@ aspect VarFrontendMain
 			}
 		}
 		
+		private boolean compileErrors = false;
+
+		/** True if ExtendJ reported errors in the inputs. The analysis still
+		 *  runs (ExtendJ reports errors on some libraries javac accepts), but
+		 *  its results may be incomplete. Not read by any attribute. */
+		public boolean hadCompileErrors() { return compileErrors; }
+
 		public VarFrontend compile() {
 			ASTNode.setSettings(this);
 			VarFrontend frontend = new VarFrontend();
-			VarFrontend.compile(frontend,
+			compileErrors = !VarFrontend.compile(frontend,
 			  createCompilerArgs().toArray(new String[0]));
 			if (frontend.getProgram() != null) {
 				frontend.getProgram().evaluateInPhases();
