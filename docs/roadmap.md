@@ -36,7 +36,9 @@ Repo 3 starts once Repo 2 has a stable library API (at least signature-only anal
 
 Phase 0 was done in PR #1 and Phase 1 on the `extendj-port` branch. Each later phase gets its own branch off `main` and its own PR.
 
-### Current state
+**Status (2026-11-30): Repo 1 is done.** Phases 0–7 are complete: the target below is met. What's left are the unsafe-rewrite fixes (to-do list under "Experiment harness").
+
+### Starting state (before Phase 2)
 
 - VarJ's aspects (`src/VarJFrontend/*.jrag|.jadd|.ast`) are woven into **vendored JastAddJ R9401** (Java1.4Frontend + Java1.5Frontend) using **JastAdd2 R20121122**, built with **Ant**.
 - Scala 2.9.2 is used in `ui/`. It relies on `scala.collection.JavaConversions` and `scala.util.parsing.json`, both gone from modern Scala.
@@ -69,7 +71,7 @@ Phase 0 was done in PR #1 and Phase 1 on the `extendj-port` branch. Each later p
 - Standard layout via `git mv` (pure renames): aspects in `src/main/jastadd/`, `backend/` and `ui/*.java` in `src/main/java/`, Scala in `src/main/scala/`, `unittests/` in `src/test/resources/`. `ui/` is excluded from the build until Phase 4.
 - Generated code goes under `build/`.
 - **Moved here from Phase 3:** the spike patches are applied and `spike/` is deleted, because the real build reproduces the spike exactly (weaving passes; javac reports the same 72 errors).
-- The legacy Ant build and scripts stay in `src/VarJFrontend/` as reference, but they no longer work on `main` (see its README). Build the legacy version from the `VarJ-pre-modernization` tag.
+- The legacy Ant build and scripts stayed in `src/VarJFrontend/` as reference until Phase 7 removed them; they no longer worked on `main`. Build the legacy version from the `VarJ-pre-modernization` tag.
 - Still to do: delete `src/JastAddJ_R9401/` once the Gradle build compiles (Phase 3).
 
 **Phase 3: Port the aspects.** **Done 2026-11-30** (branch `port-aspects`). See `docs/phase3-port-results.md`.
@@ -104,7 +106,7 @@ Original plan:
 - Every difference must be explained, since ExtendJ's type checking differs from R9401's.
 - Replace the ~40 per-library scripts in `scripts/` with an **experiment harness** (see "Experiment harness" below).
 
-**Phase 7: Docs and cleanup.**
+**Phase 7: Docs and cleanup.** **Done 2026-11-30** (branch `docs-cleanup`). `src/VarJFrontend/` (the Ant build, `test.sh`, the per-library scripts) is deleted; its LaTeX wrapper for the tables moved to `tools/tex-tables/`. The README is rewritten for users: devcontainer and Docker quick start, using the tools, limits (Java ≤ 11, the class library, unsafe rewrites), reproducing the paper, layout, and how it works. `-m` now creates its file's directory. CLAUDE.md is updated.
 - Remove the Ant files and the old shell scripts.
 - README: architecture, devcontainer quick start, Gradle commands, how to reproduce the paper, and the Java ≤ 11 limit.
 - Update CLAUDE.md.
@@ -234,5 +236,5 @@ IntelliJ uses its own Java model (PSI), not JDT. Later options: run repo 2's CLI
 ---
 
 ## Next steps
-1. Repo 1 Phase 7 (docs and cleanup) on a new branch off `main`.
-2. The unsafe-rewrite fixes (the to-do list under "Experiment harness"), each on its own branch, starting with the decided `? extends E[]` fix.
+1. The unsafe-rewrite fixes (the to-do list under "Experiment harness"), each on its own branch, starting with the decided `? extends E[]` fix.
+2. Repo 2 (`wildj`), Phase 1: the JDT spike.

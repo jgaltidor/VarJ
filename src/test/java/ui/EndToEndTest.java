@@ -28,7 +28,7 @@ import java.util.stream.Stream;
 
 
 /**
- * The legacy src/VarJFrontend/test.sh as JUnit tests: runs each command-line
+ * The legacy src/VarJFrontend/test.sh (at the VarJ-pre-modernization tag) as JUnit tests: runs each command-line
  * tool on src/test/resources/unittests and compares the outputs with the
  * legacy baseline (experiments/baseline-legacy/test/), after applying the
  * explained differences in baseline-differences.json. Rewritten sources must
