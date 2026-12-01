@@ -15,6 +15,7 @@ VarJ code is in the standard Gradle layout:
 
 ## Setup
 
+- `build.gradle` fetches the ExtendJ submodule while configuring if `extendj/` is missing (it can't be a task: the jastadd block needs ExtendJ's modules at configuration time), so a clone without submodules builds and imports into an IDE directly.
 - `scripts/build.sh` fetches ExtendJ (`git submodule update --init`) if `extendj/` is missing, checks the JDK running Gradle, and runs `./gradlew installDist`. It never changes an existing `extendj/` checkout (it warns if it isn't at the pinned commit).
 - Gradle runs on JDK 21 (Gradle 8.14 can't run on JDK 25+) and compiles with a JDK 8 toolchain, which Gradle finds itself (e.g., through SDKMAN).
 - IntelliJ and Eclipse import the Gradle project (README, "In an IDE"). `build.gradle` adds ExtendJ's Java sources and the generated `build/generated-src/` directories to the main source set, because the JastAdd plugin adds them only to `compileJava`, which IDEs don't see.

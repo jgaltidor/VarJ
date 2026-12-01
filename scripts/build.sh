@@ -7,6 +7,9 @@
 #
 # An existing extendj/ checkout is never changed: if it isn't at the commit
 # this repository pins, the script warns and builds with it anyway.
+# (build.gradle also fetches a missing extendj/ while Gradle configures the
+# project, e.g. on an IDE's import; the script does it first, with its own
+# messages.)
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 cd "$ROOT"

@@ -45,13 +45,13 @@ scripts/build.sh                 # the tools, in build/install/varj/
 ./gradlew test                   # about a minute and a half
 ```
 
-`scripts/build.sh` fetches the ExtendJ submodule (`extendj/`) if it's missing, checks that the JDK running Gradle isn't 25 or later, and runs `./gradlew installDist`. It never changes an existing `extendj/` checkout; if it isn't at the pinned commit, it warns. (Without the script: `git submodule update --init`, then `./gradlew installDist`.)
+`scripts/build.sh` fetches the ExtendJ submodule (`extendj/`) if it's missing (so does any Gradle run, e.g. an IDE's import), checks that the JDK running Gradle isn't 25 or later, and runs `./gradlew installDist`. It never changes an existing `extendj/` checkout; if it isn't at the pinned commit, it warns. (Without the script: `git submodule update --init`, then `./gradlew installDist`.)
 
 CI runs `./gradlew test` on every pull request and push to `main` (`.github/workflows/test.yml`).
 
 ### In an IDE
 
-VarJ is a Gradle project, so IntelliJ IDEA (**Open** the folder) and Eclipse (**File > Import > Existing Gradle Project**, with Buildship) can import it without Docker:
+VarJ is a Gradle project, so IntelliJ IDEA (**Open** the folder) and Eclipse (**File > Import > Existing Gradle Project**, with Buildship) can import it without Docker. If the clone doesn't have the ExtendJ submodule yet, Gradle fetches it on the first import.
 
 1. Set the JDK that runs Gradle to **JDK 21**: in IntelliJ, *Settings > Build Tools > Gradle > Gradle JVM*; in Eclipse, *Preferences > Gradle > Java home*. A **JDK 8** must also be installed, for compiling; Gradle finds it. Eclipse also needs it registered as the `JavaSE-1.8` execution environment (*Preferences > Java > Installed JREs*).
 2. Run `./gradlew compileJava` once (or build in the IDE), then refresh the Gradle project. Much of the code the tools use (`org.extendj.ast`) is generated into `build/generated-src/` from ExtendJ and VarJ's JastAdd aspects; until it exists, the IDE shows those references as errors.

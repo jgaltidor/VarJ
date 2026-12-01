@@ -12,8 +12,34 @@ repositories {
   mavenCentral()
 }
 
+// ExtendJ (the extendj/ git submodule) must be present while Gradle
+// configures the project: the jastadd block below reads its modules. So it
+// can't be fetched by a task. If it's missing, fetch it now, which also makes
+// an IDE's first import of a clone without submodules work. An existing
+// extendj/ checkout is never changed.
 if (!file('extendj/jastadd_modules').exists()) {
-  throw new GradleException('ExtendJ is missing: run "git submodule update --init".')
+  def runGit = { List<String> gitArgs ->
+    try {
+      return providers.exec {
+        workingDir = projectDir
+        commandLine(['git'] + gitArgs)
+        ignoreExitValue = true
+      }
+    } catch (Exception e) {
+      return null   // git isn't installed
+    }
+  }
+  def inGitCheckout = runGit(['rev-parse', '--is-inside-work-tree'])
+  if (inGitCheckout == null || inGitCheckout.result.get().exitValue != 0) {
+    throw new GradleException('ExtendJ (extendj/) is missing, and this isn\'t a git checkout, so it '
+      + 'can\'t be fetched. Clone with: git clone --recurse-submodules https://github.com/jgaltidor/VarJ.git')
+  }
+  logger.lifecycle('ExtendJ (extendj/) is missing: fetching it (git submodule update --init extendj)...')
+  def fetch = runGit(['submodule', 'update', '--init', 'extendj'])
+  if (fetch.result.get().exitValue != 0 || !file('extendj/jastadd_modules').exists()) {
+    throw new GradleException('Fetching ExtendJ failed:\n' + fetch.standardError.asText.get()
+      + 'Run "git submodule update --init" and try again.')
+  }
 }
 
 dependencies {
