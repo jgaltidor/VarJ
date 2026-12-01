@@ -24,9 +24,9 @@
         "github.vscode-github-actions"
       ],
       "settings": {
-        // Gradle runs on the base image's JDK 21 ($JAVA_HOME); VarJ compiles
-        // with JDK 8 (SDKMAN's, also the `java` on PATH). The JDK 8 path
-        // matches JDK8_VERSION in the Dockerfile.
+        // Gradle runs on the base image's JDK 21 ($JAVA_HOME, SDKMAN's default);
+        // VarJ compiles with JDK 8 (also installed through SDKMAN). The JDK 8
+        // path matches JDK8_VERSION in the Dockerfile.
         "java.import.gradle.java.home": "/usr/lib/jvm/msopenjdk-current",
         "java.configuration.runtimes": [
           { "name": "JavaSE-1.8", "path": "/usr/local/sdkman/candidates/java/8.0.512.0+9-zulu" },
