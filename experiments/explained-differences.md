@@ -56,7 +56,7 @@ Making ExtendJ's raw types behave like R9401's would remove these differences, b
 
 ## 3. Phased evaluation: "fixed" became "rewritable"
 
-Not a difference from the paper or the legacy outputs: it changed only the per-declaration details, which are new. The legacy tool, and the port before Phase 6, built the influence graph from unfinished variance values: JastAdd gathered the `assignedTo` collection inside a circular evaluation, only once. `PhasedEvaluation.jrag` makes every variance result final first. In the details output, 2 to 55 declarations per library and mode changed from "fixed" to "rewritable", and none the other way. None changes type, because their types can't get a wildcard anyway, so the stats and rewrite logs are unchanged. See `docs/jastadd-performance.md`.
+Not a difference from the paper or the legacy outputs: it changed only the per-declaration details, which are new. The legacy tool, and the port before Phase 6, built the influence graph from unfinished variance values: JastAdd gathered the `assignedTo` collection inside a circular evaluation, only once. `PhasedEvaluation.jrag` makes every variance result final first. In the details output, 2 to 55 declarations per library and mode changed from "fixed" to "rewritable", and none the other way. None changes type, because their types can't get a wildcard anyway, so the stats and rewrite logs are unchanged. See `docs/jastadd-lessons.md`.
 
 ## 4. Rewrites that don't compile
 

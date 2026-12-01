@@ -1,8 +1,15 @@
-# JastAdd performance: lessons learned
+# JastAdd: lessons learned
 
-During Phase 6, the experiment harness took over an hour on all libraries; Guava's method-body analysis alone ran for over 30 minutes. With two changes the full run takes 16 minutes, with identical stats, rewrites and compile results. This page records what caused it, how it was found, what changed, and the rules for writing new attributes.
+What we learned about writing VarJ's analysis as JastAdd aspects woven into ExtendJ (JastAdd 2.3):
+- **Performance:** why the full harness run once took over an hour, and the phased evaluation that brought it to 16 minutes.
+- **Rules for new attributes**, and **attribute or method?**: when to declare an attribute and when to write a method, and how to cache values read inside a fixpoint.
+- **What JastAdd made easy, and what it didn't**, and what carries over to `wildj`.
 
-## Results
+## Performance
+
+During Phase 6, the experiment harness took over an hour on all libraries; Guava's method-body analysis alone ran for over 30 minutes. With two changes the full run takes 16 minutes, with identical stats, rewrites and compile results. This section records what caused it, how it was found, and what changed.
+
+### Results
 
 | Run (all libraries, all modes) | Total | One Guava step | Results |
 |---|---|---|---|
@@ -12,7 +19,7 @@ During Phase 6, the experiment harness took over an hour on all libraries; Guava
 
 JPaul (all modes) takes 7 seconds, which makes it usable as a fast regression check (`ui.LibraryRegressionTest`).
 
-## The cause: caching inside circular evaluation
+### The cause: caching inside circular evaluation
 
 Three facts about JastAdd 2.3, the version ExtendJ uses:
 
@@ -39,20 +46,20 @@ In VarJ, the rewrite check (`isRewritable`) and the influence graph (`reachableI
 
 The 2012 JastAdd behind the legacy build kept lazy values computed inside a circle. That's unsound in general, but it's why the 2014 tool was fast.
 
-## How it was found
+### How it was found
 
 - **Step timestamps** of the harness output showed which library and step was slow.
 - **`jstat -gcutil <pid>`** showed only about 2 seconds of GC in total: the JVM wasn't short of memory, just busy.
 - **`jstack <pid>`, sampled a few times,** showed the same chain every time. The first time it was `VVar.eval → UVar.bounds → hierarchyParams → hierarchyMethods → overridingMethods → findSubtypes`. After fix 1, it was deep recursion in `reachableINodes`.
 - **The generated code** (`build/generated-src/`) confirmed the per-iteration caching (above). Reading what JastAdd generates is the quickest way to see what an attribute declaration actually does.
 
-## The changes
+### The changes
 
-### Fix 1: precompute the overriding lookups (`VirtualMethods.jrag`)
+#### Fix 1: precompute the overriding lookups (`VirtualMethods.jrag`)
 
 `MethodDecl.overridingMethods()` and `overriddenMethods()` depend only on the class hierarchy. They're now computed once for every source method, after compilation and outside any circle, and kept in plain fields. Methods outside the source fall back to the original attributes, renamed `overridingMethodsAttr`/`overriddenMethodsAttr`. Plain fields, not cached attributes, are used because `subtype()` is circular in ExtendJ.
 
-### Fix 2: evaluate in phases (`PhasedEvaluation.jrag`)
+#### Fix 2: evaluate in phases (`PhasedEvaluation.jrag`)
 
 `Program.evaluateInPhases()` runs after compilation (`AnalysisSettings.compile()`). Each phase is started outside any circle, so JastAdd caches its results permanently:
 
@@ -62,7 +69,7 @@ The 2012 JastAdd behind the legacy build kept lazy values computed inside a circ
 
 After that, the tools only read cached values. `isRewritable` is the one fixpoint left to compute on demand, and it's cheap because everything it reads is final.
 
-## A correctness bug it also fixed
+### A correctness bug it also fixed
 
 The influence graph depends on variance results. `succ()` comes from the collection attribute `assignedTo()`, whose contributions are filtered by `isUseful()`, which calls `mayPromoteWildcard()` and so `VVar.eval()`. JastAdd collects a collection attribute's contributions **once** and never again. Before the phases, that collection ran inside a circle, so it could see unfinished variance values: the graph got extra edges, and some declarations looked blocked from rewriting when they weren't.
 
@@ -110,6 +117,16 @@ Two exceptions are fine in attributes, because nothing the analysis computes dep
 - **Debugging** generated attribute code is harder than stepping through a method; a minor reason to keep imperative traversals as methods.
 
 Rule of thumb: an attribute if it's declarative and depends only on the tree (and final settings), especially for inherited context, fixpoints or contributions from across the tree; a method if it changes anything other than the log or depends on anything else; and in VarJ, a memo field filled in a phase, and stored only outside circles, if the value is read inside a circle.
+
+## What JastAdd made easy, and what it didn't (2026-12-01)
+
+Written after the unsafe-rewrite fixes (`docs/known-unsafe-rewrites.md`), which added several analysis rules in a day.
+
+**What it made easy.** Each fix was small because the facts it needed were already available as attributes, each a single declaration on the right node type: `decl()` (which method a call resolves to), `destinationNode()` (an inherited attribute: an argument asks its call which parameter it flows to, with no visitor carrying a context or a symbol table), `nodesAffectingType()`, and ExtendJ's `overriddenMethods()`, `memberMethods(name)`, `moreSpecificThan()`, `boxed()` and `erasure()`, already correct for generics. So each rule reads close to how it was stated. The unresolved-call condition, for example, is "for each call whose `decl()` is unknown, collect `nodesAffectingType()` of its arguments and receiver". Traversal order, scopes and caching don't appear in it.
+
+**What it didn't hide.** Caching and evaluation order leaked back in. Most of the new logic is methods with memo fields, filled in phases and guarded by `state().inCircle()`, not attributes, because JastAdd 2.3 caches values computed inside a circular evaluation only per iteration (see "Performance" and "Attribute or method?"). The rules themselves stayed pure functions of the tree, which kept them readable, but deciding *when* they're evaluated was our job. And the discipline that attributes are side-effect free is kept by hand: `Program.findSubtypes` was a `syn` attribute that could add compilation units to the tree, until a review caught it.
+
+**What carries over to `wildj`.** `wildj` uses a plain Java solver, not JastAdd (`docs/roadmap.md`, "Decisions (Repo 2)"). What made the rules readable here is the separation, not the tool: write each rule as a pure function over the program's facts (JDT bindings there), keep caching and evaluation phases explicit and outside the rules, and settle new rules first in VarJ, where they're quick to express and to test on the libraries, recording each as a specification (rule, soundness argument, examples, tests) as `docs/known-unsafe-rewrites.md` does.
 
 ## Checking that an optimization doesn't change results
 

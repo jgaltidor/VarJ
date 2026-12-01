@@ -11,7 +11,7 @@ import java.util.Set;
  * The set is computed once, outside any circular evaluation, and kept in a
  * plain field: minimalRewriteCheck reads it from inside the isRewritable
  * fixpoint, where JastAdd would cache an attribute only per iteration
- * (docs/jastadd-performance.md).
+ * (docs/jastadd-lessons.md).
  */
 aspect ConditionalBranches
 {

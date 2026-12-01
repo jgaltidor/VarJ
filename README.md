@@ -120,7 +120,7 @@ The numbers differ from the paper's, mostly because each declaration is now coun
 3. **Influence analysis.** Generalizing one declaration's type can force others to change, for example a variable it's assigned to. VarJ builds a graph of these dependencies and rewrites a declaration only if everything it reaches can be rewritten too, so the result still type-checks.
 4. **Rewriting.** The new types are applied as text edits to copies of the sources.
 
-`CLAUDE.md` describes the code in more detail. [`docs/jastadd-performance.md`](docs/jastadd-performance.md) explains how the analysis is evaluated and what to know before adding attributes.
+`CLAUDE.md` describes the code in more detail. [`docs/jastadd-lessons.md`](docs/jastadd-lessons.md) explains how the analysis is evaluated, when to use an attribute or a method, and what to know before adding attributes.
 
 ## Status
 
