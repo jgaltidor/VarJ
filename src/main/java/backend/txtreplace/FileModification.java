@@ -3,6 +3,9 @@ import java.util.SortedSet;
 import java.util.TreeSet;
 import java.util.Comparator;
 import java.util.Collection;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 import java.io.File;
 
@@ -42,6 +45,18 @@ public class FileModification
 			replacementAdded |= this.add(info);
 		}
 		return replacementAdded;
+	}
+
+	/** The changes to this file (not the end-of-file marker), first to last. */
+	public List<ReplaceInfo> changes() {
+		List<ReplaceInfo> changes = new ArrayList<ReplaceInfo>();
+		for (ReplaceInfo info : replacements) {
+			if (info.isChange()) {
+				changes.add(info);
+			}
+		}
+		Collections.reverse(changes);
+		return changes;
 	}
 
 	public void rewriteFile(File outFile) throws java.io.IOException

@@ -57,10 +57,12 @@ public class RewriteSelected extends RewriteCLParser
 		RewriteSelected cli = new RewriteSelected();
 		JCommander jc = new JCommander(cli);
 		jc.setProgramName(RewriteSelected.class.getName());
-		Program program = cli.setJCommander(jc).parseArgs(args)
-			.buildAnalysisSettings().compile().getProgram();
-		// Generate modificationSpec
-		program.rewriteTypesInSig();
-		cli.applyRewrites();
+		cli.setJCommander(jc).parseArgs(args);
+		cli.runExplainingFailures(() -> {
+			Program program = cli.buildAnalysisSettings().compile().getProgram();
+			// Generate modificationSpec
+			program.rewriteTypesInSig();
+			cli.applyRewrites();
+		});
 	}
 }

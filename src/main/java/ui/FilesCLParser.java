@@ -11,7 +11,7 @@ import org.extendj.ast.Program;
 public class FilesCLParser extends BaseCLParser
 {
 	/** Main Parameter */
-  @Parameter(description = "source files/directories")
+  @Parameter(description = "Java source files or directories (searched for .java files)")
   protected List<String> sourcePaths = new java.util.ArrayList<>();
 
   public List<String> getSourcePaths() { return sourcePaths; }
@@ -23,6 +23,14 @@ public class FilesCLParser extends BaseCLParser
 		if(noSourcePathsSpecified()) {
 			System.err.println("No source files/directories are given");
 			return false;
+		}
+		for (String path : getSourcePaths()) {
+			if (!new java.io.File(path).exists()) {
+				System.err.println(path.startsWith("-")
+					? "Unknown option: " + path
+					: "No such file or directory: " + path);
+				return false;
+			}
 		}
 		return true;
 	}

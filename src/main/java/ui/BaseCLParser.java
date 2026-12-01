@@ -6,6 +6,8 @@ import com.beust.jcommander.ParameterException;
 
 import org.extendj.ast.AnalysisSettings;
 
+import java.io.File;
+import java.util.ArrayList;
 import java.util.List;
 
 /** Base class specifying shared command-line options parameters
@@ -34,7 +36,18 @@ public class BaseCLParser
 	@Parameter(names = "--bodies", description = "Analyze method bodies")
   protected boolean analyzeBodies = false;
   
-  @Parameter(names = {"-j", "--jastaddj"}, description = "Argument to pass to JastAddJ")
+  @Parameter(names = {"-cp", "--classpath"},
+             description = "Jars or class directories your code depends on, separated by ':' "
+                 + "(';' on Windows); can be repeated")
+  protected List<String> classpath = new ArrayList<>();
+
+  @Parameter(names = "--bootclasspath",
+             description = "The Java class library to analyze against, e.g. JDK 7's rt.jar "
+                 + "(default: the classes of the JDK running VarJ)")
+  protected String bootclasspath = null;
+
+  @Parameter(names = {"-j", "--jastaddj"},
+             description = "An argument to pass to the ExtendJ compiler (can be repeated)")
   protected List<String> jastaddjArgs = new java.util.ArrayList<>();
 
   private JCommander jcommander;
@@ -55,15 +68,35 @@ public class BaseCLParser
 				System.exit(0);
 			}
 			if(!optionsAreOK()) {
-				printUsage();
-				System.exit(1);
+				exitWithUsageHint();
 			}
 		}
 		catch(ParameterException e) {
-			printUsage();
-			System.exit(1);
+			System.err.println(e.getMessage());
+			exitWithUsageHint();
 		}
 		return this;
+  }
+
+  /** After an error message: point to --help rather than print all options. */
+  protected static void exitWithUsageHint() {
+		System.err.println("Run with --help to see the options.");
+		System.exit(1);
+  }
+
+  /** The arguments for ExtendJ: --classpath and --bootclasspath, then -j's. */
+  protected List<String> compilerArgs() {
+		List<String> args = new ArrayList<>();
+		if (!classpath.isEmpty()) {
+			args.add("-classpath");
+			args.add(String.join(File.pathSeparator, classpath));
+		}
+		if (bootclasspath != null) {
+			args.add("-bootclasspath");
+			args.add(bootclasspath);
+		}
+		args.addAll(jastaddjArgs);
+		return args;
   }
   
   protected boolean optionsAreOK() {
@@ -83,7 +116,7 @@ public class BaseCLParser
   	try {
   	  settings =
   	    createSettingsBuilder(sourcePaths)
-  	     .jastAddOptions(jastaddjArgs)
+  	     .jastAddOptions(compilerArgs())
 		     .analyzeMethodBodies(analyzeBodies)
 		     .analyzeAllPrivateMembers(analyzeAllPrivate)
 		     .logVerbosityLevel(verbosity)
