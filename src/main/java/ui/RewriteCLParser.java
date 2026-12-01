@@ -40,6 +40,10 @@ public abstract class RewriteCLParser extends FilesCLParser
 	@Override
 	public AnalysisSettings.Builder createSettingsBuilder(List<String> sourcePaths) {
 		PrintStream rewriteOut;
+		File parent = new File(modificationSpec).getAbsoluteFile().getParentFile();
+		if (parent != null) {
+			parent.mkdirs();  // like -d, create the -m file's directory if needed
+		}
 		try {
 			rewriteOut = new PrintStream(modificationSpec);
 		} catch (FileNotFoundException e) {
