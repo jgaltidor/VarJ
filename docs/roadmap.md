@@ -148,10 +148,13 @@ The rewrite-then-compile check (Phase 6) found rewrites from the 2014 analysis t
 - [x] **`? extends E[]` breaks indexing** (method-body analysis; JPaul). **Done 2026-11-30** (branch `array-index-invariant`; `IndexedArrayAccess` in `AnalyzeMethodBody.jrag`). Decided fix: when a use-site variable's type argument is an array type and the method body indexes the value directly, treat that use as invariant. It goes in `AnalyzeMethodBody.jrag` (the bounds from `getMemberAccesses`).
 - [ ] **Conditional expression's type** (both analyses; Guava `Predicates.equalTo`). **Fix decided (2026-12-01), the conservative option:** declarations whose type determines the type of a conditional expression's branch (`nodesAffectingType()` of its second and third operands) stay fixed. Mostly this keeps return types specific, which doesn't reduce reusability.
 - [ ] **Ambiguous overload** (signature analysis; Guava `Futures.compose`). **Fix decided (2026-12-01):** a parameter of an overloaded method may be generalized only if every competing overload is strictly more specific than that method (original signatures; ExtendJ's `moreSpecificThan`). Sound under the closed-world assumption.
+- [ ] **Missed override when the erasures differ** (method-body analysis; JScience `Interpolator.Linear`; found 2026-12-01 once the compile check type-checked JScience). Fix proposed, not decided: find overriding methods from the subtype's side (`overriddenMethods()`), since `overrides(m)` compares erased signatures.
 
 Principle (2026-12-01): VarJ's refactoring makes code more general in a type-safe way. Fixes may give up rewrites but must not allow ones that break compilation; prefer giving up return-type generalizations, which don't make methods more reusable; and prefer rules that users can understand, which make the tool more practical. For issue 3, the `moreSpecificThan` rule was chosen over influence edges between overloads plus a subtype check, which allows more rewrites but can make a generalized overload take over calls (motivating example and lessons learned in the doc). Rationale, soundness arguments and rejected alternatives are in `docs/known-unsafe-rewrites.md`.
 
-Each fix changes results, so it gets its own branch and PR after Phase 6, with the change explained and the affected libraries' reference results (`experiments/baseline-extendj/`) updated. `wildj` should avoid all three.
+Each fix changes results, so it gets its own branch and PR after Phase 6, with the change explained and the affected libraries' reference results (`experiments/baseline-extendj/`) updated. `wildj` should avoid all four.
+
+The compile check itself had a blind spot until 2026-12-01: it read the sources as ISO-8859-1 (they're UTF-8), which turned JScience's Greek identifiers into syntax errors, and javac doesn't type-check after syntax errors. It now reads UTF-8 and keeps type-checking after errors (`experiments/explained-differences.md`, section 4).
 
 ---
 

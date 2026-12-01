@@ -1,12 +1,13 @@
 # Known unsafe rewrites
 
-VarJ's rewrites are meant to make code more general while keeping it compiling. The experiment harness's rewrite-then-compile check (Phase 6) found three kinds of rewrites that break compilation. All three come from the 2014 analysis, not from the ExtendJ port. Each one has a reduced example in `src/test/resources/knownissues/`, which `ui.KnownUnsafeRewritesTest` checks: it reproduces the open issues, and checks that fixed ones stay fixed.
+VarJ's rewrites are meant to make code more general while keeping it compiling. The experiment harness's rewrite-then-compile check (Phase 6) found four kinds of rewrites that break compilation (the fourth only after the check was fixed to type-check JScience, 2026-12-01). All four come from the 2014 analysis, not from the ExtendJ port. Each one has a reduced example in `src/test/resources/knownissues/`, which `ui.KnownUnsafeRewritesTest` checks: it reproduces the open issues, and checks that fixed ones stay fixed.
 
 | Issue | Analysis | Found in | Status |
 |---|---|---|---|
 | 1. `? extends E[]` breaks indexing | method bodies | JPaul (`ConstraintSystem.java:407`) | **fixed** (branch `array-index-invariant`) |
 | 2. Conditional expression's type | both | Guava (`Predicates.java:176`) | to do; fix decided (below) |
 | 3. Ambiguous overload | signatures | Guava (`Futures.java:398`) | to do; fix decided (below) |
+| 4. Missed override (erasures differ) | method bodies | JScience (`Interpolator.java:57`) | open; fix proposed, not decided (below) |
 
 **The principle behind the fixes (decided 2026-12-01).** VarJ's refactoring makes code more general *in a type-safe way*: a fix may give up rewrites, but it must not let VarJ make a rewrite that breaks compilation. Where a fix has to give up something, prefer giving up return-type generalizations: a method whose return type stays more specific is no less reusable, since its callers can still use the result anywhere they could before. Generalizing parameter types is what makes a method accept more arguments.
 
@@ -128,6 +129,32 @@ What it costs: the more specific overloads' parameters are never generalized. Li
 
 Where: the parameter's `rewriteCheck` in `RewriteWildcardsBase.jadd` (it doesn't touch the `isRewritable` fixpoint).
 
+## 4. A missed override when the erasures differ (fix proposed)
+
+Found 2026-12-01, once the compile check type-checked JScience. Example (`knownissues/bridge/`):
+
+```java
+interface WithConcrete<P> { void m(P p, List<P> xs); }
+
+class ConcreteImpl implements WithConcrete<String> {
+    public void m(String p, List<String> xs) { xs.add(p); }
+}
+```
+
+In method-body analysis, the interface method has no body, so nothing constrains its `List<P>`, and it's rewritten to `List<?>`. The implementation's parameter is rewritten to `List<? super String>`. They no longer match: `ConcreteImpl is not abstract and does not override abstract method m(String,List<?>)`.
+
+VarJ is supposed to tie the parameters of overriding methods together, both in the variance constraints and in the influence graph (`hierarchyParams()` in `VirtualMethods.jrag`). But `MethodDecl.overridingMethodsIn` finds the overriding methods with ExtendJ's `overrides(m)`, which compares signatures, and a generic method's signature uses erased parameter types. So it misses an override whenever the implementation's parameter types erase differently from the interface method's: `Object` vs `String` (a concrete type argument, a common pattern), or `Object` vs `Comparable` (a bounded type variable, as in JScience's `Linear<F extends Field<F>>`). These are the cases where javac generates a bridge method. The other direction, `overriddenMethodsAttr`, looks methods up through the parameterized supertype and finds them.
+
+| Interface method → implementation | Erasures | Result |
+|---|---|---|
+| `m(P, List<P>)` → `m(T extends Comparable<T>, List<T>)` | `Object` vs `Comparable` | **broken** |
+| `m(P, List<P>)` → `m(String, List<String>)` | `Object` vs `String` | **broken** |
+| `m(P, List<P>)` → `m(T, List<T>)` | `Object` vs `Object` | OK |
+
+The 2014 code has the same lookup (`localMd.overrides(this)`), so this is presumably a 2014 bug (not confirmed by running the legacy tool).
+
+**Proposed fix (not decided):** find overriding methods from the subtype's side: a method in a subtype overrides M if M's source declaration is among the source declarations of that method's `overriddenMethods()`, which already handles generics. Then the existing constraints and influence edges apply, so both methods' parameters get the same type. It's a correction of an existing rule rather than a new one.
+
 ## Lessons learned (2026-12-01 design discussion)
 
 - **An influence edge makes declarations change together, not compatibly.** Each declaration's wildcards are still chosen from its own variance, so two declarations rewritten "together" can still end up with incompatible types (different wildcard kinds; a type argument nested in the supertype).
@@ -139,8 +166,9 @@ Where: the parameter's `rewriteCheck` in `RewriteWildcardsBase.jadd` (it doesn't
 - **Java 8+ fixes issue 2 but not issue 3:** a conditional in an assignment or return context is typed by its target, but overload resolution works as before.
 - **Return types can be given up cheaply:** keeping a return type specific doesn't make a method less reusable, so conservative rules should give up return-type rewrites first.
 - **Prefer simple, sound rules.** A rule users can understand makes the tool more practical than a more precise but complicated one.
+- **Make sure a check can fail.** The compile check "passed" JScience for months without type-checking it: an encoding mismatch turned its sources into syntax errors, and javac stops before type-checking after syntax errors. Checking the originals' error kinds exposed it, and fixing it found issue 4.
 - **Test ideas with javac on small cases first.** Each claim above was checked by compiling a few lines (and the bytecode, for the silent case) before deciding.
 
 ## For `wildj`
 
-The JDT reimplementation should avoid all three. The rules above are a sound starting point; JDT's type bindings also allow a more precise check, re-resolving the affected expressions or calls after a candidate rewrite, which could recover some of the rewrites these rules give up.
+The JDT reimplementation should avoid all four. The rules above are a sound starting point; JDT's type bindings also allow a more precise check, re-resolving the affected expressions or calls after a candidate rewrite, which could recover some of the rewrites these rules give up.

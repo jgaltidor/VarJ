@@ -16,7 +16,7 @@ The correctness criterion is that rewritten code still compiles: more wildcards 
 | JPaul vs. legacy | variance counts; rewrite logs (identical, sig and bodies) | declaration counts | [counting](#1-each-declaration-is-counted-once) |
 | Apache vs. legacy | variance counts | declaration counts; 4 (sig) and 3 (bodies) rewrites | [counting](#1-each-declaration-is-counted-once); [raw types](#2-raw-types-apache-rewrites) |
 | All libraries vs. paper | — | declaration counts | [counting](#1-each-declaration-is-counted-once), plus the above |
-| Rewrite then compile | JScience, Apache, Trove, JPaul: pass | Guava: fail | [unsafe rewrites](#4-rewrites-that-dont-compile) |
+| Rewrite then compile | Apache, Trove, JPaul, JScience signatures: pass | Guava, JScience method bodies: fail | [unsafe rewrites](#4-rewrites-that-dont-compile) |
 
 The legacy baseline exists only for unittests, JPaul and Apache, since those are the libraries `docker/legacy/run-baseline.sh` ran. For the paper's Apache and JPaul rows, the paper's numbers equal the legacy baseline's (except `averageFlowsToSize`, which differs in the second decimal).
 
@@ -60,15 +60,18 @@ Not a difference from the paper or the legacy outputs: it changed only the per-d
 
 ## 4. Rewrites that don't compile
 
-The rewrite-then-compile check (javac 8, Java 6 source, JDK 7's `rt.jar`) passes when the rewritten sources have no javac errors the originals don't. The originals of JScience (273 errors) and Apache (3) don't compile cleanly even before rewriting, which is why the check compares error sets.
+The rewrite-then-compile check (javac 8, Java 6 source, JDK 7's `rt.jar`, UTF-8) passes when the rewritten sources have no javac errors the originals don't. Apache's originals have 3 errors even before rewriting, which is why the check compares error sets.
+
+**A blind spot, fixed 2026-12-01.** Until then the check read the sources as ISO-8859-1, but every non-ASCII source file in `analyzed_libs/` is UTF-8. That garbled JScience's Greek identifiers (`α`, `π`) into 273 syntax errors in 6 files, and by default javac stops before type-checking once there's a syntax error. So JScience's rewritten sources were never type-checked, and its "pass" (273 errors before and after) was vacuous. The check now reads UTF-8, and passes `-XDshouldStopPolicyIfError=FLOW` so that javac keeps type-checking even when there are errors. JScience's originals now compile cleanly, and the check found a fourth unsafe rewrite in its method-body rewrite (below). Apache's and Guava's results didn't change. JScience's reference `compile.json` files were updated.
 
 | Library | Mode | New errors | Cause |
 |---|---|---|---|
 | JPaul | bodies | `jpaul/Constraints/ConstraintSystem.java:407: array required, but CAP#1 found` | `? extends int[]` (unsafe rewrite 1). **Fixed** (branch `array-index-invariant`): the parameter is now rewritten to `NonIterableMap<? super V, int[]>`, and JPaul's rewritten sources compile. JPaul's reference results were updated; the totals didn't change. |
 | Guava | sig, bodies | `com/google/common/base/Predicates.java:176: incompatible types` | conditional expression's type (unsafe rewrite 2) |
 | Guava | sig, bodies | `com/google/common/util/concurrent/Futures.java:398: reference to compose is ambiguous` | ambiguous overload (unsafe rewrite 3) |
+| JScience | bodies | `org/jscience/mathematics/function/Interpolator.java:57: Linear is not abstract and does not override abstract method interpolate(F,SortedMap<?,?>) in Interpolator` | an override VarJ misses when the erasures differ (unsafe rewrite 4) |
 
-All three come from the 2014 analysis. Since the legacy baseline didn't include Guava, and didn't compile JPaul's rewritten sources, the legacy tool presumably made the same rewrites. `docs/known-unsafe-rewrites.md` explains them, with reduced examples that `ui.KnownUnsafeRewritesTest` checks. They're to-do items in `docs/roadmap.md`.
+All four come from the 2014 analysis. The legacy baseline didn't include Guava, and didn't compile JPaul's or JScience's rewritten sources, so the legacy tool presumably made the same rewrites (the overriding lookup behind issue 4 is unchanged from 2014). `docs/known-unsafe-rewrites.md` explains them, with reduced examples that `ui.KnownUnsafeRewritesTest` checks. They're to-do items in `docs/roadmap.md`.
 
 ## 5. Setup differences from the paper
 

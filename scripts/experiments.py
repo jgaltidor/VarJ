@@ -193,8 +193,16 @@ def compile_check(jdk, rt, classpath, original, rewritten):
             argfile = os.path.join(tmp, "files")
             with open(argfile, "w") as f:
                 f.write("\n".join(files))
+            # shouldStopPolicyIfError=FLOW: keep type-checking after errors. By
+            # default javac stops before attribution once a file has a syntax
+            # error, which would hide every type error the rewrite introduces
+            # (JScience's originals have syntax errors in 6 files). The option is
+            # spelled differently in javac 8 and 9+; javac ignores unknown -XD keys.
             cmd = [os.path.join(jdk, "bin", "javac"), "-nowarn", "-Xmaxerrs", "100000",
-                   "-encoding", "ISO-8859-1", "-source", "1.6", "-target", "1.6",
+                   "-XDshouldStopPolicyIfError=FLOW", "-XDshould-stop.ifError=FLOW",
+                   # Every non-ASCII source file in analyzed_libs/ is UTF-8 (JScience's
+                   # Greek identifiers, Guava's comments).
+                   "-encoding", "UTF-8", "-source", "1.6", "-target", "1.6",
                    "-d", os.path.join(tmp, "classes")]
             if rt:
                 cmd += ["-bootclasspath", rt]

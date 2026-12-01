@@ -46,6 +46,11 @@ class KnownUnsafeRewritesTest
 		// From Guava's Futures.compose: overload resolution becomes ambiguous.
 		"overload     | sig    | overload/Futs.java:25: reference to compose is ambiguous",
 		"overload     | bodies | ",
+		// From JScience's Interpolator.Linear: an override VarJ misses when the
+		// erasures differ, so the interface method is generalized on its own.
+		"bridge       | sig    | ",
+		"bridge       | bodies | bridge/Bridge.java:16: does not override abstract method;"
+			+ " bridge/Bridge.java:25: does not override abstract method",
 	})
 	void rewriteThenCompile(String input, String mode, String expectedErrors) throws Exception {
 		Path rewritten = rewrite(input, mode);
