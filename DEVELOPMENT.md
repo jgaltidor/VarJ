@@ -28,6 +28,19 @@ Versions:
 - **Gradle, the JastAdd plugin and JastAdd** are the versions ExtendJ uses. Keep them in step with ExtendJ, not with the latest releases (Dependabot ignores them).
 - **JCommander, Gson and JUnit** are the newest versions that still run on Java 8.
 
+### Expected warnings in the build output
+
+A build prints warnings that are all expected; none of them means something is wrong:
+
+| Warning | Where it comes from |
+|---|---|
+| `Include pattern does not match anything: "frontend/*.jadd"` (and `grammar/*.ast`, `parser/*.parser`), seven lines | ExtendJ's module definitions (`extendj/java9`, `java10`, `java11`/`jastadd_modules`) list files those modules don't have: one in `java9`, three each in `java10` and `java11`. |
+| `Warning at .../InfluenceAnalysis.jrag:<line>: no contributions for this collection attribute`, four lines | A false warning from JastAdd for a collection attribute declared on an interface (`InfluenceNode.assignedTo()`), once per implementing class. The contributions are collected. See the comment there and [`docs/jastadd-lessons.md`](docs/jastadd-lessons.md). |
+| `Note: Some input files use or override a deprecated API` and `... unchecked or unsafe operations` | javac, mostly on ExtendJ's generated and hand-written code. |
+| `Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0` | The JastAdd Gradle plugin, which stays at ExtendJ's version. `./gradlew help --warning-mode all` lists the two deprecations. |
+| `Old file ".../OriginalScanner.java" saved as ".../OriginalScanner.java~"` | JFlex keeps a backup of the generated scanner in `build/`. |
+| `Warning: attempting to parse classfile version 65.0 ... up to 55.x (Java 11) are supported` (from `varj`, not the build) | ExtendJ reads class files up to Java 11; on JDK 12 or later it warns when reading the JDK's own classes. The analysis still works. |
+
 `extendj/` is a git submodule pinned to one commit. Don't modify it: put replacements for JastAddJ APIs that ExtendJ removed in `src/main/jastadd/ExtendJCompat.jrag`. To move to a newer ExtendJ commit, check it out in `extendj/`, commit the submodule change, and run `./gradlew test`; any change in results needs an explanation (see [Changing results](#changing-results)).
 
 ## Code layout

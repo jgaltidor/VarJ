@@ -88,6 +88,7 @@ With phases, every variance result is final before the graph is built. Across th
 - **Collection attributes are collected once.** A `coll` whose contributions (or `when` conditions) read fixpoint results must first be evaluated after those results are final.
 - **Don't fix speed by making attributes `lazy` or `circular`.** Inside a circle neither keeps values across iterations. Change *when* attributes are evaluated instead.
 - **Read the generated code** when unsure what an attribute declaration does.
+- **A collection on an interface gets a false warning.** JastAdd 2.3 copies a `coll` declared on an interface into each implementing class and warns "no contributions for this collection attribute" for each copy, although the contributions (aimed at the interface's attribute) are collected. `InfluenceNode.assignedTo()` (`InfluenceAnalysis.jrag`) prints it four times on every build. JastAdd has no option to turn the check off; declaring the collection on each class instead would need a contribution statement per class.
 
 ## Attribute or method?
 
