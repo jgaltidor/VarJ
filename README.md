@@ -64,6 +64,8 @@ Build the launcher once with `./gradlew installDist`. To run it as `varj` from a
 
 To see it work first, run `scripts/demo.sh`: it builds the launcher if needed, runs `varj` on the inputs in [`examples/`](examples/) (a source directory and a single file), shows the diffs, and prints the variances of a few types. The rewritten copies go to `build/demo/`.
 
+To see what a rewrite buys you, run `scripts/demo-app.sh`. It compiles and runs a small program ([`examples/app/`](examples/app/)) before and after `varj` rewrites it, with the same output. Then it shows client code that javac rejects against the original program and that compiles and runs against the rewritten one. It needs `javac` and `java` on your `PATH`.
+
 `varj` has two commands:
 
 | Command | What it does |

@@ -10,6 +10,7 @@ Set up with the devcontainer, Docker or your own JDKs as in the README's [Quick 
 ./gradlew installDist     # build build/install/varj/bin/varj (scripts/build.sh does this the first time)
 ./gradlew test            # all the checks, about a minute and a half
 scripts/demo.sh           # varj on examples/, a smoke test of the command line
+scripts/demo-app.sh       # a program before and after the rewrite: it runs the same, and a client now compiles
 ```
 
 `./gradlew test` is what CI runs (`.github/workflows/test.yml`), so a change that passes it locally passes CI.
@@ -39,10 +40,10 @@ Versions:
 | `src/main/java/backend/` | The variance lattice (`Val`) and the text rewriter (`txtreplace/`). |
 | `src/test/java/ui/` | JUnit tests. |
 | `src/test/resources/` | Test inputs: `unittests/` (the legacy `test.sh` inputs), `knownissues/` (reduced unsafe-rewrite examples), `baseline-differences.json`. |
-| `examples/` | Inputs for `scripts/demo.sh` and the README. |
+| `examples/` | Inputs for `scripts/demo.sh`, `scripts/demo-app.sh` (`app/`) and the README. |
 | `experiments/` | The harness configuration (`libraries.json`), the paper's numbers, the legacy and reference runs, and the explained differences. |
 | `analyzed_libs/` | The libraries analyzed in the paper: inputs, kept verbatim. Don't edit or reformat them. |
-| `scripts/` | `build.sh`, `demo.sh`, `experiments.py` (the harness), `analyze-all-libraries.sh`. |
+| `scripts/` | `build.sh`, `demo.sh`, `demo-app.sh`, `experiments.py` (the harness), `analyze-all-libraries.sh`. |
 | `tools/` | `fetch-jdk7-rt.sh`; `tex-tables/` renders the LaTeX tables. |
 | `docker/legacy/` | Builds and runs the 2014 version from a git tag, in a JDK 7 container. |
 | `docs/` | The roadmap, design notes, the phase reports, and the 2014 artifact guide. |
@@ -71,7 +72,7 @@ The aspects follow the analysis pipeline (CLAUDE.md, "Architecture", has more de
 - Add a `varj` command by registering it in `ui.Varj` and giving the tool a `run()` method.
 - The other tools run with `java -cp 'build/install/varj/lib/*' ui.<Tool> ...`.
 - `ui.CommandLineTest` tests the options and messages, and `ui.ShowVarianceTest` tests `varj variance`.
-- If you change `examples/`, update the expected results in `scripts/demo.sh` and `examples/README.md`.
+- If you change `examples/`, update the expected results in `scripts/demo.sh` or `scripts/demo-app.sh` and `examples/README.md`.
 
 ## Tests
 
