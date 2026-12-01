@@ -196,6 +196,7 @@ The compile check itself had a blind spot until 2026-12-01: it read the sources 
 ### Decisions (Repo 2)
 - Name: `wildj` (decided).
 - Solver: plain Java worklist solver (decided).
+- Idea, not decided (2026-12-01): **report rewrites that would redirect calls.** The overload rule keeps a rewrite from changing which method a call resolves to (see `docs/known-unsafe-rewrites.md`, issues 3 and 5). Sometimes the method a call would be redirected to is arguably the better choice, since the more specific one has more type information. But that's the user's judgment, so `wildj` could report it instead of rewriting: "generalizing `Host.m` would redirect `x.m(a)` in `Bounds.f` from `Other.m` to `Host.m`." The refactoring stays behavior-preserving, and the user still sees the opportunity. JDT's bindings make it practical: re-resolve the affected calls with the candidate signature and compare the targets.
 - Build: **Gradle**, the same as repo 1, ExtendJ, and jsonadd. Use the bnd Gradle plugin to generate the OSGi manifest and publish to Maven Central. Repo 3's Tycho build pulls the jar from a Maven repository through its target platform, so the IDE plugin doesn't require Maven for `wildj`.
 
 ---

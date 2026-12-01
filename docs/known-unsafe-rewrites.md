@@ -222,4 +222,6 @@ In method-body analysis, `A.m` became `List<? extends Number>`, which made `m(in
 
 ## For `wildj`
 
-The JDT reimplementation should avoid all four. The rules above are a sound starting point; JDT's type bindings also allow a more precise check, re-resolving the affected expressions or calls after a candidate rewrite, which could recover some of the rewrites these rules give up.
+The JDT reimplementation should avoid all five. The rules above are a sound starting point; JDT's type bindings also allow a more precise check, re-resolving the affected expressions or calls after a candidate rewrite, which could recover some of the rewrites these rules give up.
+
+The same re-resolution could support a report of rewrites that would redirect calls (an idea in `docs/roadmap.md`, "Decisions (Repo 2)"). A rewrite that makes a call resolve to a different, more specific method is never applied, since a refactoring must not change behavior (decided 2026-12-01). Whether the more specific method is the better target is the user's judgment, so `wildj` could list such rewrites as suggestions.
