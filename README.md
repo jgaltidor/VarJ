@@ -46,6 +46,8 @@ git submodule update --init      # if you didn't clone with --recurse-submodules
 ./gradlew test                   # about a minute
 ```
 
+CI runs `./gradlew test` on every pull request and push to `main` (`.github/workflows/test.yml`).
+
 ## Using VarJ
 
 `build/install/varj/bin/varj` runs `ui.RewriteAllSources`, which rewrites every declaration it can generalize. Pass source files or directories, a file for the list of edits (`-m`), and a directory for the rewritten copies (`-d`). Your sources aren't modified.

@@ -142,9 +142,9 @@ Pieces:
 - The JDK 1.6 row can only be compared when the user supplies the source.
 - Design the config and output formats to be tool-independent, and share `analyzed_libs/` with `wildj` (git submodule or download) so `wildj` can use the same harness.
 
-### To do: unsafe rewrites (analysis bugs)
+### Unsafe rewrites (analysis bugs): all fixed
 
-The rewrite-then-compile check (Phase 6) found rewrites from the 2014 analysis that break compilation. Details, examples and the planned fix are in `docs/known-unsafe-rewrites.md`; `ui.KnownUnsafeRewritesTest` reproduces each one.
+The rewrite-then-compile check (Phase 6) found rewrites from the 2014 analysis that break compilation. Details, examples and the fixes are in `docs/known-unsafe-rewrites.md`; `ui.KnownUnsafeRewritesTest` checks each one. All are fixed: the array fix merged via PR #9, the others via PR #10 (2032a8b, 2026-12-01). Every library's rewritten sources now compile with no new errors.
 - [x] **`? extends E[]` breaks indexing** (method-body analysis; JPaul). **Done 2026-11-30** (branch `array-index-invariant`; `IndexedArrayAccess` in `AnalyzeMethodBody.jrag`). Decided fix: when a use-site variable's type argument is an array type and the method body indexes the value directly, treat that use as invariant. It goes in `AnalyzeMethodBody.jrag` (the bounds from `getMemberAccesses`).
 - [x] **Conditional expression's type** (both analyses; Guava `Predicates.equalTo`). **Done 2026-12-01** (branch `unsafe-rewrite-fixes`; `ConditionalBranches.jrag`). The conservative option: declarations whose type determines the type of a conditional expression's branch (`nodesAffectingType()` of its second and third operands) stay fixed. Mostly this keeps return types specific, which doesn't reduce reusability.
 - [x] **Ambiguous overload** (signature analysis; Guava `Futures.compose`). **Done 2026-12-01** (branch `unsafe-rewrite-fixes`; `Overloads.jrag`; constructors, local and anonymous classes, and intersection bounds added after a code review). The rule: a parameter of an overloaded method or constructor may be generalized only if every competing overload is strictly more specific than that method (original signatures; ExtendJ's `moreSpecificThan`). Sound under the closed-world assumption.
@@ -244,6 +244,6 @@ IntelliJ uses its own Java model (PSI), not JDT. Later options: run repo 2's CLI
 ---
 
 ## Next steps
-1. Open the PR for branch `unsafe-rewrite-fixes`: every unsafe-rewrite fix under "Experiment harness" is done on it, every library's rewritten sources compile with no new errors (both modes), and the reference results and `experiments/explained-differences.md` are updated (2026-12-01).
-2. An audit of VarJ's remaining attribute choices (timing not decided: before or after the PR): the circular attributes' monotonicity and start values, the arguments of parameterized attributes, the inherited attributes' equations, and non-lazy attributes that look expensive (`docs/jastadd-lessons.md`).
+1. CI (2026-12-01, branch `ci-workflow`): `.github/workflows/test.yml` runs `./gradlew test` on pull requests and pushes to `main`. Once it has proven reliable, consider requiring it before merging (a branch protection setting). The run of all libraries stays manual.
+2. An audit of VarJ's remaining attribute choices (on its own branch): the circular attributes' monotonicity and start values, the arguments of parameterized attributes, the inherited attributes' equations, and non-lazy attributes that look expensive (`docs/jastadd-lessons.md`).
 3. Repo 2 (`wildj`), Phase 1: the JDT spike.
