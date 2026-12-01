@@ -24,42 +24,57 @@ aspect VirtualMethods
 	/** Fills the memo fields of every method in the source. Runs outside any
 	 *  circular evaluation (see PhasedEvaluation.jrag). */
 	public void Program.precomputeMethodHierarchy() {
-		java.util.Map<TypeDecl, java.util.List<TypeDecl>> subtypes =
-			new java.util.HashMap<TypeDecl, java.util.List<TypeDecl>>();
 		for (CompilationUnit unit : ASTUtils.getDefaultProgramQuery().getSrcCompilationUnits(this)) {
-			unit.precomputeMethodHierarchy(subtypes);
+			unit.precomputeMethodHierarchy();
 		}
 	}
 
-	public void ASTNode.precomputeMethodHierarchy(
-			java.util.Map<TypeDecl, java.util.List<TypeDecl>> subtypes) {
-		for (int i = 0; i < getNumChild(); i++) {
-			getChild(i).precomputeMethodHierarchy(subtypes);
-		}
-	}
+	/** findSubtypes, cached per type in a plain map. Filled outside circular
+	 *  evaluation for the host types of source methods (phase 1); other types
+	 *  are added on first use. */
+	private java.util.Map<TypeDecl, java.util.List<TypeDecl>> Program.subtypesMemo =
+		new java.util.HashMap<TypeDecl, java.util.List<TypeDecl>>();
 
-	public void MethodDecl.precomputeMethodHierarchy(
-			java.util.Map<TypeDecl, java.util.List<TypeDecl>> subtypes) {
-		java.util.List<TypeDecl> sts = subtypes.get(hostType());
+	public java.util.List<TypeDecl> Program.subtypesOf(TypeDecl type) {
+		java.util.List<TypeDecl> sts = subtypesMemo.get(type);
 		if (sts == null) {
-			sts = program().findSubtypes(hostType());
-			subtypes.put(hostType(), sts);
+			sts = findSubtypes(type);
+			if (!state().inCircle()) { // see PhasedEvaluation.jrag, "Memo fields"
+				subtypesMemo.put(type, sts);
+			}
 		}
-		overridingMethodsMemo = overridingMethodsIn(sts);
+		return sts;
+	}
+
+	public void ASTNode.precomputeMethodHierarchy() {
+		for (int i = 0; i < getNumChild(); i++) {
+			getChild(i).precomputeMethodHierarchy();
+		}
+	}
+
+	public void MethodDecl.precomputeMethodHierarchy() {
+		overridingMethodsMemo = overridingMethodsIn(program().subtypesOf(hostType()));
 		overriddenMethodsMemo = overriddenMethodsAttr();
-		super.precomputeMethodHierarchy(subtypes);
+		super.precomputeMethodHierarchy();
 	}
 
 	syn lazy java.util.List<MethodDecl> MethodDecl.overridingMethodsAttr() =
-		overridingMethodsIn(program().findSubtypes(hostType()));
+		overridingMethodsIn(program().subtypesOf(hostType()));
 
 	/** The methods in the given types (this method's host type and its
-	 *  subtypes) that override this method, including this method. */
+	 *  subtypes) that override this method, including this method.
+	 *
+	 *  overrides(this) compares signatures, and a generic method's signature
+	 *  uses erased parameter types, so it misses an override whose parameter
+	 *  types erase differently, e.g. m(String, List<String>) implementing
+	 *  m(P, List<P>) of I<P> (unsafe rewrite 4, docs/known-unsafe-rewrites.md).
+	 *  overriddenMethods() looks methods up through the parameterized
+	 *  supertype, so it finds those. */
 	public java.util.List<MethodDecl> MethodDecl.overridingMethodsIn(java.util.List<TypeDecl> subtypes) {
 		java.util.List<MethodDecl> oms = ASTUtils.createList();
 		for(TypeDecl st : subtypes) {
 			for (MethodDecl localMd : st.localMethods()) {
-				if(localMd.overrides(this)) {
+				if(localMd.overrides(this) || localMd.overridesThroughSupertype(this)) {
 					oms.add(localMd);
 				}
 			}
@@ -67,24 +82,67 @@ aspect VirtualMethods
 		return oms;
 	}
 
-	syn java.util.List<TypeDecl> Program.findSubtypes(TypeDecl superType) {
+	/** True if m is among this method's overridden methods (by source declaration). */
+	public boolean MethodDecl.overridesThroughSupertype(MethodDecl m) {
+		if (getNumParameter() != m.getNumParameter() || !name().equals(m.name())) {
+			return false;
+		}
+		MethodDecl source = m.sourceMethodDecl();
+		for (MethodDecl o : overriddenMethods()) {
+			if (o.sourceMethodDecl() == source) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/** The source types that are subtypes of superType. A method, not an
+	 *  attribute: loadAllSourceFiles() can add compilation units to the tree.
+	 *  Use subtypesOf, which caches it. */
+	private java.util.List<TypeDecl> Program.findSubtypes(TypeDecl superType) {
 		loadAllSourceFiles();
 		java.util.List<TypeDecl> subtypeList = ASTUtils.createList();
 		for(Iterator cuIt = compilationUnitIterator(); cuIt.hasNext(); ) {
 			CompilationUnit cu = (CompilationUnit) cuIt.next();
-			for(TypeDecl td : cu.getTypeDeclList()) {
+			for(TypeDecl td : cu.declaredTypes()) {
 				if(td.subtype(superType)) {
 					subtypeList.add(td);
-				}
-				// scan through nested types
-				for(TypeDecl nestedType : td.getNestedTypeDecls()) {
-					if(nestedType.subtype(superType)) {
-						subtypeList.add(nestedType);
-					}
 				}
 			}
 		}
 		return subtypeList;
+	}
+
+	/** The classes and interfaces declared in this compilation unit. For a
+	 *  source unit, all of them, including local and anonymous classes (an
+	 *  anonymous class can override or overload its superclass's methods);
+	 *  for a library unit, the top-level types and their member types. */
+	syn lazy java.util.List<TypeDecl> CompilationUnit.declaredTypes() {
+		java.util.List<TypeDecl> types = ASTUtils.createList();
+		for (TypeDecl td : getTypeDeclList()) {
+			if (fromSource()) {
+				td.collectDeclaredTypes(types);
+			} else {
+				types.add(td);
+				types.addAll(td.getNestedTypeDecls());
+			}
+		}
+		return types;
+	}
+
+	public void ASTNode.collectDeclaredTypes(java.util.List<TypeDecl> types) {
+		for (int i = 0; i < getNumChild(); i++) {
+			getChild(i).collectDeclaredTypes(types);
+		}
+	}
+
+	public void TypeDecl.collectDeclaredTypes(java.util.List<TypeDecl> types) {
+		types.add(this);
+		super.collectDeclaredTypes(types);
+	}
+
+	/** Type variables aren't declared classes (and have no methods of their own). */
+	public void TypeVariable.collectDeclaredTypes(java.util.List<TypeDecl> types) {
 	}
 	
 	private boolean Program.sourceFilesLoaded = false;

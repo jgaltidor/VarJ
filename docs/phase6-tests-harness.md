@@ -38,7 +38,7 @@ Both need JDK 7's `rt.jar` (`JDK7_RT`, or `tools/fetch-jdk7-rt.sh` downloads it)
 ## Changes to VarJ
 
 1. **Each declaration is counted once** (`Stats.jrag`). Declarations in member types were counted once more per level of nesting. `totalRewritten` now equals the number of edits for every library.
-2. **Phased evaluation** (`PhasedEvaluation.jrag`, `VirtualMethods.jrag`). JastAdd 2.3 caches attributes evaluated inside a circular evaluation only per iteration, so the variance analysis was redone on every iteration of the influence-graph fixpoint. Guava's steps went from about 30 minutes to 3.5, and the full run from over an hour to 16 minutes. The phases also make each variance result final before the influence graph is built, which changed some declarations from "fixed" to "rewritable" (no type changes). See `docs/jastadd-performance.md`.
+2. **Phased evaluation** (`PhasedEvaluation.jrag`, `VirtualMethods.jrag`). JastAdd 2.3 caches attributes evaluated inside a circular evaluation only per iteration, so the variance analysis was redone on every iteration of the influence-graph fixpoint. Guava's steps went from about 30 minutes to 3.5, and the full run from over an hour to 16 minutes. The phases also make each variance result final before the influence graph is built, which changed some declarations from "fixed" to "rewritable" (no type changes). See `docs/jastadd-lessons.md`.
 
 ## Findings
 

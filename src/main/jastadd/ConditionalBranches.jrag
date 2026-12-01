@@ -1,0 +1,66 @@
+import java.util.Set;
+
+/**
+ * Unsafe rewrite 2 (docs/known-unsafe-rewrites.md): a declaration whose type
+ * determines the type of a branch of a conditional expression (c ? a : b) is
+ * not generalized. Under Java 6 rules javac types the conditional as the
+ * least upper bound of its branches' types, which a generalized branch can
+ * change so that it no longer fits where the conditional's value goes. If the
+ * branches' types don't change, neither does the conditional's.
+ *
+ * The set is computed once, outside any circular evaluation, and kept in a
+ * plain field: minimalRewriteCheck reads it from inside the isRewritable
+ * fixpoint, where JastAdd would cache an attribute only per iteration
+ * (docs/jastadd-lessons.md).
+ */
+aspect ConditionalBranches
+{
+	private Set<InfluenceNode> Program.conditionalBranchNodes = null;
+
+	/** The source declarations whose types determine the type of a branch of
+	 *  a conditional expression in the source compilation units. */
+	public Set<InfluenceNode> Program.conditionalBranchNodes() {
+		if (conditionalBranchNodes != null) {
+			return conditionalBranchNodes;
+		}
+		Set<InfluenceNode> nodes = ASTUtils.createSet();
+		for (CompilationUnit unit : ASTUtils.getDefaultProgramQuery().getSrcCompilationUnits(this)) {
+			unit.collectConditionalBranchNodes(nodes);
+		}
+		if (!state().inCircle()) { // see PhasedEvaluation.jrag, "Memo fields"
+			conditionalBranchNodes = nodes;
+		}
+		return nodes;
+	}
+
+	public void ASTNode.collectConditionalBranchNodes(Set<InfluenceNode> nodes) {
+		for (int i = 0; i < getNumChild(); i++) {
+			getChild(i).collectConditionalBranchNodes(nodes);
+		}
+	}
+
+	/** nodesAffectingType() of a nested conditional or parenthesized branch
+	 *  includes everything accessed in it, so nesting is covered (conservatively). */
+	public void ConditionalExpr.collectConditionalBranchNodes(Set<InfluenceNode> nodes) {
+		addBranchNodes(getTrueExpr(), nodes);
+		addBranchNodes(getFalseExpr(), nodes);
+		super.collectConditionalBranchNodes(nodes);
+	}
+
+	/** A branch of primitive type (e.g., e.getKey() == null) is skipped: its
+	 *  type is fixed by its operator or method, whatever the declarations in it. */
+	private static void ConditionalExpr.addBranchNodes(Expr branch, Set<InfluenceNode> nodes) {
+		if (branch.type().isPrimitiveType()) {
+			return;
+		}
+		for (InfluenceNode node : branch.nodesAffectingType()) {
+			if (node != null) {
+				nodes.add(node.sourceDecl());
+			}
+		}
+	}
+
+	/** True if this declaration's type determines the type of a conditional branch. */
+	syn boolean InfluenceNode.affectsConditionalBranchType() =
+		program().conditionalBranchNodes().contains(sourceDecl());
+}

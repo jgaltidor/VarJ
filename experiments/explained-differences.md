@@ -6,7 +6,7 @@ How the current results (`experiments/baseline-extendj/`, the reference run) dif
 scripts/experiments.py compare --current experiments/baseline-extendj --baseline experiments/baseline-legacy
 ```
 
-The correctness criterion is that rewritten code still compiles: more wildcards are fine if javac reports no new errors.
+The correctness criterion is that rewritten code still compiles: more wildcards are fine if javac reports no new errors. Since 2026-12-01 it's also that a rewrite must not change which method a call resolves to (`docs/known-unsafe-rewrites.md`).
 
 ## Summary
 
@@ -15,8 +15,9 @@ The correctness criterion is that rewritten code still compiles: more wildcards 
 | Unittests vs. legacy | everything but 6 stats per mode | declaration counts, by 1 | [counting](#1-each-declaration-is-counted-once) |
 | JPaul vs. legacy | variance counts; rewrite logs (identical, sig and bodies) | declaration counts | [counting](#1-each-declaration-is-counted-once) |
 | Apache vs. legacy | variance counts | declaration counts; 4 (sig) and 3 (bodies) rewrites | [counting](#1-each-declaration-is-counted-once); [raw types](#2-raw-types-apache-rewrites) |
-| All libraries vs. paper | — | declaration counts | [counting](#1-each-declaration-is-counted-once), plus the above |
-| Rewrite then compile | JScience, Apache, Trove, JPaul: pass | Guava: fail | [unsafe rewrites](#4-rewrites-that-dont-compile) |
+| All libraries vs. paper | — | declaration counts; fewer rewrites | [counting](#1-each-declaration-is-counted-once), [safety rules](#6-rewrites-given-up-by-the-safety-rules), plus the above |
+| Rewrite then compile | every library, both modes: pass (0 new errors) | — | [unsafe rewrites](#4-rewrites-that-dont-compile) (all fixed) |
+| Rewrites vs. legacy and before 2026-12-01 | — | 0 to 35 fewer rewrites per library and mode (none in JScience signatures, 2 in Trove); 3 more in Guava (method bodies) | [safety rules](#6-rewrites-given-up-by-the-safety-rules) |
 
 The legacy baseline exists only for unittests, JPaul and Apache, since those are the libraries `docker/legacy/run-baseline.sh` ran. For the paper's Apache and JPaul rows, the paper's numbers equal the legacy baseline's (except `averageFlowsToSize`, which differs in the second decimal).
 
@@ -56,22 +57,54 @@ Making ExtendJ's raw types behave like R9401's would remove these differences, b
 
 ## 3. Phased evaluation: "fixed" became "rewritable"
 
-Not a difference from the paper or the legacy outputs: it changed only the per-declaration details, which are new. The legacy tool, and the port before Phase 6, built the influence graph from unfinished variance values: JastAdd gathered the `assignedTo` collection inside a circular evaluation, only once. `PhasedEvaluation.jrag` makes every variance result final first. In the details output, 2 to 55 declarations per library and mode changed from "fixed" to "rewritable", and none the other way. None changes type, because their types can't get a wildcard anyway, so the stats and rewrite logs are unchanged. See `docs/jastadd-performance.md`.
+Not a difference from the paper or the legacy outputs: it changed only the per-declaration details, which are new. The legacy tool, and the port before Phase 6, built the influence graph from unfinished variance values: JastAdd gathered the `assignedTo` collection inside a circular evaluation, only once. `PhasedEvaluation.jrag` makes every variance result final first. In the details output, 2 to 55 declarations per library and mode changed from "fixed" to "rewritable", and none the other way. None changes type, because their types can't get a wildcard anyway, so the stats and rewrite logs are unchanged. See `docs/jastadd-lessons.md`.
 
 ## 4. Rewrites that don't compile
 
-The rewrite-then-compile check (javac 8, Java 6 source, JDK 7's `rt.jar`) passes when the rewritten sources have no javac errors the originals don't. The originals of JScience (273 errors) and Apache (3) don't compile cleanly even before rewriting, which is why the check compares error sets.
+The rewrite-then-compile check (javac 8, Java 6 source, JDK 7's `rt.jar`, UTF-8) passes when the rewritten sources have no javac errors the originals don't. Apache's originals have 3 errors even before rewriting, which is why the check compares error sets.
+
+**A blind spot, fixed 2026-12-01.** Until then the check read the sources as ISO-8859-1, but every non-ASCII source file in `analyzed_libs/` is UTF-8. That garbled JScience's Greek identifiers (`α`, `π`) into 273 syntax errors in 6 files, and by default javac stops before type-checking once there's a syntax error. So JScience's rewritten sources were never type-checked, and its "pass" (273 errors before and after) was vacuous. The check now reads UTF-8, and passes `-XDshouldStopPolicyIfError=FLOW` so that javac keeps type-checking even when there are errors. JScience's originals now compile cleanly, and the check found a fourth unsafe rewrite in its method-body rewrite (below). Apache's and Guava's results didn't change. JScience's reference `compile.json` files were updated.
 
 | Library | Mode | New errors | Cause |
 |---|---|---|---|
 | JPaul | bodies | `jpaul/Constraints/ConstraintSystem.java:407: array required, but CAP#1 found` | `? extends int[]` (unsafe rewrite 1). **Fixed** (branch `array-index-invariant`): the parameter is now rewritten to `NonIterableMap<? super V, int[]>`, and JPaul's rewritten sources compile. JPaul's reference results were updated; the totals didn't change. |
-| Guava | sig, bodies | `com/google/common/base/Predicates.java:176: incompatible types` | conditional expression's type (unsafe rewrite 2) |
-| Guava | sig, bodies | `com/google/common/util/concurrent/Futures.java:398: reference to compose is ambiguous` | ambiguous overload (unsafe rewrite 3) |
+| Guava | sig, bodies | `com/google/common/base/Predicates.java:176: incompatible types` | conditional expression's type (unsafe rewrite 2). **Fixed** (branch `unsafe-rewrite-fixes`). |
+| Guava | sig, bodies | `com/google/common/util/concurrent/Futures.java:398: reference to compose is ambiguous` | ambiguous overload (unsafe rewrite 3). **Fixed** (branch `unsafe-rewrite-fixes`). |
+| JScience | bodies | `org/jscience/mathematics/function/Interpolator.java:57: Linear is not abstract and does not override abstract method interpolate(F,SortedMap<?,?>) in Interpolator` | an override VarJ misses when the erasures differ (unsafe rewrite 4). **Fixed** (branch `unsafe-rewrite-fixes`). |
 
-All three come from the 2014 analysis. Since the legacy baseline didn't include Guava, and didn't compile JPaul's rewritten sources, the legacy tool presumably made the same rewrites. `docs/known-unsafe-rewrites.md` explains them, with reduced examples that `ui.KnownUnsafeRewritesTest` checks. They're to-do items in `docs/roadmap.md`.
+All four come from the 2014 analysis. The legacy baseline didn't include Guava, and didn't compile JPaul's or JScience's rewritten sources, so the legacy tool presumably made the same rewrites (the overriding lookup behind issue 4 is unchanged from 2014). `docs/known-unsafe-rewrites.md` explains them, with reduced examples that `ui.KnownUnsafeRewritesTest` checks. All four are fixed: since 2026-12-01 every library's rewritten sources compile with no new errors, in both modes. The fixes give up some rewrites ([section 6](#6-rewrites-given-up-by-the-safety-rules)).
 
 ## 5. Setup differences from the paper
 
 - **Class library.** Everything is analyzed against JDK 7's `rt.jar` (`classLibrary: "jdk7"` in `libraries.json`), as the legacy baseline was. JDK 8+'s library changes the results: its default methods make `Iterable`, `Consumer` and `Comparator` invariant (`docs/phase5-devcontainer.md`).
 - **Guava's classpath.** The legacy scripts also put a Java 5 `classes.jar` (`JAVA5_CLASSES`) on Guava's classpath. With JDK 7's `rt.jar` as the boot class path it isn't needed, and it isn't used.
 - **The Java row** (JDK 1.6.0_06 source) can't be redistributed. It runs only if you place the source in `analyzed_libs/jdk1.6.0_06_src/`, so the reference run has no Java row.
+
+## 6. Rewrites given up by the safety rules
+
+The fixes for the unsafe rewrites (2026-12-01, branch `unsafe-rewrite-fixes`; `docs/known-unsafe-rewrites.md`) add rewrite conditions. Each keeps some declarations from being generalized, so VarJ makes fewer rewrites than the legacy tool and the port before these fixes. The reference results were updated from a run at `e971e9f`, in which every library's rewritten sources compile with no new errors, in both modes.
+
+`totalRewritten`, the number of rewritten declarations, in the stats' `cls` category (and `int` after the slash where it changed):
+
+| Library | Mode | Before | After | Rewrite log |
+|---|---|---|---|---|
+| JScience | sig | 206 / 43 | unchanged | identical |
+| JScience | bodies | 220 / 44 | 209 / 43 | 12 edits fewer |
+| Apache | sig | 325 | 300 | 25 fewer |
+| Apache | bodies | 338 | 303 | 35 fewer |
+| Guava | sig | 286 | 254 | 32 fewer |
+| Guava | bodies | 312 | 284 | 31 fewer, 3 more |
+| Trove | sig | 95 | 93 | 2 fewer |
+| Trove | bodies | 107 | 105 | 2 fewer |
+| JPaul | sig | 116 | 112 | 4 fewer |
+| JPaul | bodies | 157 | 148 | 9 fewer |
+
+The rewritable-declaration counts (`totalRewritablePDecls`, `totalRewritableVDecls`) drop more, by 16 to 362 per library and mode, but most of those declarations can't take a wildcard anyway (their type is the same with or without the rewrite), so they don't change the rewrite logs. The per-declaration details show them going from "rewritable" to "fixed".
+
+Which rule gave up which rewrite wasn't measured per rule (each run on all libraries takes about 16 minutes). Examples from the rewrite logs:
+- **Overloads** (the overload rule, rule 3): methods such as JPaul's `DSUtil.mapColl(Iterable, Map, Collection)` and `mapColl(Iterable, Function, Collection)`, and Apache's `ClosureUtils.chainedClosure(Closure[])` and `chainedClosure(Collection)`, where neither overload is more specific; constructors such as Apache's `DefaultKeyValue(KeyValue<K, V>)` and `DefaultKeyValue(Map.Entry<K, V>)`, `LazyMap(Map, Factory)` and `LazyMap(Map, Transformer)`, and Trove's `THashMap(TObjectHashingStrategy<K>)` and `THashMap(Map<K, V>)` (two interfaces one class could implement). Overloads that can never take the same arguments, such as `THashMap(int)` and `THashMap(TObjectHashingStrategy<K>)`, don't compete; counting them as competitors first cost Trove 20 rewrites per mode, before the rule was refined.
+- **Conditional branches** (rule 2): declarations whose type determines a branch of `c ? a : b`, typically the return types of methods called there, as in Guava's `Predicates.equalTo`.
+- **Unresolved calls** (rule 4): declarations passed to calls ExtendJ can't resolve, mostly between generic overloads (Guava, JScience).
+- **Overrides that were missed** (issues 4 and 5): in JScience (method bodies), `Interpolator`'s `P` and `V` became invariant, now that `Linear`'s body constrains them, so `DiscreteFunction.getInterpolator()` loses its wildcards. In the other direction, Guava gains 3 rewrites (method bodies): `ComparisonChain.compare(T, T, Comparator<T>)` and its overrides in `InactiveComparisonChain` and the anonymous `ACTIVE` class now get `Comparator<? super T>`, since VarJ now links the anonymous override (it was `Comparator<T>` before).
+
+The paper's numbers (Figures 7 and 8) come from the 2014 tool, which made the unsafe rewrites, so the current totals are further below them than before.

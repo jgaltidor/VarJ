@@ -1,12 +1,29 @@
 # Known unsafe rewrites
 
-VarJ's rewrites are meant to make code more general while keeping it compiling. The experiment harness's rewrite-then-compile check (Phase 6) found three kinds of rewrites that break compilation. All three come from the 2014 analysis, not from the ExtendJ port. Each one has a reduced example in `src/test/resources/knownissues/`, which `ui.KnownUnsafeRewritesTest` checks: it reproduces the open issues, and checks that fixed ones stay fixed.
+VarJ's rewrites are meant to make code more general while keeping it compiling. The experiment harness's rewrite-then-compile check (Phase 6) found four kinds of rewrites that break compilation (the fourth only after the check was fixed to type-check JScience, 2026-12-01). All four come from the 2014 analysis, not from the ExtendJ port. Each one has a reduced example in `src/test/resources/knownissues/`, which `ui.KnownUnsafeRewritesTest` checks: it reproduces the open issues, and checks that fixed ones stay fixed.
 
 | Issue | Analysis | Found in | Status |
 |---|---|---|---|
 | 1. `? extends E[]` breaks indexing | method bodies | JPaul (`ConstraintSystem.java:407`) | **fixed** (branch `array-index-invariant`) |
-| 2. Conditional expression's type | both | Guava (`Predicates.java:176`) | open; no fix decided |
-| 3. Ambiguous overload | signatures | Guava (`Futures.java:398`) | open; no fix decided |
+| 2. Conditional expression's type | both | Guava (`Predicates.java:176`) | **fixed** (branch `unsafe-rewrite-fixes`) |
+| 3. Ambiguous overload | signatures | Guava (`Futures.java:398`) | **fixed** (branch `unsafe-rewrite-fixes`) |
+| 4. Missed override (erasures differ) | method bodies | JScience (`Interpolator.java:57`) | **fixed** (branch `unsafe-rewrite-fixes`) |
+| 5. Overloads and overrides VarJ didn't look for (local and anonymous classes; intersection bounds; constructors) | both | code review (reduced examples; not seen in the libraries) | **fixed** (branch `unsafe-rewrite-fixes`) |
+
+**The principle behind the fixes (decided 2026-12-01).** VarJ's refactoring makes code more general *in a type-safe way*: a fix may give up rewrites, but it must not let VarJ make a rewrite that breaks compilation. Where a fix has to give up something, prefer giving up return-type generalizations: a method whose return type stays more specific is no less reusable, since its callers can still use the result anywhere they could before. Generalizing parameter types is what makes a method accept more arguments.
+
+A second consideration: **rules that users can understand make the tool more practical.** When a simple sound rule and a more precise but complicated rule are both available, prefer the simple one, so users can predict why a declaration was or wasn't rewritten.
+
+## The rewrite conditions these fixes add
+
+On top of the variance and influence analyses, a declaration is rewritten only if these conditions hold:
+
+1. **Directly indexed arrays (issue 1, implemented).** In method-body analysis, if the value of a parameter's member is indexed directly (`p.get(k)[i]`, `p.f[i]`) and its type is the parameter's array type argument, that type argument gets no wildcard.
+2. **Conditional branches (issue 2, implemented).** A declaration whose type determines the type of a reference-typed branch of a conditional expression `c ? a : b` (the declarations in `nodesAffectingType()` of `a` or `b`) is not generalized. Typically this keeps the return type of a method called in a branch as it is.
+3. **Overloads (issue 3, implemented).** A parameter of an overloaded method or constructor may be generalized only if every competing overload is strictly more specific than it. In each overload set, only the least specific method's (or constructor's) parameters can change. Competing overloads are looked for in the host type, its subtypes (including local and anonymous classes), and type variables with an intersection bound (issue 5). Overloads that can never take the same arguments don't compete (different numbers of parameters without varargs, or a position where one parameter is primitive and the other a reference type the primitive's box class isn't a subtype of).
+4. **Unresolved calls (implemented).** If ExtendJ can't resolve a method or constructor call, the declarations whose types determine the types of its arguments or its receiver are not generalized.
+
+Sections 1 to 3 and "Unresolved calls" below define them precisely and explain why they're sound.
 
 ## 1. `? extends E[]` breaks indexing (fixed)
 
@@ -47,14 +64,192 @@ Comparing the substituted type covers members declared in a supertype. If two ty
 
 **Effect.** In the reduced example, the three direct-indexing parameters (`int[]`, `Integer[]`, `Number[]`) and the two field cases keep `V` fixed; `viaLocal` and `length` still get `? extends Integer[]` (`ui.KnownUnsafeRewritesTest.arrayIndexKeepsTypeArgumentFixed`). In JPaul (method bodies), one rewrite changes: `ConstraintSystem.debugPrintV2incCount(NonIterableMap<V, int[]>)` becomes `NonIterableMap<? super V, int[]>` instead of `NonIterableMap<? super V, ? extends int[]>`, and the rewritten sources now compile. The totals don't change (the declaration is still rewritten). The other libraries weren't rerun for this fix; JPaul was the only one with this error.
 
-## 2. A conditional expression's type
+## 2. A conditional expression's type (fixed)
 
 Example (`knownissues/conditional/`): `Pred<T>` is contravariant, and VarJ rewrites both `isNull()` and `equalTo()` to return `Pred<? super T>`. In `equalTo`, each branch of `cond ? Preds.<T>isNull() : new EqPred<T>(target)` fits the new return type on its own. But javac (Java 6 rules, which the paper's libraries were compiled under) types the whole conditional as the least upper bound of `Pred<CAP of ? super T>` and `EqPred<T>`, which is `Pred<? extends Object>`, and that doesn't fit. The influence analysis treats each branch as flowing to the return type separately; it doesn't model the type of the conditional expression.
 
-## 3. Ambiguous overload
+Under Java 8+ rules the example compiles (a conditional in an assignment or return context is a poly expression, typed by its target), but the paper's libraries use Java 6 rules, and code compiled as Java 7 or older still needs the fix.
 
-Example (`knownissues/overload/`): `compose(Future<I>, ...)` calls `compose((LFut<I>) future, ...)`, where `LFut<V> extends Future<V>`. VarJ rewrites the second overload's parameter to `LFut<? extends I>`, but keeps the first's as `Future<I>` (an anonymous class captures it). Before, the second overload was more specific. After, neither is: `LFut<? extends I>` isn't a subtype of `Future<I>`, and `Future<I>` isn't a subtype of `LFut<? extends I>`. So the call is ambiguous. VarJ checks each rewrite on its own and doesn't consider overload resolution.
+**Fix (decided 2026-12-01): the conservative option.** Don't generalize any declaration whose type determines the type of a branch of a conditional expression: the influence nodes in `Expr.nodesAffectingType()` of the second and third operands of every `ConditionalExpr` (looking through parentheses and nested conditionals) stay fixed. In the example, `isNull()`'s return type stays `Pred<T>`; `equalTo()` still returns `Pred<? super T>`, and the conditional's type, `Pred<T>`, fits it.
+
+Why it's sound: the branches' types don't change, so the conditional's type doesn't change. Whatever the conditional's value flows to can only become more general, and the unchanged type still fits it.
+
+What it costs: mostly return-type generalizations of methods called in a branch, which don't make a method more reusable (see the principle above). A parameter or variable used directly as a branch also stays fixed; the harness will show how often that happens.
+
+**Implementation.** `ConditionalBranches.jrag`: `Program.conditionalBranchNodes()` collects, from every `ConditionalExpr` in the source, the source declarations in `nodesAffectingType()` of its second and third operands, skipping operands of primitive type (`e.getKey() == null` has type `boolean` whatever `e` is). It's computed once, after the influence graph in `Program.evaluateInPhases()`, and kept in a plain field, because the check runs inside the `isRewritable` fixpoint. `minimalRewriteCheck` (`RewriteWildcardsBase.jadd`), which every kind of declaration uses, rejects a declaration in that set. A nested or parenthesized branch is covered, conservatively: `nodesAffectingType()` of such an expression includes everything accessed in it.
+
+**Effect.** The reduced example (`knownissues/conditional/`, extended with a parameter as a branch, a nested conditional, a field and a method that isn't used in a conditional) compiles in both modes; `ui.KnownUnsafeRewritesTest.conditionalBranchesKeepTheirTypes` checks the exact rewrites. JPaul: no rewrite changes; four declarations whose rewritten type equals the original anyway become "fixed" instead of "rewritable" (`totalRewritablePDecls` −4 in each mode). A first version also skipped declarations used only in `boolean` branches, which lost a real rewrite in JPaul (`NoCompTreeMap.java:436`); skipping primitive branches fixed that.
+
+## 3. Ambiguous overload (fixed)
+
+Example (`knownissues/overload/`): `compose(Future<I>, ...)` calls `compose((LFut<I>) future, ...)`, where `LFut<V> extends Future<V>`. VarJ rewrites the second overload's parameter to `LFut<? extends I>`, but keeps the first's as `Future<I>` (an anonymous class captures it). Before, the second overload was more specific. After, neither is: `LFut<? extends I>` isn't a subtype of `Future<I>`, and `Future<I>` isn't a subtype of `LFut<? extends I>`. So the call is ambiguous. VarJ checks each rewrite on its own and doesn't consider overload resolution. Java 8+ rules don't help.
+
+**Fix (decided 2026-12-01):**
+
+> A parameter of an overloaded method may be generalized only if every competing overload is strictly more specific than that method (judged on the original signatures). Otherwise all of that method's parameters stay fixed.
+
+- *Competing overload:* another method with the same name that a call could see together with this one (in the declaring type, its supertypes including library classes, and source subtypes that add overloads), and that could take the same number of arguments: the same number of parameters, or either has varargs.
+- *Strictly more specific:* Java's rule (JLS 15.12.2.5), which ExtendJ implements as `MethodDecl.moreSpecificThan`, applied to the existing, unrewritten methods.
+- So at most one method per overload set can change: the least specific one, which every competitor beats. Return types aren't affected (overload resolution doesn't use them).
+
+**Why only the least specific overload: a motivating example.** It's tempting to also allow generalizing a more specific overload, as long as it stays more specific. But generalizing a method's parameters makes it accept more arguments, and if it's the more specific overload, it can take over calls that used to go to the other one:
+
+```java
+interface LFut<V> extends Future<V> { ... }
+
+static String  m(Future<? extends Number> f) { return "general"; }   // less specific
+static Integer m(LFut<Number> f)             { return 1; }           // more specific
+
+static void call(LFut<Integer> f) { String s = m(f); }
+```
+
+Suppose `m(LFut<Number>)` is generalized to `m(LFut<? extends Number>)`. It's still more specific (`LFut<? extends Number>` is a subtype of `Future<? extends Number>`), and both overloads were "rewritten together". Checked with javac (Java 6 rules):
+
+| | The call picks | Result |
+|---|---|---|
+| Before | `m(Future<? extends Number>)`: `LFut<Integer>` isn't an `LFut<Number>` | compiles |
+| After, the call uses the result | `m(LFut<? extends Number>)`, which now applies and is more specific | **error:** `Integer cannot be converted to String` |
+| After, the call ignores the result | `m(LFut<? extends Number>)` | **compiles, but runs the other method** (confirmed in the bytecode) |
+
+The silent case is the worse one: a refactoring must not change which code runs. Generalizing only the least specific method can't do this: it can gain only calls that no other overload accepted.
+
+Why it's sound (no call that compiled resolves differently): let M be the least specific method, generalized to M*. A call that chose a competitor M′ still does: M′ is unchanged and applicable, and its parameter types fit M's parameters, so they fit M*'s more general ones, which keeps M′ more specific than M*. A call that chose M had no applicable competitor (one would have won), and competitors don't change, so it chooses M*. Two methods can't both be least specific. Arguments to overloaded calls are already covered by the influence edges: an argument's declaration is generalized only if the chosen parameter can take the new type, and a more general argument type fits fewer parameter types, not more. Like all of VarJ's guarantees, this assumes the analyzed code is the whole program (closed world).
+
+Checked with javac (Java 6 rules) on the cases that defeat weaker rules; each compiles under this rule, with calls resolving to each overload:
+
+| Case | Under the rule |
+|---|---|
+| Guava `compose` | `compose(LFut<I>)` is more specific: fixed |
+| The overloads get different wildcard kinds (method-body analysis) | `m(ArrayList<I>)` fixed; `m(List<? super I>)` generalized |
+| A type argument nested in the supertype (`Sub<A> extends Super<List<A>>`) | `m(Sub<I>)` fixed; `m(Super<? extends List<I>>)` generalized |
+| The same type at another position (`Sink<I>` in both) | `m(LFut<I>, Sink<I>)` fixed; `m(Future<? extends I>, Sink<? super I>)` generalized |
+| An overload would become newly applicable (`m(List<Number>)`, `m(Collection<Integer>)`) | neither is more specific: both fixed |
+
+Rejected alternatives:
+- *An influence edge from each parameter of the more specific overload to the same-position parameter of the less specific one* (rewrite the first only if the second is rewritten too). It fixes Guava's case, but it isn't sound: when both are rewritten, their wildcards are still chosen separately, which breaks the different-kinds and nested cases, and it can't prevent an overload from becoming newly applicable. Making the edge bidirectional fixes none of those and blocks safe rewrites of the less specific overload.
+- *The edge plus a check that the rewritten parameter types keep their subtype relation* (so the more specific overload stays more specific). It allows more rewrites, but it still isn't sound: the motivating example above passes both the edge and the check, and breaks compilation or silently changes which method runs. Making it sound would need another condition, that generalizing the more specific overload doesn't make it accept any argument it didn't accept before. That defeats the purpose, since accepting more arguments is what makes a method more reusable. It's also costly in VarJ: the rewritten types exist only as text, and generic methods need Java's inference-based specificity rule, so it would mean building rewritten method declarations inside the compiler. Rejected in favor of the simpler rule (decided 2026-12-01).
+
+What it costs: the more specific overloads' parameters are never generalized. Little real reusability is lost: a generalization of the more specific overload is either one that accepts no new arguments, which is safe but adds no reusability (like Guava's generic `<I> compose(LFut<I>)`, which already accepts every `LFut<X>`), or one that does accept new arguments, which can take over calls as in the example. Guava has many overloads; the harness will measure the lost rewrites. A simpler sound fallback, if `moreSpecificThan` is awkward to use: never generalize the parameters of a method that has a competing overload.
+
+**Implementation.** `Overloads.jrag`: `MethodDecl.parametersMayGeneralize()` looks for competing overloads in the method's host type and in each source subtype (`Program.subtypesOf`, the cache `precomputeMethodHierarchy` also uses). In each such type it compares the method as seen from that type (itself, its substituted copy, or an override) with every other member method of the same name whose arity can compete. Methods in the same family (`inSameMethodFamily`: the method, its copies, its overrides and the methods it overrides, found with `overriddenMethods()`, which handles generics) aren't overloads. A competitor must beat the method (`beatsInOverloadResolution`): `moreSpecificThan` for two fixed-arity or two varargs methods; for a fixed-arity and a varargs method, the fixed-arity one wins. The result is computed once per source method in `Program.evaluateInPhases()` and kept in a plain field; `ParameterDeclaration.rewriteCheck` (`RewriteWildcardsBase.jadd`) uses it for method parameters.
+
+**Effect.** The Guava example compiles in both modes: `compose(LFut<I>, ...)`'s parameter stays fixed, and its return type and the other declarations still change (`ui.KnownUnsafeRewritesTest.overloadsKeepTheMoreSpecificFixed`). The design cases above are a test input too (`knownissues/overloadrule/`).
+
+**A limitation of ExtendJ.** ExtendJ can't decide which of two *generic* overloads is more specific: for a call like `compose((LFut<I>) future, fn)`, which javac resolves to the `LFut` overload, it reports `several most specific methods` and treats the call as unresolved. `moreSpecificThan` uses the same logic, so for generic overload pairs neither method looks more specific, and both keep their parameters. That's sound, but it gives up the least specific overload's rewrites in those sets. The unresolved calls themselves need a condition of their own (next section).
+
+**Overloads that never take the same arguments (refined 2026-12-01).** The first version counted every overload with the same number of parameters as a competitor. The run on all libraries showed that's too conservative for Trove: `THashMap(TObjectHashingStrategy<K>)` stayed fixed because of `THashMap(int)`, and `THashMap(int, TObjectHashingStrategy<K>)` because of `THashMap(int, float)` (20 rewrites per mode). Neither is more specific, but no call can apply to both: an argument can't be both an `int` and a `TObjectHashingStrategy`. So two overloads don't compete if, at some position before any varargs parameter, one parameter is primitive and the other is a reference type that the primitive's box class isn't a subtype of (`mayTakeSameArguments`, comparing erasures). `int` still competes with `Object`, `Number`, `Comparable` or `Integer`, because of boxing. It stays sound after the rewrite, because a wildcard doesn't change a type's erasure: an `Integer` can't be a `TObjectHashingStrategy<? super K>` either. Test: `ui.KnownUnsafeRewritesTest.primitiveOverloadsDontCompete` (`knownissues/primitive/`).
+
+**Constructors.** Overloaded constructors can have the same problem (`new Foo(x)` becoming ambiguous). They follow the same rule since 2026-12-01 (issue 5).
+
+## Unresolved calls (condition added 2026-12-01)
+
+Found while implementing issue 3. VarJ keeps an argument's declaration from being generalized beyond what the called method's parameter accepts through an influence edge from the argument to the parameter, so it needs to know which method is called. ExtendJ fails to resolve some calls that javac accepts: it reports an error and resolves the call to an unknown method, which has no parameters, so there's no edge, and the declarations passed to the call are unconstrained. In the design cases, `callSame(LFut<I> f, ...)` passes `f` to `same(f, s)`, which javac resolves to the `LFut` overload; ExtendJ reports `several most specific methods`, so `f` was generalized to `LFut<? extends I>` while that overload kept `LFut<I>`, and the call broke.
+
+ExtendJ reports such errors on all five libraries, which javac compiles (apart from Apache's 3 known errors): 62 in total, 44 of them `several most specific methods` (Guava 35, JScience 22, Apache 4, JPaul 1). The hole predates this work; issue 3's rule made it visible, as the first rule that keeps a parameter fixed while the arguments passed to it could still change.
+
+**Condition:** if a method or constructor call can't be resolved, the declarations whose types determine the types of its arguments or its receiver are not generalized (`nodesAffectingType()` of each argument and of the qualifier, skipping primitive-typed ones).
+
+Why it's sound: nothing that flows into an unresolved call changes type, so the call type-checks as before.
+
+**Implementation.** `UnresolvedCalls.jrag`, in the same style as `ConditionalBranches.jrag`: `Program.unresolvedCallNodes()` collects the declarations from every `MethodAccess` whose `decl()` is an `UnknownMethodDecl`, and every `ClassInstanceExpr` or `ConstructorAccess` whose constructor is unknown. It's computed once in `Program.evaluateInPhases()`, and `minimalRewriteCheck` rejects a declaration in the set. The design cases now compile in both modes (`ui.KnownUnsafeRewritesTest.overloadRuleKeepsTheLeastSpecific`).
+
+ExtendJ's resolution can't be fixed here (`extendj/` isn't modified). `wildj`, built on JDT, shouldn't have these false errors.
+
+## 4. A missed override when the erasures differ (fixed)
+
+Found 2026-12-01, once the compile check type-checked JScience. Example (`knownissues/bridge/`):
+
+```java
+interface WithConcrete<P> { void m(P p, List<P> xs); }
+
+class ConcreteImpl implements WithConcrete<String> {
+    public void m(String p, List<String> xs) { xs.add(p); }
+}
+```
+
+In method-body analysis, the interface method has no body, so nothing constrains its `List<P>`, and it's rewritten to `List<?>`. The implementation's parameter is rewritten to `List<? super String>`. They no longer match: `ConcreteImpl is not abstract and does not override abstract method m(String,List<?>)`.
+
+VarJ is supposed to tie the parameters of overriding methods together, both in the variance constraints and in the influence graph (`hierarchyParams()` in `VirtualMethods.jrag`). But `MethodDecl.overridingMethodsIn` finds the overriding methods with ExtendJ's `overrides(m)`, which compares signatures, and a generic method's signature uses erased parameter types. So it misses an override whenever the implementation's parameter types erase differently from the interface method's: `Object` vs `String` (a concrete type argument, a common pattern), or `Object` vs `Comparable` (a bounded type variable, as in JScience's `Linear<F extends Field<F>>`). These are the cases where javac generates a bridge method. The other direction, `overriddenMethodsAttr`, looks methods up through the parameterized supertype and finds them.
+
+| Interface method → implementation | Erasures | Result |
+|---|---|---|
+| `m(P, List<P>)` → `m(T extends Comparable<T>, List<T>)` | `Object` vs `Comparable` | **broken** |
+| `m(P, List<P>)` → `m(String, List<String>)` | `Object` vs `String` | **broken** |
+| `m(P, List<P>)` → `m(T, List<T>)` | `Object` vs `Object` | OK |
+
+The 2014 code has the same lookup (`localMd.overrides(this)`), so this is presumably a 2014 bug (not confirmed by running the legacy tool).
+
+**Fix (decided and done 2026-12-01):** find overriding methods from the subtype's side as well: a method in a subtype overrides M if M's source declaration is among the source declarations of that method's `overriddenMethods()`, which handles generics (`MethodDecl.overridesThroughSupertype`, used by `overridingMethodsIn` in `VirtualMethods.jrag`). Then the existing constraints and influence edges apply, so both methods' parameters get the same type. It corrects an existing rule rather than adding a new one.
+
+**Effect.** In the reduced example, each interface method and its implementation get the same rewrite and everything compiles (`ui.KnownUnsafeRewritesTest.overridesGetTheSameRewrite`).
+
+## 5. Overloads and overrides VarJ didn't look for
+
+Found 2026-12-01 in a code review of the fixes, and confirmed with a reduced example (`knownissues/scopes/`). None was seen in the five libraries. Rules 3 and 4 and the override constraints are only as good as the methods they're given: VarJ must see every overload and every override that a call or a subclass can see.
+
+**Local and anonymous classes (fixed).** `Program.findSubtypes`, which both the override lookups and the overload rule use, scanned only top-level types and their member types. So an anonymous or local subclass was never considered:
+
+```java
+class A {
+    void m(List<Number> xs) { xs.get(0); }
+    void put(List<Number> xs) { xs.get(0); }
+}
+... new A() {
+    void m(Collection<Integer> c) { ... }
+    void g() { m(ints); }                        // ints: ArrayList<Integer>
+    @Override void put(List<Number> xs) { xs.add(1); }
+};
+```
+
+In method-body analysis, `A.m` became `List<? extends Number>`, which made `m(ints)` ambiguous, and `A.put` became `List<? extends Number>`, so the anonymous class's `put` no longer overrode it (a name clash; without `@Override`, it silently becomes an overload). The same holds for local classes. This is presumably a 2014 bug, since the 2014 lookup is the same. Fix: `CompilationUnit.declaredTypes()` lists every class and interface declared in a source unit, including local and anonymous classes, and `findSubtypes` scans those.
+
+**Type variables with an intersection bound (fixed).** With `<X extends Host & Other>`, a call `x.m(a)` sees both `Host.m` and `Other.m`, but the overload rule looked only in `Host` and its subtypes. Generalizing both made `x.m(a)` resolve to `Host.m` instead of `Other.m`: it still compiles, but calls a different method. Fix: the overload rule also compares a method with the members of every source type variable that has more than one bound and whose members include the method (`Program.intersectionTypeVariables()`). In the example neither `m` is more specific, so both stay fixed.
+
+**Constructors (fixed).** Overloaded constructors can become ambiguous the same way (`new Ctor(b)` with `Ctor(Src<Number>)` and `Ctor(Dst<Integer>)`, where `Src` is covariant and `Dst` contravariant, so both parameters take wildcards by definition-site variance alone). Constructor parameters get their wildcards that way, for example `NullComparator(Comparator<T>)` in Apache. Fix: the overload rule applies to constructors too (`ConstructorDecl.parametersMayGeneralize()`). Constructors aren't inherited, so a constructor's competitors are the other constructors of its class. In the example both stay fixed; with `Ctor2(Src<Number>)` and the strictly more specific `Ctor2(SubSrc<Number>)`, the first is still generalized (`ui.KnownUnsafeRewritesTest.overloadsAndOverridesInEveryScope`).
+
+## Lessons learned (2026-12-01 design discussion)
+
+- **An influence edge makes declarations change together, not compatibly.** Each declaration's wildcards are still chosen from its own variance, so two declarations rewritten "together" can still end up with incompatible types (different wildcard kinds; a type argument nested in the supertype).
+- **Keeping the specificity order isn't enough for overloads.** A generalized parameter accepts more arguments, so a generalized more specific overload can take over calls from a less specific one: a compile error, or worse, a silent change in which method runs.
+- **For the more specific overload, reusability and safety conflict.** The new arguments it would accept are exactly the calls it could take over. Only the least specific overload can be generalized safely.
+- **Generalizing only the less specific side is always safe for a pair.** So two-way edges between overloads add nothing and block safe rewrites.
+- **Direction is per method, not per parameter.** Where both overloads have the same parameter type (`Sink<I>` in both), which side may change depends on which method is more specific overall.
+- **Overload resolution ignores return types,** and a more general argument type fits fewer parameter types, never more. So the overload rule only needs to constrain parameters, and the existing influence edges cover arguments.
+- **Java 8+ fixes issue 2 but not issue 3:** a conditional in an assignment or return context is typed by its target, but overload resolution works as before.
+- **Return types can be given up cheaply:** keeping a return type specific doesn't make a method less reusable, so conservative rules should give up return-type rewrites first.
+- **Prefer simple, sound rules.** A rule users can understand makes the tool more practical than a more precise but complicated one.
+- **Check what the compiler couldn't resolve.** Soundness arguments that rely on influence edges assume every call is resolved. ExtendJ silently treats some valid calls as unresolved, which removes their edges; the overload rule exposed it.
+- **Make sure a check can fail.** The compile check "passed" JScience for months without type-checking it: an encoding mismatch turned its sources into syntax errors, and javac stops before type-checking after syntax errors. Checking the originals' error kinds exposed it, and fixing it found issue 4.
+- **Test ideas with javac on small cases first.** Each claim above was checked by compiling a few lines (and the bytecode, for the silent case) before deciding.
+
+### A rewrite that compiles but calls a different method (2026-12-01, code review)
+
+Found while fixing issue 5 (`knownissues/scopes/`):
+
+```java
+class Host      { void m(List<Number> xs) { xs.get(0); } }
+interface Other { void m(Collection<Integer> c); }
+
+static <X extends Host & Other> void f(X x, ArrayList<Integer> a) { x.m(a); }
+```
+
+Through `X`, the call `x.m(a)` sees both methods. Java picks one in two steps: find the applicable methods, then choose the most specific of them.
+
+| | `Host.m` applicable? | `Other.m` applicable? | Most specific | Called |
+|---|---|---|---|---|
+| Before: `m(List<Number>)`, `m(Collection<Integer>)` | no (`ArrayList<Integer>` isn't a `List<Number>`) | yes | (only one applies) | `Other.m` |
+| After (method-body mode, before the fix): `m(List<? extends Number>)`, `m(Collection<?>)` | yes | yes | `Host.m` (`List<? extends Number>` is a subtype of `Collection<?>`) | **`Host.m`** |
+
+The rewritten code compiles, so the compile check can't catch it, but `f` now runs a different method. The overload rule missed it because `Host.m` and `Other.m` meet only through the type variable: the rule looked for competitors in `Host` and its subtypes, so each method seemed to have none. In the original signatures neither method is more specific, so with the fix both stay fixed.
+
+Lessons:
+- **Generalizing a parameter can redirect a call without any error.** It's the `steal` example again: the generalized method becomes applicable to calls it couldn't take before, and if it's also the most specific one there, it takes them. The compile check only catches the ambiguous cases.
+- **Find every place where a call sees methods together.** The overload rule is only as sound as its set of competitors: the host type, its subtypes (including local and anonymous classes), and type variables with intersection bounds. Each scope it missed was a hole.
+- **A refactoring preserves which method a call resolves to, even when the new target is more specific (decided 2026-12-01).** One can argue the more specific method is the better target, since it has more type information. But here `Host.m` and `Other.m` are unrelated methods that only happen to share a name, and nobody chose the redirect: it's a side effect of the rewrite. Whether a redirect is an improvement is the user's judgment, so VarJ never makes one; `wildj` could report it as a suggestion (`docs/roadmap.md`, "Decisions (Repo 2)").
+- **A silent behavior change is worse than a compile error.** An error is visible right away; a changed call passes the compile check and any review of the diff, and shows up only when the program behaves differently.
 
 ## For `wildj`
 
-The JDT reimplementation should avoid all three. JDT's type bindings make issues 2 and 3 checkable, for example by re-resolving the affected expressions or calls after a candidate rewrite.
+The JDT reimplementation should avoid all five. The rules above are a sound starting point; JDT's type bindings also allow a more precise check, re-resolving the affected expressions or calls after a candidate rewrite, which could recover some of the rewrites these rules give up.
+
+The same re-resolution could support a report of rewrites that would redirect calls (an idea in `docs/roadmap.md`, "Decisions (Repo 2)"). A rewrite that makes a call resolve to a different, more specific method is never applied, since a refactoring must not change behavior (decided 2026-12-01). Whether the more specific method is the better target is the user's judgment, so `wildj` could list such rewrites as suggestions.

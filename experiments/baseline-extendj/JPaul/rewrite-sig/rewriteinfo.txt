@@ -99,10 +99,8 @@ analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/DSUtil.java|223|23|223|33|Iterab
 analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/DSUtil.java|230|23|230|33|Iterable<E>|Iterable<? extends E>
 analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/DSUtil.java|240|48|240|58|Iterable<E>|Iterable<? extends E>
 analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/DSUtil.java|241|13|241|24|Predicate<E>|Predicate<? super E>
-analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/DSUtil.java|254|50|254|61|Iterable<E1>|Iterable<? extends E1>
 analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/DSUtil.java|265|51|265|62|Iterable<E1>|Iterable<? extends E1>
 analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/DSUtil.java|265|70|265|84|Function<E1, E2>|Function<? super E1, ? extends E2>
-analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/DSUtil.java|279|50|279|61|Iterable<E1>|Iterable<? extends E1>
 analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/DSUtil.java|319|25|319|35|Iterable<B>|Iterable<? extends B>
 analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/DSUtil.java|363|2|363|18|Iterator<Integer>|Iterator<? extends Integer>
 analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/DSUtil.java|391|47|391|57|Iterable<E>|Iterable<? extends E>
@@ -149,9 +147,7 @@ analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/ConstraintSystem.java|-1|-1|-1|-
 analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/DiGraph.java|180|8|180|42|NonIterableMap<Vertex, List<Vertex>>|NonIterableMap<? super Vertex, List<Vertex>>
 analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/DiGraph.java|271|15|271|31|Predicate<Vertex>|Predicate<? super Vertex>
 analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/DiGraph.java|324|15|324|31|Predicate<Vertex>|Predicate<? super Vertex>
-analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/DiGraph.java|350|31|350|47|Predicate<Vertex>|Predicate<? super Vertex>
 analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/DiGraph.java|352|2|352|30|NonIterableMap<Vertex, Vertex>|NonIterableMap<? super Vertex, Vertex>
-analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/DiGraph.java|434|62|434|78|Predicate<Vertex>|Predicate<? super Vertex>
 analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/DiGraph.java|456|28|456|41|Action<Vertex>|Action<? super Vertex>
 analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/DiGraph.java|457|7|457|20|Action<Vertex>|Action<? super Vertex>
 analyzed_libs/jpaul-2.5.1/src/jpaul/Graphs/DiGraph.java|513|29|513|51|ActionPredicate<Vertex>|ActionPredicate<? super Vertex>

@@ -101,7 +101,7 @@ Original plan:
 - Decide how to handle the non-redistributable JDK 1.6.0_06 source used for the "Java" analysis: a bind mount or a documented manual step.
 - `devcontainer.json`: Java and Gradle extensions, `postCreateCommand: ./gradlew build`, and a Gradle cache volume.
 
-**Phase 6: Tests.** **Done 2026-11-30** (branch `tests-harness`). See `docs/phase6-tests-harness.md`. `./gradlew test` (about a minute) runs `test.sh` as JUnit tests, the known unsafe rewrites, and JPaul against the reference run; `scripts/experiments.py` is the harness (all libraries in about 16 minutes). Each declaration is now counted once. Phased evaluation made the analysis about 4 times faster (`docs/jastadd-performance.md`). The rewrite-then-compile check found three kinds of unsafe rewrite (to-do items below). Every difference from the paper and the legacy tool is explained in `experiments/explained-differences.md`.
+**Phase 6: Tests.** **Done 2026-11-30** (branch `tests-harness`). See `docs/phase6-tests-harness.md`. `./gradlew test` (about a minute) runs `test.sh` as JUnit tests, the known unsafe rewrites, and JPaul against the reference run; `scripts/experiments.py` is the harness (all libraries in about 16 minutes). Each declaration is now counted once. Phased evaluation made the analysis about 4 times faster (`docs/jastadd-lessons.md`). The rewrite-then-compile check found three kinds of unsafe rewrite (to-do items below). Every difference from the paper and the legacy tool is explained in `experiments/explained-differences.md`.
 - Port `test.sh` to JUnit 5: run each entry point, compile the rewritten sources with `javax.tools.JavaCompiler`, and diff against the Phase 0 golden files.
 - Every difference must be explained, since ExtendJ's type checking differs from R9401's.
 - Replace the ~40 per-library scripts in `scripts/` with an **experiment harness** (see "Experiment harness" below).
@@ -146,10 +146,16 @@ Pieces:
 
 The rewrite-then-compile check (Phase 6) found rewrites from the 2014 analysis that break compilation. Details, examples and the planned fix are in `docs/known-unsafe-rewrites.md`; `ui.KnownUnsafeRewritesTest` reproduces each one.
 - [x] **`? extends E[]` breaks indexing** (method-body analysis; JPaul). **Done 2026-11-30** (branch `array-index-invariant`; `IndexedArrayAccess` in `AnalyzeMethodBody.jrag`). Decided fix: when a use-site variable's type argument is an array type and the method body indexes the value directly, treat that use as invariant. It goes in `AnalyzeMethodBody.jrag` (the bounds from `getMemberAccesses`).
-- [ ] **Conditional expression's type** (both analyses; Guava `Predicates.equalTo`). No fix decided.
-- [ ] **Ambiguous overload** (signature analysis; Guava `Futures.compose`). No fix decided.
+- [x] **Conditional expression's type** (both analyses; Guava `Predicates.equalTo`). **Done 2026-12-01** (branch `unsafe-rewrite-fixes`; `ConditionalBranches.jrag`). The conservative option: declarations whose type determines the type of a conditional expression's branch (`nodesAffectingType()` of its second and third operands) stay fixed. Mostly this keeps return types specific, which doesn't reduce reusability.
+- [x] **Ambiguous overload** (signature analysis; Guava `Futures.compose`). **Done 2026-12-01** (branch `unsafe-rewrite-fixes`; `Overloads.jrag`; constructors, local and anonymous classes, and intersection bounds added after a code review). The rule: a parameter of an overloaded method or constructor may be generalized only if every competing overload is strictly more specific than that method (original signatures; ExtendJ's `moreSpecificThan`). Sound under the closed-world assumption.
+- [x] **Unresolved calls** (found 2026-12-01 while implementing the overload rule): ExtendJ can't resolve some valid calls (62 errors in the five libraries, mostly `several most specific methods` between generic overloads), so those calls have no influence edges. **Done 2026-12-01** (branch `unsafe-rewrite-fixes`; `UnresolvedCalls.jrag`): declarations whose types determine an unresolved call's arguments or receiver aren't generalized.
+- [x] **Missed override when the erasures differ** (method-body analysis; JScience `Interpolator.Linear`; found 2026-12-01 once the compile check type-checked JScience). **Done 2026-12-01** (branch `unsafe-rewrite-fixes`): overriding methods are also found from the subtype's side (`overriddenMethods()`), since `overrides(m)` compares erased signatures.
 
-Each fix changes results, so it gets its own branch and PR after Phase 6, with the change explained and the affected libraries' reference results (`experiments/baseline-extendj/`) updated. `wildj` should avoid all three.
+Principle (2026-12-01): VarJ's refactoring makes code more general in a type-safe way. Fixes may give up rewrites but must not allow ones that break compilation; prefer giving up return-type generalizations, which don't make methods more reusable; and prefer rules that users can understand, which make the tool more practical. For issue 3, the `moreSpecificThan` rule was chosen over influence edges between overloads plus a subtype check, which allows more rewrites but can make a generalized overload take over calls (motivating example and lessons learned in the doc). Rationale, soundness arguments and rejected alternatives are in `docs/known-unsafe-rewrites.md`.
+
+Each fix changes results, so it gets its own branch and PR after Phase 6, with the change explained and the affected libraries' reference results (`experiments/baseline-extendj/`) updated. `wildj` should avoid all four.
+
+The compile check itself had a blind spot until 2026-12-01: it read the sources as ISO-8859-1 (they're UTF-8), which turned JScience's Greek identifiers into syntax errors, and javac doesn't type-check after syntax errors. It now reads UTF-8 and keeps type-checking after errors (`experiments/explained-differences.md`, section 4).
 
 ---
 
@@ -190,6 +196,8 @@ Each fix changes results, so it gets its own branch and PR after Phase 6, with t
 ### Decisions (Repo 2)
 - Name: `wildj` (decided).
 - Solver: plain Java worklist solver (decided).
+- Approach, not final (2026-12-01): **settle analysis rules in VarJ first, then port them.** Prototype each new rule in VarJ, where it's quick to express with JastAdd attributes and to test on the libraries; record it as a specification (the rule, why it's sound, examples, tests), as `docs/known-unsafe-rewrites.md` does; and port it to `wildj` as a pure function over JDT bindings, with caching and evaluation phases kept separate from the rules. Why: see `docs/jastadd-lessons.md`, "What JastAdd made easy, and what it didn't".
+- Idea, not decided (2026-12-01): **report rewrites that would redirect calls.** The overload rule keeps a rewrite from changing which method a call resolves to (see `docs/known-unsafe-rewrites.md`, issues 3 and 5). Sometimes the method a call would be redirected to is arguably the better choice, since the more specific one has more type information. But that's the user's judgment, so `wildj` could report it instead of rewriting: "generalizing `Host.m` would redirect `x.m(a)` in `Bounds.f` from `Other.m` to `Host.m`." The refactoring stays behavior-preserving, and the user still sees the opportunity. JDT's bindings make it practical: re-resolve the affected calls with the candidate signature and compare the targets.
 - Build: **Gradle**, the same as repo 1, ExtendJ, and jsonadd. Use the bnd Gradle plugin to generate the OSGi manifest and publish to Maven Central. Repo 3's Tycho build pulls the jar from a Maven repository through its target platform, so the IDE plugin doesn't require Maven for `wildj`.
 
 ---
@@ -236,5 +244,6 @@ IntelliJ uses its own Java model (PSI), not JDT. Later options: run repo 2's CLI
 ---
 
 ## Next steps
-1. The remaining unsafe-rewrite fixes (the to-do list under "Experiment harness"), each on its own branch: the conditional expression's type and the ambiguous overload (no fix decided yet).
-2. Repo 2 (`wildj`), Phase 1: the JDT spike.
+1. Open the PR for branch `unsafe-rewrite-fixes`: every unsafe-rewrite fix under "Experiment harness" is done on it, every library's rewritten sources compile with no new errors (both modes), and the reference results and `experiments/explained-differences.md` are updated (2026-12-01).
+2. An audit of VarJ's remaining attribute choices (timing not decided: before or after the PR): the circular attributes' monotonicity and start values, the arguments of parameterized attributes, the inherited attributes' equations, and non-lazy attributes that look expensive (`docs/jastadd-lessons.md`).
+3. Repo 2 (`wildj`), Phase 1: the JDT spike.

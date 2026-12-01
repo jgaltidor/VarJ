@@ -1,0 +1,275 @@
+import java.util.LinkedHashSet;
+import java.util.Set;
+
+/**
+ * Unsafe rewrite 3 (docs/known-unsafe-rewrites.md): a parameter of an
+ * overloaded method may be generalized only if every competing overload is
+ * strictly more specific than that method. So in each overload set only the
+ * least specific method's parameters can change, and no call that compiled
+ * resolves to a different method afterwards.
+ *
+ * - Competing overload: another method with the same name, seen together with
+ *   this one in its host type, in a source subtype of it (calls on a subtype
+ *   see both), or in a source type variable with an intersection bound whose
+ *   members include this method (with <X extends Host & Other>, x.m(a) sees
+ *   Host's and Other's methods), that could take the same arguments: the same
+ *   number of parameters (or either has varargs), and no position where one
+ *   parameter is primitive and the other a reference type that the
+ *   primitive's box class isn't a subtype of (THashMap(int) and
+ *   THashMap(TObjectHashingStrategy<K>) never apply to the same call). A
+ *   wildcard rewrite doesn't change a type's erasure, so such methods still
+ *   can't apply to the same call afterwards. Methods that override this
+ *   one, or that it overrides, are the same method, not overloads.
+ * - Strictly more specific: ExtendJ's MethodDecl.moreSpecificThan, on the
+ *   original signatures, comparing this method as seen from the same type as
+ *   the competitor. For a fixed-arity and a varargs method, Java prefers the
+ *   fixed-arity one whenever it applies, so it counts as more specific.
+ *
+ * Constructors follow the same rule; they aren't inherited, so a
+ * constructor's competitors are the other constructors of its class.
+ *
+ * The result is computed once per source method, outside any circular
+ * evaluation (Program.evaluateInPhases), and kept in a plain field: the rewrite
+ * check reads it from inside the isRewritable fixpoint.
+ */
+aspect Overloads
+{
+	private Boolean MethodDecl.parametersMayGeneralizeMemo = null;
+
+	/** False if some competing overload isn't strictly more specific than this method. */
+	public boolean MethodDecl.parametersMayGeneralize() {
+		if (parametersMayGeneralizeMemo != null) {
+			return parametersMayGeneralizeMemo;
+		}
+		boolean result = computeParametersMayGeneralize();
+		if (!state().inCircle()) { // see PhasedEvaluation.jrag, "Memo fields"
+			parametersMayGeneralizeMemo = result;
+		}
+		return result;
+	}
+
+	private boolean MethodDecl.computeParametersMayGeneralize() {
+		MethodDecl self = sourceMethodDecl();
+		java.util.List<TypeDecl> scopes = new java.util.ArrayList<TypeDecl>();
+		scopes.add(hostType());
+		scopes.addAll(program().subtypesOf(hostType()));
+		scopes.addAll(program().intersectionTypeVariables());
+		for (TypeDecl scope : scopes) {
+			Collection<MethodDecl> members = scope.memberMethods(name());
+			// This method as seen from scope: itself, its substituted copy, or an override.
+			MethodDecl view = null;
+			for (MethodDecl m : members) {
+				if (self.inSameMethodFamily(m)) {
+					view = m;
+					break;
+				}
+			}
+			if (view == null) {
+				if (scope.isTypeVariable()) {
+					continue; // this type variable doesn't see the method
+				}
+				view = this;
+			}
+			for (MethodDecl c : members) {
+				if (c == view || self.inSameMethodFamily(c) || !self.arityMayCompete(c)) {
+					continue;
+				}
+				if (!c.beatsInOverloadResolution(view)) {
+					return false;
+				}
+			}
+		}
+		return true;
+	}
+
+	private java.util.List<TypeVariable> Program.intersectionTypeVariablesMemo = null;
+
+	/** The type variables declared in the source with more than one bound. */
+	public java.util.List<TypeVariable> Program.intersectionTypeVariables() {
+		if (intersectionTypeVariablesMemo != null) {
+			return intersectionTypeVariablesMemo;
+		}
+		java.util.List<TypeVariable> tvs = new java.util.ArrayList<TypeVariable>();
+		for (CompilationUnit unit : ASTUtils.getDefaultProgramQuery().getSrcCompilationUnits(this)) {
+			unit.collectIntersectionTypeVariables(tvs);
+		}
+		if (!state().inCircle()) { // see PhasedEvaluation.jrag, "Memo fields"
+			intersectionTypeVariablesMemo = tvs;
+		}
+		return tvs;
+	}
+
+	public void ASTNode.collectIntersectionTypeVariables(java.util.List<TypeVariable> tvs) {
+		for (int i = 0; i < getNumChild(); i++) {
+			getChild(i).collectIntersectionTypeVariables(tvs);
+		}
+	}
+
+	public void TypeVariable.collectIntersectionTypeVariables(java.util.List<TypeVariable> tvs) {
+		if (getNumTypeBound() > 1) {
+			tvs.add(this);
+		}
+		super.collectIntersectionTypeVariables(tvs);
+	}
+
+	/** True if m is this source method, a copy of it, an override of it, or a
+	 *  method it overrides. Uses overriddenMethods(), which looks methods up
+	 *  through parameterized supertypes. */
+	public boolean MethodDecl.inSameMethodFamily(MethodDecl m) {
+		MethodDecl ms = m.sourceMethodDecl();
+		if (ms == this) {
+			return true;
+		}
+		for (MethodDecl o : m.overriddenMethods()) {
+			if (o.sourceMethodDecl() == this) {
+				return true;
+			}
+		}
+		for (MethodDecl o : overriddenMethods()) {
+			if (o.sourceMethodDecl() == ms) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/** True if a call could have both methods applicable (see mayTakeSameArguments). */
+	public boolean MethodDecl.arityMayCompete(MethodDecl c) {
+		return mayTakeSameArguments(paramTypes(), isVariableArity(),
+			c.paramTypes(), c.isVariableArity());
+	}
+
+	public TypeDecl[] MethodDecl.paramTypes() {
+		TypeDecl[] types = new TypeDecl[getNumParameter()];
+		for (int i = 0; i < types.length; i++) {
+			types[i] = getParameter(i).type();
+		}
+		return types;
+	}
+
+	public TypeDecl[] ConstructorDecl.paramTypes() {
+		TypeDecl[] types = new TypeDecl[getNumParameter()];
+		for (int i = 0; i < types.length; i++) {
+			types[i] = getParameter(i).type();
+		}
+		return types;
+	}
+
+	/** False if no call can have both parameter lists applicable: their
+	 *  numbers of parameters differ (and neither is varargs), or at some
+	 *  position before any varargs parameter no argument can be passed to
+	 *  both parameters. */
+	public static boolean ASTNode.mayTakeSameArguments(TypeDecl[] a, boolean aVarargs,
+			TypeDecl[] b, boolean bVarargs) {
+		if (a.length != b.length && !aVarargs && !bVarargs) {
+			return false;
+		}
+		int fixed = Math.min(aVarargs ? a.length - 1 : a.length,
+		                     bVarargs ? b.length - 1 : b.length);
+		for (int i = 0; i < fixed; i++) {
+			if (cannotTakeSameArgument(a[i], b[i])) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	/** True if one type is primitive and the other is a reference type that
+	 *  the primitive's box class isn't a subtype of (compared by erasure,
+	 *  which wildcard rewrites don't change). int vs Object, Number,
+	 *  Comparable or Integer can take the same argument (by boxing). */
+	public static boolean ASTNode.cannotTakeSameArgument(TypeDecl p, TypeDecl q) {
+		if (p.isPrimitiveType() == q.isPrimitiveType()) {
+			return false;
+		}
+		TypeDecl primitive = p.isPrimitiveType() ? p : q;
+		TypeDecl reference = p.isPrimitiveType() ? q : p;
+		TypeDecl box = primitive.boxed();
+		if (box.isUnknown()) {
+			return false;
+		}
+		TypeDecl target = reference.erasure();
+		for (TypeDecl t : box.erasedSupertypesAndSelf()) {
+			if (t == target) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	/** This type's erasure and the erasures of all its supertypes. */
+	public java.util.Set<TypeDecl> TypeDecl.erasedSupertypesAndSelf() {
+		java.util.Set<TypeDecl> types = new LinkedHashSet<TypeDecl>();
+		java.util.Deque<TypeDecl> work = new java.util.ArrayDeque<TypeDecl>();
+		work.add(this);
+		while (!work.isEmpty()) {
+			TypeDecl t = work.poll().erasure();
+			if (!types.add(t)) {
+				continue;
+			}
+			work.addAll(t.superTypes());
+		}
+		types.add(typeObject());
+		return types;
+	}
+
+	/** True if this method wins over m wherever both apply. */
+	public boolean MethodDecl.beatsInOverloadResolution(MethodDecl m) {
+		if (isVariableArity() != m.isVariableArity()) {
+			return !isVariableArity(); // the fixed-arity method is chosen first
+		}
+		return moreSpecificThan(m);
+	}
+
+	private Boolean ConstructorDecl.parametersMayGeneralizeMemo = null;
+
+	/** False if some other constructor of this class that could take the same
+	 *  number of arguments isn't strictly more specific than this one. */
+	public boolean ConstructorDecl.parametersMayGeneralize() {
+		if (parametersMayGeneralizeMemo != null) {
+			return parametersMayGeneralizeMemo;
+		}
+		boolean result = true;
+		for (ConstructorDecl c : hostType().constructors()) {
+			if (c == this || !mayTakeSameArguments(paramTypes(), isVariableArity(),
+					c.paramTypes(), c.isVariableArity())) {
+				continue;
+			}
+			boolean beats = c.isVariableArity() != isVariableArity()
+				? !c.isVariableArity() // the fixed-arity constructor is chosen first
+				: c.moreSpecificThan(this);
+			if (!beats) {
+				result = false;
+				break;
+			}
+		}
+		if (!state().inCircle()) { // see PhasedEvaluation.jrag, "Memo fields"
+			parametersMayGeneralizeMemo = result;
+		}
+		return result;
+	}
+
+	public void ConstructorDecl.precomputeOverloads() {
+		if (getNumParameter() > 0) {
+			parametersMayGeneralize();
+		}
+		super.precomputeOverloads();
+	}
+
+	/** Computes parametersMayGeneralize for every source method and
+	 *  constructor, outside any circular evaluation: ParameterDeclaration.rewriteCheck reads it for
+	 *  every method parameter, from inside the isRewritable fixpoint, and the
+	 *  computation uses ExtendJ's circular subtype(). */
+	public void ASTNode.precomputeOverloads() {
+		for (int i = 0; i < getNumChild(); i++) {
+			getChild(i).precomputeOverloads();
+		}
+	}
+
+	public void MethodDecl.precomputeOverloads() {
+		if (getNumParameter() > 0) {
+			parametersMayGeneralize();
+		}
+		super.precomputeOverloads();
+	}
+}

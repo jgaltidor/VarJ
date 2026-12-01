@@ -41,11 +41,30 @@ class KnownUnsafeRewritesTest
 		"arraycapture | sig    | ",
 		"arraycapture | bodies | ",
 		// From Guava's Predicates.equalTo: the conditional expression's type.
-		"conditional  | sig    | conditional/Preds.java:25: incompatible types",
-		"conditional  | bodies | conditional/Preds.java:25: incompatible types",
-		// From Guava's Futures.compose: overload resolution becomes ambiguous.
-		"overload     | sig    | overload/Futs.java:25: reference to compose is ambiguous",
+		// Fixed; conditionalBranchesKeepTheirTypes checks the rewrites.
+		"conditional  | sig    | ",
+		"conditional  | bodies | ",
+		// From Guava's Futures.compose: overload resolution became ambiguous.
+		// Fixed; overloadsKeepTheMoreSpecificFixed checks the rewrites.
+		"overload     | sig    | ",
 		"overload     | bodies | ",
+		// Overloads and overrides outside the host type's member subtypes, and
+		// constructor overloads (code review, 2026-12-01). Fixed;
+		// overloadsAndOverridesInEveryScope checks the rewrites.
+		"scopes       | sig    | ",
+		"scopes       | bodies | ",
+		// Overloads that never take the same arguments don't compete
+		// (primitiveOverloadsDontCompete checks the rewrites).
+		"primitive    | sig    | ",
+		"primitive    | bodies | ",
+		// The overload rule's design cases (overloadRuleKeepsTheLeastSpecific
+		// checks the rewrites).
+		"overloadrule | sig    | ",
+		"overloadrule | bodies | ",
+		// From JScience's Interpolator.Linear: an override VarJ missed when the
+		// erasures differ. Fixed; overridesGetTheSameRewrite checks the rewrites.
+		"bridge       | sig    | ",
+		"bridge       | bodies | ",
 	})
 	void rewriteThenCompile(String input, String mode, String expectedErrors) throws Exception {
 		Path rewritten = rewrite(input, mode);
@@ -69,6 +88,116 @@ class KnownUnsafeRewritesTest
 	@Test
 	void arrayIndexKeepsTypeArgumentFixed() throws Exception {
 		rewrite("arraycapture", "bodies");
+		assertEquals(Arrays.asList(
+			"22: Table<? super String, int[]>",
+			"26: Table<? super String, Integer[]>",
+			"30: Table<? super String, Number[]>",
+			"42: Table<? super String, ? extends Integer[]>",
+			"47: Table<? super String, ? extends Integer[]>"), edits());
+	}
+
+	/**
+	 * The conditional fix keeps the declarations whose types determine a
+	 * conditional branch's type (isNull's return, choose's parameter p,
+	 * alwaysFalse's return in a nested conditional, the field) and still
+	 * generalizes the others, including the methods returning the conditional.
+	 */
+	@ParameterizedTest(name = "{0}")
+	@CsvSource({"sig", "bodies"})
+	void conditionalBranchesKeepTheirTypes(String mode) throws Exception {
+		rewrite("conditional", mode);
+		assertEquals(Arrays.asList(
+			"25: Pred<? super T>",
+			"32: Pred<? super T>",
+			"43: Pred<? super T>",
+			"51: Pred<? super String>"), edits());
+	}
+
+	/**
+	 * The overload fix keeps compose(LFut<I>, ...)'s parameter fixed (its
+	 * return type and the other declarations still change).
+	 */
+	@ParameterizedTest(name = "{0}")
+	@CsvSource({"sig", "bodies"})
+	void overloadsKeepTheMoreSpecificFixed(String mode) throws Exception {
+		rewrite("overload", mode);
+		assertEquals(Arrays.asList(
+			"20: Future<? extends T>",
+			"23: Future<? extends O>",
+			"32: LFut<? extends O>"), edits());
+	}
+
+	/**
+	 * Only the least specific overload changes (steal(Future<Number>)); generic
+	 * overload pairs, which ExtendJ can't compare, keep both fixed; methods of
+	 * different arity don't compete. callSame's argument f stays fixed because
+	 * ExtendJ can't resolve the call it's passed to (UnresolvedCalls.jrag).
+	 */
+	@Test
+	void overloadRuleKeepsTheLeastSpecific() throws Exception {
+		rewrite("overloadrule", "sig");
+		assertEquals(Arrays.asList(
+			"17: Future<? extends Number>",
+			"19: Future<? extends Number>"), edits());
+		rewrite("overloadrule", "bodies");
+		assertEquals(Arrays.asList(
+			"17: Future<? extends Number>",
+			"19: Future<? extends Number>",
+			"47: List<? extends Number>",
+			"48: List<? extends Number>"), edits());
+	}
+
+	/**
+	 * Each interface method and its implementation get the same rewrite,
+	 * including when their parameter types erase differently (bounded type
+	 * variable, concrete type argument).
+	 */
+	@Test
+	void overridesGetTheSameRewrite() throws Exception {
+		rewrite("bridge", "bodies");
+		assertEquals(Arrays.asList(
+			"12: List<? super P>",
+			"17: List<? super T>",
+			"21: List<? super P>",
+			"26: List<? super String>",
+			"30: List<? super P>",
+			"35: List<? super T>"), edits());
+	}
+
+	/**
+	 * Methods overloaded or overridden in anonymous and local classes, or
+	 * overloaded through an intersection-bounded type variable, stay fixed;
+	 * so do constructors where neither is more specific. Only the less specific
+	 * Ctor2 constructor (and the argument passed to it) changes.
+	 */
+	@ParameterizedTest(name = "{0}")
+	@CsvSource({"sig", "bodies"})
+	void overloadsAndOverridesInEveryScope(String mode) throws Exception {
+		rewrite("scopes", mode);
+		assertEquals(Arrays.asList(
+			"67: Src<? extends Number>",
+			"69: Src<? extends Number>"), edits());
+	}
+
+	/**
+	 * A primitive parameter doesn't compete with a reference type its box class
+	 * isn't a subtype of (int vs Dst, Src), so those overloads are generalized;
+	 * int vs Comparable<Integer> competes (boxing), so c stays fixed.
+	 */
+	@ParameterizedTest(name = "{0}")
+	@CsvSource({"sig", "bodies"})
+	void primitiveOverloadsDontCompete(String mode) throws Exception {
+		rewrite("primitive", mode);
+		assertEquals(Arrays.asList(
+			"14: Dst<? super Number>",
+			"16: Dst<? super Number>",
+			"19: Src<? extends Number>",
+			"25: Dst<? super Number>",
+			"25: Src<? extends Number>"), edits());
+	}
+
+	/** The rewrites in the -m file, as "line: new type", by line. */
+	private List<String> edits() throws Exception {
 		List<String> edits = new ArrayList<>();
 		for (String line : TestSupport.sortedLines(out.resolve("log.txt"))) {
 			String[] f = line.split("\\|");
@@ -77,12 +206,7 @@ class KnownUnsafeRewritesTest
 			}
 		}
 		Collections.sort(edits, (a, b) -> Integer.parseInt(a.split(":")[0]) - Integer.parseInt(b.split(":")[0]));
-		assertEquals(Arrays.asList(
-			"22: Table<? super String, int[]>",
-			"26: Table<? super String, Integer[]>",
-			"30: Table<? super String, Number[]>",
-			"42: Table<? super String, ? extends Integer[]>",
-			"47: Table<? super String, ? extends Integer[]>"), edits);
+		return edits;
 	}
 
 	private static final List<String> JAVAC_OPTIONS = Arrays.asList("-source", "1.6", "-target", "1.6",

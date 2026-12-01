@@ -70,7 +70,7 @@ decl	javax.measure.MeasureFormat.NumberUnit#measureOf(java.lang.Number,javax.mea
 decl	javax.measure.MeasureFormat.NumberUnit#measureOf(java.lang.Number,javax.measure.unit.Unit)#return	rewritable	Measure	Measure
 decl	javax.measure.MeasureFormat.NumberUnit#parseCompound(java.lang.Number,java.lang.String,java.text.ParsePosition)#local:high@137	rewritable	Unit	Unit
 decl	javax.measure.MeasureFormat.NumberUnit#parseCompound(java.lang.Number,java.lang.String,java.text.ParsePosition)#local:lowMeasure@142	rewritable	Measure	Measure
-decl	javax.measure.MeasureFormat.NumberUnit#parseCompound(java.lang.Number,java.lang.String,java.text.ParsePosition)#local:unit@143	rewritable	Unit	Unit
+decl	javax.measure.MeasureFormat.NumberUnit#parseCompound(java.lang.Number,java.lang.String,java.text.ParsePosition)#local:unit@143	fixed	Unit	Unit
 decl	javax.measure.MeasureFormat.NumberUnit#parseObject(java.lang.String,java.text.ParsePosition)#local:unit@125	rewritable	Unit<?>	Unit<?>
 decl	javax.measure.VectorMeasure#doubleValue(javax.measure.unit.Unit)#param0	fixed	Unit<Q>	Unit<Q>
 decl	javax.measure.VectorMeasure#to(javax.measure.unit.Unit)#param0	fixed	Unit<Q>	Unit<Q>
@@ -253,7 +253,7 @@ decl	javax.measure.unit.NonSI#YEAR	fixed	Unit<Duration>	Unit<Duration>
 decl	javax.measure.unit.NonSI#YEAR_CALENDAR	rewritable	Unit<Duration>	Unit<?>
 decl	javax.measure.unit.NonSI#YEAR_SIDEREAL	rewritable	Unit<Duration>	Unit<?>
 decl	javax.measure.unit.NonSI#getUnits()#return	rewritable	Set<Unit<?>>	Set<Unit<?>>
-decl	javax.measure.unit.ProductUnit#<init>(javax.measure.unit.Unit)#param0	rewritable	Unit<?>	Unit<?>
+decl	javax.measure.unit.ProductUnit#<init>(javax.measure.unit.Unit)#param0	fixed	Unit<?>	Unit<?>
 decl	javax.measure.unit.ProductUnit#getInstance(Element[],Element[])#local:unit@109	rewritable	Unit	Unit
 decl	javax.measure.unit.ProductUnit#getInstance(Element[],Element[])#local:unit@87	rewritable	Unit	Unit
 decl	javax.measure.unit.ProductUnit#getInstance(Element[],Element[])#return	fixed	Unit<? extends Quantity>	Unit<? extends Quantity>
@@ -409,7 +409,7 @@ decl	javax.measure.unit.Unit#transformOf(javax.measure.unit.Unit)#local:productU
 decl	javax.measure.unit.Unit#transformOf(javax.measure.unit.Unit)#local:unit@261	rewritable	Unit<?>	Unit<?>
 decl	javax.measure.unit.Unit#transformOf(javax.measure.unit.Unit)#param0	rewritable	Unit<?>	Unit<?>
 decl	javax.measure.unit.Unit#valueOf(java.lang.CharSequence)#return	rewritable	Unit<? extends Quantity>	Unit<?>
-decl	javax.measure.unit.UnitFormat#<static-init>#local:si@804	rewritable	Unit<?>	Unit<?>
+decl	javax.measure.unit.UnitFormat#<static-init>#local:si@804	fixed	Unit<?>	Unit<?>
 decl	javax.measure.unit.UnitFormat#<static-init>#local:u@805	rewritable	Unit<?>	Unit<?>
 decl	javax.measure.unit.UnitFormat#SI_UNITS	rewritable	Unit<?>[]	Unit<?>[]
 decl	javax.measure.unit.UnitFormat#alias(javax.measure.unit.Unit,java.lang.String)#param0	rewritable	Unit<?>	Unit<?>
@@ -572,8 +572,8 @@ decl	org.jscience.geography.coordinates.XYZ#zValue(javax.measure.unit.Unit)#para
 decl	org.jscience.geography.coordinates.XYZ.#Anonymous#newInstance(java.lang.Class,javolution.xml.XMLFormat.InputElement)#param0	fixed	Class<XYZ>	Class<XYZ>
 decl	org.jscience.geography.coordinates.crs.CompoundCRS#<init>(org.jscience.geography.coordinates.crs.CoordinateReferenceSystem,org.jscience.geography.coordinates.crs.CoordinateReferenceSystem)#param0	rewritable	CoordinateReferenceSystem<C1>	CoordinateReferenceSystem<C1>
 decl	org.jscience.geography.coordinates.crs.CompoundCRS#<init>(org.jscience.geography.coordinates.crs.CoordinateReferenceSystem,org.jscience.geography.coordinates.crs.CoordinateReferenceSystem)#param1	rewritable	CoordinateReferenceSystem<C2>	CoordinateReferenceSystem<C2>
-decl	org.jscience.geography.coordinates.crs.CompoundCRS#_first	rewritable	CoordinateReferenceSystem<C1>	CoordinateReferenceSystem<C1>
-decl	org.jscience.geography.coordinates.crs.CompoundCRS#_next	rewritable	CoordinateReferenceSystem<C2>	CoordinateReferenceSystem<C2>
+decl	org.jscience.geography.coordinates.crs.CompoundCRS#_first	fixed	CoordinateReferenceSystem<C1>	CoordinateReferenceSystem<C1>
+decl	org.jscience.geography.coordinates.crs.CompoundCRS#_next	fixed	CoordinateReferenceSystem<C2>	CoordinateReferenceSystem<C2>
 decl	org.jscience.geography.coordinates.crs.CompoundCRS#coordinatesOf(org.jscience.geography.coordinates.crs.CoordinateReferenceSystem.AbsolutePosition)#return	fixed	CompoundCoordinates<C1, C2>	CompoundCoordinates<C1, C2>
 decl	org.jscience.geography.coordinates.crs.CompoundCRS#positionOf(org.jscience.geography.coordinates.CompoundCoordinates,org.jscience.geography.coordinates.crs.CoordinateReferenceSystem.AbsolutePosition)#param0	fixed	CompoundCoordinates<C1, C2>	CompoundCoordinates<C1, C2>
 decl	org.jscience.geography.coordinates.crs.CompoundCRS.#Anonymous#getAlias()#return	fixed	Collection<String>	Collection<String>
@@ -620,21 +620,21 @@ decl	org.jscience.mathematics.function.Constant#valueOf(org.jscience.mathematics
 decl	org.jscience.mathematics.function.Constant.#Anonymous#cleanup(org.jscience.mathematics.function.Constant)#param0	fixed	Constant	Constant
 decl	org.jscience.mathematics.function.Constant.#Anonymous#create()#return	fixed	Constant	Constant
 decl	org.jscience.mathematics.function.DiscreteFunction#<init>(java.util.SortedMap,org.jscience.mathematics.function.Interpolator,org.jscience.mathematics.function.Variable)#param0	rewritable	SortedMap<X, Y>	SortedMap<X, Y>
-decl	org.jscience.mathematics.function.DiscreteFunction#<init>(java.util.SortedMap,org.jscience.mathematics.function.Interpolator,org.jscience.mathematics.function.Variable)#param1	fixed	Interpolator<X, Y>	Interpolator<X, Y>
+decl	org.jscience.mathematics.function.DiscreteFunction#<init>(java.util.SortedMap,org.jscience.mathematics.function.Interpolator,org.jscience.mathematics.function.Variable)#param1	rewritable	Interpolator<X, Y>	Interpolator<X, Y>
 decl	org.jscience.mathematics.function.DiscreteFunction#<init>(java.util.SortedMap,org.jscience.mathematics.function.Interpolator,org.jscience.mathematics.function.Variable)#param2	rewritable	Variable<X>	Variable<X>
-decl	org.jscience.mathematics.function.DiscreteFunction#_interpolator	fixed	Interpolator<X, Y>	Interpolator<X, Y>
+decl	org.jscience.mathematics.function.DiscreteFunction#_interpolator	rewritable	Interpolator<X, Y>	Interpolator<X, Y>
 decl	org.jscience.mathematics.function.DiscreteFunction#_pointValues	rewritable	SortedMap<X, Y>	SortedMap<X, Y>
 decl	org.jscience.mathematics.function.DiscreteFunction#_variables	rewritable	FastList<Variable<X>>	FastList<Variable<X>>
-decl	org.jscience.mathematics.function.DiscreteFunction#getInterpolator()#return	rewritable	Interpolator<X, Y>	Interpolator<? super X, ? extends Y>
+decl	org.jscience.mathematics.function.DiscreteFunction#getInterpolator()#return	rewritable	Interpolator<X, Y>	Interpolator<X, Y>
 decl	org.jscience.mathematics.function.DiscreteFunction#getPointValues()#return	rewritable	SortedMap<X, Y>	SortedMap<X, Y>
 decl	org.jscience.mathematics.function.DiscreteFunction#getVariables()#return	rewritable	List<Variable<X>>	List<Variable<X>>
-decl	org.jscience.mathematics.function.Function#compose(org.jscience.mathematics.function.Function)#param0	rewritable	Function<Z, X>	Function<Z, X>
-decl	org.jscience.mathematics.function.Function#compose(org.jscience.mathematics.function.Function)#return	rewritable	Function<Z, Y>	Function<Z, Y>
+decl	org.jscience.mathematics.function.Function#compose(org.jscience.mathematics.function.Function)#param0	fixed	Function<Z, X>	Function<Z, X>
+decl	org.jscience.mathematics.function.Function#compose(org.jscience.mathematics.function.Function)#return	fixed	Function<Z, Y>	Function<Z, Y>
 decl	org.jscience.mathematics.function.Function#differentiate(org.jscience.mathematics.function.Variable)#param0	rewritable	Variable<X>	Variable<X>
 decl	org.jscience.mathematics.function.Function#differentiate(org.jscience.mathematics.function.Variable)#return	rewritable	Function<X, Y>	Function<X, Y>
 decl	org.jscience.mathematics.function.Function#divide(org.jscience.mathematics.function.Function)#local:thatInverse@281	rewritable	Function	Function
-decl	org.jscience.mathematics.function.Function#divide(org.jscience.mathematics.function.Function)#param0	rewritable	Function<X, Y>	Function<X, Y>
-decl	org.jscience.mathematics.function.Function#divide(org.jscience.mathematics.function.Function)#return	rewritable	Function<X, Y>	Function<X, Y>
+decl	org.jscience.mathematics.function.Function#divide(org.jscience.mathematics.function.Function)#param0	fixed	Function<X, Y>	Function<X, Y>
+decl	org.jscience.mathematics.function.Function#divide(org.jscience.mathematics.function.Function)#return	fixed	Function<X, Y>	Function<X, Y>
 decl	org.jscience.mathematics.function.Function#evaluate(Object[])#local:vars@166	rewritable	List<Variable<X>>	List<Variable<X>>
 decl	org.jscience.mathematics.function.Function#evaluate(Object[],java.util.List,@primitive.int)#local:var@180	rewritable	Variable<X>	Variable<X>
 decl	org.jscience.mathematics.function.Function#evaluate(Object[],java.util.List,@primitive.int)#param1	rewritable	List<Variable<X>>	List<? extends Variable<X>>
@@ -645,24 +645,24 @@ decl	org.jscience.mathematics.function.Function#getVariable(java.lang.String)#re
 decl	org.jscience.mathematics.function.Function#getVariables()#return	rewritable	List<Variable<X>>	List<Variable<X>>
 decl	org.jscience.mathematics.function.Function#integrate(org.jscience.mathematics.function.Variable)#param0	rewritable	Variable<X>	Variable<X>
 decl	org.jscience.mathematics.function.Function#integrate(org.jscience.mathematics.function.Variable)#return	rewritable	Function<X, Y>	Function<X, Y>
-decl	org.jscience.mathematics.function.Function#merge(java.util.List,java.util.List)#local:iLeft@337	rewritable	Iterator	Iterator
-decl	org.jscience.mathematics.function.Function#merge(java.util.List,java.util.List)#local:iRight@338	rewritable	Iterator	Iterator
-decl	org.jscience.mathematics.function.Function#merge(java.util.List,java.util.List)#local:l@339	rewritable	Variable	Variable
-decl	org.jscience.mathematics.function.Function#merge(java.util.List,java.util.List)#local:r@340	rewritable	Variable	Variable
+decl	org.jscience.mathematics.function.Function#merge(java.util.List,java.util.List)#local:iLeft@337	fixed	Iterator	Iterator
+decl	org.jscience.mathematics.function.Function#merge(java.util.List,java.util.List)#local:iRight@338	fixed	Iterator	Iterator
+decl	org.jscience.mathematics.function.Function#merge(java.util.List,java.util.List)#local:l@339	fixed	Variable	Variable
+decl	org.jscience.mathematics.function.Function#merge(java.util.List,java.util.List)#local:r@340	fixed	Variable	Variable
 decl	org.jscience.mathematics.function.Function#merge(java.util.List,java.util.List)#local:result@336	rewritable	FastList	FastList
 decl	org.jscience.mathematics.function.Function#merge(java.util.List,java.util.List)#param0	rewritable	List	List
 decl	org.jscience.mathematics.function.Function#merge(java.util.List,java.util.List)#param1	rewritable	List	List
 decl	org.jscience.mathematics.function.Function#merge(java.util.List,java.util.List)#return	rewritable	List	List
 decl	org.jscience.mathematics.function.Function#minus(org.jscience.mathematics.function.Function)#local:thatOpposite@253	rewritable	Function	Function
-decl	org.jscience.mathematics.function.Function#minus(org.jscience.mathematics.function.Function)#param0	rewritable	Function<X, Y>	Function<X, Y>
-decl	org.jscience.mathematics.function.Function#minus(org.jscience.mathematics.function.Function)#return	rewritable	Function<X, Y>	Function<X, Y>
-decl	org.jscience.mathematics.function.Function#plus(org.jscience.mathematics.function.Function)#param0	rewritable	Function<X, Y>	Function<X, Y>
-decl	org.jscience.mathematics.function.Function#plus(org.jscience.mathematics.function.Function)#return	rewritable	Function<X, Y>	Function<X, Y>
-decl	org.jscience.mathematics.function.Function#pow(@primitive.int)#local:pow2@299	rewritable	Function<X, Y>	Function<X, Y>
-decl	org.jscience.mathematics.function.Function#pow(@primitive.int)#local:result@300	rewritable	Function<X, Y>	Function<X, Y>
+decl	org.jscience.mathematics.function.Function#minus(org.jscience.mathematics.function.Function)#param0	fixed	Function<X, Y>	Function<X, Y>
+decl	org.jscience.mathematics.function.Function#minus(org.jscience.mathematics.function.Function)#return	fixed	Function<X, Y>	Function<X, Y>
+decl	org.jscience.mathematics.function.Function#plus(org.jscience.mathematics.function.Function)#param0	fixed	Function<X, Y>	Function<X, Y>
+decl	org.jscience.mathematics.function.Function#plus(org.jscience.mathematics.function.Function)#return	fixed	Function<X, Y>	Function<X, Y>
+decl	org.jscience.mathematics.function.Function#pow(@primitive.int)#local:pow2@299	fixed	Function<X, Y>	Function<X, Y>
+decl	org.jscience.mathematics.function.Function#pow(@primitive.int)#local:result@300	fixed	Function<X, Y>	Function<X, Y>
 decl	org.jscience.mathematics.function.Function#pow(@primitive.int)#return	rewritable	Function<X, Y>	Function<X, Y>
-decl	org.jscience.mathematics.function.Function#times(org.jscience.mathematics.function.Function)#param0	rewritable	Function<X, Y>	Function<X, Y>
-decl	org.jscience.mathematics.function.Function#times(org.jscience.mathematics.function.Function)#return	rewritable	Function<X, Y>	Function<X, Y>
+decl	org.jscience.mathematics.function.Function#times(org.jscience.mathematics.function.Function)#param0	fixed	Function<X, Y>	Function<X, Y>
+decl	org.jscience.mathematics.function.Function#times(org.jscience.mathematics.function.Function)#return	fixed	Function<X, Y>	Function<X, Y>
 decl	org.jscience.mathematics.function.Function.Compose#FACTORY	rewritable	ObjectFactory<Compose>	ObjectFactory<Compose>
 decl	org.jscience.mathematics.function.Function.Compose#_f	rewritable	Function	Function
 decl	org.jscience.mathematics.function.Function.Compose#_g	rewritable	Function	Function
@@ -732,28 +732,28 @@ decl	org.jscience.mathematics.function.Function.Times#getVariables()#return	rewr
 decl	org.jscience.mathematics.function.Function.Times#newInstance(org.jscience.mathematics.function.Function,org.jscience.mathematics.function.Function)#param0	rewritable	Function	Function
 decl	org.jscience.mathematics.function.Function.Times#newInstance(org.jscience.mathematics.function.Function,org.jscience.mathematics.function.Function)#param1	rewritable	Function	Function
 decl	org.jscience.mathematics.function.Function.Times#newInstance(org.jscience.mathematics.function.Function,org.jscience.mathematics.function.Function)#return	rewritable	Function<X, Y>	Function<X, Y>
-decl	org.jscience.mathematics.function.Interpolator#interpolate(java.lang.Object,java.util.SortedMap)#param1	rewritable	SortedMap<P, V>	SortedMap<?, ?>
+decl	org.jscience.mathematics.function.Interpolator#interpolate(java.lang.Object,java.util.SortedMap)#param1	rewritable	SortedMap<P, V>	SortedMap<P, V>
 decl	org.jscience.mathematics.function.Interpolator.Linear#interpolate(org.jscience.mathematics.structure.Field,java.util.SortedMap)#local:headMap@66	rewritable	SortedMap<F, F>	SortedMap<F, F>
 decl	org.jscience.mathematics.function.Interpolator.Linear#interpolate(org.jscience.mathematics.structure.Field,java.util.SortedMap)#local:tailMap@69	rewritable	SortedMap<F, F>	SortedMap<F, F>
 decl	org.jscience.mathematics.function.Interpolator.Linear#interpolate(org.jscience.mathematics.structure.Field,java.util.SortedMap)#param1	rewritable	SortedMap<F, F>	SortedMap<F, F>
 decl	org.jscience.mathematics.function.Polynomial#FACTORY	rewritable	ObjectFactory<Polynomial>	ObjectFactory<Polynomial>
 decl	org.jscience.mathematics.function.Polynomial#_termToCoef	rewritable	FastMap<Term, R>	FastMap<Term, R>
-decl	org.jscience.mathematics.function.Polynomial#compose(org.jscience.mathematics.function.Function)#param0	rewritable	Function<Z, R>	Function<Z, R>
-decl	org.jscience.mathematics.function.Polynomial#compose(org.jscience.mathematics.function.Function)#return	rewritable	Function<Z, R>	Function<Z, R>
-decl	org.jscience.mathematics.function.Polynomial#compose(org.jscience.mathematics.function.Polynomial)#local:cst@257	rewritable	Constant<R>	Constant<R>
+decl	org.jscience.mathematics.function.Polynomial#compose(org.jscience.mathematics.function.Function)#param0	fixed	Function<Z, R>	Function<Z, R>
+decl	org.jscience.mathematics.function.Polynomial#compose(org.jscience.mathematics.function.Function)#return	fixed	Function<Z, R>	Function<Z, R>
+decl	org.jscience.mathematics.function.Polynomial#compose(org.jscience.mathematics.function.Polynomial)#local:cst@257	fixed	Constant<R>	Constant<R>
 decl	org.jscience.mathematics.function.Polynomial#compose(org.jscience.mathematics.function.Polynomial)#local:entry@255	fixed	Map.Entry<Term, R>	Map.Entry<Term, R>
-decl	org.jscience.mathematics.function.Polynomial#compose(org.jscience.mathematics.function.Polynomial)#local:fn@260	rewritable	Polynomial<R>	Polynomial<R>
-decl	org.jscience.mathematics.function.Polynomial#compose(org.jscience.mathematics.function.Polynomial)#local:result@254	rewritable	Polynomial<R>	Polynomial<R>
+decl	org.jscience.mathematics.function.Polynomial#compose(org.jscience.mathematics.function.Polynomial)#local:fn@260	fixed	Polynomial<R>	Polynomial<R>
+decl	org.jscience.mathematics.function.Polynomial#compose(org.jscience.mathematics.function.Polynomial)#local:result@254	fixed	Polynomial<R>	Polynomial<R>
 decl	org.jscience.mathematics.function.Polynomial#compose(org.jscience.mathematics.function.Polynomial)#local:v@253	rewritable	Variable<R>	Variable<R>
 decl	org.jscience.mathematics.function.Polynomial#compose(org.jscience.mathematics.function.Polynomial)#local:variables@250	rewritable	List<Variable<R>>	List<Variable<R>>
-decl	org.jscience.mathematics.function.Polynomial#compose(org.jscience.mathematics.function.Polynomial)#param0	rewritable	Polynomial<R>	Polynomial<R>
+decl	org.jscience.mathematics.function.Polynomial#compose(org.jscience.mathematics.function.Polynomial)#param0	fixed	Polynomial<R>	Polynomial<R>
 decl	org.jscience.mathematics.function.Polynomial#compose(org.jscience.mathematics.function.Polynomial)#return	rewritable	Polynomial<R>	Polynomial<R>
 decl	org.jscience.mathematics.function.Polynomial#copy()#local:entry@432	fixed	Map.Entry<Term, R>	Map.Entry<Term, R>
 decl	org.jscience.mathematics.function.Polynomial#copy()#local:p@431	rewritable	Polynomial<R>	Polynomial<R>
 decl	org.jscience.mathematics.function.Polynomial#copy()#return	fixed	Polynomial<R>	Polynomial<R>
 decl	org.jscience.mathematics.function.Polynomial#differentiate(org.jscience.mathematics.function.Variable)#local:entry@285	rewritable	Map.Entry<Term, R>	Map.Entry<? extends Term, R>
-decl	org.jscience.mathematics.function.Polynomial#differentiate(org.jscience.mathematics.function.Variable)#local:p@292	rewritable	Polynomial<R>	Polynomial<R>
-decl	org.jscience.mathematics.function.Polynomial#differentiate(org.jscience.mathematics.function.Variable)#local:result@284	rewritable	Polynomial<R>	Polynomial<R>
+decl	org.jscience.mathematics.function.Polynomial#differentiate(org.jscience.mathematics.function.Variable)#local:p@292	fixed	Polynomial<R>	Polynomial<R>
+decl	org.jscience.mathematics.function.Polynomial#differentiate(org.jscience.mathematics.function.Variable)#local:result@284	fixed	Polynomial<R>	Polynomial<R>
 decl	org.jscience.mathematics.function.Polynomial#differentiate(org.jscience.mathematics.function.Variable)#param0	rewritable	Variable<R>	Variable<R>
 decl	org.jscience.mathematics.function.Polynomial#differentiate(org.jscience.mathematics.function.Variable)#return	rewritable	Polynomial<R>	Polynomial<R>
 decl	org.jscience.mathematics.function.Polynomial#equals(java.lang.Object)#local:that@397	rewritable	Polynomial<?>	Polynomial<?>
@@ -765,23 +765,23 @@ decl	org.jscience.mathematics.function.Polynomial#getVariables()#local:end@369	r
 decl	org.jscience.mathematics.function.Polynomial#getVariables()#local:vars@372	rewritable	FastTable	FastTable
 decl	org.jscience.mathematics.function.Polynomial#getVariables()#return	rewritable	List<Variable<R>>	List<Variable<R>>
 decl	org.jscience.mathematics.function.Polynomial#integrate(org.jscience.mathematics.function.Variable)#local:entry@323	rewritable	Map.Entry<Term, R>	Map.Entry<? extends Term, R>
-decl	org.jscience.mathematics.function.Polynomial#integrate(org.jscience.mathematics.function.Variable)#local:p@329	rewritable	Polynomial<R>	Polynomial<R>
-decl	org.jscience.mathematics.function.Polynomial#integrate(org.jscience.mathematics.function.Variable)#local:result@322	rewritable	Polynomial<R>	Polynomial<R>
+decl	org.jscience.mathematics.function.Polynomial#integrate(org.jscience.mathematics.function.Variable)#local:p@329	fixed	Polynomial<R>	Polynomial<R>
+decl	org.jscience.mathematics.function.Polynomial#integrate(org.jscience.mathematics.function.Variable)#local:result@322	fixed	Polynomial<R>	Polynomial<R>
 decl	org.jscience.mathematics.function.Polynomial#integrate(org.jscience.mathematics.function.Variable)#param0	rewritable	Variable<R>	Variable<R>
 decl	org.jscience.mathematics.function.Polynomial#integrate(org.jscience.mathematics.function.Variable)#return	rewritable	Polynomial<R>	Polynomial<R>
 decl	org.jscience.mathematics.function.Polynomial#isZero(org.jscience.mathematics.structure.GroupAdditive)#param0	rewritable	GroupAdditive<?>	GroupAdditive<?>
-decl	org.jscience.mathematics.function.Polynomial#minus(org.jscience.mathematics.function.Function)#param0	rewritable	Function<R, R>	Function<R, R>
-decl	org.jscience.mathematics.function.Polynomial#minus(org.jscience.mathematics.function.Function)#return	rewritable	Function<R, R>	Function<R, R>
-decl	org.jscience.mathematics.function.Polynomial#minus(org.jscience.mathematics.function.Polynomial)#param0	rewritable	Polynomial<R>	Polynomial<R>
-decl	org.jscience.mathematics.function.Polynomial#minus(org.jscience.mathematics.function.Polynomial)#return	rewritable	Polynomial<R>	Polynomial<R>
+decl	org.jscience.mathematics.function.Polynomial#minus(org.jscience.mathematics.function.Function)#param0	fixed	Function<R, R>	Function<R, R>
+decl	org.jscience.mathematics.function.Polynomial#minus(org.jscience.mathematics.function.Function)#return	fixed	Function<R, R>	Function<R, R>
+decl	org.jscience.mathematics.function.Polynomial#minus(org.jscience.mathematics.function.Polynomial)#param0	fixed	Polynomial<R>	Polynomial<R>
+decl	org.jscience.mathematics.function.Polynomial#minus(org.jscience.mathematics.function.Polynomial)#return	fixed	Polynomial<R>	Polynomial<R>
 decl	org.jscience.mathematics.function.Polynomial#newInstance()#local:p@440	rewritable	Polynomial	Polynomial
 decl	org.jscience.mathematics.function.Polynomial#newInstance()#return	rewritable	Polynomial<R>	Polynomial<R>
 decl	org.jscience.mathematics.function.Polynomial#opposite()#local:e@194	fixed	FastMap.Entry<Term, R>	FastMap.Entry<Term, R>
 decl	org.jscience.mathematics.function.Polynomial#opposite()#local:end@195	rewritable	FastMap.Entry<Term, R>	FastMap.Entry<? extends Term, R>
 decl	org.jscience.mathematics.function.Polynomial#opposite()#local:result@193	rewritable	Polynomial<R>	Polynomial<R>
 decl	org.jscience.mathematics.function.Polynomial#opposite()#return	fixed	Polynomial<R>	Polynomial<R>
-decl	org.jscience.mathematics.function.Polynomial#plus(org.jscience.mathematics.function.Function)#param0	rewritable	Function<R, R>	Function<R, R>
-decl	org.jscience.mathematics.function.Polynomial#plus(org.jscience.mathematics.function.Function)#return	rewritable	Function<R, R>	Function<R, R>
+decl	org.jscience.mathematics.function.Polynomial#plus(org.jscience.mathematics.function.Function)#param0	fixed	Function<R, R>	Function<R, R>
+decl	org.jscience.mathematics.function.Polynomial#plus(org.jscience.mathematics.function.Function)#return	fixed	Function<R, R>	Function<R, R>
 decl	org.jscience.mathematics.function.Polynomial#plus(org.jscience.mathematics.function.Polynomial)#local:e@166	rewritable	FastMap.Entry<Term, R>	FastMap.Entry<? extends Term, R>
 decl	org.jscience.mathematics.function.Polynomial#plus(org.jscience.mathematics.function.Polynomial)#local:end@167	rewritable	FastMap.Entry<Term, R>	FastMap.Entry<? extends Term, R>
 decl	org.jscience.mathematics.function.Polynomial#plus(org.jscience.mathematics.function.Polynomial)#local:prev@174	rewritable	FastMap.Entry<Term, R>	FastMap.Entry<? extends Term, R>
@@ -790,8 +790,8 @@ decl	org.jscience.mathematics.function.Polynomial#plus(org.jscience.mathematics.
 decl	org.jscience.mathematics.function.Polynomial#plus(org.jscience.mathematics.function.Polynomial)#return	fixed	Polynomial<R>	Polynomial<R>
 decl	org.jscience.mathematics.function.Polynomial#plus(org.jscience.mathematics.structure.Ring)#return	rewritable	Polynomial<R>	Polynomial<R>
 decl	org.jscience.mathematics.function.Polynomial#pow(@primitive.int)#return	rewritable	Polynomial<R>	Polynomial<R>
-decl	org.jscience.mathematics.function.Polynomial#times(org.jscience.mathematics.function.Function)#param0	rewritable	Function<R, R>	Function<R, R>
-decl	org.jscience.mathematics.function.Polynomial#times(org.jscience.mathematics.function.Function)#return	rewritable	Function<R, R>	Function<R, R>
+decl	org.jscience.mathematics.function.Polynomial#times(org.jscience.mathematics.function.Function)#param0	fixed	Function<R, R>	Function<R, R>
+decl	org.jscience.mathematics.function.Polynomial#times(org.jscience.mathematics.function.Function)#return	fixed	Function<R, R>	Function<R, R>
 decl	org.jscience.mathematics.function.Polynomial#times(org.jscience.mathematics.function.Polynomial)#local:entry1@220	rewritable	Map.Entry<Term, R>	Map.Entry<? extends Term, R>
 decl	org.jscience.mathematics.function.Polynomial#times(org.jscience.mathematics.function.Polynomial)#local:entry2@223	rewritable	Map.Entry<Term, R>	Map.Entry<? extends Term, R>
 decl	org.jscience.mathematics.function.Polynomial#times(org.jscience.mathematics.function.Polynomial)#local:result@218	rewritable	Polynomial<R>	Polynomial<R>
@@ -810,27 +810,27 @@ decl	org.jscience.mathematics.function.RationalFunction#_divisor	rewritable	Poly
 decl	org.jscience.mathematics.function.RationalFunction#copy()#return	fixed	RationalFunction<F>	RationalFunction<F>
 decl	org.jscience.mathematics.function.RationalFunction#differentiate(org.jscience.mathematics.function.Variable)#param0	rewritable	Variable<F>	Variable<F>
 decl	org.jscience.mathematics.function.RationalFunction#differentiate(org.jscience.mathematics.function.Variable)#return	rewritable	RationalFunction<F>	RationalFunction<F>
-decl	org.jscience.mathematics.function.RationalFunction#divide(org.jscience.mathematics.function.Function)#param0	rewritable	Function<F, F>	Function<F, F>
-decl	org.jscience.mathematics.function.RationalFunction#divide(org.jscience.mathematics.function.Function)#return	rewritable	Function<F, F>	Function<F, F>
-decl	org.jscience.mathematics.function.RationalFunction#divide(org.jscience.mathematics.function.RationalFunction)#param0	rewritable	RationalFunction<F>	RationalFunction<F>
-decl	org.jscience.mathematics.function.RationalFunction#divide(org.jscience.mathematics.function.RationalFunction)#return	rewritable	RationalFunction<F>	RationalFunction<F>
+decl	org.jscience.mathematics.function.RationalFunction#divide(org.jscience.mathematics.function.Function)#param0	fixed	Function<F, F>	Function<F, F>
+decl	org.jscience.mathematics.function.RationalFunction#divide(org.jscience.mathematics.function.Function)#return	fixed	Function<F, F>	Function<F, F>
+decl	org.jscience.mathematics.function.RationalFunction#divide(org.jscience.mathematics.function.RationalFunction)#param0	fixed	RationalFunction<F>	RationalFunction<F>
+decl	org.jscience.mathematics.function.RationalFunction#divide(org.jscience.mathematics.function.RationalFunction)#return	fixed	RationalFunction<F>	RationalFunction<F>
 decl	org.jscience.mathematics.function.RationalFunction#equals(java.lang.Object)#local:that@182	rewritable	RationalFunction<?>	RationalFunction<?>
 decl	org.jscience.mathematics.function.RationalFunction#getDividend()#return	rewritable	Polynomial<F>	Polynomial<F>
 decl	org.jscience.mathematics.function.RationalFunction#getDivisor()#return	rewritable	Polynomial<F>	Polynomial<F>
 decl	org.jscience.mathematics.function.RationalFunction#getVariables()#return	rewritable	List<Variable<F>>	List<Variable<F>>
 decl	org.jscience.mathematics.function.RationalFunction#inverse()#return	fixed	RationalFunction<F>	RationalFunction<F>
-decl	org.jscience.mathematics.function.RationalFunction#minus(org.jscience.mathematics.function.Function)#param0	rewritable	Function<F, F>	Function<F, F>
-decl	org.jscience.mathematics.function.RationalFunction#minus(org.jscience.mathematics.function.Function)#return	rewritable	Function<F, F>	Function<F, F>
-decl	org.jscience.mathematics.function.RationalFunction#minus(org.jscience.mathematics.function.RationalFunction)#param0	rewritable	RationalFunction<F>	RationalFunction<F>
-decl	org.jscience.mathematics.function.RationalFunction#minus(org.jscience.mathematics.function.RationalFunction)#return	rewritable	RationalFunction<F>	RationalFunction<F>
+decl	org.jscience.mathematics.function.RationalFunction#minus(org.jscience.mathematics.function.Function)#param0	fixed	Function<F, F>	Function<F, F>
+decl	org.jscience.mathematics.function.RationalFunction#minus(org.jscience.mathematics.function.Function)#return	fixed	Function<F, F>	Function<F, F>
+decl	org.jscience.mathematics.function.RationalFunction#minus(org.jscience.mathematics.function.RationalFunction)#param0	fixed	RationalFunction<F>	RationalFunction<F>
+decl	org.jscience.mathematics.function.RationalFunction#minus(org.jscience.mathematics.function.RationalFunction)#return	fixed	RationalFunction<F>	RationalFunction<F>
 decl	org.jscience.mathematics.function.RationalFunction#opposite()#return	fixed	RationalFunction<F>	RationalFunction<F>
-decl	org.jscience.mathematics.function.RationalFunction#plus(org.jscience.mathematics.function.Function)#param0	rewritable	Function<F, F>	Function<F, F>
-decl	org.jscience.mathematics.function.RationalFunction#plus(org.jscience.mathematics.function.Function)#return	rewritable	Function<F, F>	Function<F, F>
+decl	org.jscience.mathematics.function.RationalFunction#plus(org.jscience.mathematics.function.Function)#param0	fixed	Function<F, F>	Function<F, F>
+decl	org.jscience.mathematics.function.RationalFunction#plus(org.jscience.mathematics.function.Function)#return	fixed	Function<F, F>	Function<F, F>
 decl	org.jscience.mathematics.function.RationalFunction#plus(org.jscience.mathematics.function.RationalFunction)#param0	fixed	RationalFunction<F>	RationalFunction<F>
 decl	org.jscience.mathematics.function.RationalFunction#plus(org.jscience.mathematics.function.RationalFunction)#return	fixed	RationalFunction<F>	RationalFunction<F>
 decl	org.jscience.mathematics.function.RationalFunction#pow(@primitive.int)#return	rewritable	RationalFunction<F>	RationalFunction<F>
-decl	org.jscience.mathematics.function.RationalFunction#times(org.jscience.mathematics.function.Function)#param0	rewritable	Function<F, F>	Function<F, F>
-decl	org.jscience.mathematics.function.RationalFunction#times(org.jscience.mathematics.function.Function)#return	rewritable	Function<F, F>	Function<F, F>
+decl	org.jscience.mathematics.function.RationalFunction#times(org.jscience.mathematics.function.Function)#param0	fixed	Function<F, F>	Function<F, F>
+decl	org.jscience.mathematics.function.RationalFunction#times(org.jscience.mathematics.function.Function)#return	fixed	Function<F, F>	Function<F, F>
 decl	org.jscience.mathematics.function.RationalFunction#times(org.jscience.mathematics.function.RationalFunction)#param0	fixed	RationalFunction<F>	RationalFunction<F>
 decl	org.jscience.mathematics.function.RationalFunction#times(org.jscience.mathematics.function.RationalFunction)#return	fixed	RationalFunction<F>	RationalFunction<F>
 decl	org.jscience.mathematics.function.RationalFunction#valueOf(org.jscience.mathematics.function.Polynomial,org.jscience.mathematics.function.Polynomial)#local:rf@75	rewritable	RationalFunction<F>	RationalFunction<F>
@@ -840,11 +840,11 @@ decl	org.jscience.mathematics.function.RationalFunction#valueOf(org.jscience.mat
 decl	org.jscience.mathematics.function.RationalFunction.#Anonymous#cleanup(org.jscience.mathematics.function.RationalFunction)#param0	fixed	RationalFunction	RationalFunction
 decl	org.jscience.mathematics.function.RationalFunction.#Anonymous#create()#return	fixed	RationalFunction	RationalFunction
 decl	org.jscience.mathematics.function.Term#FACTORY	rewritable	ArrayFactory<Term>	ArrayFactory<Term>
-decl	org.jscience.mathematics.function.Term#_variables	rewritable	Variable<?>[]	Variable<?>[]
+decl	org.jscience.mathematics.function.Term#_variables	fixed	Variable<?>[]	Variable<?>[]
 decl	org.jscience.mathematics.function.Term#divide(org.jscience.mathematics.function.Term)#local:left@214	rewritable	Variable<?>	Variable<?>
 decl	org.jscience.mathematics.function.Term#divide(org.jscience.mathematics.function.Term)#local:right@215	rewritable	Variable<?>	Variable<?>
-decl	org.jscience.mathematics.function.Term#evaluate()#local:pow2@372	rewritable	Ring	Ring
-decl	org.jscience.mathematics.function.Term#evaluate()#local:result@370	rewritable	Ring	Ring
+decl	org.jscience.mathematics.function.Term#evaluate()#local:pow2@372	fixed	Ring	Ring
+decl	org.jscience.mathematics.function.Term#evaluate()#local:result@370	fixed	Ring	Ring
 decl	org.jscience.mathematics.function.Term#evaluate()#return	rewritable	Ring	Ring
 decl	org.jscience.mathematics.function.Term#getPower(org.jscience.mathematics.function.Variable)#param0	rewritable	Variable<?>	Variable<?>
 decl	org.jscience.mathematics.function.Term#getVariable(@primitive.int)#return	rewritable	Variable<?>	Variable<?>
@@ -886,7 +886,7 @@ decl	org.jscience.mathematics.number.Real#FACTORY	rewritable	ObjectFactory<Real>
 decl	org.jscience.mathematics.number.Real#XML	rewritable	XMLFormat<Real>	XMLFormat<Real>
 decl	org.jscience.mathematics.number.Real.#Anonymous#newInstance(java.lang.Class,javolution.xml.XMLFormat.InputElement)#param0	fixed	Class<Real>	Class<Real>
 decl	org.jscience.mathematics.vector.ComplexMatrix#FACTORY	rewritable	ObjectFactory<ComplexMatrix>	ObjectFactory<ComplexMatrix>
-decl	org.jscience.mathematics.vector.ComplexMatrix#_rows	rewritable	FastTable<ComplexVector>	FastTable<ComplexVector>
+decl	org.jscience.mathematics.vector.ComplexMatrix#_rows	fixed	FastTable<ComplexVector>	FastTable<ComplexVector>
 decl	org.jscience.mathematics.vector.ComplexMatrix#getRows()#local:rows@330	rewritable	FastTable<ComplexVector>	FastTable<ComplexVector>
 decl	org.jscience.mathematics.vector.ComplexMatrix#getRows()#return	rewritable	FastTable<ComplexVector>	FastTable<ComplexVector>
 decl	org.jscience.mathematics.vector.ComplexMatrix#minus(org.jscience.mathematics.vector.Matrix)#param0	rewritable	Matrix<Complex>	Matrix<Complex>
@@ -895,8 +895,8 @@ decl	org.jscience.mathematics.vector.ComplexMatrix#tensor(org.jscience.mathemati
 decl	org.jscience.mathematics.vector.ComplexMatrix#times(org.jscience.mathematics.vector.Matrix)#param0	fixed	Matrix<Complex>	Matrix<Complex>
 decl	org.jscience.mathematics.vector.ComplexMatrix#times(org.jscience.mathematics.vector.Vector)#param0	fixed	Vector<Complex>	Vector<Complex>
 decl	org.jscience.mathematics.vector.ComplexMatrix#valueOf(java.util.List)#local:iterator@106	rewritable	Iterator<ComplexVector>	Iterator<? extends ComplexVector>
-decl	org.jscience.mathematics.vector.ComplexMatrix#valueOf(java.util.List)#param0	rewritable	List<ComplexVector>	List<? extends ComplexVector>
-decl	org.jscience.mathematics.vector.ComplexMatrix#valueOf(org.jscience.mathematics.vector.Matrix)#param0	rewritable	Matrix<Complex>	Matrix<Complex>
+decl	org.jscience.mathematics.vector.ComplexMatrix#valueOf(java.util.List)#param0	fixed	List<ComplexVector>	List<ComplexVector>
+decl	org.jscience.mathematics.vector.ComplexMatrix#valueOf(org.jscience.mathematics.vector.Matrix)#param0	fixed	Matrix<Complex>	Matrix<Complex>
 decl	org.jscience.mathematics.vector.ComplexMatrix.Multiply#FACTORY	rewritable	ObjectFactory<Multiply>	ObjectFactory<Multiply>
 decl	org.jscience.mathematics.vector.ComplexMatrix.Multiply#_columnsResult	rewritable	FastTable<ComplexVector>	FastTable<ComplexVector>
 decl	org.jscience.mathematics.vector.ComplexMatrix.Multiply#_right	rewritable	Matrix<Complex>	Matrix<Complex>
@@ -910,11 +910,11 @@ decl	org.jscience.mathematics.vector.ComplexVector#minus(org.jscience.mathematic
 decl	org.jscience.mathematics.vector.ComplexVector#plus(org.jscience.mathematics.vector.Vector)#param0	fixed	Vector<Complex>	Vector<Complex>
 decl	org.jscience.mathematics.vector.ComplexVector#times(org.jscience.mathematics.vector.Vector)#param0	fixed	Vector<Complex>	Vector<Complex>
 decl	org.jscience.mathematics.vector.ComplexVector#valueOf(java.util.List)#local:iterator@135	rewritable	Iterator<Complex>	Iterator<? extends Complex>
-decl	org.jscience.mathematics.vector.ComplexVector#valueOf(java.util.List)#param0	rewritable	List<Complex>	List<? extends Complex>
-decl	org.jscience.mathematics.vector.ComplexVector#valueOf(org.jscience.mathematics.vector.Vector)#param0	rewritable	Vector<Complex>	Vector<? extends Complex>
+decl	org.jscience.mathematics.vector.ComplexVector#valueOf(java.util.List)#param0	fixed	List<Complex>	List<Complex>
+decl	org.jscience.mathematics.vector.ComplexVector#valueOf(org.jscience.mathematics.vector.Vector)#param0	fixed	Vector<Complex>	Vector<Complex>
 decl	org.jscience.mathematics.vector.ComplexVector.#Anonymous#newInstance(java.lang.Class,javolution.xml.XMLFormat.InputElement)#param0	fixed	Class<ComplexVector>	Class<ComplexVector>
 decl	org.jscience.mathematics.vector.DenseMatrix#FACTORY	rewritable	ObjectFactory<DenseMatrix>	ObjectFactory<DenseMatrix>
-decl	org.jscience.mathematics.vector.DenseMatrix#_rows	rewritable	FastTable<DenseVector<F>>	FastTable<DenseVector<F>>
+decl	org.jscience.mathematics.vector.DenseMatrix#_rows	fixed	FastTable<DenseVector<F>>	FastTable<DenseVector<F>>
 decl	org.jscience.mathematics.vector.DenseMatrix#adjoint()#local:M@397	rewritable	DenseMatrix<F>	DenseMatrix<F>
 decl	org.jscience.mathematics.vector.DenseMatrix#adjoint()#local:row@400	rewritable	DenseVector<F>	DenseVector<F>
 decl	org.jscience.mathematics.vector.DenseMatrix#adjoint()#return	rewritable	DenseMatrix<F>	DenseMatrix<F>
@@ -925,11 +925,11 @@ decl	org.jscience.mathematics.vector.DenseMatrix#copy()#local:M@449	rewritable	D
 decl	org.jscience.mathematics.vector.DenseMatrix#copy()#local:row@450	rewritable	DenseVector<F>	DenseVector<F>
 decl	org.jscience.mathematics.vector.DenseMatrix#copy()#return	fixed	DenseMatrix<F>	DenseMatrix<F>
 decl	org.jscience.mathematics.vector.DenseMatrix#getColumn(@primitive.int)#local:V@189	rewritable	DenseVector<F>	DenseVector<F>
-decl	org.jscience.mathematics.vector.DenseMatrix#getColumn(@primitive.int)#return	rewritable	DenseVector<F>	DenseVector<F>
+decl	org.jscience.mathematics.vector.DenseMatrix#getColumn(@primitive.int)#return	fixed	DenseVector<F>	DenseVector<F>
 decl	org.jscience.mathematics.vector.DenseMatrix#getDiagonal()#local:V@201	rewritable	DenseVector<F>	DenseVector<F>
 decl	org.jscience.mathematics.vector.DenseMatrix#getDiagonal()#return	rewritable	DenseVector<F>	DenseVector<F>
 decl	org.jscience.mathematics.vector.DenseMatrix#getRow(@primitive.int)#local:V@175	rewritable	DenseVector<F>	DenseVector<F>
-decl	org.jscience.mathematics.vector.DenseMatrix#getRow(@primitive.int)#return	rewritable	DenseVector<F>	DenseVector<F>
+decl	org.jscience.mathematics.vector.DenseMatrix#getRow(@primitive.int)#return	fixed	DenseVector<F>	DenseVector<F>
 decl	org.jscience.mathematics.vector.DenseMatrix#getRows()#local:rows@345	rewritable	FastTable<DenseVector<F>>	FastTable<DenseVector<F>>
 decl	org.jscience.mathematics.vector.DenseMatrix#getRows()#return	rewritable	FastTable<DenseVector<F>>	FastTable<DenseVector<F>>
 decl	org.jscience.mathematics.vector.DenseMatrix#inverse()#return	rewritable	DenseMatrix<F>	DenseMatrix<F>
@@ -967,12 +967,12 @@ decl	org.jscience.mathematics.vector.DenseMatrix#valueOf(Field[][])#return	rewri
 decl	org.jscience.mathematics.vector.DenseMatrix#valueOf(java.util.List)#local:M@119	rewritable	DenseMatrix<F>	DenseMatrix<F>
 decl	org.jscience.mathematics.vector.DenseMatrix#valueOf(java.util.List)#local:iterator@120	rewritable	Iterator<DenseVector<F>>	Iterator<? extends DenseVector<F>>
 decl	org.jscience.mathematics.vector.DenseMatrix#valueOf(java.util.List)#local:rowi@122	rewritable	DenseVector<F>	DenseVector<F>
-decl	org.jscience.mathematics.vector.DenseMatrix#valueOf(java.util.List)#param0	rewritable	List<DenseVector<F>>	List<? extends DenseVector<F>>
+decl	org.jscience.mathematics.vector.DenseMatrix#valueOf(java.util.List)#param0	fixed	List<DenseVector<F>>	List<DenseVector<F>>
 decl	org.jscience.mathematics.vector.DenseMatrix#valueOf(java.util.List)#return	rewritable	DenseMatrix<F>	DenseMatrix<F>
 decl	org.jscience.mathematics.vector.DenseMatrix#valueOf(org.jscience.mathematics.vector.Matrix)#local:M@143	rewritable	DenseMatrix<F>	DenseMatrix<F>
 decl	org.jscience.mathematics.vector.DenseMatrix#valueOf(org.jscience.mathematics.vector.Matrix)#local:rowi@145	rewritable	DenseVector<F>	DenseVector<F>
-decl	org.jscience.mathematics.vector.DenseMatrix#valueOf(org.jscience.mathematics.vector.Matrix)#param0	rewritable	Matrix<F>	Matrix<F>
-decl	org.jscience.mathematics.vector.DenseMatrix#valueOf(org.jscience.mathematics.vector.Matrix)#return	rewritable	DenseMatrix<F>	DenseMatrix<F>
+decl	org.jscience.mathematics.vector.DenseMatrix#valueOf(org.jscience.mathematics.vector.Matrix)#param0	fixed	Matrix<F>	Matrix<F>
+decl	org.jscience.mathematics.vector.DenseMatrix#valueOf(org.jscience.mathematics.vector.Matrix)#return	fixed	DenseMatrix<F>	DenseMatrix<F>
 decl	org.jscience.mathematics.vector.DenseMatrix#vectorization()#local:V@437	rewritable	DenseVector<F>	DenseVector<F>
 decl	org.jscience.mathematics.vector.DenseMatrix#vectorization()#local:column@439	rewritable	Vector<F>	Vector<F>
 decl	org.jscience.mathematics.vector.DenseMatrix#vectorization()#return	rewritable	Vector<F>	Vector<F>
@@ -1013,10 +1013,10 @@ decl	org.jscience.mathematics.vector.DenseVector#times(org.jscience.mathematics.
 decl	org.jscience.mathematics.vector.DenseVector#valueOf(Field[])#local:V@81	rewritable	DenseVector<F>	DenseVector<F>
 decl	org.jscience.mathematics.vector.DenseVector#valueOf(Field[])#return	rewritable	DenseVector<F>	DenseVector<F>
 decl	org.jscience.mathematics.vector.DenseVector#valueOf(java.util.List)#local:V@96	rewritable	DenseVector<F>	DenseVector<F>
-decl	org.jscience.mathematics.vector.DenseVector#valueOf(java.util.List)#param0	rewritable	List<F>	List<F>
+decl	org.jscience.mathematics.vector.DenseVector#valueOf(java.util.List)#param0	fixed	List<F>	List<F>
 decl	org.jscience.mathematics.vector.DenseVector#valueOf(java.util.List)#return	rewritable	DenseVector<F>	DenseVector<F>
 decl	org.jscience.mathematics.vector.DenseVector#valueOf(org.jscience.mathematics.vector.Vector)#local:V@110	rewritable	DenseVector<F>	DenseVector<F>
-decl	org.jscience.mathematics.vector.DenseVector#valueOf(org.jscience.mathematics.vector.Vector)#param0	rewritable	Vector<F>	Vector<F>
+decl	org.jscience.mathematics.vector.DenseVector#valueOf(org.jscience.mathematics.vector.Vector)#param0	fixed	Vector<F>	Vector<F>
 decl	org.jscience.mathematics.vector.DenseVector#valueOf(org.jscience.mathematics.vector.Vector)#return	rewritable	DenseVector<F>	DenseVector<F>
 decl	org.jscience.mathematics.vector.DenseVector.#Anonymous#cleanup(org.jscience.mathematics.vector.DenseVector)#param0	fixed	DenseVector	DenseVector
 decl	org.jscience.mathematics.vector.DenseVector.#Anonymous#create()#return	fixed	DenseVector	DenseVector
@@ -1025,7 +1025,7 @@ decl	org.jscience.mathematics.vector.DenseVector.#Anonymous#newInstance(java.lan
 decl	org.jscience.mathematics.vector.DenseVector.#Anonymous#read(javolution.xml.XMLFormat.InputElement,org.jscience.mathematics.vector.DenseVector)#param1	fixed	DenseVector	DenseVector
 decl	org.jscience.mathematics.vector.DenseVector.#Anonymous#write(org.jscience.mathematics.vector.DenseVector,javolution.xml.XMLFormat.OutputElement)#param0	fixed	DenseVector	DenseVector
 decl	org.jscience.mathematics.vector.Float64Matrix#FACTORY	rewritable	ObjectFactory<Float64Matrix>	ObjectFactory<Float64Matrix>
-decl	org.jscience.mathematics.vector.Float64Matrix#_rows	rewritable	FastTable<Float64Vector>	FastTable<Float64Vector>
+decl	org.jscience.mathematics.vector.Float64Matrix#_rows	fixed	FastTable<Float64Vector>	FastTable<Float64Vector>
 decl	org.jscience.mathematics.vector.Float64Matrix#getRows()#local:rows@332	rewritable	FastTable<Float64Vector>	FastTable<Float64Vector>
 decl	org.jscience.mathematics.vector.Float64Matrix#getRows()#return	rewritable	FastTable<Float64Vector>	FastTable<Float64Vector>
 decl	org.jscience.mathematics.vector.Float64Matrix#minus(org.jscience.mathematics.vector.Matrix)#param0	rewritable	Matrix<Float64>	Matrix<Float64>
@@ -1034,8 +1034,8 @@ decl	org.jscience.mathematics.vector.Float64Matrix#tensor(org.jscience.mathemati
 decl	org.jscience.mathematics.vector.Float64Matrix#times(org.jscience.mathematics.vector.Matrix)#param0	fixed	Matrix<Float64>	Matrix<Float64>
 decl	org.jscience.mathematics.vector.Float64Matrix#times(org.jscience.mathematics.vector.Vector)#param0	fixed	Vector<Float64>	Vector<Float64>
 decl	org.jscience.mathematics.vector.Float64Matrix#valueOf(java.util.List)#local:iterator@107	rewritable	Iterator<Float64Vector>	Iterator<? extends Float64Vector>
-decl	org.jscience.mathematics.vector.Float64Matrix#valueOf(java.util.List)#param0	rewritable	List<Float64Vector>	List<? extends Float64Vector>
-decl	org.jscience.mathematics.vector.Float64Matrix#valueOf(org.jscience.mathematics.vector.Matrix)#param0	rewritable	Matrix<Float64>	Matrix<Float64>
+decl	org.jscience.mathematics.vector.Float64Matrix#valueOf(java.util.List)#param0	fixed	List<Float64Vector>	List<Float64Vector>
+decl	org.jscience.mathematics.vector.Float64Matrix#valueOf(org.jscience.mathematics.vector.Matrix)#param0	fixed	Matrix<Float64>	Matrix<Float64>
 decl	org.jscience.mathematics.vector.Float64Matrix.Multiply#FACTORY	rewritable	ObjectFactory<Multiply>	ObjectFactory<Multiply>
 decl	org.jscience.mathematics.vector.Float64Matrix.Multiply#_columnsResult	rewritable	FastTable<Float64Vector>	FastTable<Float64Vector>
 decl	org.jscience.mathematics.vector.Float64Matrix.Multiply#_right	rewritable	Matrix<Float64>	Matrix<Float64>
@@ -1050,8 +1050,8 @@ decl	org.jscience.mathematics.vector.Float64Vector#minus(org.jscience.mathematic
 decl	org.jscience.mathematics.vector.Float64Vector#plus(org.jscience.mathematics.vector.Vector)#param0	fixed	Vector<Float64>	Vector<Float64>
 decl	org.jscience.mathematics.vector.Float64Vector#times(org.jscience.mathematics.vector.Vector)#param0	fixed	Vector<Float64>	Vector<Float64>
 decl	org.jscience.mathematics.vector.Float64Vector#valueOf(java.util.List)#local:iterator@127	rewritable	Iterator<Float64>	Iterator<? extends Float64>
-decl	org.jscience.mathematics.vector.Float64Vector#valueOf(java.util.List)#param0	rewritable	List<Float64>	List<? extends Float64>
-decl	org.jscience.mathematics.vector.Float64Vector#valueOf(org.jscience.mathematics.vector.Vector)#param0	rewritable	Vector<Float64>	Vector<? extends Float64>
+decl	org.jscience.mathematics.vector.Float64Vector#valueOf(java.util.List)#param0	fixed	List<Float64>	List<Float64>
+decl	org.jscience.mathematics.vector.Float64Vector#valueOf(org.jscience.mathematics.vector.Vector)#param0	fixed	Vector<Float64>	Vector<Float64>
 decl	org.jscience.mathematics.vector.Float64Vector.#Anonymous#newInstance(java.lang.Class,javolution.xml.XMLFormat.InputElement)#param0	fixed	Class<Float64Vector>	Class<Float64Vector>
 decl	org.jscience.mathematics.vector.LUDecomposition#FACTORY	rewritable	ObjectFactory<LUDecomposition>	ObjectFactory<LUDecomposition>
 decl	org.jscience.mathematics.vector.LUDecomposition#NUMERIC_COMPARATOR	fixed	Comparator<Field>	Comparator<Field>
@@ -1059,7 +1059,7 @@ decl	org.jscience.mathematics.vector.LUDecomposition#PIVOT_COMPARATOR	rewritable
 decl	org.jscience.mathematics.vector.LUDecomposition#_LU	rewritable	DenseMatrix<F>	DenseMatrix<F>
 decl	org.jscience.mathematics.vector.LUDecomposition#_pivots	rewritable	FastTable<Index>	FastTable<Index>
 decl	org.jscience.mathematics.vector.LUDecomposition#construct(org.jscience.mathematics.vector.Matrix)#local:cmp@129	rewritable	Comparator<Field>	Comparator<? super Field>
-decl	org.jscience.mathematics.vector.LUDecomposition#construct(org.jscience.mathematics.vector.Matrix)#param0	rewritable	Matrix<F>	Matrix<F>
+decl	org.jscience.mathematics.vector.LUDecomposition#construct(org.jscience.mathematics.vector.Matrix)#param0	fixed	Matrix<F>	Matrix<F>
 decl	org.jscience.mathematics.vector.LUDecomposition#createNullDenseMatrix(@primitive.int,@primitive.int)#local:M@241	rewritable	DenseMatrix<F>	DenseMatrix<F>
 decl	org.jscience.mathematics.vector.LUDecomposition#createNullDenseMatrix(@primitive.int,@primitive.int)#local:V@243	rewritable	DenseVector<F>	DenseVector<F>
 decl	org.jscience.mathematics.vector.LUDecomposition#createNullDenseMatrix(@primitive.int,@primitive.int)#return	rewritable	DenseMatrix<F>	DenseMatrix<F>
@@ -1094,24 +1094,24 @@ decl	org.jscience.mathematics.vector.Matrix#divide(org.jscience.mathematics.vect
 decl	org.jscience.mathematics.vector.Matrix#equals(java.lang.Object)#local:M@486	rewritable	Matrix<?>	Matrix<?>
 decl	org.jscience.mathematics.vector.Matrix#equals(org.jscience.mathematics.vector.Matrix,java.util.Comparator)#param0	fixed	Matrix<F>	Matrix<F>
 decl	org.jscience.mathematics.vector.Matrix#equals(org.jscience.mathematics.vector.Matrix,java.util.Comparator)#param1	rewritable	Comparator<F>	Comparator<? super F>
-decl	org.jscience.mathematics.vector.Matrix#getColumn(@primitive.int)#return	rewritable	Vector<F>	Vector<F>
+decl	org.jscience.mathematics.vector.Matrix#getColumn(@primitive.int)#return	fixed	Vector<F>	Vector<F>
 decl	org.jscience.mathematics.vector.Matrix#getDiagonal()#return	rewritable	Vector<F>	Vector<F>
-decl	org.jscience.mathematics.vector.Matrix#getRow(@primitive.int)#return	rewritable	Vector<F>	Vector<F>
+decl	org.jscience.mathematics.vector.Matrix#getRow(@primitive.int)#return	fixed	Vector<F>	Vector<F>
 decl	org.jscience.mathematics.vector.Matrix#inverse()#return	rewritable	Matrix<F>	Matrix<F>
 decl	org.jscience.mathematics.vector.Matrix#minus(org.jscience.mathematics.vector.Matrix)#param0	rewritable	Matrix<F>	Matrix<F>
 decl	org.jscience.mathematics.vector.Matrix#minus(org.jscience.mathematics.vector.Matrix)#return	rewritable	Matrix<F>	Matrix<F>
 decl	org.jscience.mathematics.vector.Matrix#opposite()#return	fixed	Matrix<F>	Matrix<F>
 decl	org.jscience.mathematics.vector.Matrix#plus(org.jscience.mathematics.vector.Matrix)#param0	fixed	Matrix<F>	Matrix<F>
 decl	org.jscience.mathematics.vector.Matrix#plus(org.jscience.mathematics.vector.Matrix)#return	fixed	Matrix<F>	Matrix<F>
-decl	org.jscience.mathematics.vector.Matrix#pow(@primitive.int)#local:pow2@347	rewritable	Matrix<F>	Matrix<F>
-decl	org.jscience.mathematics.vector.Matrix#pow(@primitive.int)#local:result@348	rewritable	Matrix<F>	Matrix<F>
+decl	org.jscience.mathematics.vector.Matrix#pow(@primitive.int)#local:pow2@347	fixed	Matrix<F>	Matrix<F>
+decl	org.jscience.mathematics.vector.Matrix#pow(@primitive.int)#local:result@348	fixed	Matrix<F>	Matrix<F>
 decl	org.jscience.mathematics.vector.Matrix#pow(@primitive.int)#return	rewritable	Matrix<F>	Matrix<F>
 decl	org.jscience.mathematics.vector.Matrix#pseudoInverse()#local:thisTranspose@255	rewritable	Matrix<F>	Matrix<F>
 decl	org.jscience.mathematics.vector.Matrix#pseudoInverse()#return	rewritable	Matrix<F>	Matrix<F>
-decl	org.jscience.mathematics.vector.Matrix#solve(org.jscience.mathematics.vector.Matrix)#param0	rewritable	Matrix<F>	Matrix<F>
+decl	org.jscience.mathematics.vector.Matrix#solve(org.jscience.mathematics.vector.Matrix)#param0	fixed	Matrix<F>	Matrix<F>
 decl	org.jscience.mathematics.vector.Matrix#solve(org.jscience.mathematics.vector.Matrix)#return	rewritable	Matrix<F>	Matrix<F>
 decl	org.jscience.mathematics.vector.Matrix#solve(org.jscience.mathematics.vector.Vector)#local:M@318	rewritable	DenseMatrix<F>	DenseMatrix<F>
-decl	org.jscience.mathematics.vector.Matrix#solve(org.jscience.mathematics.vector.Vector)#param0	rewritable	Vector<F>	Vector<F>
+decl	org.jscience.mathematics.vector.Matrix#solve(org.jscience.mathematics.vector.Vector)#param0	fixed	Vector<F>	Vector<F>
 decl	org.jscience.mathematics.vector.Matrix#solve(org.jscience.mathematics.vector.Vector)#return	rewritable	Vector<F>	Vector<F>
 decl	org.jscience.mathematics.vector.Matrix#tensor(org.jscience.mathematics.vector.Matrix)#param0	fixed	Matrix<F>	Matrix<F>
 decl	org.jscience.mathematics.vector.Matrix#tensor(org.jscience.mathematics.vector.Matrix)#return	rewritable	Matrix<F>	Matrix<F>
@@ -1125,7 +1125,7 @@ decl	org.jscience.mathematics.vector.Matrix#vectorization()#return	rewritable	Ve
 decl	org.jscience.mathematics.vector.Matrix.#Anonymous#read(javolution.xml.XMLFormat.InputElement,org.jscience.mathematics.vector.Matrix)#param1	fixed	Matrix	Matrix
 decl	org.jscience.mathematics.vector.Matrix.#Anonymous#write(org.jscience.mathematics.vector.Matrix,javolution.xml.XMLFormat.OutputElement)#param0	fixed	Matrix	Matrix
 decl	org.jscience.mathematics.vector.SparseMatrix#FACTORY	rewritable	ObjectFactory<SparseMatrix>	ObjectFactory<SparseMatrix>
-decl	org.jscience.mathematics.vector.SparseMatrix#_rows	rewritable	FastTable<SparseVector<F>>	FastTable<SparseVector<F>>
+decl	org.jscience.mathematics.vector.SparseMatrix#_rows	fixed	FastTable<SparseVector<F>>	FastTable<SparseVector<F>>
 decl	org.jscience.mathematics.vector.SparseMatrix#adjoint()#local:M@430	rewritable	SparseMatrix<F>	SparseMatrix<F>
 decl	org.jscience.mathematics.vector.SparseMatrix#adjoint()#local:row@433	rewritable	SparseVector<F>	SparseVector<F>
 decl	org.jscience.mathematics.vector.SparseMatrix#adjoint()#return	rewritable	SparseMatrix<F>	SparseMatrix<F>
@@ -1142,13 +1142,13 @@ decl	org.jscience.mathematics.vector.SparseMatrix#determinant()#local:end@376	re
 decl	org.jscience.mathematics.vector.SparseMatrix#determinant()#local:row0@374	rewritable	SparseVector<F>	SparseVector<F>
 decl	org.jscience.mathematics.vector.SparseMatrix#getColumn(@primitive.int)#local:V@238	rewritable	SparseVector<F>	SparseVector<F>
 decl	org.jscience.mathematics.vector.SparseMatrix#getColumn(@primitive.int)#local:row@240	rewritable	SparseVector<F>	SparseVector<F>
-decl	org.jscience.mathematics.vector.SparseMatrix#getColumn(@primitive.int)#return	rewritable	SparseVector<F>	SparseVector<F>
+decl	org.jscience.mathematics.vector.SparseMatrix#getColumn(@primitive.int)#return	fixed	SparseVector<F>	SparseVector<F>
 decl	org.jscience.mathematics.vector.SparseMatrix#getDiagonal()#local:V@254	rewritable	SparseVector<F>	SparseVector<F>
 decl	org.jscience.mathematics.vector.SparseMatrix#getDiagonal()#local:row@256	rewritable	SparseVector<F>	SparseVector<F>
 decl	org.jscience.mathematics.vector.SparseMatrix#getDiagonal()#return	rewritable	SparseVector<F>	SparseVector<F>
 decl	org.jscience.mathematics.vector.SparseMatrix#getRow(@primitive.int)#local:V@220	rewritable	SparseVector<F>	SparseVector<F>
 decl	org.jscience.mathematics.vector.SparseMatrix#getRow(@primitive.int)#local:row@222	rewritable	SparseVector<F>	SparseVector<F>
-decl	org.jscience.mathematics.vector.SparseMatrix#getRow(@primitive.int)#return	rewritable	SparseVector<F>	SparseVector<F>
+decl	org.jscience.mathematics.vector.SparseMatrix#getRow(@primitive.int)#return	fixed	SparseVector<F>	SparseVector<F>
 decl	org.jscience.mathematics.vector.SparseMatrix#getRows()#local:rows@341	rewritable	FastTable<SparseVector<F>>	FastTable<SparseVector<F>>
 decl	org.jscience.mathematics.vector.SparseMatrix#getRows()#return	rewritable	FastTable<SparseVector<F>>	FastTable<SparseVector<F>>
 decl	org.jscience.mathematics.vector.SparseMatrix#inverse()#local:A@353	rewritable	SparseMatrix<F>	SparseMatrix<F>
@@ -1165,7 +1165,7 @@ decl	org.jscience.mathematics.vector.SparseMatrix#opposite()#return	fixed	Sparse
 decl	org.jscience.mathematics.vector.SparseMatrix#plus(org.jscience.mathematics.vector.Matrix)#local:M@278	rewritable	SparseMatrix<F>	SparseMatrix<F>
 decl	org.jscience.mathematics.vector.SparseMatrix#plus(org.jscience.mathematics.vector.Matrix)#param0	fixed	Matrix<F>	Matrix<F>
 decl	org.jscience.mathematics.vector.SparseMatrix#plus(org.jscience.mathematics.vector.Matrix)#return	fixed	SparseMatrix<F>	SparseMatrix<F>
-decl	org.jscience.mathematics.vector.SparseMatrix#solve(org.jscience.mathematics.vector.Matrix)#param0	rewritable	Matrix<F>	Matrix<F>
+decl	org.jscience.mathematics.vector.SparseMatrix#solve(org.jscience.mathematics.vector.Matrix)#param0	fixed	Matrix<F>	Matrix<F>
 decl	org.jscience.mathematics.vector.SparseMatrix#solve(org.jscience.mathematics.vector.Matrix)#return	rewritable	Matrix<F>	Matrix<F>
 decl	org.jscience.mathematics.vector.SparseMatrix#tensor(org.jscience.mathematics.vector.Matrix)#local:M@456	rewritable	SparseMatrix<F>	SparseMatrix<F>
 decl	org.jscience.mathematics.vector.SparseMatrix#tensor(org.jscience.mathematics.vector.Matrix)#local:e@463	rewritable	FastMap.Entry<Index, F>	FastMap.Entry<? extends Index, F>
@@ -1194,9 +1194,9 @@ decl	org.jscience.mathematics.vector.SparseMatrix#valueOf(SparseVector[])#return
 decl	org.jscience.mathematics.vector.SparseMatrix#valueOf(java.util.List)#local:M@135	rewritable	SparseMatrix<F>	SparseMatrix<F>
 decl	org.jscience.mathematics.vector.SparseMatrix#valueOf(java.util.List)#local:iterator@136	rewritable	Iterator<SparseVector<F>>	Iterator<? extends SparseVector<F>>
 decl	org.jscience.mathematics.vector.SparseMatrix#valueOf(java.util.List)#local:rowi@138	rewritable	SparseVector<F>	SparseVector<F>
-decl	org.jscience.mathematics.vector.SparseMatrix#valueOf(java.util.List)#param0	rewritable	List<SparseVector<F>>	List<? extends SparseVector<F>>
+decl	org.jscience.mathematics.vector.SparseMatrix#valueOf(java.util.List)#param0	fixed	List<SparseVector<F>>	List<SparseVector<F>>
 decl	org.jscience.mathematics.vector.SparseMatrix#valueOf(java.util.List)#return	rewritable	SparseMatrix<F>	SparseMatrix<F>
-decl	org.jscience.mathematics.vector.SparseMatrix#valueOf(org.jscience.mathematics.vector.Matrix,org.jscience.mathematics.structure.Field)#param0	rewritable	Matrix<F>	Matrix<F>
+decl	org.jscience.mathematics.vector.SparseMatrix#valueOf(org.jscience.mathematics.vector.Matrix,org.jscience.mathematics.structure.Field)#param0	fixed	Matrix<F>	Matrix<F>
 decl	org.jscience.mathematics.vector.SparseMatrix#valueOf(org.jscience.mathematics.vector.Matrix,org.jscience.mathematics.structure.Field)#return	rewritable	SparseMatrix<F>	SparseMatrix<F>
 decl	org.jscience.mathematics.vector.SparseMatrix#valueOf(org.jscience.mathematics.vector.Matrix,org.jscience.mathematics.structure.Field,javolution.util.FastComparator)#local:M@178	rewritable	SparseMatrix<F>	SparseMatrix<F>
 decl	org.jscience.mathematics.vector.SparseMatrix#valueOf(org.jscience.mathematics.vector.Matrix,org.jscience.mathematics.structure.Field,javolution.util.FastComparator)#local:rowi@180	rewritable	SparseVector<F>	SparseVector<F>
@@ -1230,7 +1230,7 @@ decl	org.jscience.mathematics.vector.SparseVector#plus(org.jscience.mathematics.
 decl	org.jscience.mathematics.vector.SparseVector#plus(org.jscience.mathematics.vector.SparseVector)#local:e@212	fixed	FastMap.Entry<Index, F>	FastMap.Entry<Index, F>
 decl	org.jscience.mathematics.vector.SparseVector#plus(org.jscience.mathematics.vector.SparseVector)#local:entry@215	fixed	FastMap.Entry<Index, F>	FastMap.Entry<Index, F>
 decl	org.jscience.mathematics.vector.SparseVector#plus(org.jscience.mathematics.vector.SparseVector)#local:n@212	rewritable	FastMap.Entry<Index, F>	FastMap.Entry<? extends Index, F>
-decl	org.jscience.mathematics.vector.SparseVector#plus(org.jscience.mathematics.vector.SparseVector)#param0	rewritable	SparseVector<F>	SparseVector<F>
+decl	org.jscience.mathematics.vector.SparseVector#plus(org.jscience.mathematics.vector.SparseVector)#param0	fixed	SparseVector<F>	SparseVector<F>
 decl	org.jscience.mathematics.vector.SparseVector#plus(org.jscience.mathematics.vector.SparseVector)#return	rewritable	SparseVector<F>	SparseVector<F>
 decl	org.jscience.mathematics.vector.SparseVector#plus(org.jscience.mathematics.vector.Vector)#param0	fixed	Vector<F>	Vector<F>
 decl	org.jscience.mathematics.vector.SparseVector#plus(org.jscience.mathematics.vector.Vector)#return	fixed	SparseVector<F>	SparseVector<F>
@@ -1249,14 +1249,14 @@ decl	org.jscience.mathematics.vector.SparseVector#valueOf(@primitive.int,org.jsc
 decl	org.jscience.mathematics.vector.SparseVector#valueOf(org.jscience.mathematics.vector.SparseVector,org.jscience.mathematics.structure.Field,javolution.util.FastComparator)#local:V@159	rewritable	SparseVector<F>	SparseVector<F>
 decl	org.jscience.mathematics.vector.SparseVector#valueOf(org.jscience.mathematics.vector.SparseVector,org.jscience.mathematics.structure.Field,javolution.util.FastComparator)#local:e@160	fixed	FastMap.Entry<Index, F>	FastMap.Entry<Index, F>
 decl	org.jscience.mathematics.vector.SparseVector#valueOf(org.jscience.mathematics.vector.SparseVector,org.jscience.mathematics.structure.Field,javolution.util.FastComparator)#local:n@160	rewritable	FastMap.Entry<Index, F>	FastMap.Entry<? extends Index, F>
-decl	org.jscience.mathematics.vector.SparseVector#valueOf(org.jscience.mathematics.vector.SparseVector,org.jscience.mathematics.structure.Field,javolution.util.FastComparator)#param0	rewritable	SparseVector<F>	SparseVector<F>
-decl	org.jscience.mathematics.vector.SparseVector#valueOf(org.jscience.mathematics.vector.SparseVector,org.jscience.mathematics.structure.Field,javolution.util.FastComparator)#param2	rewritable	FastComparator<? super F>	FastComparator<? super F>
+decl	org.jscience.mathematics.vector.SparseVector#valueOf(org.jscience.mathematics.vector.SparseVector,org.jscience.mathematics.structure.Field,javolution.util.FastComparator)#param0	fixed	SparseVector<F>	SparseVector<F>
+decl	org.jscience.mathematics.vector.SparseVector#valueOf(org.jscience.mathematics.vector.SparseVector,org.jscience.mathematics.structure.Field,javolution.util.FastComparator)#param2	fixed	FastComparator<? super F>	FastComparator<? super F>
 decl	org.jscience.mathematics.vector.SparseVector#valueOf(org.jscience.mathematics.vector.SparseVector,org.jscience.mathematics.structure.Field,javolution.util.FastComparator)#return	rewritable	SparseVector<F>	SparseVector<F>
-decl	org.jscience.mathematics.vector.SparseVector#valueOf(org.jscience.mathematics.vector.Vector,org.jscience.mathematics.structure.Field)#param0	rewritable	Vector<F>	Vector<? extends F>
+decl	org.jscience.mathematics.vector.SparseVector#valueOf(org.jscience.mathematics.vector.Vector,org.jscience.mathematics.structure.Field)#param0	fixed	Vector<F>	Vector<F>
 decl	org.jscience.mathematics.vector.SparseVector#valueOf(org.jscience.mathematics.vector.Vector,org.jscience.mathematics.structure.Field)#return	rewritable	SparseVector<F>	SparseVector<F>
 decl	org.jscience.mathematics.vector.SparseVector#valueOf(org.jscience.mathematics.vector.Vector,org.jscience.mathematics.structure.Field,javolution.util.FastComparator)#local:V@148	rewritable	SparseVector<F>	SparseVector<F>
-decl	org.jscience.mathematics.vector.SparseVector#valueOf(org.jscience.mathematics.vector.Vector,org.jscience.mathematics.structure.Field,javolution.util.FastComparator)#param0	rewritable	Vector<F>	Vector<? extends F>
-decl	org.jscience.mathematics.vector.SparseVector#valueOf(org.jscience.mathematics.vector.Vector,org.jscience.mathematics.structure.Field,javolution.util.FastComparator)#param2	rewritable	FastComparator<? super F>	FastComparator<? super F>
+decl	org.jscience.mathematics.vector.SparseVector#valueOf(org.jscience.mathematics.vector.Vector,org.jscience.mathematics.structure.Field,javolution.util.FastComparator)#param0	fixed	Vector<F>	Vector<F>
+decl	org.jscience.mathematics.vector.SparseVector#valueOf(org.jscience.mathematics.vector.Vector,org.jscience.mathematics.structure.Field,javolution.util.FastComparator)#param2	fixed	FastComparator<? super F>	FastComparator<? super F>
 decl	org.jscience.mathematics.vector.SparseVector#valueOf(org.jscience.mathematics.vector.Vector,org.jscience.mathematics.structure.Field,javolution.util.FastComparator)#return	rewritable	SparseVector<F>	SparseVector<F>
 decl	org.jscience.mathematics.vector.SparseVector.#Anonymous#cleanup(org.jscience.mathematics.vector.SparseVector)#param0	fixed	SparseVector	SparseVector
 decl	org.jscience.mathematics.vector.SparseVector.#Anonymous#create()#return	fixed	SparseVector	SparseVector
@@ -1338,8 +1338,8 @@ decl	org.jscience.physics.amount.Amount#plus(org.jscience.physics.amount.Amount)
 decl	org.jscience.physics.amount.Amount#plus(org.jscience.physics.amount.Amount)#local:thatToUnit@424	rewritable	Amount	Amount
 decl	org.jscience.physics.amount.Amount#plus(org.jscience.physics.amount.Amount)#param0	fixed	Amount	Amount
 decl	org.jscience.physics.amount.Amount#plus(org.jscience.physics.amount.Amount)#return	fixed	Amount<Q>	Amount<Q>
-decl	org.jscience.physics.amount.Amount#pow(@primitive.int)#local:pow2@725	rewritable	Amount<?>	Amount<?>
-decl	org.jscience.physics.amount.Amount#pow(@primitive.int)#local:result@726	rewritable	Amount<?>	Amount<?>
+decl	org.jscience.physics.amount.Amount#pow(@primitive.int)#local:pow2@725	fixed	Amount<?>	Amount<?>
+decl	org.jscience.physics.amount.Amount#pow(@primitive.int)#local:result@726	fixed	Amount<?>	Amount<?>
 decl	org.jscience.physics.amount.Amount#pow(@primitive.int)#return	fixed	Amount<? extends Quantity>	Amount<? extends Quantity>
 decl	org.jscience.physics.amount.Amount#productOf(javax.measure.unit.Unit,javax.measure.unit.Unit)#local:leftTable@890	rewritable	FastMap<Unit<?>, Unit<?>>	FastMap<Unit<?>, Unit<?>>
 decl	org.jscience.physics.amount.Amount#productOf(javax.measure.unit.Unit,javax.measure.unit.Unit)#local:result@893	rewritable	Unit<?>	Unit<?>
@@ -1396,7 +1396,7 @@ decl	org.jscience.physics.amount.AmountFormat.BracketError#parse(java.lang.CharS
 decl	org.jscience.physics.amount.AmountFormat.ExactDigitsOnly#format(org.jscience.physics.amount.Amount,java.lang.Appendable)#param0	fixed	Amount	Amount
 decl	org.jscience.physics.amount.AmountFormat.ExactDigitsOnly#parse(java.lang.CharSequence,javolution.text.TextFormat.Cursor)#return	fixed	Amount<?>	Amount<?>
 decl	org.jscience.physics.amount.AmountFormat.PlusMinusError#format(org.jscience.physics.amount.Amount,java.lang.Appendable)#param0	fixed	Amount	Amount
-decl	org.jscience.physics.amount.AmountFormat.PlusMinusError#parse(java.lang.CharSequence,javolution.text.TextFormat.Cursor)#local:unit@178	rewritable	Unit<?>	Unit<?>
+decl	org.jscience.physics.amount.AmountFormat.PlusMinusError#parse(java.lang.CharSequence,javolution.text.TextFormat.Cursor)#local:unit@178	fixed	Unit<?>	Unit<?>
 decl	org.jscience.physics.amount.AmountFormat.PlusMinusError#parse(java.lang.CharSequence,javolution.text.TextFormat.Cursor)#local:unit@193	rewritable	Unit<?>	Unit<?>
 decl	org.jscience.physics.amount.AmountFormat.PlusMinusError#parse(java.lang.CharSequence,javolution.text.TextFormat.Cursor)#return	fixed	Amount<?>	Amount<?>
 decl	org.jscience.physics.amount.Constants#Eh	rewritable	Amount<?>	Amount<?>
@@ -1488,8 +1488,8 @@ variance	org.jscience.mathematics.function.DiscreteFunction#X	o
 variance	org.jscience.mathematics.function.DiscreteFunction#Y	o
 variance	org.jscience.mathematics.function.Function#X	o
 variance	org.jscience.mathematics.function.Function#Y	o
-variance	org.jscience.mathematics.function.Interpolator#P	-
-variance	org.jscience.mathematics.function.Interpolator#V	+
+variance	org.jscience.mathematics.function.Interpolator#P	o
+variance	org.jscience.mathematics.function.Interpolator#V	o
 variance	org.jscience.mathematics.function.Interpolator.Linear#F	o
 variance	org.jscience.mathematics.function.Polynomial#R	o
 variance	org.jscience.mathematics.function.RationalFunction#F	o

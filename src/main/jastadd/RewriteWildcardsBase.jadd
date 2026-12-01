@@ -114,7 +114,14 @@ aspect RewriteWildcardsBase
 		if(isMethodParam()) {
 			MethodDecl meth = (MethodDecl) enclosingBodyDecl();
 			return (!meth.isStatic() && type().isTypeVariable()) ?
-				false : minimalRewriteCheck(this);
+				false : minimalRewriteCheck(this)
+				        // unsafe rewrite 3: see Overloads.jrag
+				        && meth.parametersMayGeneralize();
+		}
+		else if (enclosingBodyDecl() instanceof ConstructorDecl) {
+			// unsafe rewrite 5 (constructors): see Overloads.jrag
+			return minimalRewriteCheck(this)
+				&& ((ConstructorDecl) enclosingBodyDecl()).parametersMayGeneralize();
 		}
 		else return minimalRewriteCheck(this);
 	}
@@ -124,7 +131,11 @@ aspect RewriteWildcardsBase
 	
 	public static boolean ASTNode.minimalRewriteCheck(InfluenceNode node) {
 		return node.isFromSource() &&
-		       node.getTypeAccess().inferredTypeKeepsMethodVars();
+		       node.getTypeAccess().inferredTypeKeepsMethodVars() &&
+		       // unsafe rewrite 2: see ConditionalBranches.jrag
+		       !node.affectsConditionalBranchType() &&
+		       // calls ExtendJ can't resolve: see UnresolvedCalls.jrag
+		       !node.affectsUnresolvedCall();
 	}
 
 	syn boolean Access.inferredTypeKeepsMethodVars() =

@@ -1,0 +1,89 @@
+import java.util.Set;
+
+/**
+ * Calls that ExtendJ can't resolve (docs/known-unsafe-rewrites.md, "Unresolved
+ * calls"): if a method or constructor call can't be resolved, the declarations
+ * whose types determine the types of its arguments or its receiver are not
+ * generalized. VarJ's influence edges from an argument to its parameter need
+ * the called method, so an unresolved call has none, and generalizing what
+ * flows into it could break it. ExtendJ fails to resolve some calls that
+ * javac accepts, mostly between generic overloads ("several most specific
+ * methods").
+ *
+ * Like ConditionalBranches, the set is computed once, outside any circular
+ * evaluation, and kept in a plain field read by minimalRewriteCheck.
+ */
+aspect UnresolvedCalls
+{
+	private Set<InfluenceNode> Program.unresolvedCallNodes = null;
+
+	/** The source declarations whose types determine the type of an argument
+	 *  or the receiver of a call ExtendJ couldn't resolve. */
+	public Set<InfluenceNode> Program.unresolvedCallNodes() {
+		if (unresolvedCallNodes != null) {
+			return unresolvedCallNodes;
+		}
+		Set<InfluenceNode> nodes = ASTUtils.createSet();
+		for (CompilationUnit unit : ASTUtils.getDefaultProgramQuery().getSrcCompilationUnits(this)) {
+			unit.collectUnresolvedCallNodes(nodes);
+		}
+		if (!state().inCircle()) { // see PhasedEvaluation.jrag, "Memo fields"
+			unresolvedCallNodes = nodes;
+		}
+		return nodes;
+	}
+
+	public void ASTNode.collectUnresolvedCallNodes(Set<InfluenceNode> nodes) {
+		for (int i = 0; i < getNumChild(); i++) {
+			getChild(i).collectUnresolvedCallNodes(nodes);
+		}
+	}
+
+	public void MethodAccess.collectUnresolvedCallNodes(Set<InfluenceNode> nodes) {
+		if (decl() instanceof UnknownMethodDecl) {
+			for (int i = 0; i < getNumArg(); i++) {
+				addNodesAffectingType(getArg(i), nodes);
+			}
+			if (isQualified()) {
+				addNodesAffectingType(qualifier(), nodes);
+			}
+		}
+		super.collectUnresolvedCallNodes(nodes);
+	}
+
+	public void ClassInstanceExpr.collectUnresolvedCallNodes(Set<InfluenceNode> nodes) {
+		if (decl() == unknownConstructor()) {
+			for (int i = 0; i < getNumArg(); i++) {
+				addNodesAffectingType(getArg(i), nodes);
+			}
+		}
+		super.collectUnresolvedCallNodes(nodes);
+	}
+
+	public void ConstructorAccess.collectUnresolvedCallNodes(Set<InfluenceNode> nodes) {
+		if (decl() == unknownConstructor()) {
+			for (int i = 0; i < getNumArg(); i++) {
+				addNodesAffectingType(getArg(i), nodes);
+			}
+		}
+		super.collectUnresolvedCallNodes(nodes);
+	}
+
+	/** Adds the source declarations in e.nodesAffectingType(), unless e has a
+	 *  primitive type (which no rewrite can change). */
+	public static void ASTNode.addNodesAffectingType(Expr e, Set<InfluenceNode> nodes) {
+		if (e.type().isPrimitiveType()) {
+			return;
+		}
+		for (InfluenceNode node : e.nodesAffectingType()) {
+			if (node != null) {
+				nodes.add(node.sourceDecl());
+			}
+		}
+	}
+
+	/** True if this declaration's type determines the type of an argument or
+	 *  the receiver of an unresolved call. */
+	syn boolean InfluenceNode.affectsUnresolvedCall() =
+		program().unresolvedCallNodes().contains(sourceDecl());
+}

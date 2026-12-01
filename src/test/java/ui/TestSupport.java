@@ -76,7 +76,9 @@ final class TestSupport
 			try (Stream<Path> s = Files.walk(dir)) {
 				files = s.filter(f -> f.toString().endsWith(".java")).map(Path::toFile).collect(Collectors.toList());
 			}
-			List<String> opts = new ArrayList<>(Arrays.asList("-nowarn", "-d", classesDir.toString()));
+			// Keep type-checking after syntax errors (javac 8 and 9+ spellings; unknown -XD keys are ignored).
+			List<String> opts = new ArrayList<>(Arrays.asList("-nowarn", "-XDshouldStopPolicyIfError=FLOW",
+				"-XDshould-stop.ifError=FLOW", "-d", classesDir.toString()));
 			opts.addAll(options);
 			javac.getTask(null, fm, diagnostics, opts, null, fm.getJavaFileObjectsFromFiles(files)).call();
 		}
