@@ -52,6 +52,8 @@ CI runs `./gradlew test` on every pull request and push to `main` (`.github/work
 
 Build the launcher once with `./gradlew installDist`. To run it as `varj` from anywhere, link it into a directory on your `PATH`, e.g. `ln -s "$PWD/build/install/varj/bin/varj" ~/.local/bin/varj`.
 
+To see it work first, run `scripts/demo.sh`: it builds the launcher if needed, runs `varj` on a small example in a temporary directory, and shows the diff.
+
 Give it Java source files or directories:
 
 ```bash
