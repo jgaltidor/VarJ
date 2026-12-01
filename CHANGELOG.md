@@ -20,6 +20,7 @@ The modernized VarJ: the 2014 analysis on the ExtendJ compiler, with a Gradle bu
 - **The analysis is evaluated in phases after compilation** (`PhasedEvaluation.jrag`). This fixes JastAdd 2.3's per-iteration caching inside circular attributes and made the analysis about 4 times faster ([#7]). The attribute audit then made it about 25 times faster again: all the paper's libraries run in under a minute, down from 16 minutes ([#12]).
 - **Each declaration is counted once** in the statistics, so the numbers differ from the paper's; see `experiments/explained-differences.md` ([#7]).
 - The README is rewritten for users ([#8]).
+- Gson 2.15.0 (from 2.11.0) and, for the tests, JUnit 5.14.5 (from 5.10.5) ([#17], [#18]).
 
 ### Added
 
@@ -34,7 +35,7 @@ The modernized VarJ: the 2014 analysis on the ExtendJ compiler, with a Gradle bu
 - `experiments/baseline-legacy/` (the 2014 tool's output, rebuilt by `docker/legacy/run-baseline.sh`) and `experiments/baseline-extendj/` (the reference run) ([#1], [#7]).
 - **CI** (`.github/workflows/test.yml`) runs `./gradlew test` on pull requests and pushes to `main` ([#11]).
 - `scripts/build.sh`: fetches the ExtendJ submodule if it's missing, checks the JDK and builds. Gradle also fetches a missing submodule (for IDE imports) and downloads a missing JDK 8 (Foojay). IntelliJ and Eclipse import the project ([#13], [#14]).
-- This changelog, `DEVELOPMENT.md`, `.editorconfig`, `.gitattributes`, `.dockerignore` and a Dependabot configuration.
+- This changelog, `DEVELOPMENT.md`, `.editorconfig`, `.gitattributes`, `.dockerignore` and a Dependabot configuration ([#16]).
 
 ### Fixed
 
@@ -45,6 +46,7 @@ The modernized VarJ: the 2014 analysis on the ExtendJ compiler, with a Gradle bu
   - Calls that ExtendJ can't resolve, which had no influence edges ([#10]).
   - Overrides missed when the erasures differ (JScience `Interpolator.Linear`) ([#10]).
 - The rewrite-then-compile check read sources as ISO-8859-1 instead of UTF-8 and stopped type-checking after syntax errors, which hid errors ([#10]).
+- A Gradle deprecation warning from `build.gradle` (the `exceptionFormat` assignment) ([#19]).
 
 ### Removed
 
@@ -67,3 +69,7 @@ The modernized VarJ: the 2014 analysis on the ExtendJ compiler, with a Gradle bu
 [#13]: https://github.com/jgaltidor/VarJ/pull/13
 [#14]: https://github.com/jgaltidor/VarJ/pull/14
 [#15]: https://github.com/jgaltidor/VarJ/pull/15
+[#16]: https://github.com/jgaltidor/VarJ/pull/16
+[#17]: https://github.com/jgaltidor/VarJ/pull/17
+[#18]: https://github.com/jgaltidor/VarJ/pull/18
+[#19]: https://github.com/jgaltidor/VarJ/pull/19
