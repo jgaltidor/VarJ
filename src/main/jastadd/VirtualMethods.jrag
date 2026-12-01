@@ -4,8 +4,58 @@ import java.util.Set;
 
 aspect VirtualMethods
 {
-	syn lazy java.util.List<MethodDecl> MethodDecl.overridingMethods() {
-		java.util.List<TypeDecl> subtypes = program().findSubtypes(hostType());
+	// The overriding and overridden methods of each source method are
+	// computed once, in phase 1 of Program.evaluateInPhases()
+	// (PhasedEvaluation.jrag), and kept in plain fields: subtype() is circular
+	// in ExtendJ, and findSubtypes walks the whole program. Methods not
+	// precomputed (outside the source) fall back to the attributes.
+
+	private java.util.List<MethodDecl> MethodDecl.overridingMethodsMemo = null;
+	private java.util.List<MethodDecl> MethodDecl.overriddenMethodsMemo = null;
+
+	public java.util.List<MethodDecl> MethodDecl.overridingMethods() {
+		return overridingMethodsMemo != null ? overridingMethodsMemo : overridingMethodsAttr();
+	}
+
+	public java.util.List<MethodDecl> MethodDecl.overriddenMethods() {
+		return overriddenMethodsMemo != null ? overriddenMethodsMemo : overriddenMethodsAttr();
+	}
+
+	/** Fills the memo fields of every method in the source. Runs outside any
+	 *  circular evaluation (see PhasedEvaluation.jrag). */
+	public void Program.precomputeMethodHierarchy() {
+		java.util.Map<TypeDecl, java.util.List<TypeDecl>> subtypes =
+			new java.util.HashMap<TypeDecl, java.util.List<TypeDecl>>();
+		for (CompilationUnit unit : ASTUtils.getDefaultProgramQuery().getSrcCompilationUnits(this)) {
+			unit.precomputeMethodHierarchy(subtypes);
+		}
+	}
+
+	public void ASTNode.precomputeMethodHierarchy(
+			java.util.Map<TypeDecl, java.util.List<TypeDecl>> subtypes) {
+		for (int i = 0; i < getNumChild(); i++) {
+			getChild(i).precomputeMethodHierarchy(subtypes);
+		}
+	}
+
+	public void MethodDecl.precomputeMethodHierarchy(
+			java.util.Map<TypeDecl, java.util.List<TypeDecl>> subtypes) {
+		java.util.List<TypeDecl> sts = subtypes.get(hostType());
+		if (sts == null) {
+			sts = program().findSubtypes(hostType());
+			subtypes.put(hostType(), sts);
+		}
+		overridingMethodsMemo = overridingMethodsIn(sts);
+		overriddenMethodsMemo = overriddenMethodsAttr();
+		super.precomputeMethodHierarchy(subtypes);
+	}
+
+	syn lazy java.util.List<MethodDecl> MethodDecl.overridingMethodsAttr() =
+		overridingMethodsIn(program().findSubtypes(hostType()));
+
+	/** The methods in the given types (this method's host type and its
+	 *  subtypes) that override this method, including this method. */
+	public java.util.List<MethodDecl> MethodDecl.overridingMethodsIn(java.util.List<TypeDecl> subtypes) {
 		java.util.List<MethodDecl> oms = ASTUtils.createList();
 		for(TypeDecl st : subtypes) {
 			for (MethodDecl localMd : st.localMethods()) {
@@ -58,7 +108,7 @@ aspect VirtualMethods
 		sourceFilesLoaded = true;
 	}
 
-	syn lazy java.util.List<MethodDecl> MethodDecl.overriddenMethods() {
+	syn lazy java.util.List<MethodDecl> MethodDecl.overriddenMethodsAttr() {
 		java.util.List<MethodDecl> overriddenMeths = ASTUtils.createList();
 		Iterator itr = hostType().ancestorMethods(signature()).iterator();
 		while(itr.hasNext()) {
