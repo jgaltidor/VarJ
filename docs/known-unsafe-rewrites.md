@@ -8,7 +8,7 @@ VarJ's rewrites are meant to make code more general while keeping it compiling. 
 | 2. Conditional expression's type | both | Guava (`Predicates.java:176`) | **fixed** (branch `unsafe-rewrite-fixes`) |
 | 3. Ambiguous overload | signatures | Guava (`Futures.java:398`) | **fixed** (branch `unsafe-rewrite-fixes`) |
 | 4. Missed override (erasures differ) | method bodies | JScience (`Interpolator.java:57`) | **fixed** (branch `unsafe-rewrite-fixes`) |
-| 5. Overloads and overrides VarJ didn't look for (local and anonymous classes; intersection bounds; constructors) | both | code review (reduced examples; not seen in the libraries) | local and anonymous classes and intersection bounds **fixed**; constructors to do (below) |
+| 5. Overloads and overrides VarJ didn't look for (local and anonymous classes; intersection bounds; constructors) | both | code review (reduced examples; not seen in the libraries) | **fixed** (branch `unsafe-rewrite-fixes`) |
 
 **The principle behind the fixes (decided 2026-12-01).** VarJ's refactoring makes code more general *in a type-safe way*: a fix may give up rewrites, but it must not let VarJ make a rewrite that breaks compilation. Where a fix has to give up something, prefer giving up return-type generalizations: a method whose return type stays more specific is no less reusable, since its callers can still use the result anywhere they could before. Generalizing parameter types is what makes a method accept more arguments.
 
@@ -20,7 +20,7 @@ On top of the variance and influence analyses, a declaration is rewritten only i
 
 1. **Directly indexed arrays (issue 1, implemented).** In method-body analysis, if the value of a parameter's member is indexed directly (`p.get(k)[i]`, `p.f[i]`) and its type is the parameter's array type argument, that type argument gets no wildcard.
 2. **Conditional branches (issue 2, implemented).** A declaration whose type determines the type of a reference-typed branch of a conditional expression `c ? a : b` (the declarations in `nodesAffectingType()` of `a` or `b`) is not generalized. Typically this keeps the return type of a method called in a branch as it is.
-3. **Overloads (issue 3, implemented).** A parameter of an overloaded method may be generalized only if every competing overload is strictly more specific than that method. In each overload set, only the least specific method's parameters can change.
+3. **Overloads (issue 3, implemented).** A parameter of an overloaded method or constructor may be generalized only if every competing overload is strictly more specific than it. In each overload set, only the least specific method's (or constructor's) parameters can change. Competing overloads are looked for in the host type, its subtypes (including local and anonymous classes), and type variables with an intersection bound (issue 5).
 4. **Unresolved calls (implemented).** If ExtendJ can't resolve a method or constructor call, the declarations whose types determine the types of its arguments or its receiver are not generalized.
 
 Sections 1 to 3 and "Unresolved calls" below define them precisely and explain why they're sound.
@@ -137,7 +137,7 @@ What it costs: the more specific overloads' parameters are never generalized. Li
 
 **A limitation of ExtendJ.** ExtendJ can't decide which of two *generic* overloads is more specific: for a call like `compose((LFut<I>) future, fn)`, which javac resolves to the `LFut` overload, it reports `several most specific methods` and treats the call as unresolved. `moreSpecificThan` uses the same logic, so for generic overload pairs neither method looks more specific, and both keep their parameters. That's sound, but it gives up the least specific overload's rewrites in those sets. The unresolved calls themselves need a condition of their own (next section).
 
-**Not covered: constructors.** Overloaded constructors can have the same problem (`new Foo(x)` becoming ambiguous). The decided rule is about methods, so constructor parameters aren't checked yet.
+**Constructors.** Overloaded constructors can have the same problem (`new Foo(x)` becoming ambiguous). They follow the same rule since 2026-12-01 (issue 5).
 
 ## Unresolved calls (condition added 2026-12-01)
 
@@ -203,7 +203,7 @@ In method-body analysis, `A.m` became `List<? extends Number>`, which made `m(in
 
 **Type variables with an intersection bound (fixed).** With `<X extends Host & Other>`, a call `x.m(a)` sees both `Host.m` and `Other.m`, but the overload rule looked only in `Host` and its subtypes. Generalizing both made `x.m(a)` resolve to `Host.m` instead of `Other.m`: it still compiles, but calls a different method. Fix: the overload rule also compares a method with the members of every source type variable that has more than one bound and whose members include the method (`Program.intersectionTypeVariables()`). In the example neither `m` is more specific, so both stay fixed.
 
-**Constructors (to do).** Overloaded constructors can become ambiguous the same way (`new Ctor(b)` with `Ctor(Src<Number>)` and `Ctor(Dst<Integer>)`, where `Src` is covariant and `Dst` contravariant, so both parameters take wildcards by definition-site variance alone). Constructor parameters get their wildcards that way, for example `NullComparator(Comparator<T>)` in Apache.
+**Constructors (fixed).** Overloaded constructors can become ambiguous the same way (`new Ctor(b)` with `Ctor(Src<Number>)` and `Ctor(Dst<Integer>)`, where `Src` is covariant and `Dst` contravariant, so both parameters take wildcards by definition-site variance alone). Constructor parameters get their wildcards that way, for example `NullComparator(Comparator<T>)` in Apache. Fix: the overload rule applies to constructors too (`ConstructorDecl.parametersMayGeneralize()`). Constructors aren't inherited, so a constructor's competitors are the other constructors of its class. In the example both stay fixed; with `Ctor2(Src<Number>)` and the strictly more specific `Ctor2(SubSrc<Number>)`, the first is still generalized (`ui.KnownUnsafeRewritesTest.overloadsAndOverridesInEveryScope`).
 
 ## Lessons learned (2026-12-01 design discussion)
 

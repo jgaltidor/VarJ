@@ -118,6 +118,11 @@ aspect RewriteWildcardsBase
 				        // unsafe rewrite 3: see Overloads.jrag
 				        && meth.parametersMayGeneralize();
 		}
+		else if (enclosingBodyDecl() instanceof ConstructorDecl) {
+			// unsafe rewrite 5 (constructors): see Overloads.jrag
+			return minimalRewriteCheck(this)
+				&& ((ConstructorDecl) enclosingBodyDecl()).parametersMayGeneralize();
+		}
 		else return minimalRewriteCheck(this);
 	}
 

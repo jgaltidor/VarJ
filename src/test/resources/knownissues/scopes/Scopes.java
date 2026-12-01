@@ -58,3 +58,13 @@ class Ctor {
 	Ctor(Dst<Integer> d) { d.put(1); }
 	static Ctor make(Both<Integer> b) { return new Ctor(b); }
 }
+
+// Ctor2(SubSrc<Number>) is strictly more specific, so Ctor2(Src<Number>)
+// may still change.
+interface SubSrc<T> extends Src<T> { }
+
+class Ctor2 {
+	Ctor2(Src<Number> s) { s.get(); }
+	Ctor2(SubSrc<Number> s) { s.get(); }
+	static void make(SubSrc<Number> a, Src<Number> b) { new Ctor2(a); new Ctor2(b); }
+}

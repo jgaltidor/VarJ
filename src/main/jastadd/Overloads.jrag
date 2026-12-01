@@ -20,6 +20,9 @@ import java.util.Set;
  *   the competitor. For a fixed-arity and a varargs method, Java prefers the
  *   fixed-arity one whenever it applies, so it counts as more specific.
  *
+ * Constructors follow the same rule; they aren't inherited, so a
+ * constructor's competitors are the other constructors of its class.
+ *
  * The result is computed once per source method, outside any circular
  * evaluation (Program.evaluateInPhases), and kept in a plain field: the rewrite
  * check reads it from inside the isRewritable fixpoint.
@@ -139,8 +142,43 @@ aspect Overloads
 		return moreSpecificThan(m);
 	}
 
-	/** Computes parametersMayGeneralize for every source method, outside any
-	 *  circular evaluation: ParameterDeclaration.rewriteCheck reads it for
+	private Boolean ConstructorDecl.parametersMayGeneralizeMemo = null;
+
+	/** False if some other constructor of this class that could take the same
+	 *  number of arguments isn't strictly more specific than this one. */
+	public boolean ConstructorDecl.parametersMayGeneralize() {
+		if (parametersMayGeneralizeMemo != null) {
+			return parametersMayGeneralizeMemo;
+		}
+		boolean result = true;
+		for (ConstructorDecl c : hostType().constructors()) {
+			if (c == this || !(c.getNumParameter() == getNumParameter()
+					|| c.isVariableArity() || isVariableArity())) {
+				continue;
+			}
+			boolean beats = c.isVariableArity() != isVariableArity()
+				? !c.isVariableArity() // the fixed-arity constructor is chosen first
+				: c.moreSpecificThan(this);
+			if (!beats) {
+				result = false;
+				break;
+			}
+		}
+		if (!state().inCircle()) { // see PhasedEvaluation.jrag, "Memo fields"
+			parametersMayGeneralizeMemo = result;
+		}
+		return result;
+	}
+
+	public void ConstructorDecl.precomputeOverloads() {
+		if (getNumParameter() > 0) {
+			parametersMayGeneralize();
+		}
+		super.precomputeOverloads();
+	}
+
+	/** Computes parametersMayGeneralize for every source method and
+	 *  constructor, outside any circular evaluation: ParameterDeclaration.rewriteCheck reads it for
 	 *  every method parameter, from inside the isRewritable fixpoint, and the
 	 *  computation uses ExtendJ's circular subtype(). */
 	public void ASTNode.precomputeOverloads() {

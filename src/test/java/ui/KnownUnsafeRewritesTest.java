@@ -48,10 +48,11 @@ class KnownUnsafeRewritesTest
 		// Fixed; overloadsKeepTheMoreSpecificFixed checks the rewrites.
 		"overload     | sig    | ",
 		"overload     | bodies | ",
-		// Overloads and overrides outside the host type's member subtypes
-		// (code review, 2026-12-01). Constructor overloads aren't checked yet.
-		"scopes       | sig    | scopes/Scopes.java:59: reference to Ctor is ambiguous",
-		"scopes       | bodies | scopes/Scopes.java:59: reference to Ctor is ambiguous",
+		// Overloads and overrides outside the host type's member subtypes, and
+		// constructor overloads (code review, 2026-12-01). Fixed;
+		// overloadsAndOverridesInEveryScope checks the rewrites.
+		"scopes       | sig    | ",
+		"scopes       | bodies | ",
 		// The overload rule's design cases (overloadRuleKeepsTheLeastSpecific
 		// checks the rewrites).
 		"overloadrule | sig    | ",
@@ -157,6 +158,21 @@ class KnownUnsafeRewritesTest
 			"26: List<? super String>",
 			"30: List<? super P>",
 			"35: List<? super T>"), edits());
+	}
+
+	/**
+	 * Methods overloaded or overridden in anonymous and local classes, or
+	 * overloaded through an intersection-bounded type variable, stay fixed;
+	 * so do constructors where neither is more specific. Only the less specific
+	 * Ctor2 constructor (and the argument passed to it) changes.
+	 */
+	@ParameterizedTest(name = "{0}")
+	@CsvSource({"sig", "bodies"})
+	void overloadsAndOverridesInEveryScope(String mode) throws Exception {
+		rewrite("scopes", mode);
+		assertEquals(Arrays.asList(
+			"67: Src<? extends Number>",
+			"69: Src<? extends Number>"), edits());
 	}
 
 	/** The rewrites in the -m file, as "line: new type", by line. */
