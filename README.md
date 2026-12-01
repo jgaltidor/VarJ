@@ -48,6 +48,15 @@ git submodule update --init      # if you didn't clone with --recurse-submodules
 
 CI runs `./gradlew test` on every pull request and push to `main` (`.github/workflows/test.yml`).
 
+### In an IDE
+
+VarJ is a Gradle project, so IntelliJ IDEA (**Open** the folder) and Eclipse (**File > Import > Existing Gradle Project**, with Buildship) can import it without Docker:
+
+1. Set the JDK that runs Gradle to **JDK 21**: in IntelliJ, *Settings > Build Tools > Gradle > Gradle JVM*; in Eclipse, *Preferences > Gradle > Java home*. A **JDK 8** must also be installed, for compiling; Gradle finds it. Eclipse also needs it registered as the `JavaSE-1.8` execution environment (*Preferences > Java > Installed JREs*).
+2. Run `./gradlew compileJava` once (or build in the IDE), then refresh the Gradle project. Much of the code the tools use (`org.extendj.ast`) is generated into `build/generated-src/` from ExtendJ and VarJ's JastAdd aspects; until it exists, the IDE shows those references as errors.
+3. The analysis itself is in `src/main/jastadd/` (`.jrag`, `.jadd` and `.ast` files), which the IDEs treat as plain text. After editing them, build again to regenerate the Java. Never edit the generated Java.
+4. Run the tests through Gradle (IntelliJ does by default; in Eclipse, from the *Gradle Tasks* view). They need system properties that Gradle sets, and JDK 7's `rt.jar`, which Gradle downloads.
+
 ## Using VarJ
 
 Build the launcher once with `./gradlew installDist`. To run it as `varj` from anywhere, link it into a directory on your `PATH`, e.g. `ln -s "$PWD/build/install/varj/bin/varj" ~/.local/bin/varj`.

@@ -56,6 +56,17 @@ jastadd {
 sourceSets.main {
   java {
     srcDir 'extendj/src/frontend-main'
+    // The JastAdd plugin adds these to compileJava directly, not to the
+    // source set, so IDEs (which import source sets) wouldn't see them:
+    // ExtendJ's hand-written classes (the java4 and java8 modules' java
+    // sources, extendj/*/jastadd_modules) and the generated compiler, which
+    // exists after ./gradlew compileJava (or generateAst). compileJava gets
+    // each file once.
+    srcDir 'extendj/src/frontend'
+    srcDir 'extendj/java8/src/main/java'
+    srcDir layout.buildDirectory.dir('generated-src/ast')
+    srcDir layout.buildDirectory.dir('generated-src/parser')
+    srcDir layout.buildDirectory.dir('generated-src/scanner')
   }
   resources {
     srcDir 'extendj/src/res'

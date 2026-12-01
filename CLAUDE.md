@@ -17,6 +17,7 @@ VarJ code is in the standard Gradle layout:
 
 - `git submodule update --init` (fetches ExtendJ).
 - Gradle runs on JDK 21 (Gradle 8.14 can't run on JDK 25+) and compiles with a JDK 8 toolchain, which Gradle finds itself (e.g., through SDKMAN).
+- IntelliJ and Eclipse import the Gradle project (README, "In an IDE"). `build.gradle` adds ExtendJ's Java sources and the generated `build/generated-src/` directories to the main source set, because the JastAdd plugin adds them only to `compileJava`, which IDEs don't see.
 - Or use the devcontainer (`.devcontainer/`). It has JDK 21, JDK 8, and JDK 7's `rt.jar`, with `JDK7_RT` pointing to it.
 - Results depend on the analyzed class library. For the paper's results, analyze against JDK 7's `rt.jar`: `tools/fetch-jdk7-rt.sh` downloads it (checksum-pinned, with a fallback to the `jdk7-rt-mirror` GitHub release). To analyze against a JDK 9+ library, run on that JDK without `-bootclasspath`, or pass its `jimage extract`ed modules (see `docs/phase5-devcontainer.md`).
 - JDK 1.6.0_06 source is not redistributable; to reproduce the "Java" analysis, place it in `analyzed_libs/jdk1.6.0_06_src/` (gitignored).

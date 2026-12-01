@@ -9,3 +9,12 @@ tools/tex-tables/main.pdf
 # Gradle
 .gradle/
 build/
+# IDEs (IntelliJ IDEA; Eclipse with Buildship; VS Code)
+.idea/
+*.iml
+out/
+.project
+.classpath
+.settings/
+bin/
+.vscode/
