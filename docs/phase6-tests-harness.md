@@ -48,4 +48,4 @@ Both need JDK 7's `rt.jar` (`JDK7_RT`, or `tools/fetch-jdk7-rt.sh` downloads it)
 
 ## Removed
 
-- `tools/compare-baseline/` (replaced by `./gradlew test` and the harness). The legacy per-library scripts in `src/VarJFrontend/scripts/` stay until Phase 7, which removes the legacy build.
+- `tools/compare-baseline/` (replaced by `./gradlew test` and the harness). The legacy per-library scripts in `src/VarJFrontend/scripts/` were removed with the legacy build in Phase 7.

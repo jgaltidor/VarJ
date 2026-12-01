@@ -1,12 +1,11 @@
-# Downloaded by src/3rd_party_libs/fetch-deps.sh
-src/3rd_party_libs/scala-2.9.3/lib/
-# Not redistributable; see README.md
-src/3rd_party_libs/java-1.5/
+# Not redistributable; see docs/oopsla14-artifact/README.md
 analyzed_libs/jdk1.6.0_06_src/
+# Downloads of the legacy build (only used at the VarJ-pre-modernization tag)
+src/3rd_party_libs/
 # Build outputs
-src/VarJFrontend/AST/
-src/VarJFrontend/VarJ.jar
 *.class
+tools/tex-tables/table.tex
+tools/tex-tables/main.pdf
 # Gradle
 .gradle/
 build/

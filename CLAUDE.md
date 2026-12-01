@@ -9,9 +9,9 @@ VarJ: the research artifact for the OOPSLA 2014 paper *Refactoring Java Generics
 VarJ code is in the standard Gradle layout:
 - `src/main/jastadd/`: the aspects
 - `src/main/java/`: `backend/` (text replacement) and `ui/` (the command-line tools)
-- `src/test/resources/unittests/`: test inputs
+- `src/test/java/ui/`: JUnit tests; `src/test/resources/`: their inputs (`unittests/`, `knownissues/`)
 
-`extendj/` is the ExtendJ Java compiler, a git submodule pinned to one commit; VarJ's aspects are woven into it. JCommander and Gson come from Maven. Don't modify `extendj/`. Replacements for JastAddJ R9401 APIs that ExtendJ removed go in `src/main/jastadd/ExtendJCompat.jrag`. `src/VarJFrontend/` holds only the legacy Ant build and scripts (see its README). `analyzed_libs/` holds the third-party libraries analyzed in the paper (inputs, not code to edit).
+`extendj/` is the ExtendJ Java compiler, a git submodule pinned to one commit; VarJ's aspects are woven into it. JCommander and Gson come from Maven. Don't modify `extendj/`. Replacements for JastAddJ R9401 APIs that ExtendJ removed go in `src/main/jastadd/ExtendJCompat.jrag`. The legacy Ant build was removed in Phase 7; it's only at the tags. `analyzed_libs/` holds the third-party libraries analyzed in the paper (inputs, not code to edit).
 
 ## Setup
 
@@ -20,11 +20,6 @@ VarJ code is in the standard Gradle layout:
 - Or use the devcontainer (`.devcontainer/`). It has JDK 21, JDK 8, and JDK 7's `rt.jar`, with `JDK7_RT` pointing to it.
 - Results depend on the analyzed class library. For the paper's results, analyze against JDK 7's `rt.jar`: `tools/fetch-jdk7-rt.sh` downloads it (checksum-pinned, with a fallback to the `jdk7-rt-mirror` GitHub release). To analyze against a JDK 9+ library, run on that JDK without `-bootclasspath`, or pass its `jimage extract`ed modules (see `docs/phase5-devcontainer.md`).
 - JDK 1.6.0_06 source is not redistributable; to reproduce the "Java" analysis, place it in `analyzed_libs/jdk1.6.0_06_src/` (gitignored).
-
-Legacy build only (use the `VarJ-pre-modernization` tag):
-- Run `src/3rd_party_libs/fetch-deps.sh` to download Scala 2.9.2 jars (into `src/3rd_party_libs/scala-2.9.3/lib/` — the dir name is historical).
-- For Guava analysis, set `JAVA5_CLASSES` to a Java 5/6 `rt.jar`/`classes.jar`.
-- The toolchain is old (Ant, Java 6-era source, Scala 2.9.2); modern JDKs may need compatibility flags.
 
 ## Commands
 
@@ -37,17 +32,9 @@ Gradle, from the repo root:
 - `scripts/analyze-all-libraries.sh [--save]`: all libraries, then the comparison (about 16 minutes). **Run it only when the user asks**; everyday checks are `./gradlew test`, plus `run --lib` for the libraries a change affects.
 - The baselines used JDK 7's `rt.jar`: pass it with `-j -bootclasspath -j <rt.jar>` when running the tools by hand (the tests and harness do).
 
-Legacy Ant build: these commands **only work at the `VarJ-pre-modernization` tag**, where everything lived in `src/VarJFrontend/`. Run them from that directory, since the scripts use relative paths. On `main` they are kept only as reference for porting.
+`tools/tex-tables/` renders the LaTeX tables that `InferStats --texout` and `TexTable` write. The legacy Ant build and its scripts are only at the `VarJ-pre-modernization` tag; `docker/legacy/run-baseline.sh` builds and runs them there.
 
-- `ant` — generate scanner/parser/AST (JFlex, Beaver, JastAdd) into `AST/`, `scanner/`, `parser/`, `beaver/`, then compile Java + Scala in place.
-- `ant jar` — build `VarJ.jar` (main class `ui.RewriteAllSources`). Most scripts expect `VarJ.jar`.
-- `ant clean` / `ant cleanGen` — remove class files / generated sources.
-- `./varj.sh <args>` — run `ui.RewriteAllSources` with the right classpath.
-- `./test.sh` — the end-to-end test suite: runs each `ui.*` entry point against `unittests/`, then `javac`s the rewritten sources to check they still compile. No JUnit; to run a single case, copy the relevant `java $JAVA_OPTS ui.X ...` line from `test.sh`.
-- `./clean_generated.sh` — remove test outputs (`rewriteinfo*.txt`, `rewrittenSources*`, `*.json`).
-- `scripts/analyze_<lib>.sh`, `scripts/analyze_<lib>_bodies.sh`, `scripts/rewrite_compile_<lib>.sh` — reproduce paper experiments per library (`apache`, `guava`, `java`, `jpaul`, `jscience`, `trove`, or `all`). They `source scripts/setenv.sh` for paths and classpaths. Invoke as `./scripts/...` from `src/VarJFrontend/`.
-
-Common CLI flags (`ui/BaseCLParser.java`): `--bodies` (analyze method bodies, not just signatures), `-v 1..3`, `--allprivate`, `-j <arg>` (pass an argument through to JastAddJ, e.g. `-j -classpath -j $LIBCP`). Inputs are files/dirs; `InferStats` takes `path:Label` pairs.
+Common CLI flags (`ui/BaseCLParser.java`): `--bodies` (analyze method bodies, not just signatures), `-v 1..3`, `--allprivate`, `-j <arg>` (pass an argument through to the ExtendJ compiler, e.g. `-j -classpath -j $LIBCP`). Inputs are files/dirs; `InferStats` takes `path:Label` pairs.
 
 ## Architecture
 
@@ -59,7 +46,7 @@ Pipeline:
 3. **Solving** — `ConstraintSystem.jrag`: `VVar.eval()` is a circular attribute starting at bivariant and meeting all bounds to a fixpoint. `Program.evaluateInPhases()` (`PhasedEvaluation.jrag`) runs after compilation: constraints, then every `VVar.eval()`, then the influence graph, each outside any circle.
 4. **Influence analysis** — `InfluenceAnalysis.jrag` builds a type-influence graph so that generalizing one declaration's type propagates to dependent declarations (needed for rewritten code to type-check).
 5. **Rewriting** — `RewriteWildcardsBase.jadd` (`RewriteStrategy`) and `RewritesSelected.jadd` produce new type text; `backend/txtreplace/` applies the edits textually to copies of source files in the output dir (`-d`), with a modification log (`-m`).
-6. **Stats/reporting** — `Stats.jrag`, `ui/InferStats.java`, `ui/VarStats.java` (with `LibStats`/`AllStats`), `ui/TexTable.java` produce JSON and LaTeX tables (`testtex/`) for the paper.
+6. **Stats/reporting** — `Stats.jrag`, `ui/InferStats.java`, `ui/VarStats.java` (with `LibStats`/`AllStats`), `ui/TexTable.java` produce JSON and LaTeX tables for the paper (render them with `tools/tex-tables/`).
 
 `VarFrontendMain.jrag` defines `AnalysisSettings` (global, accessed via `ASTNode.settings()`, including the chosen `analysisStrategy`) and `VarFrontend`, which extends the compiler's `Frontend` to parse inputs. `ui/` holds the CLI entry points, all built on `BaseCLParser`; the three rewriting tools share `RewriteCLParser`. `GenericTypeDecl` is package-private in ExtendJ, so `ui/` code uses `TypeDecl.typeParamDVars()` and `TypeDecl.printGenericInfo()` (in `ExtendJCompat.jrag`).
 
@@ -73,5 +60,5 @@ Pipeline:
 Read it before starting modernization work, and update its status when a phase finishes. Each phase gets its own branch off `main` and its own PR.
 
 - Tags: `VarJ-oopsla14-aec` is the 2014 artifact-evaluation version; `VarJ-pre-modernization` is the last commit before modernization.
-- `docker/legacy/run-baseline.sh` rebuilds the legacy VarJ from a git ref in a JDK 7 container (amd64, emulated on Apple silicon) and runs `test.sh` plus the jpaul/Apache analyses.
+- `docker/legacy/run-baseline.sh` rebuilds the legacy VarJ from a git ref (default `VarJ-pre-modernization`) in a JDK 7 container (amd64, emulated on Apple silicon) and runs its `test.sh` plus the jpaul/Apache analyses.
 - `experiments/baseline-legacy/` holds those outputs. They are the reference that ported versions are diffed against; differences must be explained, not necessarily eliminated.
