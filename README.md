@@ -62,12 +62,23 @@ VarJ is a Gradle project, so IntelliJ IDEA (**Open** the folder) and Eclipse (**
 
 Build the launcher once with `./gradlew installDist`. To run it as `varj` from anywhere, link it into a directory on your `PATH`, e.g. `ln -s "$PWD/build/install/varj/bin/varj" ~/.local/bin/varj`.
 
-To see it work first, run `scripts/demo.sh`: it builds the launcher if needed, runs `varj` on the inputs in [`examples/`](examples/) (a source directory and a single file), and shows the diffs. The rewritten copies go to `build/demo/`.
+To see it work first, run `scripts/demo.sh`: it builds the launcher if needed, runs `varj` on the inputs in [`examples/`](examples/) (a source directory and a single file), shows the diffs, and prints the variances of a few types. The rewritten copies go to `build/demo/`.
+
+`varj` has two commands:
+
+| Command | What it does |
+|---|---|
+| `varj rewrite PATH...` | Writes copies of Java sources with wildcards added. It's the default: `varj PATH...` is the same. |
+| `varj variance TYPE... [PATH...]` | Prints the inferred variance of each type parameter of the given types. |
+
+`varj --help` lists the commands, and `varj COMMAND --help` prints a command's options. Options go after the command name.
+
+### Adding wildcards: `varj rewrite`
 
 Give it Java source files or directories:
 
 ```bash
-varj src/                    # every .java file under src/
+varj src/                    # every .java file under src/ (the same as varj rewrite src/)
 varj src/com/x/Example.java  # one file
 ```
 
@@ -90,7 +101,7 @@ static <T> void addAndLog(Iterator<T> itr, List<T> dest)              // before
 static <T> void addAndLog(Iterator<? extends T> itr, List<T> dest)    // after
 ```
 
-Options:
+Options of `varj rewrite`:
 
 | Option | |
 |---|---|
@@ -109,6 +120,40 @@ Each line of the edits file is `file|line|column|end line|end column|old type|ne
 
 VarJ analyzes code that compiles. If the compiler reports errors, for example because a dependency is missing from `-cp`, VarJ says so after its summary, and some declarations may not be analyzed. If the errors stop the analysis, it says that instead (exit status 2).
 
+### Variances of a type: `varj variance`
+
+Give it fully qualified type names. For types in the class library, that's all:
+
+```
+$ varj variance java.util.Iterator java.util.Map.Entry java.util.function.Function
+java.util.Iterator<E>
+  E: + (covariant)
+java.util.Map.Entry<K, V>
+  K: + (covariant)
+  V: o (invariant)
+java.util.function.Function<T, R>
+  T: - (contravariant)
+  R: + (covariant)
+```
+
+For types in your code, also give the sources that define them (files or directories). Any argument that names an existing file or directory is a source:
+
+```
+$ varj variance util.Source util.Sink examples/shapes
+util.Source<T>
+  T: + (covariant)
+util.Sink<T>
+  T: - (contravariant)
+```
+
+The variances are:
+- `+` covariant: the type only produces `T`, so `Source<? extends T>` can replace `Source<T>`.
+- `-` contravariant: it only consumes `T`, so `Sink<? super T>` can replace `Sink<T>`.
+- `o` invariant: it does both, like `List<E>`, and only method-body analysis (`varj rewrite --bodies`) can still generalize a use.
+- `*` bivariant: it doesn't use `T` at all.
+
+Nested types are written with dots (`java.util.Map.Entry`). A type is looked up in the sources, then in `-cp` and the class library. `varj variance` takes the analysis options `-cp`, `--bootclasspath`, `--bodies`, `--allprivate`, `-v` and `-j`. The class library you analyze against matters here as well (see "Limits"). The exit status is 1 if a type isn't found, and 2 if the code given doesn't compile well enough to analyze.
+
 The other tools run with `java -cp 'build/install/varj/lib/*' ui.<Tool>`:
 
 | Tool | What it does |
@@ -116,11 +161,11 @@ The other tools run with `java -cp 'build/install/varj/lib/*' ui.<Tool>`:
 | `InferStats` | Statistics for one or more libraries (`dir:Name`): variances, rewritable and rewritten declarations. Writes LaTeX (`--texout`), JSON (`--json`), and per-type-parameter and per-declaration results (`--details`). |
 | `RewriteClasses` | Rewrites only the given types (`-t pkg.Type`). |
 | `RewriteSelected` | Rewrites the declarations selected in a JSON file (`--declsfile`). |
-| `AnalyzeType`, `LookupVar` | Print the inferred variance of a type's parameters. |
+| `AnalyzeType`, `LookupVar` | Print a type's inferred variances with the constraints behind them (debugging output; `varj variance` is the readable version). Only types in the given sources. |
 | `FilesCLParser`, `PrintFBoundInfo` | Parse the inputs; print F-bounded type information. |
 | `TexTable` | Builds the paper's tables from `InferStats` JSON files. |
 
-Each tool prints its options with `--help`. `RewriteClasses` and `RewriteSelected` take the same output options as `varj`, and every tool takes `-cp` and `--bootclasspath`.
+Each tool prints its options with `--help`. `RewriteClasses` and `RewriteSelected` take the same output options as `varj rewrite`, and every tool takes `-cp` and `--bootclasspath`.
 
 ### Limits
 

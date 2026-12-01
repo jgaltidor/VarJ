@@ -111,11 +111,12 @@ tasks.withType(JavaCompile).configureEach {
   options.encoding = 'UTF-8'
 }
 
-// ./gradlew installDist puts a launcher for the main tool in
-// build/install/varj/bin/varj, and all jars in build/install/varj/lib/.
+// ./gradlew installDist puts the varj launcher in build/install/varj/bin/
+// (ui.Varj: the commands rewrite, the default, and variance), and all jars in
+// build/install/varj/lib/.
 // Run the other tools with: java -cp 'build/install/varj/lib/*' ui.<Tool>
 application {
-  mainClass = 'ui.RewriteAllSources'
+  mainClass = 'ui.Varj'
 }
 
 // The tests analyze against JDK 7's class library, like the legacy baseline

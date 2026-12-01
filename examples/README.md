@@ -1,6 +1,6 @@
 # Examples
 
-Small inputs for trying `varj`. `scripts/demo.sh` runs it on them and shows the changes; the rewritten copies go to `build/demo/`, and these files aren't modified.
+Small inputs for trying `varj`. `scripts/demo.sh` runs it on them, shows the changes, and prints the inferred variances of the types in `shapes/`; the rewritten copies go to `build/demo/`, and these files aren't modified.
 
 | Input | Shows | VarJ's changes |
 |---|---|---|
@@ -12,4 +12,5 @@ To run `varj` on them yourself (after `./gradlew installDist`):
 ```bash
 build/install/varj/bin/varj --dry-run examples/shapes
 build/install/varj/bin/varj --bodies -d build/demo/stats examples/Stats.java
+build/install/varj/bin/varj variance util.Source util.Sink examples/shapes   # T: + and T: -
 ```
