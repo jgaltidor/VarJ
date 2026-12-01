@@ -4,7 +4,10 @@
 #   1. examples/shapes/ (a source directory), signatures only, --dry-run
 #   2. examples/shapes/ with --bodies, written to build/demo/shapes/, and the diff
 #   3. examples/Stats.java (a single file) with --bodies, and the diff
-# It fails if an expected wildcard is missing. The examples aren't modified:
+#   4. varj variance: the inferred variances of a JDK type and of the types in
+#      examples/shapes/
+# (varj PATH... is short for varj rewrite PATH....)
+# It fails if an expected wildcard or variance is missing. The examples aren't modified:
 # the rewritten copies go to build/demo/, which is cleared first.
 #
 # Usage: scripts/demo.sh
@@ -28,6 +31,14 @@ run() {
   "$@"
 }
 
+# Like run, and also keeps the command's standard output in $output.
+run_capture() {
+  echo
+  echo "\$ ${*/#$VARJ/varj}"
+  output=$("$@")
+  echo "$output"
+}
+
 step() {
   echo
   echo "=== $*"
@@ -40,6 +51,12 @@ expect() {  # expect FILE TEXT: the rewritten FILE contains TEXT
     missing=1
   fi
 }
+expect_line() {  # expect_line OUTPUT LINE: OUTPUT has LINE
+  if ! grep -qxF "$2" <<< "$1"; then
+    echo "MISSING in the output: $2" >&2
+    missing=1
+  fi
+}
 
 echo "VarJ adds wildcards (? extends, ? super) to Java declarations where that"
 echo "makes them more general and the code still compiles. (On JDK 12 or later,"
@@ -48,6 +65,7 @@ echo "ExtendJ warns that it supports class files up to Java 11; that's harmless.
 step "1. A source directory, signatures only (the default), without writing anything"
 echo "Source<T> only produces T and Sink<T> only consumes it, so VarJ infers that"
 echo "Source is covariant and Sink contravariant, and generalizes their uses."
+echo "(varj PATH... is short for varj rewrite PATH....)"
 run "$VARJ" --dry-run examples/shapes
 
 step "2. The same directory with --bodies, written to build/demo/shapes"
@@ -65,9 +83,20 @@ run diff -u examples/Stats.java build/demo/stats/Stats.java || true
 expect build/demo/stats/Stats.java 'List<? extends Number> numbers'
 expect build/demo/stats/Stats.java 'List<? super Integer> dest'
 
+step "4. The inferred variances of types: varj variance"
+echo "A type in the class library needs only its name. For types in your code, also"
+echo "give the sources. + is covariant, - contravariant, o invariant, * bivariant."
+run_capture "$VARJ" variance java.util.Iterator java.util.List
+expect_line "$output" "  E: + (covariant)"
+expect_line "$output" "  E: o (invariant)"
+run_capture "$VARJ" variance util.Source util.Sink examples/shapes
+expect_line "$output" "util.Source<T>"
+expect_line "$output" "  T: + (covariant)"
+expect_line "$output" "  T: - (contravariant)"
+
 echo
 if [ $missing -ne 0 ]; then
-  echo "Demo FAILED: varj didn't make the expected rewrites (see above)." >&2
+  echo "Demo FAILED: varj didn't give the expected results (see above)." >&2
   exit 1
 fi
 echo "Demo passed. The rewritten copies are in build/demo/; examples/ is unchanged."

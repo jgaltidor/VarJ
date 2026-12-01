@@ -7,6 +7,7 @@ import com.beust.jcommander.ParameterException;
 import org.extendj.ast.AnalysisSettings;
 
 import java.io.File;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -63,24 +64,35 @@ public class BaseCLParser
   {
 		try {
 			getJCommander().parse(args);
-			if(helpOptionSpecified()) {
-				printUsage();
-				System.exit(0);
-			}
-			if(!optionsAreOK()) {
-				exitWithUsageHint();
-			}
 		}
 		catch(ParameterException e) {
 			System.err.println(e.getMessage());
+			exitWithUsageHint();
+		}
+		return checkParsedArgs();
+  }
+
+  /** After the JCommander parsed the arguments (parseArgs, or ui.Varj for a
+   *  command): prints the usage and exits for --help, or exits after an
+   *  error message if the options aren't OK. */
+  public BaseCLParser checkParsedArgs()
+  {
+		if(helpOptionSpecified()) {
+			printUsage();
+			System.exit(0);
+		}
+		if(!optionsAreOK()) {
 			exitWithUsageHint();
 		}
 		return this;
   }
 
   /** After an error message: point to --help rather than print all options. */
-  protected static void exitWithUsageHint() {
-		System.err.println("Run with --help to see the options.");
+  protected void exitWithUsageHint() {
+		String program = getJCommander() == null ? null : getJCommander().getProgramName();
+		System.err.println(program == null
+			? "Run with --help to see the options."
+			: "Run " + program + " --help to see the options.");
 		System.exit(1);
   }
 
@@ -99,6 +111,31 @@ public class BaseCLParser
 		return args;
   }
   
+  /** A tool's steps, which may throw an IOException. */
+  protected interface Steps {
+    void run() throws IOException;
+  }
+
+  /** Runs the tool's steps. If the analysis fails, which usually happens on
+   *  code that doesn't compile, explains that instead of only printing a
+   *  stack trace, and exits with status 2. */
+  protected void runExplainingFailures(Steps steps) throws IOException {
+    try {
+      steps.run();
+    } catch (RuntimeException | AssertionError e) {
+      System.err.println();
+      System.err.println("VarJ failed: " + e);
+      System.err.println("This usually means the code doesn't compile (see the errors above), "
+        + "for example because of missing dependencies: pass them with -cp.");
+      if (verbosity >= 3) {
+        e.printStackTrace();
+      } else {
+        System.err.println("Run with -v 3 to see the stack trace.");
+      }
+      System.exit(2);
+    }
+  }
+
   protected boolean optionsAreOK() {
   	return true;
   }

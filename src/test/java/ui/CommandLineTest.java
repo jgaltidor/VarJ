@@ -18,8 +18,9 @@ import java.util.List;
 import java.util.stream.Stream;
 
 /**
- * The rewriting tool's command line (ui.RewriteAllSources, the `varj`
- * launcher): its defaults, the output layout, and its errors. Each run uses a
+ * The varj launcher's command line (ui.Varj): its commands, and the rewriting
+ * tool's (ui.RewriteAllSources) defaults, output layout and errors. Most tests
+ * use the shorthand varj PATH... for varj rewrite PATH.... Each run uses a
  * copy of the unit-test sources in a temporary working directory, src/.
  */
 class CommandLineTest
@@ -45,11 +46,19 @@ class CommandLineTest
 		Result(int exit, String output) { this.exit = exit; this.output = output; }
 	}
 
+	/** Runs varj with --bootclasspath JDK 7's rt.jar after the first argument
+	 *  if it's a command, else first. */
 	private Result varj(String... args) throws IOException, InterruptedException {
+		List<String> varjArgs = new ArrayList<>(Arrays.asList(args));
+		boolean command = !varjArgs.isEmpty() && Arrays.asList("rewrite", "variance").contains(varjArgs.get(0));
+		varjArgs.addAll(command ? 1 : 0, Arrays.asList("--bootclasspath", TestSupport.jdk7rt()));
+		return varjExactly(varjArgs.toArray(new String[0]));
+	}
+
+	private Result varjExactly(String... args) throws IOException, InterruptedException {
 		List<String> cmd = new ArrayList<>(Arrays.asList(
 			TestSupport.jdkHome().resolve("bin").resolve("java").toString(), "-ea",
-			"-cp", System.getProperty("java.class.path"), "ui.RewriteAllSources",
-			"--bootclasspath", TestSupport.jdk7rt()));
+			"-cp", System.getProperty("java.class.path"), "ui.Varj"));
 		cmd.addAll(Arrays.asList(args));
 		Path log = Files.createTempFile("varj", ".log");
 		Process p = new ProcessBuilder(cmd).directory(work.toFile())
@@ -75,6 +84,36 @@ class CommandLineTest
 		// The sources aren't modified.
 		assertEquals(TestSupport.read(TestSupport.RESOURCES.resolve("unittests/Seller.java")),
 			TestSupport.read(work.resolve("src/Seller.java")));
+	}
+
+	@Test
+	void rewriteCommandIsTheDefault() throws Exception {
+		Result r = varj("rewrite", "-d", "out", "src/PaperExample.java");
+		assertEquals(0, r.exit, r.output);
+		assertTrue(r.output.contains("1 change in 1 of 1 files"), r.output);
+	}
+
+	@Test
+	void helpListsTheCommands() throws Exception {
+		Result r = varjExactly("--help");
+		assertEquals(0, r.exit, r.output);
+		assertTrue(r.output.contains("  rewrite PATH...") && r.output.contains("  variance TYPE..."), r.output);
+		r = varjExactly();
+		assertEquals(1, r.exit, r.output);
+		assertTrue(r.output.contains("Usage: varj COMMAND"), r.output);
+		r = varjExactly("variance", "--help");
+		assertEquals(0, r.exit, r.output);
+		assertTrue(r.output.contains("Usage: varj variance [options]"), r.output);
+	}
+
+	@Test
+	void optionsGoAfterTheCommand() throws Exception {
+		Result r = varj("--bodies", "variance", "java.util.List");
+		assertEquals(1, r.exit, r.output);
+		assertTrue(r.output.contains("Put the command first"), r.output);
+		r = varj("variance", "--bogus", "java.util.List");
+		assertEquals(1, r.exit, r.output);
+		assertTrue(r.output.contains("Run varj variance --help"), r.output);
 	}
 
 	@Test

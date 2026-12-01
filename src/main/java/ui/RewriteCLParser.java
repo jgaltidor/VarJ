@@ -146,31 +146,6 @@ public abstract class RewriteCLParser extends FilesCLParser
 			: ReplaceText.pathWithOnlyNames(new File(sourceFile));
 	}
 
-	/** A tool's steps, which may throw an IOException. */
-	protected interface Steps {
-		void run() throws IOException;
-	}
-
-	/** Runs the tool's steps. If the analysis fails, which usually happens on
-	 *  code that doesn't compile, explains that instead of only printing a
-	 *  stack trace, and exits with status 2. */
-	protected void runExplainingFailures(Steps steps) throws IOException {
-		try {
-			steps.run();
-		} catch (RuntimeException | AssertionError e) {
-			System.err.println();
-			System.err.println("VarJ failed: " + e);
-			System.err.println("This usually means the code doesn't compile (see the errors above), "
-				+ "for example because of missing dependencies: pass them with -cp.");
-			if (verbosity >= 3) {
-				e.printStackTrace();
-			} else {
-				System.err.println("Run with -v 3 to see the stack trace.");
-			}
-			System.exit(2);
-		}
-	}
-
 	/** Closes the -m file, then writes the rewritten copies (or, for a dry
 	 *  run, lists the rewrites) and prints a summary. */
 	protected void applyRewrites() throws IOException {

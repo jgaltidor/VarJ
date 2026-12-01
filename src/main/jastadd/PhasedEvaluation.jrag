@@ -61,21 +61,9 @@ aspect PhasedEvaluation
 			unit.collectAnalysisRoots(vars, nodes, uvars);
 		}
 
-		// Phase 1: structure.
+		// Phases 1 and 2.
 		precomputeMethodHierarchy();
-		Deque<VVar> varWork = new ArrayDeque<VVar>(vars);
-		while (!varWork.isEmpty()) {
-			for (VExpr bound : varWork.poll().bounds()) {
-				for (VVar v : bound.getVars()) {
-					if (vars.add(v)) varWork.add(v);
-				}
-			}
-		}
-
-		// Phase 2: variance.
-		for (VVar v : vars) {
-			v.eval();
-		}
+		evaluateVariances(vars);
 
 		// Phase 3: influence graph.
 		Deque<InfluenceNode> nodeWork = new ArrayDeque<InfluenceNode>(nodes);
@@ -91,6 +79,25 @@ aspect PhasedEvaluation
 		unresolvedCallNodes();
 		for (CompilationUnit unit : units) {
 			unit.precomputeOverloads();
+		}
+	}
+
+	/** Phases 1 and 2 for the given variables: the constraints (bounds) of
+	 *  them and of every variable those constraints reach, then the variance
+	 *  (eval) of each. evaluateInPhases calls it for the variables of the
+	 *  sources; ui.ShowVariance also calls it for a library type that nothing
+	 *  in the sources refers to. Adds the reached variables to vars. */
+	public void Program.evaluateVariances(Set<VVar> vars) {
+		Deque<VVar> varWork = new ArrayDeque<VVar>(vars);
+		while (!varWork.isEmpty()) {
+			for (VExpr bound : varWork.poll().bounds()) {
+				for (VVar v : bound.getVars()) {
+					if (vars.add(v)) varWork.add(v);
+				}
+			}
+		}
+		for (VVar v : vars) {
+			v.eval();
 		}
 	}
 
