@@ -46,7 +46,7 @@ dependencies {
   jastadd2 'org.jastadd:jastadd:2.3.5'
   // Newest versions that still run on Java 8.
   implementation 'com.beust:jcommander:1.82'
-  implementation 'com.google.code.gson:gson:2.11.0'
+  implementation 'com.google.code.gson:gson:2.15.0'
 
   testImplementation platform('org.junit:junit-bom:5.10.5')   // 5.10 still runs on Java 8
   testImplementation 'org.junit.jupiter:junit-jupiter'
