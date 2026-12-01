@@ -4,6 +4,7 @@ What we learned about writing VarJ's analysis as JastAdd aspects woven into Exte
 - **Performance:** why the full harness run once took over an hour, and the phased evaluation that brought it to 16 minutes.
 - **Rules for new attributes**, and **attribute or method?**: when to declare an attribute and when to write a method, and how to cache values read inside a fixpoint.
 - **What JastAdd made easy, and what it didn't**, and what carries over to `wildj`.
+- **Attribute audit:** what was checked, what was found, and the lessons from it.
 
 ## Performance
 
@@ -127,6 +128,29 @@ Written after the unsafe-rewrite fixes (`docs/known-unsafe-rewrites.md`), which 
 **What it didn't hide.** Caching and evaluation order leaked back in. Most of the new logic is methods with memo fields, filled in phases and guarded by `state().inCircle()`, not attributes, because JastAdd 2.3 caches values computed inside a circular evaluation only per iteration (see "Performance" and "Attribute or method?"). The rules themselves stayed pure functions of the tree, which kept them readable, but deciding *when* they're evaluated was our job. And the discipline that attributes are side-effect free is kept by hand: `Program.findSubtypes` was a `syn` attribute that could add compilation units to the tree, until a review caught it.
 
 **What carries over to `wildj`.** `wildj` uses a plain Java solver, not JastAdd (`docs/roadmap.md`, "Decisions (Repo 2)"). What made the rules readable here is the separation, not the tool: write each rule as a pure function over the program's facts (JDT bindings there), keep caching and evaluation phases explicit and outside the rules, and settle new rules first in VarJ, where they're quick to express and to test on the libraries, recording each as a specification (rule, soundness argument, examples, tests) as `docs/known-unsafe-rewrites.md` does.
+
+## Attribute audit (2026-12-01)
+
+An audit of the attributes in `src/main/jastadd/` (about 180 declarations: 6 circular, 2 nonterminal, 44 parameterized, 11 inherited, 1 collection), against the JastAdd reference manual and the generated code.
+
+**The JastAdd options in effect** (ExtendJ's plugin defaults; `./gradlew generateAst --info` shows them): `--safeLazy` (the manual's recommendation: values cached during a cycle are kept only for that iteration, which is the behavior "Performance" describes), `--visitCheck=false`, `--cacheCycle=false`, `--rewrite=cnta`.
+
+**Checked and fine:**
+- *Circular attributes* (`VVar.eval`, `varBoundClosure`, `reachableINodes`, both `typedefClosure`s, `isRewritable`): each moves monotonically on a finite lattice from its start value, as the manual requires. JastAdd's fixpoint test is `AttributeValue.equals`, which uses `equals`: `Value` has value equality, and the sets compare by contents. `ParClassDecl`, which inherits equations from both `ClassDecl` and `ParTypeDecl`, gets the `ParTypeDecl` equation of `typedefClosure`, as intended.
+- *Parameterized attributes* are cached in a map keyed by their arguments. The arguments are AST nodes (identity, which is right for nodes), `int`s, the run's single strategy object, or `DVar`/`UVar` (value equality by name).
+- *Nonterminal attributes*: `getDVar(TypeVariable)` and `getUVar(int)` are `syn nta`, so they're cached per argument and return the same node on every call.
+- *Inherited attributes without a default equation* (`sourceFieldDeclarator`, `hierarchyParams`, `overridingParams`): if no ancestor defines one, the generated lookup walks past the root and throws a `NullPointerException`, with no error at build time (the manual doesn't say what happens). Their equations cover every place ExtendJ's grammar can put a `FieldDeclarator` (`FieldDecl`, its substituted copy) or a `ParameterDeclaration` (`MethodDecl`, `ConstructorDecl`, `BasicCatch`, `DeclaredLambdaParameters`), so this can't happen today. A new grammar position would need an equation.
+- *Side effects*: only log messages (fine) and, until it was fixed, `findSubtypes`.
+
+**Findings:**
+1. **`reachableINodes()` is ~95% of the run time.** A JFR profile of Guava's method-body analysis (351 s under the profiler): nearly all samples are `HashMap` iteration and insertion inside `reachableINodes_compute`. The circular attribute unions its successors' closures, and on a graph with cycles it re-unions large sets on every iteration (`totalFlowsTo` is 709,240, about 185 per declaration). Everything else, including ExtendJ's compilation and the variance fixpoint, is about 5%; no non-lazy attribute shows up. The closures are needed (the flows-to statistics count their sizes), but they can be computed once per strongly connected component of the influence graph, in reverse topological order, sharing one set per component.
+2. **`isRewritable` is `circular` without depending on itself.** Its body reads `rewriteCheck` and `reachableINodes()`, and nothing they call reads `isRewritable`. Being circular puts the rewrite check inside a cycle, which is why `conditionalBranchNodes`, `unresolvedCallNodes` and `parametersMayGeneralize` had to be memo methods filled in a phase rather than `lazy` attributes. Alternatively, it could be defined over `succ()` (rewritable if its own check passes and every successor is rewritable, a greatest fixpoint from `true`), which is equivalent and needs no closure.
+3. **Minor:** `DVar` and `UVar` compute `equals` and `hashCode` by formatting a string each time; a parameter in a substituted copy gets its own `UVar` node, whose fixpoint is computed separately from the source parameter's; `lazy` on the circular `VVar.eval` and `varBoundClosure` is redundant (circular attributes are always cached). None shows up in the profile.
+
+**Lessons:**
+- **JastAdd's cycle check can't be turned on for VarJ.** With `--visitCheck=true`, the generated code throws "Circular definition of attribute" when an attribute that isn't declared `circular` is re-entered. ExtendJ itself re-enters `Expr.type()`, `MethodAccess.applicableCandidates()` and `applicableByStrictInvocation()` (Java 8 poly expressions) during compilation, so every tool fails before VarJ's analysis starts, which is presumably why ExtendJ turns the check off. So an undeclared cycle among VarJ's attributes wouldn't be reported; it would recurse until a `StackOverflowError`, or silently use an intermediate value. Check new attributes for cycles by reading their dependencies.
+- **Changing JastAdd options doesn't regenerate the code.** After a temporary `extraJastAddOptions` change in `build.gradle` was reverted, Gradle didn't rerun the JastAdd task, and a later run (the profile) failed with errors from code still generated with the experimental option. After changing JastAdd options, run `./gradlew generateAst --rerun-tasks`, and check the generated code (e.g., `grep "Circular definition" build/generated-src/...`).
+- **Measure before optimizing.** The audit's list of non-lazy attributes that "look expensive" turned out not to matter; one sampling profile showed that a single circular attribute dominates.
 
 ## Checking that an optimization doesn't change results
 
