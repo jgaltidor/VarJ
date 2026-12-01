@@ -96,7 +96,7 @@ The libraries analyzed in the paper are in `analyzed_libs/`, except the JDK 1.6 
 ```bash
 scripts/experiments.py run --lib JPaul          # one library (seconds to minutes)
 scripts/experiments.py compare --lib JPaul      # paper -> reference -> current, per metric
-scripts/analyze-all-libraries.sh                # all libraries, about 16 minutes
+scripts/analyze-all-libraries.sh                # all libraries, under a minute
 ```
 
 The numbers differ from the paper's, mostly because each declaration is now counted once. Every difference is explained in [`experiments/explained-differences.md`](experiments/explained-differences.md). `tools/tex-tables/` renders the LaTeX tables.

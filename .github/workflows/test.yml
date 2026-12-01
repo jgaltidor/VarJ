@@ -1,5 +1,5 @@
 # Runs ./gradlew test (the fast checks, CLAUDE.md "Commands") on pull requests
-# and on pushes to main. The run of all libraries (about 16 minutes,
+# and on pushes to main. The run of all libraries (under a minute,
 # scripts/analyze-all-libraries.sh) isn't part of it: it runs only on request.
 name: test
 

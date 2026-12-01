@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs the experiment harness on all libraries (about 16 minutes), then
+# Runs the experiment harness on all libraries (under a minute), then
 # compares the results with the reference run and the paper. Run it only when
 # asked: everyday checks are `./gradlew test`.
 #

@@ -1,7 +1,7 @@
 # JastAdd: lessons learned
 
 What we learned about writing VarJ's analysis as JastAdd aspects woven into ExtendJ (JastAdd 2.3):
-- **Performance:** why the full harness run once took over an hour, and the phased evaluation that brought it to 16 minutes.
+- **Performance:** why the full harness run once took over an hour, and the phased evaluation that brought it to 16 minutes (under a minute after the attribute audit).
 - **Rules for new attributes**, and **attribute or method?**: when to declare an attribute and when to write a method, and how to cache values read inside a fixpoint.
 - **What JastAdd made easy, and what it didn't**, and what carries over to `wildj`.
 - **Attribute audit:** what was checked, what was found, and the lessons from it.
@@ -146,12 +146,12 @@ An audit of the attributes in `src/main/jastadd/` (about 180 declarations: 6 cir
 - *Side effects*: only log messages (fine) and, until it was fixed, `findSubtypes`.
 
 **Findings:**
-1. **`reachableINodes()` is ~95% of the run time.** A JFR profile of Guava's method-body analysis (351 s under the profiler): nearly all samples are `HashMap` iteration and insertion inside `reachableINodes_compute`. The circular attribute unions its successors' closures, and on a graph with cycles it re-unions large sets on every iteration (`totalFlowsTo` is 709,240, about 185 per declaration). Everything else, including ExtendJ's compilation and the variance fixpoint, is about 5%; no non-lazy attribute shows up. The closures are needed (the flows-to statistics count their sizes), but they can be computed once per strongly connected component of the influence graph, in reverse topological order, sharing one set per component.
+1. **`reachableINodes()` is ~95% of the run time.** A JFR profile of Guava's method-body analysis (`InferStats`): nearly all samples are `HashMap` iteration and insertion inside `reachableINodes_compute`. The circular attribute unions its successors' closures, and on a graph with cycles it re-unions large sets on every iteration (`totalFlowsTo` is 709,240, about 185 per declaration). Everything else, including ExtendJ's compilation and the variance fixpoint, is about 5%; no non-lazy attribute shows up. The closures are needed (the flows-to statistics count their sizes), but they can be computed once per strongly connected component of the influence graph, in reverse topological order, sharing one set per component.
 2. **`isRewritable` is `circular` without depending on itself.** Its body reads `rewriteCheck` and `reachableINodes()`, and nothing they call reads `isRewritable`. Being circular puts the rewrite check inside a cycle, which is why `conditionalBranchNodes`, `unresolvedCallNodes` and `parametersMayGeneralize` had to be memo methods filled in a phase rather than `lazy` attributes. Alternatively, it could be defined over `succ()` (rewritable if its own check passes and every successor is rewritable, a greatest fixpoint from `true`), which is equivalent and needs no closure.
 3. **Minor:** `DVar` and `UVar` compute `equals` and `hashCode` by formatting a string each time; a parameter in a substituted copy gets its own `UVar` node, whose fixpoint is computed separately from the source parameter's; `lazy` on the circular `VVar.eval` and `varBoundClosure` is redundant (circular attributes are always cached). None shows up in the profile.
 
 **Fixed** (each its own commit; `./gradlew test` and `experiments.py check` on Guava, JScience, Apache and Trove show no differences):
-1. `reachableINodes()` is computed once per strongly connected component (`Reachability.jrag`, Tarjan's algorithm). Guava and JScience, both modes, with rewriting and compiling, now take 18 seconds in all; Guava's method-body analysis alone took 715.
+1. `reachableINodes()` is computed once per strongly connected component (`Reachability.jrag`, Tarjan's algorithm). The run of all libraries (`scripts/analyze-all-libraries.sh`, both modes, with rewriting and compiling) went from 818–1023 seconds to 37, with identical results.
 2. `isRewritable` is a `lazy` attribute, not a circular one.
 3. The memo methods that were pure became `lazy` attributes, still evaluated in phases (see "Attribute or method?").
 4. The minor items: `DVar`/`UVar` compute their name key once (`key()`, lazy); a parameter of a substituted copy uses its source parameter's `UVar` (`uvar(i)`); and `VVar.eval` and `varBoundClosure` drop the redundant `lazy`.
@@ -160,6 +160,7 @@ An audit of the attributes in `src/main/jastadd/` (about 180 declarations: 6 cir
 **Lessons:**
 - **JastAdd's cycle check can't be turned on for VarJ.** With `--visitCheck=true`, the generated code throws "Circular definition of attribute" when an attribute that isn't declared `circular` is re-entered. ExtendJ itself re-enters `Expr.type()`, `MethodAccess.applicableCandidates()` and `applicableByStrictInvocation()` (Java 8 poly expressions) during compilation, so every tool fails before VarJ's analysis starts, which is presumably why ExtendJ turns the check off. So an undeclared cycle among VarJ's attributes wouldn't be reported; it would recurse until a `StackOverflowError`, or silently use an intermediate value. Check new attributes for cycles by reading their dependencies.
 - **Changing JastAdd options doesn't regenerate the code.** After a temporary `extraJastAddOptions` change in `build.gradle` was reverted, Gradle didn't rerun the JastAdd task, and a later run (the profile) failed with errors from code still generated with the experimental option. After changing JastAdd options, run `./gradlew generateAst --rerun-tasks`, and check the generated code (e.g., `grep "Circular definition" build/generated-src/...`).
+- **Know what a timing field measures.** The harness's `runningTime` is in milliseconds and covers only the statistics loop in `ComputeStats`, after the analysis has run. Reading it as the analysis time in seconds overstated the first speedup reported here (corrected before merging). Time the whole run instead (`time scripts/analyze-all-libraries.sh`).
 - **Measure before optimizing.** The audit's list of non-lazy attributes that "look expensive" turned out not to matter; one sampling profile showed that a single circular attribute dominates.
 
 ## Checking that an optimization doesn't change results
