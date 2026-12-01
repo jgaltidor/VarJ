@@ -119,7 +119,7 @@ aspect PhasedEvaluation
 		if (uvars && isMethodParam() && type() instanceof ParTypeDecl) {
 			ParTypeDecl ptype = (ParTypeDecl) type();
 			for (int i = 0; i < ptype.numTypeArgs(); i++) {
-				vars.add(getUVar(i));
+				vars.add(uvar(i));
 			}
 		}
 		super.collectAnalysisRoots(vars, nodes, uvars);

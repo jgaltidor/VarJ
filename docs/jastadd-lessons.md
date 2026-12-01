@@ -154,6 +154,7 @@ An audit of the attributes in `src/main/jastadd/` (about 180 declarations: 6 cir
 1. `reachableINodes()` is computed once per strongly connected component (`Reachability.jrag`, Tarjan's algorithm). Guava and JScience, both modes, with rewriting and compiling, now take 18 seconds in all; Guava's method-body analysis alone took 715.
 2. `isRewritable` is a `lazy` attribute, not a circular one.
 3. The memo methods that were pure became `lazy` attributes, still evaluated in phases (see "Attribute or method?").
+4. The minor items: `DVar`/`UVar` compute their name key once (`key()`, lazy); a parameter of a substituted copy uses its source parameter's `UVar` (`uvar(i)`); and `VVar.eval` and `varBoundClosure` drop the redundant `lazy`.
 
 **Lessons:**
 - **JastAdd's cycle check can't be turned on for VarJ.** With `--visitCheck=true`, the generated code throws "Circular definition of attribute" when an attribute that isn't declared `circular` is re-entered. ExtendJ itself re-enters `Expr.type()`, `MethodAccess.applicableCandidates()` and `applicableByStrictInvocation()` (Java 8 poly expressions) during compilation, so every tool fails before VarJ's analysis starts, which is presumably why ExtendJ turns the check off. So an undeclared cycle among VarJ's attributes wouldn't be reported; it would recurse until a `StackOverflowError`, or silently use an intermediate value. Check new attributes for cycles by reading their dependencies.
