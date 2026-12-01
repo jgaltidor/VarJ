@@ -1,0 +1,77 @@
+# Explained differences
+
+How the current results (`experiments/baseline-extendj/`, the reference run) differ from the paper (`paper-oopsla2014.json`, Figures 7 and 8) and from the legacy tool's outputs (`baseline-legacy/`). Each difference is explained here, though not necessarily eliminated. To see them:
+
+```
+scripts/experiments.py compare --current experiments/baseline-extendj --baseline experiments/baseline-legacy
+```
+
+The correctness criterion is that rewritten code still compiles: more wildcards are fine if javac reports no new errors.
+
+## Summary
+
+| Compared | What matches | What differs | Why |
+|---|---|---|---|
+| Unittests vs. legacy | everything but 6 stats per mode | declaration counts, by 1 | [counting](#1-each-declaration-is-counted-once) |
+| JPaul vs. legacy | variance counts; rewrite logs (identical, sig and bodies) | declaration counts | [counting](#1-each-declaration-is-counted-once) |
+| Apache vs. legacy | variance counts | declaration counts; 4 (sig) and 3 (bodies) rewrites | [counting](#1-each-declaration-is-counted-once); [raw types](#2-raw-types-apache-rewrites) |
+| All libraries vs. paper | — | declaration counts | [counting](#1-each-declaration-is-counted-once), plus the above |
+| Rewrite then compile | JScience, Apache, Trove: pass | JPaul bodies, Guava: fail | [unsafe rewrites](#4-rewrites-that-dont-compile) |
+
+The legacy baseline exists only for unittests, JPaul and Apache, since those are the libraries `docker/legacy/run-baseline.sh` ran. For the paper's Apache and JPaul rows, the paper's numbers equal the legacy baseline's (except `averageFlowsToSize`, which differs in the second decimal).
+
+## 1. Each declaration is counted once
+
+**Decided 2026-11-30.** The legacy `Stats.jrag` attributes `num*InSig` summed a type's whole subtree, nested types included, while `InferStats` also counted each nested type separately. A declaration inside a member type was therefore counted once more for each level of nesting. Now `Stats.jrag` skips member types that are counted on their own (`countedInEnclosingType`).
+
+Effects:
+- Every count of declarations is lower: parameterized (`totalPDecls`), rewritable, rewritten, and variant declarations; flows-to sizes; and wildcard, over-specified and argument counts. Libraries with many inner classes change most (Guava's `totalPDecls`: 5863 in the paper, 3903 now).
+- `totalRewritten` now equals the number of edits in the rewrite log, for every library and mode. The legacy tool's didn't, for example Apache sig: 566 counted vs. 322 edits.
+- Variance counts (type parameters and generic types by variance) are unaffected: they were always taken once per type.
+- Unittests: in `Seller.Inventory`, `Seller<P> owner` was counted twice. The 6 stats that change by 1 are in `src/test/resources/baseline-differences.json`, which `EndToEndTest` applies.
+
+The legacy tool has no per-declaration output, so for the libraries the count differences can't all be traced to specific declarations. Phase 4 found that the port's counts already differed from the legacy tool's before this fix (`docs/phase4-java-cli.md`), for example the Apache flows-to sizes and rewritable counts. The likely reasons are the raw-type difference (section 2) and R9401 and ExtendJ reaching different nested types. What can be compared item by item does match: the variance counts, and the rewrite logs except for the sites in section 2.
+
+## 2. Raw types (Apache rewrites)
+
+R9401 and ExtendJ model raw types differently:
+
+| | R9401 (legacy) | ExtendJ |
+|---|---|---|
+| `isParameterizedType()` of a raw type | true (`RawClassDecl : ParClassDecl`, no override) | false (`eq RawClassDecl.isParameterizedType() = false`) |
+| type arguments of a raw type | erased ones, an NTA list (`getNumArgument() > 0`) | none (`numTypeArgs() == 0`) |
+
+The influence analysis drops edges to declarations that aren't "useful" (`InfluenceNode.isUseful`), meaning declarations whose type could never get a wildcard. Whether a raw-typed declaration counts as useful depends on the two rows above, so some edges exist in one tool and not the other. All of the resulting rewrites compile.
+
+Apache's rewrite log has 4 extra edits in sig mode, and 2 extra plus 1 missing in bodies mode:
+
+| Site | Rewrite | Mode | Cause (checked with a probe on the ExtendJ build) |
+|---|---|---|---|
+| `ComparatorUtils.java:86` | `Comparator<T>[] comparators` → `Comparator<? super T>[]` | both, extra | The body calls `chain.addComparator(comparators[i])` on a **raw** `ComparatorChain`. The argument's destination is the raw type's substituted parameter, whose type access is the erased `Comparator`. In ExtendJ it isn't useful (`mayPromoteWildcard()` is false with no type arguments), so the contribution's `when` condition drops the edge to `ComparatorChain.addComparator`'s parameter, which is fixed. `comparators` becomes rewritable. |
+| `ComparatorUtils.java:73` (×2) | `Comparator<T> comparator1, comparator2` → `Comparator<? super T>` | sig, extra | Both flow into `new Comparator[]{comparator1, comparator2}`, which is passed as `comparators` above. In sig mode they were fixed only because `comparators` was. In bodies mode both tools leave them unchanged (the details mark them fixed), so there's no difference there. |
+| `BeanMap.java:431` | `Iterator<Object> valueIterator()` → `Iterator<? extends Object>` | both, extra | Its only use is `Iterator iter = valueIterator()` (line 394), a **raw** local. In ExtendJ that local isn't useful (`numTypeArgs() == 0`), so the edge is dropped and the return type is rewritable. |
+| `collection/TransformedCollection.java:137` | `Collection<? extends I> coll` → `Collection<?>` | bodies, missing | `addAllTyped(coll)` calls `addAll(Collection coll)`, whose parameter is **raw**. In ExtendJ a raw parameter is useful (`ParameterDeclaration.isUseful` returns true for a non-parameterized generic type), so the edge exists. Through `addAll`'s overriding hierarchy it reaches library parameters (`java.util.Collection.addAll`) that can't be rewritten, so `coll` stays fixed. In R9401 the raw type was "parameterized", so usefulness depended on promoting its erased arguments, and the edge was evidently dropped. |
+
+Making ExtendJ's raw types behave like R9401's would remove these differences, but nothing requires it: the rewrites compile either way. If it's ever needed, the change would go in `InfluenceAnalysis.jrag` (`isUseful`/`mayPromoteWildcard` for raw types).
+
+## 3. Phased evaluation: "fixed" became "rewritable"
+
+Not a difference from the paper or the legacy outputs: it changed only the per-declaration details, which are new. The legacy tool, and the port before Phase 6, built the influence graph from unfinished variance values: JastAdd gathered the `assignedTo` collection inside a circular evaluation, only once. `PhasedEvaluation.jrag` makes every variance result final first. In the details output, 2 to 55 declarations per library and mode changed from "fixed" to "rewritable", and none the other way. None changes type, because their types can't get a wildcard anyway, so the stats and rewrite logs are unchanged. See `docs/jastadd-performance.md`.
+
+## 4. Rewrites that don't compile
+
+The rewrite-then-compile check (javac 8, Java 6 source, JDK 7's `rt.jar`) passes when the rewritten sources have no javac errors the originals don't. The originals of JScience (273 errors) and Apache (3) don't compile cleanly even before rewriting, which is why the check compares error sets.
+
+| Library | Mode | New errors | Cause |
+|---|---|---|---|
+| JPaul | bodies | `jpaul/Constraints/ConstraintSystem.java:407: array required, but CAP#1 found` | `? extends int[]` (unsafe rewrite 1) |
+| Guava | sig, bodies | `com/google/common/base/Predicates.java:176: incompatible types` | conditional expression's type (unsafe rewrite 2) |
+| Guava | sig, bodies | `com/google/common/util/concurrent/Futures.java:398: reference to compose is ambiguous` | ambiguous overload (unsafe rewrite 3) |
+
+All three come from the 2014 analysis. Since the legacy baseline didn't include Guava, and didn't compile JPaul's rewritten sources, the legacy tool presumably made the same rewrites. `docs/known-unsafe-rewrites.md` explains them, with reduced examples that `ui.KnownUnsafeRewritesTest` checks. They're to-do items in `docs/roadmap.md`.
+
+## 5. Setup differences from the paper
+
+- **Class library.** Everything is analyzed against JDK 7's `rt.jar` (`classLibrary: "jdk7"` in `libraries.json`), as the legacy baseline was. JDK 8+'s library changes the results: its default methods make `Iterable`, `Consumer` and `Comparator` invariant (`docs/phase5-devcontainer.md`).
+- **Guava's classpath.** The legacy scripts also put a Java 5 `classes.jar` (`JAVA5_CLASSES`) on Guava's classpath. With JDK 7's `rt.jar` as the boot class path it isn't needed, and it isn't used.
+- **The Java row** (JDK 1.6.0_06 source) can't be redistributed. It runs only if you place the source in `analyzed_libs/jdk1.6.0_06_src/`, so the reference run has no Java row.

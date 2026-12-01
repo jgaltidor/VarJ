@@ -1,0 +1,108 @@
+import java.util.ArrayDeque;
+import java.util.Collection;
+import java.util.Deque;
+import java.util.LinkedHashSet;
+import java.util.Set;
+
+/**
+ * Evaluates the analysis in phases after compilation, each phase started
+ * outside any circular evaluation.
+ *
+ * Why: JastAdd 2.3 caches a lazy or collection attribute permanently only if
+ * it is first evaluated outside a circular evaluation. Inside one it caches
+ * the value only for the current iteration, and every circular attribute
+ * reached during a fixpoint joins that one cycle. Left to on-demand
+ * evaluation, the rewrite check (isRewritable) or the influence graph
+ * (reachableINodes) would start the variance fixpoint (VVar.eval) inside
+ * their own cycle, so the variance analysis, the constraint generation and
+ * the overriding lookups were redone on every iteration. (Guava's
+ * method-body analysis took over 30 minutes.) The 2012 JastAdd of the legacy
+ * build kept those values.
+ *
+ * Evaluating in phases also makes each value final before it is used. The
+ * influence graph depends on variance results (succ -> assignedTo, whose
+ * contributions are filtered by isUseful -> mayPromoteWildcard -> VVar.eval),
+ * and JastAdd collects the contributions to assignedTo once and never again.
+ * Phase 2 makes every variance result final before phase 3 builds the graph.
+ *
+ * The phases:
+ * 1. Structure: the overriding/overridden methods of each source method,
+ *    and the constraints (VVar.bounds) of every variance variable reachable
+ *    from the source.
+ * 2. Variance: VVar.eval for each of those variables.
+ * 3. Influence graph: succ of every influence node reachable from the
+ *    source, then reachableINodes of each.
+ * The tools then read these cached values; isRewritable is the only
+ * fixpoint left to compute on demand.
+ */
+aspect PhasedEvaluation
+{
+	public void Program.evaluateInPhases() {
+		java.util.List<CompilationUnit> units =
+			ASTUtils.getDefaultProgramQuery().getSrcCompilationUnits(this);
+		boolean uvars = !ASTNode.settings().analysisStrategy.isSignatureOnlyAnalysis();
+		Set<VVar> vars = new LinkedHashSet<VVar>();
+		Set<InfluenceNode> nodes = new LinkedHashSet<InfluenceNode>();
+		for (CompilationUnit unit : units) {
+			unit.collectAnalysisRoots(vars, nodes, uvars);
+		}
+
+		// Phase 1: structure.
+		precomputeMethodHierarchy();
+		Deque<VVar> varWork = new ArrayDeque<VVar>(vars);
+		while (!varWork.isEmpty()) {
+			for (VExpr bound : varWork.poll().bounds()) {
+				for (VVar v : bound.getVars()) {
+					if (vars.add(v)) varWork.add(v);
+				}
+			}
+		}
+
+		// Phase 2: variance.
+		for (VVar v : vars) {
+			v.eval();
+		}
+
+		// Phase 3: influence graph.
+		Deque<InfluenceNode> nodeWork = new ArrayDeque<InfluenceNode>(nodes);
+		while (!nodeWork.isEmpty()) {
+			for (InfluenceNode n : nodeWork.poll().succ()) {
+				if (nodes.add(n)) nodeWork.add(n);
+			}
+		}
+		for (InfluenceNode n : nodes) {
+			n.reachableINodes();
+		}
+	}
+
+	/** Adds the variance variables and influence nodes declared in this subtree:
+	 *  the type parameters of generic types, the use-site variables of method
+	 *  parameters of parameterized types (method-body analysis only), and every
+	 *  declaration that is an influence node. */
+	public void ASTNode.collectAnalysisRoots(Collection<VVar> vars,
+			Collection<InfluenceNode> nodes, boolean uvars) {
+		if (this instanceof InfluenceNode) {
+			nodes.add((InfluenceNode) this);
+		}
+		for (int i = 0; i < getNumChild(); i++) {
+			getChild(i).collectAnalysisRoots(vars, nodes, uvars);
+		}
+	}
+
+	public void TypeDecl.collectAnalysisRoots(Collection<VVar> vars,
+			Collection<InfluenceNode> nodes, boolean uvars) {
+		vars.addAll(typeParamDVars());
+		super.collectAnalysisRoots(vars, nodes, uvars);
+	}
+
+	public void ParameterDeclaration.collectAnalysisRoots(Collection<VVar> vars,
+			Collection<InfluenceNode> nodes, boolean uvars) {
+		if (uvars && isMethodParam() && type() instanceof ParTypeDecl) {
+			ParTypeDecl ptype = (ParTypeDecl) type();
+			for (int i = 0; i < ptype.numTypeArgs(); i++) {
+				vars.add(getUVar(i));
+			}
+		}
+		super.collectAnalysisRoots(vars, nodes, uvars);
+	}
+}

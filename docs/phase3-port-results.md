@@ -17,6 +17,8 @@ Rewrite logs are compared as sorted lines, because the legacy tool's order varie
 
 ## How to reproduce
 
+*`tools/compare-baseline/` was removed in Phase 6: `./gradlew test` and `scripts/experiments.py` replace it.*
+
 *Since Phase 4 the script runs the real command-line tools instead of the temporary `RewriteAll.java` described below, and compares more outputs; see `docs/phase4-java-cli.md`.*
 
 ```bash

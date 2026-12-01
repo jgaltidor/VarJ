@@ -1,0 +1,400 @@
+analyzed_libs/jscience-4.3/src/org/opengis/referencing/cs/CoordinateSystemAxis.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/function/DiscreteFunction.java|72|12|72|29|Interpolator<X, Y>|Interpolator<? super X, ? extends Y>
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/function/DiscreteFunction.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/function/FunctionException.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/function/Constant.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/function/Variable.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/function/Polynomial.java|122|25|122|35|Variable<R>|Variable<?>
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/function/Polynomial.java|166|14|166|35|FastMap.Entry<Term, R>|FastMap.Entry<? extends Term, R>
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/function/Polynomial.java|166|14|166|35|FastMap.Entry<Term, R>|FastMap.Entry<? extends Term, R>
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/function/Polynomial.java|174|21|174|42|FastMap.Entry<Term, R>|FastMap.Entry<? extends Term, R>
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/function/Polynomial.java|194|14|194|35|FastMap.Entry<Term, R>|FastMap.Entry<? extends Term, R>
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/function/Polynomial.java|220|14|220|31|Map.Entry<Term, R>|Map.Entry<? extends Term, R>
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/function/Polynomial.java|223|18|223|35|Map.Entry<Term, R>|Map.Entry<? extends Term, R>
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/function/Polynomial.java|285|18|285|35|Map.Entry<Term, R>|Map.Entry<? extends Term, R>
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/function/Polynomial.java|323|14|323|31|Map.Entry<Term, R>|Map.Entry<? extends Term, R>
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/function/Polynomial.java|368|14|368|35|FastMap.Entry<Term, R>|FastMap.Entry<? extends Term, R>
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/function/Polynomial.java|368|14|368|35|FastMap.Entry<Term, R>|FastMap.Entry<? extends Term, R>
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/function/Polynomial.java|383|14|383|31|Map.Entry<Term, R>|Map.Entry<? extends Term, R>
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/function/Polynomial.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/function/RationalFunction.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/function/Interpolator.java|47|28|47|42|SortedMap<P, V>|SortedMap<?, ?>
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/function/Interpolator.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/function/Term.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/function/Function.java|178|40|178|56|List<Variable<X>>|List<? extends Variable<X>>
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/function/Function.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/number/LargeInteger.java|58|25|58|45|Configurable<Integer>|Configurable<? extends Integer>
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/number/LargeInteger.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/number/Integer64.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/number/Calculus.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/number/Float64.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/number/FloatingPoint.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/number/Number.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/number/ModuloInteger.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/number/Real.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/number/Rational.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/number/Complex.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/structure/VectorSpace.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/structure/Ring.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/structure/VectorSpaceNormed.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/structure/Structure.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/structure/GroupMultiplicative.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/structure/GroupAdditive.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/structure/Field.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/ComplexMatrix.java|103|41|103|59|List<ComplexVector>|List<? extends ComplexVector>
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/ComplexMatrix.java|106|9|106|31|Iterator<ComplexVector>|Iterator<? extends ComplexVector>
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/ComplexMatrix.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/DimensionException.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/Vector.java|167|43|167|55|Comparator<F>|Comparator<? super F>
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/Vector.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/DenseVector.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/SparseVector.java|112|21|112|33|Map<Index, F>|Map<? extends Index, ? extends F>
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/SparseVector.java|128|13|128|21|Vector<F>|Vector<? extends F>
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/SparseVector.java|144|13|144|21|Vector<F>|Vector<? extends F>
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/SparseVector.java|160|14|160|36|FastMap.Entry<Index, F>|FastMap.Entry<? extends Index, F>
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/SparseVector.java|194|14|194|36|FastMap.Entry<Index, F>|FastMap.Entry<? extends Index, F>
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/SparseVector.java|212|14|212|36|FastMap.Entry<Index, F>|FastMap.Entry<? extends Index, F>
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/SparseVector.java|228|14|228|36|FastMap.Entry<Index, F>|FastMap.Entry<? extends Index, F>
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/SparseVector.java|240|14|240|36|FastMap.Entry<Index, F>|FastMap.Entry<? extends Index, F>
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/SparseVector.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/Matrix.java|455|43|455|55|Comparator<F>|Comparator<? super F>
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/Matrix.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/ComplexVector.java|131|41|131|53|List<Complex>|List<? extends Complex>
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/ComplexVector.java|135|9|135|25|Iterator<Complex>|Iterator<? extends Complex>
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/ComplexVector.java|151|41|151|55|Vector<Complex>|Vector<? extends Complex>
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/ComplexVector.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/SparseMatrix.java|132|13|132|33|List<SparseVector<F>>|List<? extends SparseVector<F>>
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/SparseMatrix.java|136|9|136|33|Iterator<SparseVector<F>>|Iterator<? extends SparseVector<F>>
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/SparseMatrix.java|357|18|357|40|FastMap.Entry<Index, F>|FastMap.Entry<? extends Index, F>
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/SparseMatrix.java|357|18|357|40|FastMap.Entry<Index, F>|FastMap.Entry<? extends Index, F>
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/SparseMatrix.java|376|14|376|36|FastMap.Entry<Index, F>|FastMap.Entry<? extends Index, F>
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/SparseMatrix.java|376|14|376|36|FastMap.Entry<Index, F>|FastMap.Entry<? extends Index, F>
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/SparseMatrix.java|415|18|415|40|FastMap.Entry<Index, F>|FastMap.Entry<? extends Index, F>
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/SparseMatrix.java|463|18|463|40|FastMap.Entry<Index, F>|FastMap.Entry<? extends Index, F>
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/SparseMatrix.java|463|18|463|40|FastMap.Entry<Index, F>|FastMap.Entry<? extends Index, F>
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/SparseMatrix.java|485|18|485|40|FastMap.Entry<Index, F>|FastMap.Entry<? extends Index, F>
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/SparseMatrix.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/LUDecomposition.java|129|9|129|25|Comparator<Field>|Comparator<? super Field>
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/LUDecomposition.java|187|19|187|35|Comparator<Field>|Comparator<? super Field>
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/LUDecomposition.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/DenseMatrix.java|117|13|117|32|List<DenseVector<F>>|List<? extends DenseVector<F>>
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/DenseMatrix.java|120|9|120|32|Iterator<DenseVector<F>>|Iterator<? extends DenseVector<F>>
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/DenseMatrix.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/Float64Vector.java|123|41|123|53|List<Float64>|List<? extends Float64>
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/Float64Vector.java|127|9|127|25|Iterator<Float64>|Iterator<? extends Float64>
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/Float64Vector.java|141|41|141|55|Vector<Float64>|Vector<? extends Float64>
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/Float64Vector.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/Float64Matrix.java|104|41|104|59|List<Float64Vector>|List<? extends Float64Vector>
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/Float64Matrix.java|107|9|107|31|Iterator<Float64Vector>|Iterator<? extends Float64Vector>
+analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/Float64Matrix.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/JScience.java|70|19|70|41|Configurable<Character>|Configurable<? extends Character>
+analyzed_libs/jscience-4.3/src/org/jscience/JScience.java|131|13|131|24|Amount<Mass>|Amount<?>
+analyzed_libs/jscience-4.3/src/org/jscience/JScience.java|132|13|132|24|Amount<Mass>|Amount<?>
+analyzed_libs/jscience-4.3/src/org/jscience/JScience.java|133|13|133|35|Amount<ElectricCurrent>|Amount<?>
+analyzed_libs/jscience-4.3/src/org/jscience/JScience.java|141|13|141|24|Amount<Mass>|Amount<?>
+analyzed_libs/jscience-4.3/src/org/jscience/JScience.java|142|13|142|24|Amount<Mass>|Amount<?>
+analyzed_libs/jscience-4.3/src/org/jscience/JScience.java|143|13|143|35|Amount<ElectricCurrent>|Amount<?>
+analyzed_libs/jscience-4.3/src/org/jscience/JScience.java|144|13|144|31|Amount<Temperature>|Amount<?>
+analyzed_libs/jscience-4.3/src/org/jscience/JScience.java|152|13|152|26|Amount<Volume>|Amount<?>
+analyzed_libs/jscience-4.3/src/org/jscience/JScience.java|153|13|153|29|Amount<Frequency>|Amount<?>
+analyzed_libs/jscience-4.3/src/org/jscience/JScience.java|161|13|161|29|Amount<Frequency>|Amount<?>
+analyzed_libs/jscience-4.3/src/org/jscience/JScience.java|162|13|162|29|Amount<Frequency>|Amount<?>
+analyzed_libs/jscience-4.3/src/org/jscience/JScience.java|196|17|196|30|Amount<Length>|Amount<?>
+analyzed_libs/jscience-4.3/src/org/jscience/JScience.java|230|13|230|26|Amount<Length>|Amount<?>
+analyzed_libs/jscience-4.3/src/org/jscience/JScience.java|235|13|235|24|Amount<Mass>|Amount<?>
+analyzed_libs/jscience-4.3/src/org/jscience/JScience.java|317|13|317|46|CoordinatesConverter<LatLong, UTM>|CoordinatesConverter<? super LatLong, ? extends UTM>
+analyzed_libs/jscience-4.3/src/org/jscience/JScience.java|324|13|324|46|CoordinatesConverter<LatLong, XYZ>|CoordinatesConverter<? super LatLong, ? extends XYZ>
+analyzed_libs/jscience-4.3/src/org/jscience/JScience.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/economics/money/Money.java|27|25|27|39|BaseUnit<Money>|BaseUnit<?>
+analyzed_libs/jscience-4.3/src/org/jscience/economics/money/Money.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/economics/money/Currency.java|222|12|222|30|Unit<? super Money>|Unit<?>
+analyzed_libs/jscience-4.3/src/org/jscience/economics/money/Currency.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/physics/amount/AmountFormat.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/physics/amount/Amount.java|450|12|450|20|Amount<Q>|Amount<?>
+analyzed_libs/jscience-4.3/src/org/jscience/physics/amount/Amount.java|452|9|452|17|Amount<Q>|Amount<?>
+analyzed_libs/jscience-4.3/src/org/jscience/physics/amount/Amount.java|496|12|496|20|Amount<Q>|Amount<?>
+analyzed_libs/jscience-4.3/src/org/jscience/physics/amount/Amount.java|497|9|497|17|Amount<Q>|Amount<?>
+analyzed_libs/jscience-4.3/src/org/jscience/physics/amount/Amount.java|622|12|622|20|Amount<Q>|Amount<?>
+analyzed_libs/jscience-4.3/src/org/jscience/physics/amount/Amount.java|623|9|623|17|Amount<Q>|Amount<?>
+analyzed_libs/jscience-4.3/src/org/jscience/physics/amount/Amount.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/physics/amount/Constants.java|40|25|40|44|Amount<Acceleration>|Amount<?>
+analyzed_libs/jscience-4.3/src/org/jscience/physics/amount/Constants.java|58|25|58|36|Amount<Mass>|Amount<?>
+analyzed_libs/jscience-4.3/src/org/jscience/physics/amount/Constants.java|64|25|64|36|Amount<Mass>|Amount<?>
+analyzed_libs/jscience-4.3/src/org/jscience/physics/amount/Constants.java|70|25|70|36|Amount<Mass>|Amount<?>
+analyzed_libs/jscience-4.3/src/org/jscience/physics/amount/Constants.java|81|25|81|45|Amount<Dimensionless>|Amount<?>
+analyzed_libs/jscience-4.3/src/org/jscience/physics/amount/Constants.java|91|25|91|45|Amount<Dimensionless>|Amount<?>
+analyzed_libs/jscience-4.3/src/org/jscience/physics/amount/Constants.java|96|25|96|45|Amount<Dimensionless>|Amount<?>
+analyzed_libs/jscience-4.3/src/org/jscience/physics/amount/Constants.java|158|25|158|50|Amount<ElectricResistance>|Amount<?>
+analyzed_libs/jscience-4.3/src/org/jscience/physics/amount/Constants.java|165|25|165|45|Amount<Dimensionless>|Amount<?>
+analyzed_libs/jscience-4.3/src/org/jscience/physics/amount/Constants.java|208|25|208|36|Amount<Mass>|Amount<?>
+analyzed_libs/jscience-4.3/src/org/jscience/physics/amount/Constants.java|224|25|224|38|Amount<Length>|Amount<?>
+analyzed_libs/jscience-4.3/src/org/jscience/physics/amount/Constants.java|236|25|236|44|Amount<MagneticFlux>|Amount<?>
+analyzed_libs/jscience-4.3/src/org/jscience/physics/amount/Constants.java|242|25|242|51|Amount<ElectricConductance>|Amount<?>
+analyzed_libs/jscience-4.3/src/org/jscience/physics/amount/Constants.java|265|25|265|38|Amount<Length>|Amount<?>
+analyzed_libs/jscience-4.3/src/org/jscience/physics/amount/Constants.java|270|25|270|40|Amount<Duration>|Amount<?>
+analyzed_libs/jscience-4.3/src/org/jscience/physics/amount/Constants.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/physics/amount/AmountException.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/physics/model/QuantumModel.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/physics/model/RelativisticModel.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/physics/model/StandardModel.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/physics/model/PhysicalModel.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/physics/model/HighEnergyModel.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/physics/model/NaturalModel.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/geography/coordinates/LatLong.java|94|13|94|23|Unit<Angle>|Unit<?>
+analyzed_libs/jscience-4.3/src/org/jscience/geography/coordinates/LatLong.java|127|39|127|49|Unit<Angle>|Unit<?>
+analyzed_libs/jscience-4.3/src/org/jscience/geography/coordinates/LatLong.java|139|40|139|50|Unit<Angle>|Unit<?>
+analyzed_libs/jscience-4.3/src/org/jscience/geography/coordinates/LatLong.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/geography/coordinates/Time.java|73|46|73|59|Unit<Duration>|Unit<?>
+analyzed_libs/jscience-4.3/src/org/jscience/geography/coordinates/Time.java|113|31|113|44|Unit<Duration>|Unit<?>
+analyzed_libs/jscience-4.3/src/org/jscience/geography/coordinates/Time.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/geography/coordinates/UTM.java|212|46|212|57|Unit<Length>|Unit<?>
+analyzed_libs/jscience-4.3/src/org/jscience/geography/coordinates/UTM.java|262|38|262|49|Unit<Length>|Unit<?>
+analyzed_libs/jscience-4.3/src/org/jscience/geography/coordinates/UTM.java|273|39|273|50|Unit<Length>|Unit<?>
+analyzed_libs/jscience-4.3/src/org/jscience/geography/coordinates/UTM.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/geography/coordinates/Altitude.java|73|50|73|61|Unit<Length>|Unit<?>
+analyzed_libs/jscience-4.3/src/org/jscience/geography/coordinates/Altitude.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/geography/coordinates/XYZ.java|130|61|130|72|Unit<Length>|Unit<?>
+analyzed_libs/jscience-4.3/src/org/jscience/geography/coordinates/XYZ.java|164|53|164|64|Unit<Length>|Unit<?>
+analyzed_libs/jscience-4.3/src/org/jscience/geography/coordinates/XYZ.java|177|26|177|37|Unit<Length>|Unit<?>
+analyzed_libs/jscience-4.3/src/org/jscience/geography/coordinates/XYZ.java|187|26|187|37|Unit<Length>|Unit<?>
+analyzed_libs/jscience-4.3/src/org/jscience/geography/coordinates/XYZ.java|197|26|197|37|Unit<Length>|Unit<?>
+analyzed_libs/jscience-4.3/src/org/jscience/geography/coordinates/XYZ.java|208|35|208|46|Unit<Length>|Unit<?>
+analyzed_libs/jscience-4.3/src/org/jscience/geography/coordinates/XYZ.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/geography/coordinates/Coordinates.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/geography/coordinates/Height.java|73|48|73|59|Unit<Length>|Unit<?>
+analyzed_libs/jscience-4.3/src/org/jscience/geography/coordinates/Height.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/geography/coordinates/crs/CoordinateReferenceSystem.java|77|39|77|64|CoordinatesConverter<C, T>|CoordinatesConverter<? super C, ? extends T>
+analyzed_libs/jscience-4.3/src/org/jscience/geography/coordinates/crs/CoordinateReferenceSystem.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/geography/coordinates/crs/ReferenceEllipsoid.java|186|13|186|30|Measurable<Length>|Measurable<?>
+analyzed_libs/jscience-4.3/src/org/jscience/geography/coordinates/crs/ReferenceEllipsoid.java|209|12|209|29|Measurable<Length>|Measurable<?>
+analyzed_libs/jscience-4.3/src/org/jscience/geography/coordinates/crs/ReferenceEllipsoid.java|249|12|249|29|Measurable<Length>|Measurable<?>
+analyzed_libs/jscience-4.3/src/org/jscience/geography/coordinates/crs/ReferenceEllipsoid.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/geography/coordinates/crs/TemporalCRS.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/geography/coordinates/crs/GeographicCRS.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/geography/coordinates/crs/CompoundCRS.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/geography/coordinates/crs/GeocentricCRS.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/geography/coordinates/crs/CoordinatesConverter.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/geography/coordinates/crs/VerticalCRS.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/geography/coordinates/crs/ProjectedCRS.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/org/jscience/geography/coordinates/CompoundCoordinates.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/VectorMeasure.java|96|21|96|36|VectorMeasure<Q>|VectorMeasure<?>
+analyzed_libs/jscience-4.3/src/javax/measure/VectorMeasure.java|115|9|115|15|Unit<Q>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/VectorMeasure.java|166|16|166|32|TwoDimensional<Q>|TwoDimensional<?>
+analyzed_libs/jscience-4.3/src/javax/measure/VectorMeasure.java|214|16|214|34|ThreeDimensional<Q>|ThreeDimensional<?>
+analyzed_libs/jscience-4.3/src/javax/measure/VectorMeasure.java|259|16|259|34|MultiDimensional<Q>|MultiDimensional<?>
+analyzed_libs/jscience-4.3/src/javax/measure/VectorMeasure.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/unit/TransformedUnit.java|110|12|110|26|Unit<? super Q>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/TransformedUnit.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|88|25|88|43|Unit<Dimensionless>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|94|25|94|43|Unit<Dimensionless>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|106|25|106|47|Unit<AmountOfSubstance>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|124|25|124|36|Unit<Length>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|131|25|131|36|Unit<Length>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|155|25|155|36|Unit<Length>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|161|25|161|36|Unit<Length>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|168|25|168|36|Unit<Length>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|177|25|177|36|Unit<Length>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|184|25|184|36|Unit<Length>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|192|25|192|36|Unit<Length>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|197|25|197|36|Unit<Length>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|225|25|225|38|Unit<Duration>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|237|25|237|38|Unit<Duration>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|245|25|245|38|Unit<Duration>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|252|25|252|38|Unit<Duration>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|259|25|259|38|Unit<Duration>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|269|25|269|34|Unit<Mass>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|276|25|276|34|Unit<Mass>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|289|25|289|34|Unit<Mass>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|295|25|295|34|Unit<Mass>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|301|25|301|34|Unit<Mass>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|307|25|307|34|Unit<Mass>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|317|25|317|44|Unit<ElectricCharge>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|325|25|325|44|Unit<ElectricCharge>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|333|25|333|44|Unit<ElectricCharge>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|351|25|351|41|Unit<Temperature>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|379|25|379|35|Unit<Angle>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|385|25|385|35|Unit<Angle>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|391|25|391|35|Unit<Angle>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|401|25|401|38|Unit<Velocity>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|408|25|408|38|Unit<Velocity>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|414|25|414|38|Unit<Velocity>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|420|25|420|38|Unit<Velocity>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|427|25|427|38|Unit<Velocity>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|433|25|433|38|Unit<Velocity>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|443|25|443|42|Unit<Acceleration>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|460|25|460|34|Unit<Area>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|470|25|470|40|Unit<DataAmount>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|475|25|475|40|Unit<DataAmount>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|487|25|487|45|Unit<ElectricCurrent>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|498|25|498|36|Unit<Energy>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|515|25|515|41|Unit<Illuminance>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|525|25|525|42|Unit<MagneticFlux>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|535|25|535|49|Unit<MagneticFluxDensity>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|545|25|545|35|Unit<Force>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|551|25|551|35|Unit<Force>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|558|25|558|35|Unit<Force>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|571|25|571|35|Unit<Power>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|581|25|581|38|Unit<Pressure>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|587|25|587|38|Unit<Pressure>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|594|25|594|38|Unit<Pressure>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|602|25|602|38|Unit<Pressure>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|612|25|612|51|Unit<RadiationDoseAbsorbed>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|618|25|618|52|Unit<RadiationDoseEffective>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|628|25|628|49|Unit<RadioactiveActivity>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|635|25|635|49|Unit<RadioactiveActivity>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|646|25|646|40|Unit<SolidAngle>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|662|25|662|36|Unit<Volume>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|681|25|681|36|Unit<Volume>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|688|25|688|36|Unit<Volume>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|700|25|700|36|Unit<Volume>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|711|25|711|46|Unit<DynamicViscosity>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|719|25|719|48|Unit<KinematicViscosity>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/NonSI.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/unit/Unit.java|94|21|94|35|Unit<? super Q>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/Unit.java|314|18|314|32|CompoundUnit<Q>|CompoundUnit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/Unit.java|314|43|314|49|Unit<Q>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/Unit.java|477|19|477|42|Unit<? extends Quantity>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/Unit.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/unit/SI.java|84|25|84|51|BaseUnit<LuminousIntensity>|BaseUnit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/SI.java|238|25|238|58|AlternateUnit<ElectricCapacitance>|AlternateUnit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/SI.java|285|25|285|57|AlternateUnit<ElectricInductance>|AlternateUnit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/SI.java|301|25|301|51|AlternateUnit<LuminousFlux>|AlternateUnit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/SI.java|343|25|343|56|AlternateUnit<CatalyticActivity>|AlternateUnit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/SI.java|359|25|359|38|Unit<Velocity>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/SI.java|370|25|370|42|Unit<Acceleration>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/SI.java|392|25|392|36|Unit<Length>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/SI.java|397|25|397|36|Unit<Length>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/SI.java|402|25|402|36|Unit<Length>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/SI.java|407|25|407|36|Unit<Length>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/SI.java|412|25|412|36|Unit<Length>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/SI.java|713|25|713|38|Unit<Velocity>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/SI.java|718|25|718|42|Unit<Acceleration>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/SI.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/unit/ProductUnit.java|220|12|220|35|Unit<? extends Quantity>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/ProductUnit.java|254|12|254|35|Unit<? extends Quantity>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/ProductUnit.java|337|12|337|26|Unit<? super Q>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/ProductUnit.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/unit/BaseUnit.java|102|12|102|26|Unit<? super Q>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/BaseUnit.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/unit/UnitFormat.java|113|21|113|44|Unit<? extends Quantity>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/UnitFormat.java|125|21|125|44|Unit<? extends Quantity>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/UnitFormat.java|374|16|374|39|Unit<? extends Quantity>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/UnitFormat.java|385|16|385|39|Unit<? extends Quantity>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/UnitFormat.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/unit/Dimension.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/unit/CompoundUnit.java|32|19|32|25|Unit<Q>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/CompoundUnit.java|37|19|37|25|Unit<Q>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/CompoundUnit.java|47|18|47|24|Unit<Q>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/CompoundUnit.java|47|32|47|38|Unit<Q>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/CompoundUnit.java|61|12|61|18|Unit<Q>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/CompoundUnit.java|70|12|70|18|Unit<Q>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/CompoundUnit.java|99|12|99|26|Unit<? super Q>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/CompoundUnit.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/unit/SystemOfUnits.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/unit/AlternateUnit.java|88|18|88|32|Unit<? super Q>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/AlternateUnit.java|93|18|93|32|Unit<? super Q>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/unit/AlternateUnit.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/unit/DerivedUnit.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/converter/AddConverter.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/converter/UnitConverter.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/converter/MultiplyConverter.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/converter/ConversionException.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/converter/LogConverter.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/converter/RationalConverter.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/ElectricCharge.java|25|25|25|44|Unit<ElectricCharge>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/ElectricCharge.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/Velocity.java|25|25|25|38|Unit<Velocity>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/Velocity.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/ElectricInductance.java|25|25|25|48|Unit<ElectricInductance>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/ElectricInductance.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/ElectricCurrent.java|26|25|26|45|Unit<ElectricCurrent>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/ElectricCurrent.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/Dimensionless.java|23|25|23|43|Unit<Dimensionless>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/Dimensionless.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/RadiationDoseEffective.java|26|25|26|52|Unit<RadiationDoseEffective>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/RadiationDoseEffective.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/ElectricResistance.java|25|25|25|48|Unit<ElectricResistance>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/ElectricResistance.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/RadiationDoseAbsorbed.java|25|25|25|51|Unit<RadiationDoseAbsorbed>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/RadiationDoseAbsorbed.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/Duration.java|25|25|25|38|Unit<Duration>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/Duration.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/Angle.java|26|25|26|35|Unit<Angle>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/Angle.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/Torque.java|31|25|31|36|Unit<Torque>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/Torque.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/MassFlowRate.java|29|25|29|42|Unit<MassFlowRate>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/MassFlowRate.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/Force.java|26|25|26|35|Unit<Force>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/Force.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/LuminousIntensity.java|26|25|26|47|Unit<LuminousIntensity>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/LuminousIntensity.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/VolumetricDensity.java|28|25|28|47|Unit<VolumetricDensity>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/VolumetricDensity.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/Temperature.java|25|25|25|41|Unit<Temperature>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/Temperature.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/Quantity.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/Length.java|26|25|26|36|Unit<Length>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/Length.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/DataAmount.java|25|25|25|40|Unit<DataAmount>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/DataAmount.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/RadioactiveActivity.java|25|25|25|49|Unit<RadioactiveActivity>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/RadioactiveActivity.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/Energy.java|25|25|25|36|Unit<Energy>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/Energy.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/KinematicViscosity.java|28|25|28|48|Unit<KinematicViscosity>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/KinematicViscosity.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/Mass.java|27|25|27|34|Unit<Mass>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/Mass.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/Illuminance.java|25|25|25|41|Unit<Illuminance>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/Illuminance.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/ElectricPotential.java|25|25|25|47|Unit<ElectricPotential>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/ElectricPotential.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/VolumetricFlowRate.java|30|25|30|48|Unit<VolumetricFlowRate>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/VolumetricFlowRate.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/CatalyticActivity.java|25|25|25|47|Unit<CatalyticActivity>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/CatalyticActivity.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/Area.java|26|25|26|34|Unit<Area>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/Area.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/MagneticFlux.java|25|25|25|42|Unit<MagneticFlux>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/MagneticFlux.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/AngularVelocity.java|27|25|27|45|Unit<AngularVelocity>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/AngularVelocity.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/SolidAngle.java|26|25|26|40|Unit<SolidAngle>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/SolidAngle.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/Power.java|25|25|25|35|Unit<Power>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/Power.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/ElectricCapacitance.java|25|25|25|49|Unit<ElectricCapacitance>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/ElectricCapacitance.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/DataRate.java|26|25|26|38|Unit<DataRate>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/DataRate.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/LuminousFlux.java|25|25|25|42|Unit<LuminousFlux>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/LuminousFlux.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/MagneticFluxDensity.java|25|25|25|49|Unit<MagneticFluxDensity>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/MagneticFluxDensity.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/DynamicViscosity.java|29|25|29|46|Unit<DynamicViscosity>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/DynamicViscosity.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/Frequency.java|26|25|26|39|Unit<Frequency>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/Frequency.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/Volume.java|26|25|26|36|Unit<Volume>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/Volume.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/AngularAcceleration.java|27|25|27|49|Unit<AngularAcceleration>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/AngularAcceleration.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/ElectricConductance.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/Acceleration.java|25|25|25|42|Unit<Acceleration>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/Acceleration.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/Pressure.java|25|25|25|38|Unit<Pressure>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/Pressure.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/AmountOfSubstance.java|25|25|25|47|Unit<AmountOfSubstance>|Unit<?>
+analyzed_libs/jscience-4.3/src/javax/measure/quantity/AmountOfSubstance.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/DecimalMeasure.java|125|12|125|28|DecimalMeasure<Q>|DecimalMeasure<?>
+analyzed_libs/jscience-4.3/src/javax/measure/DecimalMeasure.java|143|12|143|28|DecimalMeasure<Q>|DecimalMeasure<?>
+analyzed_libs/jscience-4.3/src/javax/measure/DecimalMeasure.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/Measure.java|109|21|109|33|Measure<V, Q>|Measure<? extends V, ?>
+analyzed_libs/jscience-4.3/src/javax/measure/Measure.java|272|16|272|43|Measure<java.lang.Double, Q>|Measure<? extends java.lang.Double, ?>
+analyzed_libs/jscience-4.3/src/javax/measure/Measure.java|313|16|313|41|Measure<java.lang.Long, Q>|Measure<? extends java.lang.Long, ?>
+analyzed_libs/jscience-4.3/src/javax/measure/Measure.java|361|16|361|42|Measure<java.lang.Float, Q>|Measure<? extends java.lang.Float, ?>
+analyzed_libs/jscience-4.3/src/javax/measure/Measure.java|402|16|402|44|Measure<java.lang.Integer, Q>|Measure<? extends java.lang.Integer, ?>
+analyzed_libs/jscience-4.3/src/javax/measure/Measure.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/MeasureFormat.java|-1|-1|-1|-1| | 
+analyzed_libs/jscience-4.3/src/javax/measure/Measurable.java|-1|-1|-1|-1| | 

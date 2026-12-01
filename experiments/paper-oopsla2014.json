@@ -1,0 +1,288 @@
+{
+ "source": "Altidor and Smaragdakis, Refactoring Java Generics by Inferring Wildcards, In Practice. OOPSLA 2014. Figures 7 and 8.",
+ "note": "Parsed from the paper's text (pdftotext -layout). Only the metrics the paper reports. The averages are as printed (two decimals); totals rows omitted (they equal clsStats + intStats). sig = signature-only analysis (unshaded rows), bodies = method body analysis (shaded rows). The paper's Java library is JDK 1.6.0_06's java.* source.",
+ "libraries": [
+  {
+   "Library": "Java",
+   "sig": {
+    "clsStats": {
+     "totalPDecls": 4900,
+     "totalRewritablePDecls": 4284,
+     "totalRewritten": 569,
+     "averageFlowsToSize": 61.1,
+     "averageRewritableFlowsToSize": 1.23,
+     "totalVDecls": 1115,
+     "totalRewritableVDecls": 746,
+     "totalRewrittenVDecls": 563
+    },
+    "intStats": {
+     "totalPDecls": 170,
+     "totalRewritablePDecls": 153,
+     "totalRewritten": 20,
+     "averageFlowsToSize": 39.91,
+     "averageRewritableFlowsToSize": 2.75,
+     "totalVDecls": 47,
+     "totalRewritableVDecls": 31,
+     "totalRewrittenVDecls": 20
+    }
+   },
+   "bodies": {
+    "clsStats": {
+     "totalPDecls": 4900,
+     "totalRewritablePDecls": 4193,
+     "totalRewritten": 584,
+     "averageFlowsToSize": 61.37,
+     "averageRewritableFlowsToSize": 1.16,
+     "totalVDecls": 1115,
+     "totalRewritableVDecls": 708,
+     "totalRewrittenVDecls": 529
+    },
+    "intStats": {
+     "totalPDecls": 170,
+     "totalRewritablePDecls": 148,
+     "totalRewritten": 34,
+     "averageFlowsToSize": 40.08,
+     "averageRewritableFlowsToSize": 2.76,
+     "totalVDecls": 47,
+     "totalRewritableVDecls": 31,
+     "totalRewrittenVDecls": 21
+    }
+   }
+  },
+  {
+   "Library": "JScience",
+   "sig": {
+    "clsStats": {
+     "totalPDecls": 1553,
+     "totalRewritablePDecls": 1042,
+     "totalRewritten": 217,
+     "averageFlowsToSize": 52.04,
+     "averageRewritableFlowsToSize": 5.42,
+     "totalVDecls": 717,
+     "totalRewritableVDecls": 349,
+     "totalRewrittenVDecls": 217
+    },
+    "intStats": {
+     "totalPDecls": 56,
+     "totalRewritablePDecls": 53,
+     "totalRewritten": 43,
+     "averageFlowsToSize": 10.21,
+     "averageRewritableFlowsToSize": 0.66,
+     "totalVDecls": 51,
+     "totalRewritableVDecls": 48,
+     "totalRewrittenVDecls": 43
+    }
+   },
+   "bodies": {
+    "clsStats": {
+     "totalPDecls": 1553,
+     "totalRewritablePDecls": 1017,
+     "totalRewritten": 229,
+     "averageFlowsToSize": 54.59,
+     "averageRewritableFlowsToSize": 5.49,
+     "totalVDecls": 720,
+     "totalRewritableVDecls": 350,
+     "totalRewrittenVDecls": 218
+    },
+    "intStats": {
+     "totalPDecls": 56,
+     "totalRewritablePDecls": 53,
+     "totalRewritten": 44,
+     "averageFlowsToSize": 10.27,
+     "averageRewritableFlowsToSize": 0.66,
+     "totalVDecls": 51,
+     "totalRewritableVDecls": 48,
+     "totalRewrittenVDecls": 43
+    }
+   }
+  },
+  {
+   "Library": "Apache",
+   "sig": {
+    "clsStats": {
+     "totalPDecls": 3357,
+     "totalRewritablePDecls": 2567,
+     "totalRewritten": 565,
+     "averageFlowsToSize": 119.81,
+     "averageRewritableFlowsToSize": 0.69,
+     "totalVDecls": 1197,
+     "totalRewritableVDecls": 759,
+     "totalRewrittenVDecls": 544
+    },
+    "intStats": {
+     "totalPDecls": 46,
+     "totalRewritablePDecls": 38,
+     "totalRewritten": 1,
+     "averageFlowsToSize": 84.61,
+     "averageRewritableFlowsToSize": 0.61,
+     "totalVDecls": 6,
+     "totalRewritableVDecls": 2,
+     "totalRewrittenVDecls": 1
+    }
+   },
+   "bodies": {
+    "clsStats": {
+     "totalPDecls": 3357,
+     "totalRewritablePDecls": 2491,
+     "totalRewritten": 600,
+     "averageFlowsToSize": 122.31,
+     "averageRewritableFlowsToSize": 0.72,
+     "totalVDecls": 1201,
+     "totalRewritableVDecls": 730,
+     "totalRewrittenVDecls": 532
+    },
+    "intStats": {
+     "totalPDecls": 46,
+     "totalRewritablePDecls": 38,
+     "totalRewritten": 16,
+     "averageFlowsToSize": 84.63,
+     "averageRewritableFlowsToSize": 0.61,
+     "totalVDecls": 6,
+     "totalRewritableVDecls": 2,
+     "totalRewrittenVDecls": 1
+    }
+   }
+  },
+  {
+   "Library": "Guava",
+   "sig": {
+    "clsStats": {
+     "totalPDecls": 5794,
+     "totalRewritablePDecls": 3973,
+     "totalRewritten": 355,
+     "averageFlowsToSize": 289.27,
+     "averageRewritableFlowsToSize": 0.97,
+     "totalVDecls": 1906,
+     "totalRewritableVDecls": 1088,
+     "totalRewrittenVDecls": 355
+    },
+    "intStats": {
+     "totalPDecls": 69,
+     "totalRewritablePDecls": 57,
+     "totalRewritten": 2,
+     "averageFlowsToSize": 134.59,
+     "averageRewritableFlowsToSize": 3.7,
+     "totalVDecls": 11,
+     "totalRewritableVDecls": 8,
+     "totalRewrittenVDecls": 2
+    }
+   },
+   "bodies": {
+    "clsStats": {
+     "totalPDecls": 5794,
+     "totalRewritablePDecls": 3690,
+     "totalRewritten": 384,
+     "averageFlowsToSize": 313.2,
+     "averageRewritableFlowsToSize": 0.93,
+     "totalVDecls": 1906,
+     "totalRewritableVDecls": 990,
+     "totalRewrittenVDecls": 336
+    },
+    "intStats": {
+     "totalPDecls": 69,
+     "totalRewritablePDecls": 56,
+     "totalRewritten": 2,
+     "averageFlowsToSize": 154.91,
+     "averageRewritableFlowsToSize": 3.73,
+     "totalVDecls": 11,
+     "totalRewritableVDecls": 8,
+     "totalRewrittenVDecls": 2
+    }
+   }
+  },
+  {
+   "Library": "Trove",
+   "sig": {
+    "clsStats": {
+     "totalPDecls": 953,
+     "totalRewritablePDecls": 531,
+     "totalRewritten": 127,
+     "averageFlowsToSize": 13.93,
+     "averageRewritableFlowsToSize": 0.26,
+     "totalVDecls": 367,
+     "totalRewritableVDecls": 226,
+     "totalRewrittenVDecls": 127
+    },
+    "intStats": {
+     "totalPDecls": 0,
+     "totalRewritablePDecls": 0,
+     "totalRewritten": 0,
+     "averageFlowsToSize": null,
+     "averageRewritableFlowsToSize": null,
+     "totalVDecls": 0,
+     "totalRewritableVDecls": 0,
+     "totalRewrittenVDecls": 0
+    }
+   },
+   "bodies": {
+    "clsStats": {
+     "totalPDecls": 953,
+     "totalRewritablePDecls": 531,
+     "totalRewritten": 139,
+     "averageFlowsToSize": 13.95,
+     "averageRewritableFlowsToSize": 0.28,
+     "totalVDecls": 367,
+     "totalRewritableVDecls": 226,
+     "totalRewrittenVDecls": 127
+    },
+    "intStats": {
+     "totalPDecls": 0,
+     "totalRewritablePDecls": 0,
+     "totalRewritten": 0,
+     "averageFlowsToSize": null,
+     "averageRewritableFlowsToSize": null,
+     "totalVDecls": 0,
+     "totalRewritableVDecls": 0,
+     "totalRewrittenVDecls": 0
+    }
+   }
+  },
+  {
+   "Library": "JPaul",
+   "sig": {
+    "clsStats": {
+     "totalPDecls": 1350,
+     "totalRewritablePDecls": 1085,
+     "totalRewritten": 137,
+     "averageFlowsToSize": 15.6,
+     "averageRewritableFlowsToSize": 0.5,
+     "totalVDecls": 253,
+     "totalRewritableVDecls": 139,
+     "totalRewrittenVDecls": 137
+    },
+    "intStats": {
+     "totalPDecls": 11,
+     "totalRewritablePDecls": 11,
+     "totalRewritten": 0,
+     "averageFlowsToSize": 0.73,
+     "averageRewritableFlowsToSize": 0.73,
+     "totalVDecls": 0,
+     "totalRewritableVDecls": 0,
+     "totalRewrittenVDecls": 0
+    }
+   },
+   "bodies": {
+    "clsStats": {
+     "totalPDecls": 1350,
+     "totalRewritablePDecls": 1067,
+     "totalRewritten": 187,
+     "averageFlowsToSize": 15.98,
+     "averageRewritableFlowsToSize": 0.53,
+     "totalVDecls": 260,
+     "totalRewritableVDecls": 146,
+     "totalRewrittenVDecls": 144
+    },
+    "intStats": {
+     "totalPDecls": 11,
+     "totalRewritablePDecls": 11,
+     "totalRewritten": 1,
+     "averageFlowsToSize": 0.73,
+     "averageRewritableFlowsToSize": 0.73,
+     "totalVDecls": 0,
+     "totalRewritableVDecls": 0,
+     "totalRewrittenVDecls": 0
+    }
+   }
+  }
+ ]
+}

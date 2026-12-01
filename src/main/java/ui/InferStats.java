@@ -5,6 +5,7 @@ import com.beust.jcommander.Parameter;
 import com.beust.jcommander.ParameterException;
 
 import org.extendj.ast.ASTUtils;
+import org.extendj.ast.DVar;
 import org.extendj.ast.Program;
 import org.extendj.ast.TypeDecl;
 
@@ -27,6 +28,15 @@ public class InferStats extends BaseCLParser
 	           description = "Name of JSON file to generate")
 	String jsonFileName = null;
 
+	@Parameter(names = {"--details"}, required = false,
+	           description = "File to write per-item results to: the variance of "
+	                       + "each type parameter and the new type of each declaration "
+	                       + "(sorted, tab-separated)")
+	String detailsFileName = null;
+
+	/** Lines for --details, across all libraries. */
+	final List<String> details = new ArrayList<String>();
+
 	LibStats processLib(String libpath, String libname) {
 		Program program = buildAnalysisSettings(Collections.singletonList(libpath))
 			.compile()
@@ -34,6 +44,15 @@ public class InferStats extends BaseCLParser
 		System.out.printf("Analyzing library %s in path %s%n", libname, libpath);
 		List<TypeDecl> typeDecls = ASTUtils.getDefaultProgramQuery().getTypes(program);
 		LibStats libstats = ComputeStats.computeStats(typeDecls);
+		if (detailsFileName != null) {
+			for (TypeDecl typ : typeDecls) {
+				if (!typ.isClassDecl() && !typ.isInterfaceDecl()) continue;
+				for (DVar dvar : typ.typeParamDVars()) {
+					details.add("variance\t" + dvar.paramId() + "\t" + dvar.varianceSymbol());
+				}
+				typ.collectDeclDetails(details);
+			}
+		}
 		libstats.name = libname;
 		System.out.println("Completed analysis of: " + libname);
 		return libstats;
@@ -71,6 +90,11 @@ public class InferStats extends BaseCLParser
 		if (cli.jsonFileName != null) {
 			System.out.println("Writing out to JSON file: " + cli.jsonFileName);
 			Utils.writeToFile(allstats.toJSON().toString(), cli.jsonFileName);
+		}
+		if (cli.detailsFileName != null) {
+			System.out.println("Writing out per-item results to: " + cli.detailsFileName);
+			Collections.sort(cli.details);
+			Utils.writeToFile(String.join("\n", cli.details), cli.detailsFileName);
 		}
 		System.out.println("Successful completion");
 	}

@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-VarJ: the research artifact for the OOPSLA 2014 paper *Refactoring Java Generics by Inferring Wildcards, In Practice*. It infers definition-site variance of Java generic type parameters and rewrites Java sources to add (or generalize) use-site wildcards (`? extends`/`? super`). Full usage instructions are in `artifact_overview.pdf`.
+VarJ: the research artifact for the OOPSLA 2014 paper *Refactoring Java Generics by Inferring Wildcards, In Practice*. It infers definition-site variance of Java generic type parameters and rewrites Java sources to add (or generalize) use-site wildcards (`? extends`/`? super`). The 2014 artifact-evaluation guide is in `docs/oopsla14-artifact/` and describes the versions at the tags, not `main`.
 
 VarJ code is in the standard Gradle layout:
 - `src/main/jastadd/`: the aspects
@@ -32,8 +32,10 @@ Gradle, from the repo root:
 - `./gradlew generateAst`: weave the aspects into ExtendJ `java11`. Generated Java goes to `build/generated-src/`.
 - `./gradlew compileJava`: compile.
 - `./gradlew installDist`: puts a launcher for `ui.RewriteAllSources` in `build/install/varj/bin/varj`, and the jars in `build/install/varj/lib/`. Run the other tools with `java -cp 'build/install/varj/lib/*' ui.<Tool> ...` (`FilesCLParser`, `LookupVar`, `AnalyzeType`, `InferStats`, `TexTable`, `RewriteClasses`, `RewriteSelected`, `PrintFBoundInfo`). They run on JDK 8 through 21.
-- `tools/compare-baseline/compare.sh [unittests|jpaul|apache|all]`: temporary (until Phase 6). It runs the tools as the legacy `test.sh` and baseline script did, and diffs the outputs against `experiments/baseline-legacy/`; see `docs/phase4-java-cli.md`.
-- The baseline used JDK 7's `rt.jar`, so pass it with `-j -bootclasspath -j <rt.jar>` when comparing (`compare.sh` does).
+- `./gradlew test`: the fast checks, about a minute. `EndToEndTest` is the legacy `test.sh` (each tool on `src/test/resources/unittests`, compared with `experiments/baseline-legacy/test/` plus the explained differences in `src/test/resources/baseline-differences.json`); `KnownUnsafeRewritesTest` checks the reduced examples in `src/test/resources/knownissues/`; `LibraryRegressionTest` runs the harness's `check` on JPaul. Needs JDK 7's `rt.jar` (`JDK7_RT`, or a Gradle task downloads it) and `python3`.
+- `scripts/experiments.py run|compare|check|save-reference`: the experiment harness, on the libraries in `experiments/libraries.json`. `run --lib <name>` runs one library; `compare` prints paper → baseline → current per metric, plus per-item diffs; `check` fails on any difference from the reference run in `experiments/baseline-extendj/`; `save-reference` copies a run into it. Differences from the paper and the legacy tool are explained in `experiments/explained-differences.md`. When a change alters results on purpose, explain them there and update the affected libraries' reference results (see `experiments/baseline-extendj/README.md`).
+- `scripts/analyze-all-libraries.sh [--save]`: all libraries, then the comparison (about 16 minutes). **Run it only when the user asks**; everyday checks are `./gradlew test`, plus `run --lib` for the libraries a change affects.
+- The baselines used JDK 7's `rt.jar`: pass it with `-j -bootclasspath -j <rt.jar>` when running the tools by hand (the tests and harness do).
 
 Legacy Ant build: these commands **only work at the `VarJ-pre-modernization` tag**, where everything lived in `src/VarJFrontend/`. Run them from that directory, since the scripts use relative paths. On `main` they are kept only as reference for porting.
 
@@ -49,12 +51,12 @@ Common CLI flags (`ui/BaseCLParser.java`): `--bodies` (analyze method bodies, no
 
 ## Architecture
 
-VarJ is a set of **JastAdd aspects** (`.jrag`/`.jadd`/`.ast`) woven into a Java compiler's AST at build time: ExtendJ's `java11` frontend now (package `org.extendj.ast`), and JastAddJ R9401's Java 1.4+1.5 frontend in the legacy build at the tags (package `AST`). Two ExtendJ/JastAdd 2.3 pitfalls: `ASTNode.toString()` is debug-only (use `prettyPrint()` for source text), and circular attributes compare values with `Object.equals`. Never edit the generated Java; change the aspect sources instead. Attributes are declared with `syn`/`inh`/`eq`, and the solver relies on JastAdd **circular attributes** for fixpoint computation.
+VarJ is a set of **JastAdd aspects** (`.jrag`/`.jadd`/`.ast`) woven into a Java compiler's AST at build time: ExtendJ's `java11` frontend now (package `org.extendj.ast`), and JastAddJ R9401's Java 1.4+1.5 frontend in the legacy build at the tags (package `AST`). Three ExtendJ/JastAdd 2.3 pitfalls: `ASTNode.toString()` is debug-only (use `prettyPrint()` for source text); circular attributes compare values with `Object.equals`; and inside a circular evaluation even `lazy` attributes are cached only per iteration, so the analysis is evaluated in phases after compilation (`PhasedEvaluation.jrag`; see `docs/jastadd-performance.md` before adding attributes). Never edit the generated Java; change the aspect sources instead. Attributes are declared with `syn`/`inh`/`eq`, and the solver relies on JastAdd **circular attributes** for fixpoint computation.
 
 Pipeline:
 1. **Variance expressions** — `VExpr.ast`/`VExpr.jrag` define a small expression language (`Transform`, `Join`, `Meet`, `Value`) over the variance lattice `backend.Val` (`+`, `-`, `*` bivariant, `o` invariant). `VExprJ.ast` adds variables: `DVar` (definition-site variance of a type parameter) and `UVar` (use-site annotation on a method parameter's type argument, a candidate for wildcard relaxation).
 2. **Constraint generation** — an `AnalysisStrategy` (`AnalysisBase.jrag`) produces `varBounds` for each variable. `AnalyzeSig.jrag` (`OnlySigAnalysis`) looks only at type signatures; `AnalyzeMethodBody.jrag` also inspects method bodies (`--bodies`). `VirtualMethods.jrag` handles overriding constraints; `FBound.jrag` handles F-bounded type parameters.
-3. **Solving** — `ConstraintSystem.jrag`: `VVar.eval()` is a circular attribute starting at bivariant and meeting all bounds to a fixpoint.
+3. **Solving** — `ConstraintSystem.jrag`: `VVar.eval()` is a circular attribute starting at bivariant and meeting all bounds to a fixpoint. `Program.evaluateInPhases()` (`PhasedEvaluation.jrag`) runs after compilation: constraints, then every `VVar.eval()`, then the influence graph, each outside any circle.
 4. **Influence analysis** — `InfluenceAnalysis.jrag` builds a type-influence graph so that generalizing one declaration's type propagates to dependent declarations (needed for rewritten code to type-check).
 5. **Rewriting** — `RewriteWildcardsBase.jadd` (`RewriteStrategy`) and `RewritesSelected.jadd` produce new type text; `backend/txtreplace/` applies the edits textually to copies of source files in the output dir (`-d`), with a modification log (`-m`).
 6. **Stats/reporting** — `Stats.jrag`, `ui/InferStats.java`, `ui/VarStats.java` (with `LibStats`/`AllStats`), `ui/TexTable.java` produce JSON and LaTeX tables (`testtex/`) for the paper.

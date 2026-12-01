@@ -8,7 +8,7 @@ Date: 2026-11-30. Branch: `devcontainer`.
 - **JDK 21** (the image's default) runs Gradle.
 - **JDK 8** (Zulu, through the image's SDKMAN) is the toolchain that compiles VarJ and ExtendJ. Gradle finds it through `SDKMAN_CANDIDATES_DIR`. `JAVA8_HOME` points to it.
 - **JDK 7's `rt.jar`** is at `/opt/jdk7/rt.jar`, and `JDK7_RT` points to it (next section).
-- **`python3`**, which `compare.sh` uses.
+- **`python3`**, which `compare.sh` used (now `scripts/experiments.py`).
 - **`devcontainer.json`** adds the Java and Gradle VS Code extensions, a `varj-gradle-cache` volume for `~/.gradle`, and runs `git submodule update --init && ./gradlew installDist` after the container is created.
 
 The base image's Yarn apt source has a signing key that no longer verifies, which breaks `apt-get update`. VarJ doesn't use Yarn, so the Dockerfile deletes that source.

@@ -20,6 +20,8 @@ All the legacy entry points are available: `FilesCLParser`, `LookupVar`, `Analyz
 
 ## Comparison with `experiments/baseline-legacy/`
 
+*`tools/compare-baseline/` was removed in Phase 6: `./gradlew test` and `scripts/experiments.py` replace it.*
+
 `tools/compare-baseline/compare.sh` now runs the real tools. It runs every step of the legacy `src/VarJFrontend/test.sh` and the library runs of `docker/legacy/run-baseline.sh`, all against JDK 7's `rt.jar`.
 
 | Input | Output | Result |

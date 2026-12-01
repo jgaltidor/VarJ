@@ -21,6 +21,10 @@ dependencies {
   // Newest versions that still run on Java 8.
   implementation 'com.beust:jcommander:1.82'
   implementation 'com.google.code.gson:gson:2.11.0'
+
+  testImplementation platform('org.junit:junit-bom:5.10.5')   // 5.10 still runs on Java 8
+  testImplementation 'org.junit.jupiter:junit-jupiter'
+  testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
 jastadd {
@@ -75,4 +79,33 @@ tasks.withType(JavaCompile).configureEach {
 // Run the other tools with: java -cp 'build/install/varj/lib/*' ui.<Tool>
 application {
   mainClass = 'ui.RewriteAllSources'
+}
+
+// The tests analyze against JDK 7's class library, like the legacy baseline
+// they compare with: $JDK7_RT, or else tools/fetch-jdk7-rt.sh downloads it.
+def jdk7Rt = System.getenv('JDK7_RT') ?: "${buildDir}/jdk7/rt.jar"
+tasks.register('fetchJdk7Rt', Exec) {
+  description = "Downloads JDK 7's rt.jar for the tests (unless JDK7_RT is set)."
+  onlyIf { System.getenv('JDK7_RT') == null }
+  outputs.file(jdk7Rt)
+  commandLine "${projectDir}/tools/fetch-jdk7-rt.sh", jdk7Rt
+}
+
+test {
+  useJUnitPlatform()
+  dependsOn 'fetchJdk7Rt'
+  systemProperty 'varj.jdk7rt', jdk7Rt
+  systemProperty 'varj.root', projectDir
+  // Files the tests read outside src/test/resources, so that Gradle reruns
+  // them when these change.
+  inputs.dir('experiments/baseline-legacy/test')
+  inputs.dir('experiments/baseline-extendj')
+  inputs.file('experiments/libraries.json')
+  inputs.dir('scripts')
+  inputs.dir('analyzed_libs/jpaul-2.5.1/src')
+  maxHeapSize = '1g'
+  testLogging {
+    events 'passed', 'skipped', 'failed'
+    exceptionFormat 'full'
+  }
 }
