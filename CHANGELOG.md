@@ -8,18 +8,7 @@ Versions before 1.0.0 are only in git: the `VarLang_0_1` to `VarLang_0_15` tags 
 
 ## [Unreleased]
 
-### Added
-
-- **Claude Code in the devcontainer**: the `claude` CLI, its VS Code extension, Node.js and `gh`, with the Claude Code and `gh` logins kept in volumes across rebuilds.
-- **Tests from VS Code's Test Explorer in the devcontainer**: `java.test.config` gives the tests run outside Gradle the system properties they need.
-
-### Fixed
-
-- **"org.extendj.parser cannot be resolved" in VS Code and Eclipse**: the generated parser and scanner are now written in directories matching their packages (`build/generated-src/parser/org/extendj/parser/`, `.../scanner/org/extendj/scanner/`), which JDT requires.
-- **Compiler warnings in VarJ's own code**: Gson's deprecated `new JsonParser().parse(String)` is replaced with `JsonParser.parseString(String)`, which it calls, so parsing is unchanged; unused imports and an unused field are removed; and javac's `-Xlint:all` fall-through and `serialVersionUID` warnings are fixed without changing behavior. The warnings left are in `extendj/` and the generated compiler.
-- **"gh: not found" on every git fetch and push in the devcontainer**: VS Code copies the host's `~/.gitconfig`, whose `gh auth setup-git` helper on Apple silicon runs `/opt/homebrew/bin/gh`. That path is now linked to the container's `gh`, like `/usr/local/bin/gh`.
-
-## [1.0.0] - 2026-12-01
+## [1.0.0] - 2026-12-02
 
 The modernized VarJ: the 2014 analysis on the ExtendJ compiler, with a Gradle build, a devcontainer, a `varj` command, tests and CI. The roadmap (`docs/roadmap.md`) has the plan and the decisions behind it; each change below links to its pull request.
 
@@ -41,12 +30,14 @@ The modernized VarJ: the 2014 analysis on the ExtendJ compiler, with a Gradle bu
 - `examples/` and `scripts/demo.sh`, a demonstration and smoke test of `varj` ([#13]).
 - `examples/app/` and `scripts/demo-app.sh`: a small program with a `main` method, compiled and run before and after `varj` rewrites it (the output is the same), and client code that javac rejects against the original program and that compiles and runs against the rewritten one ([#21]).
 - **Devcontainer** with JDK 21, JDK 8 and JDK 7's `rt.jar` ([#6], [#14]).
+- **Claude Code in the devcontainer**: the `claude` CLI, its VS Code extension, Node.js and `gh`, with the Claude Code and `gh` logins kept in volumes across rebuilds ([#23]).
+- **Tests from VS Code's Test Explorer in the devcontainer**: `java.test.config` gives the tests run outside Gradle the system properties they need ([#23]).
 - `tools/fetch-jdk7-rt.sh`: downloads JDK 7's `rt.jar`, the class library the paper analyzed against, checksum-pinned, with a fallback to the `jdk7-rt-mirror` GitHub release ([#6]). VarJ can also analyze against JDK 9+ class libraries.
 - **Tests** (`./gradlew test`): the legacy `test.sh` as JUnit tests (`EndToEndTest`), the known unsafe rewrites (`KnownUnsafeRewritesTest`), each paper library against a reference run (`LibraryRegressionTest`), and the command line (`CommandLineTest`, `ShowVarianceTest`) ([#7], [#12], [#13], [#15]).
 - **Experiment harness** (`scripts/experiments.py`): runs VarJ on the paper's libraries (`experiments/libraries.json`) and compares the results with the paper's tables, the legacy tool's output and a reference run. The rewrite-then-compile check compares javac's errors before and after rewriting ([#7]).
 - `experiments/baseline-legacy/` (the 2014 tool's output, rebuilt by `docker/legacy/run-baseline.sh`) and `experiments/baseline-extendj/` (the reference run) ([#1], [#7]).
 - **CI** (`.github/workflows/test.yml`) runs `./gradlew test` on pull requests and pushes to `main` ([#11]), then both demo scripts ([#21]).
-- `scripts/build.sh`: fetches the ExtendJ submodule if it's missing, checks the JDK and builds. Gradle also fetches a missing submodule (for IDE imports) and downloads a missing JDK 8 (Foojay). IntelliJ and Eclipse import the project ([#13], [#14]).
+- `scripts/build.sh`: fetches the ExtendJ submodule if it's missing, checks the JDK and builds. Gradle also fetches a missing submodule (for IDE imports) and downloads a missing JDK 8 (Foojay). IntelliJ, Eclipse and VS Code import the project ([#13], [#14], [#23]).
 - This changelog, `DEVELOPMENT.md`, `.editorconfig`, `.gitattributes`, `.dockerignore` and a Dependabot configuration ([#16]).
 
 ### Fixed
@@ -59,6 +50,7 @@ The modernized VarJ: the 2014 analysis on the ExtendJ compiler, with a Gradle bu
   - Overrides missed when the erasures differ (JScience `Interpolator.Linear`) ([#10]).
 - The rewrite-then-compile check read sources as ISO-8859-1 instead of UTF-8 and stopped type-checking after syntax errors, which hid errors ([#10]).
 - A Gradle deprecation warning from `build.gradle` (the `exceptionFormat` assignment) ([#19]).
+- **Compiler warnings in VarJ's own code**: Gson's deprecated `new JsonParser().parse(String)` is replaced with `JsonParser.parseString(String)`, which it calls, so parsing is unchanged; unused imports and an unused field are removed; and javac's `-Xlint:all` fall-through and `serialVersionUID` warnings are fixed without changing behavior. The warnings left are in `extendj/` and the generated compiler ([#23]).
 
 ### Removed
 
@@ -86,3 +78,4 @@ The modernized VarJ: the 2014 analysis on the ExtendJ compiler, with a Gradle bu
 [#18]: https://github.com/jgaltidor/VarJ/pull/18
 [#19]: https://github.com/jgaltidor/VarJ/pull/19
 [#21]: https://github.com/jgaltidor/VarJ/pull/21
+[#23]: https://github.com/jgaltidor/VarJ/pull/23
