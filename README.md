@@ -174,7 +174,7 @@ Each tool prints its options with `--help`. `RewriteClasses` and `RewriteSelecte
 
 - **Java 11 and older.** ExtendJ parses Java up to 11, so VarJ can't read sources that use newer features: records, sealed types, switch expressions, text blocks, pattern matching, and so on.
 - **The class library matters.** VarJ analyzes the library classes your code uses. By default these are the classes of the JVM running VarJ (any JDK 8 to 21). Results can differ between JDK versions: from Java 8 on, default methods make `Iterable`, `Consumer` and `Comparator` invariant under the paper's rules. Running on JDK 12 or later, ExtendJ prints a warning that it supports class files up to Java 11; the analysis still works. To analyze against a specific library, pass it with `--bootclasspath <rt.jar>`. The paper used JDK 7's, which `tools/fetch-jdk7-rt.sh` downloads (the devcontainer sets `JDK7_RT` to it).
-- **Some rewrites don't compile.** In rare cases the analysis generalizes a declaration in a way javac rejects. [`docs/known-unsafe-rewrites.md`](docs/known-unsafe-rewrites.md) lists the known cases, so compile the rewritten sources before using them.
+- **Compile the rewritten sources before using them.** The rewrites are meant to keep code compiling and calling the same methods, and every unsafe rewrite found so far is fixed: the rewritten sources of all the paper's libraries compile ([`docs/known-unsafe-rewrites.md`](docs/known-unsafe-rewrites.md) explains the cases and the rules that fixed them). But code unlike the cases tested could still break, and so can code that VarJ wasn't given, since it assumes it sees the whole program.
 
 ## Reproducing the paper's experiments
 

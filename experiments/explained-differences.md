@@ -72,7 +72,7 @@ The rewrite-then-compile check (javac 8, Java 6 source, JDK 7's `rt.jar`, UTF-8)
 | Guava | sig, bodies | `com/google/common/util/concurrent/Futures.java:398: reference to compose is ambiguous` | ambiguous overload (unsafe rewrite 3). **Fixed** (branch `unsafe-rewrite-fixes`). |
 | JScience | bodies | `org/jscience/mathematics/function/Interpolator.java:57: Linear is not abstract and does not override abstract method interpolate(F,SortedMap<?,?>) in Interpolator` | an override VarJ misses when the erasures differ (unsafe rewrite 4). **Fixed** (branch `unsafe-rewrite-fixes`). |
 
-All four come from the 2014 analysis. The legacy baseline didn't include Guava, and didn't compile JPaul's or JScience's rewritten sources, so the legacy tool presumably made the same rewrites (the overriding lookup behind issue 4 is unchanged from 2014). `docs/known-unsafe-rewrites.md` explains them, with reduced examples that `ui.KnownUnsafeRewritesTest` checks. All four are fixed: since 2026-12-01 every library's rewritten sources compile with no new errors, in both modes. The fixes give up some rewrites ([section 6](#6-rewrites-given-up-by-the-safety-rules)).
+All four come from the 2014 analysis. The legacy baseline didn't include Guava, and didn't compile JPaul's or JScience's rewritten sources, so the legacy tool presumably made the same rewrites (the overriding lookup behind issue 4 is unchanged from 2014). `docs/known-unsafe-rewrites.md` explains them, with reduced examples that `ui.UnsafeRewriteRegressionTest` checks. All four are fixed: since 2026-12-01 every library's rewritten sources compile with no new errors, in both modes. The fixes give up some rewrites ([section 6](#6-rewrites-given-up-by-the-safety-rules)).
 
 ## 5. Setup differences from the paper
 
