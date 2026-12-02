@@ -13,6 +13,10 @@ Versions before 1.0.0 are only in git: the `VarLang_0_1` to `VarLang_0_15` tags 
 - **Claude Code in the devcontainer**: the `claude` CLI, its VS Code extension, Node.js and `gh`, with the Claude Code and `gh` logins kept in volumes across rebuilds.
 - **Tests from VS Code's Test Explorer in the devcontainer**: `java.test.config` gives the tests run outside Gradle the system properties they need.
 
+### Fixed
+
+- **"org.extendj.parser cannot be resolved" in VS Code and Eclipse**: the generated parser and scanner are now written in directories matching their packages (`build/generated-src/parser/org/extendj/parser/`, `.../scanner/org/extendj/scanner/`), which JDT requires.
+
 ## [1.0.0] - 2026-12-01
 
 The modernized VarJ: the 2014 analysis on the ExtendJ compiler, with a Gradle build, a devcontainer, a `varj` command, tests and CI. The roadmap (`docs/roadmap.md`) has the plan and the decisions behind it; each change below links to its pull request.
