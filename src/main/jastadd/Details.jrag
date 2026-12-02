@@ -2,7 +2,7 @@
  * Per-item results for the experiment harness: the inferred variance of each
  * type parameter, and for each declaration with a parameterized type, whether
  * it's rewritable and the type it gets. IDs are meant to be the same for any
- * implementation of the analysis (VarJ on ExtendJ, wildj on JDT):
+ * implementation of the analysis (the legacy VarJ, VarJ on ExtendJ):
  *
  *   type parameter:  pkg.Type#T
  *   field:           pkg.Type#name

@@ -20,7 +20,7 @@ updates:
       interval: "weekly"
     ignore:
       # The JastAdd Gradle plugin and the Gradle wrapper stay at the versions
-      # ExtendJ uses (docs/roadmap.md, Repo 1 "Target"); update them together
+      # ExtendJ uses (docs/roadmap.md, "Target"); update them together
       # with the extendj/ submodule.
       - dependency-name: "org.jastadd"
       - dependency-name: "org.jastadd:*"

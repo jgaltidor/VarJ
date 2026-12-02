@@ -47,7 +47,7 @@ This source can't be redistributed, so it isn't mirrored. To reproduce that anal
    ```
    Tested running on JDK 8: the rewrites are the same as running on JDK 21. This works for any JDK 9+ version, whatever JDK VarJ runs on.
 
-**Limit.** ExtendJ's frontend is Java 11. VarJ can read newer class files, but it can't parse source that uses newer language features (records, sealed types, pattern matching, text blocks). `wildj` (JDT) is meant to cover those.
+**Limit.** ExtendJ's frontend is Java 11. VarJ can read newer class files, but it can't parse source that uses newer language features (records, sealed types, pattern matching, text blocks).
 
 ### Why newer libraries give fewer wildcards
 
@@ -56,6 +56,6 @@ While testing, I found why JDK 8's library changes the results (Phase 3's `Itera
 - **The same holds for `Comparator`**, because of `thenComparing(Comparator<? super T>)` and similar methods.
 - **This cascades.** `Spliterator.getComparator()` returns `Comparator<? super T>`, so `Spliterator` becomes invariant. `Iterable.spliterator()` returns `Spliterator<T>`, so `Iterable` becomes invariant.
 
-So Java 8's default methods lower the inferred variance of core interfaces, and fewer wildcards can be added against JDK 8+ libraries. `Function` and `Supplier` still get wildcards (`Function<? super T, ? extends R>`, `Supplier<? extends T>`). This is worth noting for `wildj` and any follow-up paper.
+So Java 8's default methods lower the inferred variance of core interfaces, and fewer wildcards can be added against JDK 8+ libraries. `Function` and `Supplier` still get wildcards (`Function<? super T, ? extends R>`, `Supplier<? extends T>`).
 
 A side note: a `List<T>` parameter passed to `items.addAll(...)`, and a `Function<T,R>` parameter called in the method body, weren't rewritten, on JDK 8 and JDK 21 alike. I haven't investigated why. It's the same on both JDKs, so it isn't a class-library effect.

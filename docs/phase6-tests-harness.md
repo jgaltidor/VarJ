@@ -31,7 +31,7 @@ Both need JDK 7's `rt.jar` (`JDK7_RT`, or `tools/fetch-jdk7-rt.sh` downloads it)
   - `check`: `run`, then exit 1 on any difference from the reference run (ignoring `runningTime`).
   - `save-reference`: copy a run's results into the reference run, per library.
 - **`scripts/analyze-all-libraries.sh [--save]`** runs all libraries, writes the comparison to `compare.md`, and with `--save` replaces the reference run.
-- **`InferStats --details`** writes one sorted line per type parameter (`variance <type>#<param> <+|-|*|o>`) and per parameterized declaration (`decl <id> rewritable|fixed <old type> <new type>`). IDs use erased signatures, for example `pkg.C#m(java.util.List,@primitive.int)#param0`, so another implementation (`wildj`) can produce the same IDs.
+- **`InferStats --details`** writes one sorted line per type parameter (`variance <type>#<param> <+|-|*|o>`) and per parameterized declaration (`decl <id> rewritable|fixed <old type> <new type>`). IDs use erased signatures, for example `pkg.C#m(java.util.List,@primitive.int)#param0`, so another implementation can produce the same IDs.
 - **`experiments/paper-oopsla2014.json`** has Figures 7 and 8 of the paper, typed from the PDF and checked against the paper's total rows.
 - **`experiments/baseline-extendj/`** is the reference run (see its README). **`experiments/explained-differences.md`** explains every difference from the paper and from the legacy tool.
 

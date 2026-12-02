@@ -1,4 +1,4 @@
-# Legacy baseline (Roadmap: Repo 1, Phase 0)
+# Legacy baseline (Roadmap: Phase 0)
 
 Outputs of the **pre-modernization VarJ**: tag `VarJ-pre-modernization` (`d122cf7`), built with JastAddJ R9401, JastAdd2 R20121122, Ant 1.9.16, Scala 2.9.2, and Zulu JDK 7. Captured 2026-11-29 with:
 

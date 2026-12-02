@@ -3,7 +3,7 @@
 What we learned about writing VarJ's analysis as JastAdd aspects woven into ExtendJ (JastAdd 2.3):
 - **Performance:** why the full harness run once took over an hour, and the phased evaluation that brought it to 16 minutes (under a minute after the attribute audit).
 - **Rules for new attributes**, and **attribute or method?**: when to declare an attribute and when to write a method, and how to cache values read inside a fixpoint.
-- **What JastAdd made easy, and what it didn't**, and what carries over to `wildj`.
+- **What JastAdd made easy, and what it didn't**, and what's worth keeping regardless of the tool.
 - **Attribute audit:** what was checked, what was found, and the lessons from it.
 
 ## Performance
@@ -136,7 +136,7 @@ Written after the unsafe-rewrite fixes (`docs/known-unsafe-rewrites.md`), which 
 
 **What it didn't hide.** Caching and evaluation order leaked back in. Values read inside fixpoints had to be evaluated in phases, because JastAdd 2.3 caches values computed inside a circular evaluation only per iteration (see "Performance" and "Attribute or method?"). At first we wrote most of the new logic as methods with memo fields guarded by `state().inCircle()`; the audit found that lazy attributes evaluated in the same phases do the same, and converted them. The rules themselves stayed pure functions of the tree, which kept them readable, but deciding *when* they're evaluated was our job. And the discipline that attributes are side-effect free is kept by hand: `Program.findSubtypes` was a `syn` attribute that could add compilation units to the tree, until a review caught it.
 
-**What carries over to `wildj`.** `wildj` uses a plain Java solver, not JastAdd (`docs/roadmap.md`, "Decisions (Repo 2)"). What made the rules readable here is the separation, not the tool: write each rule as a pure function over the program's facts (JDT bindings there), keep caching and evaluation phases explicit and outside the rules, and settle new rules first in VarJ, where they're quick to express and to test on the libraries, recording each as a specification (rule, soundness argument, examples, tests) as `docs/known-unsafe-rewrites.md` does.
+**What's worth keeping regardless of the tool.** What made the rules readable here is the separation, not JastAdd itself: write each rule as a pure function over the program's facts, keep caching and evaluation phases explicit and outside the rules, and record each rule as a specification (rule, soundness argument, examples, tests), as `docs/known-unsafe-rewrites.md` does.
 
 ## Attribute audit (2026-12-01)
 

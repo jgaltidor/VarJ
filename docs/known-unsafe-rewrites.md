@@ -153,7 +153,7 @@ Why it's sound: nothing that flows into an unresolved call changes type, so the 
 
 **Implementation.** `UnresolvedCalls.jrag`, in the same style as `ConditionalBranches.jrag`: `Program.unresolvedCallNodes()` collects the declarations from every `MethodAccess` whose `decl()` is an `UnknownMethodDecl`, and every `ClassInstanceExpr` or `ConstructorAccess` whose constructor is unknown. It's computed once in `Program.evaluateInPhases()`, and `minimalRewriteCheck` rejects a declaration in the set. The design cases now compile in both modes (`ui.UnsafeRewriteRegressionTest.overloadRuleKeepsTheLeastSpecific`).
 
-ExtendJ's resolution can't be fixed here (`extendj/` isn't modified). `wildj`, built on JDT, shouldn't have these false errors.
+ExtendJ's resolution can't be fixed here (`extendj/` isn't modified).
 
 ## 4. A missed override when the erasures differ (fixed)
 
@@ -245,11 +245,5 @@ The rewritten code compiles, so the compile check can't catch it, but `f` now ru
 Lessons:
 - **Generalizing a parameter can redirect a call without any error.** It's the `steal` example again: the generalized method becomes applicable to calls it couldn't take before, and if it's also the most specific one there, it takes them. The compile check only catches the ambiguous cases.
 - **Find every place where a call sees methods together.** The overload rule is only as sound as its set of competitors: the host type, its subtypes (including local and anonymous classes), and type variables with intersection bounds. Each scope it missed was a hole.
-- **A refactoring preserves which method a call resolves to, even when the new target is more specific (decided 2026-12-01).** One can argue the more specific method is the better target, since it has more type information. But here `Host.m` and `Other.m` are unrelated methods that only happen to share a name, and nobody chose the redirect: it's a side effect of the rewrite. Whether a redirect is an improvement is the user's judgment, so VarJ never makes one; `wildj` could report it as a suggestion (`docs/roadmap.md`, "Decisions (Repo 2)").
+- **A refactoring preserves which method a call resolves to, even when the new target is more specific (decided 2026-12-01).** One can argue the more specific method is the better target, since it has more type information. But here `Host.m` and `Other.m` are unrelated methods that only happen to share a name, and nobody chose the redirect: it's a side effect of the rewrite. Whether a redirect is an improvement is the user's judgment, so VarJ never makes one.
 - **A silent behavior change is worse than a compile error.** An error is visible right away; a changed call passes the compile check and any review of the diff, and shows up only when the program behaves differently.
-
-## For `wildj`
-
-The JDT reimplementation should avoid all five. The rules above are a sound starting point; JDT's type bindings also allow a more precise check, re-resolving the affected expressions or calls after a candidate rewrite, which could recover some of the rewrites these rules give up.
-
-The same re-resolution could support a report of rewrites that would redirect calls (an idea in `docs/roadmap.md`, "Decisions (Repo 2)"). A rewrite that makes a call resolve to a different, more specific method is never applied, since a refactoring must not change behavior (decided 2026-12-01). Whether the more specific method is the better target is the user's judgment, so `wildj` could list such rewrites as suggestions.

@@ -214,7 +214,7 @@ The numbers differ from the paper's, mostly because each declaration is now coun
 
 ## Status
 
-VarJ is being modernized ([`docs/roadmap.md`](docs/roadmap.md)). This repository has been ported to ExtendJ, with a Gradle build, a devcontainer, and tests. Planned next: a reimplementation on Eclipse JDT (supporting current Java), and IDE plugins.
+VarJ has been modernized ([`docs/roadmap.md`](docs/roadmap.md)): it's ported to ExtendJ, with a Gradle build, a devcontainer, tests and CI.
 
 Changes are listed in [`CHANGELOG.md`](CHANGELOG.md); 1.0.0 is the first version after the modernization.
 

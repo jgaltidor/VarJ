@@ -1,4 +1,4 @@
-# Development container for VarJ on ExtendJ (Roadmap: Repo 1, Phase 5).
+# Development container for VarJ on ExtendJ (Roadmap: Phase 5).
 # - JDK 21 (the base image's, /usr/lib/jvm/msopenjdk-current, also SDKMAN's
 #   default: JAVA_HOME and the java on PATH in every shell) runs Gradle;
 #   Gradle 8.14 can't run on 25+.

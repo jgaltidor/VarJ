@@ -1,6 +1,6 @@
 # Development
 
-How to work on VarJ: the build, where the code is, the tests and the experiment harness, and the conventions for changes and releases. The [README](README.md) covers installing and using VarJ; `CLAUDE.md` summarizes the architecture and commands for Claude Code; [`docs/roadmap.md`](docs/roadmap.md) is the plan for the modernization and the record of its decisions.
+How to work on VarJ: the build, where the code is, the tests and the experiment harness, and the conventions for changes and releases. The [README](README.md) covers installing and using VarJ; `CLAUDE.md` summarizes the architecture and commands for Claude Code; [`docs/roadmap.md`](docs/roadmap.md) is the record of the modernization and its decisions.
 
 ## Quick start
 

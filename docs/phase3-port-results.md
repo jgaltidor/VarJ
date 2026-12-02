@@ -64,5 +64,5 @@ Each of these differences still needs an item-by-item explanation. Phase 6's har
 
 ## Notes for later phases
 
-- `VirtualMethods.jrag` defines `MethodDecl.getParameter(i).overridingParams()` as `hierarchyParams(i)`, not `overridingParams(i)`. That looks like a legacy bug, but it's kept so results match the baseline. Revisit it in `wildj`.
+- `VirtualMethods.jrag` defines `MethodDecl.getParameter(i).overridingParams()` as `hierarchyParams(i)`, not `overridingParams(i)`. That looks like a legacy bug, but it's kept so results match the baseline.
 - JastAdd 2.3 caches non-circular attributes inside a circular evaluation only for the current iteration. Running time hasn't been measured (timing is deferred), but Apache takes about 2.5 minutes per mode.

@@ -53,14 +53,9 @@ Pipeline:
 
 `VarFrontendMain.jrag` defines `AnalysisSettings` (global, accessed via `ASTNode.settings()`, including the chosen `analysisStrategy`) and `VarFrontend`, which extends the compiler's `Frontend` to parse inputs. `ui/` holds the CLI entry points, all built on `BaseCLParser`; the three rewriting tools share `RewriteCLParser`. `ShowVariance` evaluates a library type that nothing in the sources refers to with `Program.evaluateVariances` (`PhasedEvaluation.jrag`), the same phases 1 and 2 as `evaluateInPhases`. `GenericTypeDecl` is package-private in ExtendJ, so `ui/` code uses `TypeDecl.typeParamDVars()` and `TypeDecl.printGenericInfo()` (in `ExtendJCompat.jrag`).
 
-## Modernization in progress
+## Modernization
 
-`docs/roadmap.md` is the plan and the source of truth for decisions and status:
-- port this repo to ExtendJ, with Gradle and a devcontainer
-- reimplement on Eclipse JDT as a new repo, `wildj`
-- build IDE plugins in a new repo, `wildj-ide`
-
-Read it before starting modernization work, and update its status when a phase finishes. Each phase gets its own branch off `main` and its own PR.
+`docs/roadmap.md` records the modernization (the port to ExtendJ, with Gradle, a devcontainer, tests and CI): its phases, status and the decisions behind them. Read it before changing something it covers, and keep its status current. Each change gets its own branch off `main` and its own PR.
 
 `DEVELOPMENT.md` is the developer guide (build, layout, tests, conventions, releasing). Add notable changes (options, output, results, fixes) to the `[Unreleased]` section of `CHANGELOG.md` in the same PR. Releases are SemVer tags (`v1.0.0` is the first); `.editorconfig` matches the code's whitespace (tabs in `src/main/` and `src/test/java/`), and `.dockerignore` allows only the files `.devcontainer/Dockerfile` copies.
 

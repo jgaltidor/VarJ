@@ -3,7 +3,7 @@
 #
 # Scala 2.9.2 cannot run on JDK 8+, so this uses JDK 7. Zulu 7 images are
 # amd64-only; on Apple silicon this runs under emulation.
-# Used by docker/legacy/run-baseline.sh (Roadmap: Repo 1, Phase 0).
+# Used by docker/legacy/run-baseline.sh (Roadmap: Phase 0).
 FROM --platform=linux/amd64 azul/zulu-openjdk:7
 
 ARG ANT_VERSION=1.9.16
