@@ -15,7 +15,6 @@ import java.util.regex.Matcher;
 public class FileLines
 {
 	private List<String> lines;
-	private final File infile;
 	
 	public FileLines(String filename) throws IOException {
 		this(new File(filename));
@@ -23,7 +22,6 @@ public class FileLines
 	
 	public FileLines(File file) throws IOException {
 		lines = readLines(file);
-		infile = file;
 	}
 
 	public void replace(ReplaceInfo info) {

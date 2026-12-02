@@ -44,7 +44,7 @@ public class AllStats
 	}
 
 	public static AllStats fromJSONString(String str) {
-		return fromJSON(new JsonParser().parse(str).getAsJsonArray());
+		return fromJSON(JsonParser.parseString(str).getAsJsonArray());
 	}
 
 	public static AllStats fromJSONFile(String filename) throws IOException {

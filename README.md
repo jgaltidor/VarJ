@@ -20,6 +20,7 @@ The devcontainer has everything: JDK 21 (to run Gradle), JDK 8 (to compile VarJ)
 1. Clone with the ExtendJ submodule: `git clone --recurse-submodules https://github.com/jgaltidor/VarJ.git`
 2. Open the folder in VS Code and choose **Reopen in Container** (requires Docker and the Dev Containers extension). Or use any tool that supports [devcontainers](https://containers.dev).
 3. The container builds VarJ when it's created (`scripts/build.sh`). Check it with `./gradlew test`. VS Code gets the Java, Gradle, Python, ShellCheck and GitHub Actions extensions, set up for both JDKs.
+4. Optional: the container also has [Claude Code](https://claude.com/claude-code) (the `claude` command and its VS Code extension) and `gh`. Run `claude` and `gh auth login` once to log in; the logins are kept across rebuilds. Or set `CLAUDE_CODE_OAUTH_TOKEN` (from `claude setup-token` on the host) or `ANTHROPIC_API_KEY` in VS Code's environment on the host.
 
 ### With Docker, without an editor
 

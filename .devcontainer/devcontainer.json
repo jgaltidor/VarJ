@@ -5,13 +5,54 @@
     "context": ".."
   },
   "remoteUser": "vscode",
+  "features": {
+    // Node.js for the Claude Code CLI. Without it the claude-code feature
+    // installs Node 18, which is past end of life.
+    "ghcr.io/devcontainers/features/node:1": { "version": "lts" },
+    // The Claude Code CLI (a Linux build; a macOS host's claude can't run here).
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {},
+    // gh, for pull requests and issues (CLAUDE.md). VS Code's git credential
+    // helper also tries gh first.
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "containerEnv": {
+    // The CLI is installed in a root-owned npm prefix, so its autoupdater
+    // (running as vscode) can't write there and complains on every launch.
+    // Rebuilding the container gets the latest version.
+    "DISABLE_AUTOUPDATER": "1"
+  },
+  // Lets claude skip the interactive login if VS Code's environment on the
+  // host has one of these set (unset gives an empty value). Get a token with
+  // `claude setup-token` on the host: the container can't read the macOS
+  // Keychain. Or run `claude` in the container and log in once: the login is
+  // saved in the ~/.claude volume. remoteEnv, not containerEnv: with features,
+  // containerEnv values are written into the image as ENV, secrets included.
+  "remoteEnv": {
+    "CLAUDE_CODE_OAUTH_TOKEN": "${localEnv:CLAUDE_CODE_OAUTH_TOKEN}",
+    "ANTHROPIC_API_KEY": "${localEnv:ANTHROPIC_API_KEY}"
+  },
+  // Named volumes keep Gradle's cache, Claude Code's login, settings and
+  // memory, and gh's login across rebuilds, separate from the host's. Run
+  // `gh auth login` once in the container. The Dockerfile creates the mount
+  // points owned by vscode.
   "mounts": [
-    "source=varj-gradle-cache,target=/home/vscode/.gradle,type=volume"
+    "source=varj-gradle-cache,target=/home/vscode/.gradle,type=volume",
+    "source=varj-claude-config,target=/home/vscode/.claude,type=volume",
+    "source=varj-gh-config,target=/home/vscode/.config/gh,type=volume"
   ],
-  "postCreateCommand": "scripts/build.sh",
+  // The github-cli feature installs gh in /usr/bin, but git runs it by other
+  // paths, and otherwise logs "gh: not found" on every fetch and push: VS
+  // Code's git credential helper runs /usr/local/bin/gh, and VS Code copies
+  // the host's ~/.gitconfig, whose `gh auth setup-git` helpers name the host's
+  // gh: /usr/local/bin/gh (Intel Homebrew) or /opt/homebrew/bin/gh (Apple
+  // silicon Homebrew). Linked, they all run the container's gh, logged in
+  // with `gh auth login`.
+  "postCreateCommand": "sudo ln -sf \"$(command -v gh)\" /usr/local/bin/gh && sudo mkdir -p /opt/homebrew/bin && sudo ln -sf \"$(command -v gh)\" /opt/homebrew/bin/gh && scripts/build.sh",
   "customizations": {
     "vscode": {
       "extensions": [
+        // Claude Code's VS Code extension.
+        "anthropic.claude-code",
         // Java: language support, debugging, tests, Maven/project views.
         "vscjava.vscode-java-pack",
         // Gradle tasks view (generateAst, installDist, test).
@@ -32,6 +73,18 @@
           { "name": "JavaSE-1.8", "path": "/usr/local/sdkman/candidates/java/8.0.512.0+9-zulu" },
           { "name": "JavaSE-21", "path": "/usr/lib/jvm/msopenjdk-current", "default": true }
         ],
+        // The Test Explorer and the run/debug links above the tests run JUnit
+        // directly, not through Gradle: give them the system properties that
+        // build.gradle's test block sets (JDK 7's rt.jar is in the image).
+        "java.test.config": {
+          "name": "varj",
+          "vmArgs": [
+            "-Dvarj.jdk7rt=/opt/jdk7/rt.jar",
+            "-Dvarj.root=${workspaceFolder}",
+            "-ea",
+            "-Xmx1g"
+          ]
+        },
         // Don't watch or search the build output and the analyzed libraries.
         "files.watcherExclude": {
           "**/build/**": true,

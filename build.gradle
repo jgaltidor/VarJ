@@ -77,6 +77,12 @@ jastadd {
   astPackage = 'org.extendj.ast'
   parser.name = 'JavaParser'
   scanner.name = 'OriginalScanner'
+  // By default the parser and scanner are written directly in parser/ and
+  // scanner/, not in directories matching their packages. javac and IntelliJ
+  // accept that, but Eclipse and VS Code (JDT) can't then resolve them. The
+  // source set below still adds generated-src/parser and generated-src/scanner.
+  parser.genDir = 'build/generated-src/parser/org/extendj/parser'
+  scanner.genDir = 'build/generated-src/scanner/org/extendj/scanner'
 }
 
 sourceSets.main {
