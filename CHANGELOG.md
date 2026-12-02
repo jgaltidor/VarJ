@@ -36,7 +36,7 @@ The modernized VarJ: the 2014 analysis on the ExtendJ compiler, with a Gradle bu
 - **Tests** (`./gradlew test`): the legacy `test.sh` as JUnit tests (`EndToEndTest`), the fixed unsafe rewrites (`UnsafeRewriteRegressionTest`), each paper library against a reference run (`LibraryRegressionTest`), and the command line (`CommandLineTest`, `ShowVarianceTest`) ([#7], [#12], [#13], [#15]).
 - **Experiment harness** (`scripts/experiments.py`): runs VarJ on the paper's libraries (`experiments/libraries.json`) and compares the results with the paper's tables, the legacy tool's output and a reference run. The rewrite-then-compile check compares javac's errors before and after rewriting ([#7]).
 - `experiments/baseline-legacy/` (the 2014 tool's output, rebuilt by `docker/legacy/run-baseline.sh`) and `experiments/baseline-extendj/` (the reference run) ([#1], [#7]).
-- **CI** (`.github/workflows/test.yml`) runs `./gradlew test` on pull requests and pushes to `main` ([#11]), then both demo scripts ([#21]).
+- **CI** (`.github/workflows/test.yml`) runs `./gradlew test` on pull requests and pushes to `main` ([#11]), then both demo scripts ([#21]). It runs only for changes the tests depend on, not for changes to docs alone ([#27]).
 - `scripts/build.sh`: fetches the ExtendJ submodule if it's missing, checks the JDK and builds. Gradle also fetches a missing submodule (for IDE imports) and downloads a missing JDK 8 (Foojay). IntelliJ, Eclipse and VS Code import the project ([#13], [#14], [#23]).
 - This changelog, `DEVELOPMENT.md`, `.editorconfig`, `.gitattributes`, `.dockerignore` and a Dependabot configuration ([#16]).
 
@@ -79,3 +79,4 @@ The modernized VarJ: the 2014 analysis on the ExtendJ compiler, with a Gradle bu
 [#19]: https://github.com/jgaltidor/VarJ/pull/19
 [#21]: https://github.com/jgaltidor/VarJ/pull/21
 [#23]: https://github.com/jgaltidor/VarJ/pull/23
+[#27]: https://github.com/jgaltidor/VarJ/pull/27
