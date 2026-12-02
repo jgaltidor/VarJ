@@ -31,10 +31,14 @@ RUN su vscode -c ". /usr/local/sdkman/bin/sdkman-init.sh \
 ENV SDKMAN_CANDIDATES_DIR=/usr/local/sdkman/candidates \
     JAVA8_HOME=/usr/local/sdkman/candidates/java/${JDK8_VERSION}
 
-# devcontainer.json mounts a named volume at ~/.gradle (Gradle's cache). Docker
-# creates a new volume with the ownership of the directory in the image, and
-# as root if it doesn't exist, which would stop Gradle with "permission denied".
-RUN mkdir -p /home/vscode/.gradle && chown vscode:vscode /home/vscode/.gradle
+# devcontainer.json mounts named volumes at ~/.gradle (Gradle's cache),
+# ~/.claude (Claude Code's login and settings) and ~/.config/gh (gh's login).
+# Docker creates a new volume with the ownership of the directory in the image,
+# and as root if it doesn't exist, which would stop Gradle with "permission
+# denied" and make `claude` and `gh auth login` fail to save their logins.
+RUN mkdir -p /home/vscode/.gradle /home/vscode/.claude /home/vscode/.config/gh \
+ && chown vscode:vscode /home/vscode/.gradle /home/vscode/.claude \
+      /home/vscode/.config /home/vscode/.config/gh
 
 COPY tools/fetch-jdk7-rt.sh /tmp/fetch-jdk7-rt.sh
 RUN /tmp/fetch-jdk7-rt.sh /opt/jdk7/rt.jar && rm /tmp/fetch-jdk7-rt.sh
