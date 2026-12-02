@@ -16,17 +16,19 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * Rewrites that VarJ makes but that break compilation, each reduced from a
- * library in the paper (src/test/resources/knownissues/). These pin the
- * current behavior: a rewrite-then-compile failure of the large libraries
- * that isn't one of these is new. If a change to VarJ fixes one, its
- * expected error here becomes empty; update this test and
+ * Rewrites that VarJ used to make but that broke compilation, each reduced
+ * from a library in the paper or found in code review
+ * (src/test/resources/knownissues/, docs/known-unsafe-rewrites.md). All are
+ * fixed: the rewritten examples must compile, and the other tests here check
+ * that the rewrites stay as intended. If a new unsafe rewrite is found, add
+ * its reduced example here with the javac errors it causes until it's fixed,
+ * and explain it in docs/known-unsafe-rewrites.md and
  * experiments/explained-differences.md.
  *
  * Like the experiment harness, the sources are compiled as Java 6 against
  * JDK 7's class library.
  */
-class KnownUnsafeRewritesTest
+class UnsafeRewriteRegressionTest
 {
 	@TempDir
 	Path out;
