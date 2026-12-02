@@ -13,7 +13,7 @@ scripts/demo.sh           # varj on examples/, a smoke test of the command line
 scripts/demo-app.sh       # a program before and after the rewrite: it runs the same, and a client now compiles
 ```
 
-CI (`.github/workflows/test.yml`) runs `./gradlew test` and both demo scripts, so a change that passes them locally passes CI.
+CI (`.github/workflows/test.yml`) runs `./gradlew test` and both demo scripts, so a change that passes them locally passes CI. It runs only for changes to the implementation, the build, the test inputs and reference results, or the scripts it runs (the `paths` list in the workflow); a change to docs or other Markdown files alone skips it. Add a path there if the tests come to depend on a new file.
 
 ## How the build works
 

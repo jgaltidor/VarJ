@@ -2,12 +2,35 @@
 # requests and on pushes to main. The tests include ui.LibraryRegressionTest,
 # which checks every library with a reference run (all but Java) against
 # experiments/baseline-extendj/.
+#
+# It runs only when a change touches something the tests build or read: the
+# implementation, the build, the test inputs and reference results, the
+# scripts CI runs, and this file. Changes to docs and other Markdown files
+# alone skip it. To run it anyway, use "Run workflow" on the Actions tab.
 name: test
 
 on:
   pull_request:
+    paths: &paths
+      - 'src/**'
+      - 'extendj'
+      - 'build.gradle'
+      - 'settings.gradle'
+      - 'gradle/**'
+      - 'gradlew'
+      - 'analyzed_libs/**'
+      - 'experiments/**'
+      - 'examples/**'
+      - 'scripts/demo.sh'
+      - 'scripts/demo-app.sh'
+      - 'scripts/experiments.py'
+      - 'tools/fetch-jdk7-rt.sh'
+      - '.github/workflows/test.yml'
+      - '!**/*.md'
   push:
     branches: [main]
+    paths: *paths
+  workflow_dispatch:
 
 permissions:
   contents: read
