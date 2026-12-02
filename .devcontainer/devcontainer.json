@@ -40,10 +40,14 @@
     "source=varj-claude-config,target=/home/vscode/.claude,type=volume",
     "source=varj-gh-config,target=/home/vscode/.config/gh,type=volume"
   ],
-  // The github-cli feature installs gh in /usr/bin, but VS Code's git
-  // credential helper runs /usr/local/bin/gh, and otherwise logs "not found"
-  // on every fetch and push.
-  "postCreateCommand": "sudo ln -sf \"$(command -v gh)\" /usr/local/bin/gh && scripts/build.sh",
+  // The github-cli feature installs gh in /usr/bin, but git runs it by other
+  // paths, and otherwise logs "gh: not found" on every fetch and push: VS
+  // Code's git credential helper runs /usr/local/bin/gh, and VS Code copies
+  // the host's ~/.gitconfig, whose `gh auth setup-git` helpers name the host's
+  // gh: /usr/local/bin/gh (Intel Homebrew) or /opt/homebrew/bin/gh (Apple
+  // silicon Homebrew). Linked, they all run the container's gh, logged in
+  // with `gh auth login`.
+  "postCreateCommand": "sudo ln -sf \"$(command -v gh)\" /usr/local/bin/gh && sudo mkdir -p /opt/homebrew/bin && sudo ln -sf \"$(command -v gh)\" /opt/homebrew/bin/gh && scripts/build.sh",
   "customizations": {
     "vscode": {
       "extensions": [
