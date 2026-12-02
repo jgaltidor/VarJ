@@ -28,7 +28,7 @@ public class RewriteSelected extends RewriteCLParser
 	/** Reads {"includes": [...], "excludes": [...]}. */
 	static List<List<String>> getIncludesExcludes(String jsonStr) {
 		try {
-			JsonObject map = new JsonParser().parse(jsonStr).getAsJsonObject();
+			JsonObject map = JsonParser.parseString(jsonStr).getAsJsonObject();
 			List<List<String>> result = new ArrayList<List<String>>();
 			for (String key : new String[] { "includes", "excludes" }) {
 				List<String> names = new ArrayList<String>();

@@ -15,7 +15,6 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
 import java.io.IOException;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
@@ -177,7 +176,7 @@ class EndToEndTest
 	}
 
 	static JsonElement parse(Path f) throws IOException {
-		return new JsonParser().parse(read(f));
+		return JsonParser.parseString(read(f));
 	}
 
 	/** The single library's stats, without runningTime (it varies). */
