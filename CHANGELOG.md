@@ -16,6 +16,7 @@ Versions before 1.0.0 are only in git: the `VarLang_0_1` to `VarLang_0_15` tags 
 ### Fixed
 
 - **"org.extendj.parser cannot be resolved" in VS Code and Eclipse**: the generated parser and scanner are now written in directories matching their packages (`build/generated-src/parser/org/extendj/parser/`, `.../scanner/org/extendj/scanner/`), which JDT requires.
+- **Compiler warnings in VarJ's own code**: Gson's deprecated `new JsonParser().parse(String)` is replaced with `JsonParser.parseString(String)`, which it calls, so parsing is unchanged; unused imports and an unused field are removed; and javac's `-Xlint:all` fall-through and `serialVersionUID` warnings are fixed without changing behavior. The warnings left are in `extendj/` and the generated compiler.
 
 ## [1.0.0] - 2026-12-01
 
