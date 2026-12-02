@@ -37,6 +37,7 @@ public enum Val
 					case INVARIANT: return 1;
 					case CONTRAVARIANT: return -2;
 				}
+				break;
 			case CONTRAVARIANT:
 				switch(other) {
 					case BIVARIANT: return -1;
@@ -98,6 +99,7 @@ public enum Val
 					case CONTRAVARIANT: return INVARIANT;
 					case INVARIANT:     return INVARIANT;
 				}
+				break;
 			case CONTRAVARIANT:
 				switch(other) {
 					case CONTRAVARIANT: return CONTRAVARIANT;
@@ -120,6 +122,7 @@ public enum Val
 					case COVARIANT:     return COVARIANT;
 					case INVARIANT:     return COVARIANT;
 				}
+				break;
 			case CONTRAVARIANT:
 				switch(other) {
 					case BIVARIANT:     return BIVARIANT;

@@ -103,12 +103,16 @@ public class VarLogger
 	
 	// Custom Log Levels
 	private static class DebugLevel extends Level {
+		private static final long serialVersionUID = 1L;
+
 		DebugLevel() {
 			super("DEBUG", Level.CONFIG.intValue());
 		}
 	}
 
 	private static class ErrorLevel extends Level {
+		private static final long serialVersionUID = 1L;
+
 		ErrorLevel() {
 			super("ERROR", Level.WARNING.intValue());
 		}
