@@ -7,6 +7,8 @@ static <T> void addAndLog(Iterator<T> itr, List<T> dest)              // before
 static <T> void addAndLog(Iterator<? extends T> itr, List<T> dest)    // after
 ```
 
+**Java versions.** VarJ refactors source code written in Java 11 or older. It can't read newer features, such as records, sealed types, switch expressions, text blocks and pattern matching. It runs on JDK 8 through 21. See [Limits](#limits).
+
 VarJ is the tool from the OOPSLA 2014 paper [*Refactoring Java Generics by Inferring Wildcards, In Practice*](http://dl.acm.org/citation.cfm?doid=2660193.2660203) by [John Altidor](https://jgaltidor.github.io/) and [Yannis Smaragdakis](https://yanniss.github.io/). It's written as [JastAdd](https://jastadd.org) aspects woven into the [ExtendJ](https://extendj.org) Java compiler.
 
 > **The 2014 version.** The paper's artifact-evaluation guide describes VarJ as it was in 2014. That version is at the `VarJ-oopsla14-aec` and `VarJ-pre-modernization` tags; see [`docs/oopsla14-artifact/`](docs/oopsla14-artifact/). The tools and expected results on `main` differ from it.
