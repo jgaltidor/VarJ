@@ -933,91 +933,91 @@ decl	org.apache.commons.collections15.bidimap.TreeBidiMap#copyColor(org.apache.c
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap#copyColor(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#param1	rewritable	Node	Node
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap#doEquals(java.lang.Object,@primitive.int)#local:it@1422	rewritable	MapIterator	MapIterator
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap#doEquals(java.lang.Object,@primitive.int)#local:other@1415	rewritable	Map	Map
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#doGetKey(java.lang.Comparable)#local:node@480	fixed	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#doGetKey(java.lang.Comparable)#local:node@480	rewritable	Node<K, V>	Node<K, V>
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap#doGetKey(java.lang.Comparable)#param0	rewritable	Comparable	Comparable
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#doGetValue(java.lang.Object)#local:node@498	fixed	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#doGetValue(java.lang.Object)#local:node@498	rewritable	Node<K, V>	Node<K, V>
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap#doHashCode(@primitive.int)#local:it@1446	rewritable	MapIterator	MapIterator
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#doPut(java.lang.Comparable,java.lang.Comparable)#local:newNode@563	fixed	Node<K, V>	Node<K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#doPut(java.lang.Comparable,java.lang.Comparable)#local:newNode@577	fixed	Node<K, V>	Node<K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#doPut(java.lang.Comparable,java.lang.Comparable)#local:node@543	fixed	Node<K, V>	Node<K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#doPut(java.lang.Comparable,java.lang.Comparable)#local:root@546	fixed	Node<K, V>	Node<K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#doRedBlackDelete(org.apache.commons.collections15.bidimap.TreeBidiMap.Node)#local:replacement@1056	fixed	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#doPut(java.lang.Comparable,java.lang.Comparable)#local:newNode@563	rewritable	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#doPut(java.lang.Comparable,java.lang.Comparable)#local:newNode@577	rewritable	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#doPut(java.lang.Comparable,java.lang.Comparable)#local:node@543	rewritable	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#doPut(java.lang.Comparable,java.lang.Comparable)#local:root@546	rewritable	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#doRedBlackDelete(org.apache.commons.collections15.bidimap.TreeBidiMap.Node)#local:replacement@1056	rewritable	Node<K, V>	Node<K, V>
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap#doRedBlackDelete(org.apache.commons.collections15.bidimap.TreeBidiMap.Node)#param0	fixed	Node<K, V>	Node<K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#doRedBlackDeleteFixup(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#local:currentNode@1115	fixed	Node<K, V>	Node<K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#doRedBlackDeleteFixup(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#local:siblingNode@1119	fixed	Node<K, V>	Node<K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#doRedBlackDeleteFixup(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#local:siblingNode@1150	fixed	Node<K, V>	Node<K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#doRedBlackDeleteFixup(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#param0	fixed	Node<K, V>	Node<K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#doRedBlackInsert(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#local:currentNode@984	fixed	Node<K, V>	Node<K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#doRedBlackInsert(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#local:y@1014	rewritable	Node<K, V>	Node<? extends K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#doRedBlackInsert(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#local:y@989	rewritable	Node<K, V>	Node<? extends K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#doRedBlackInsert(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#param0	fixed	Node<K, V>	Node<K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#doRemoveByKey(java.lang.Comparable)#local:node@601	fixed	Node<K, V>	Node<K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#doRemoveByValue(java.lang.Comparable)#local:node@619	fixed	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#doRedBlackDeleteFixup(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#local:currentNode@1115	rewritable	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#doRedBlackDeleteFixup(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#local:siblingNode@1119	rewritable	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#doRedBlackDeleteFixup(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#local:siblingNode@1150	rewritable	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#doRedBlackDeleteFixup(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#param0	rewritable	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#doRedBlackInsert(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#local:currentNode@984	rewritable	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#doRedBlackInsert(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#local:y@1014	rewritable	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#doRedBlackInsert(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#local:y@989	rewritable	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#doRedBlackInsert(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#param0	rewritable	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#doRemoveByKey(java.lang.Comparable)#local:node@601	rewritable	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#doRemoveByValue(java.lang.Comparable)#local:node@619	rewritable	Node<K, V>	Node<K, V>
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap#doRemoveByValue(java.lang.Comparable)#param0	rewritable	Comparable	Comparable
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap#doToString(@primitive.int)#local:it@1466	rewritable	MapIterator	MapIterator
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap#entrySet	rewritable	Set	Set
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap#entrySet()#return	fixed	Set<Map.Entry<K, V>>	Set<Map.Entry<K, V>>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#getGrandParent(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#param0	fixed	Node<K, V>	Node<K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#getGrandParent(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#return	fixed	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#getGrandParent(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#param0	rewritable	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#getGrandParent(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#return	rewritable	Node<K, V>	Node<K, V>
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap#getLeftChild(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#param0	fixed	Node<K, V>	Node<K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#getLeftChild(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#return	fixed	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#getLeftChild(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#return	rewritable	Node<K, V>	Node<K, V>
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap#getParent(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#param0	fixed	Node<K, V>	Node<K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#getParent(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#return	fixed	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#getParent(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#return	rewritable	Node<K, V>	Node<K, V>
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap#getRightChild(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#param0	fixed	Node<K, V>	Node<K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#getRightChild(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#return	fixed	Node<K, V>	Node<K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#greatestNode(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#local:rval@773	fixed	Node<K, V>	Node<K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#greatestNode(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#param0	fixed	Node<K, V>	Node<K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#greatestNode(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#return	fixed	Node<K, V>	Node<K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#insertValue(org.apache.commons.collections15.bidimap.TreeBidiMap.Node)#local:node@1370	fixed	Node<K, V>	Node<K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#insertValue(org.apache.commons.collections15.bidimap.TreeBidiMap.Node)#param0	fixed	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#getRightChild(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#return	rewritable	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#greatestNode(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#local:rval@773	rewritable	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#greatestNode(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#param0	rewritable	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#greatestNode(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#return	rewritable	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#insertValue(org.apache.commons.collections15.bidimap.TreeBidiMap.Node)#local:node@1370	rewritable	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#insertValue(org.apache.commons.collections15.bidimap.TreeBidiMap.Node)#param0	rewritable	Node<K, V>	Node<K, V>
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap#inverse	rewritable	TreeBidiMap.Inverse<K, V>	TreeBidiMap.Inverse<K, V>
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap#inverseBidiMap()#return	rewritable	BidiMap<V, K>	BidiMap<V, K>
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap#inverseOrderedBidiMap()#return	rewritable	OrderedBidiMap<V, K>	OrderedBidiMap<V, K>
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap#isBlack(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#param0	rewritable	Node	Node
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#isLeftChild(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#param0	rewritable	Node<K, V>	Node<? extends K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#isLeftChild(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#param0	rewritable	Node<K, V>	Node<K, V>
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap#isRed(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#param0	rewritable	Node	Node
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#isRightChild(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#param0	rewritable	Node<K, V>	Node<? extends K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#isRightChild(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#param0	rewritable	Node<K, V>	Node<K, V>
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap#keySet	rewritable	Set<K>	Set<K>
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap#keySet()#return	fixed	Set<K>	Set<K>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#leastNode(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#local:rval@756	fixed	Node<K, V>	Node<K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#leastNode(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#param0	fixed	Node<K, V>	Node<K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#leastNode(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#return	fixed	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#leastNode(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#local:rval@756	rewritable	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#leastNode(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#param0	rewritable	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#leastNode(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#return	rewritable	Node<K, V>	Node<K, V>
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap#lookup(java.lang.Comparable,@primitive.int)#local:node@638	fixed	Node<K, V>	Node<K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#lookup(java.lang.Comparable,@primitive.int)#local:rval@637	fixed	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#lookup(java.lang.Comparable,@primitive.int)#local:rval@637	rewritable	Node<K, V>	Node<K, V>
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap#lookup(java.lang.Comparable,@primitive.int)#param0	rewritable	Comparable	Comparable
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#lookup(java.lang.Comparable,@primitive.int)#return	fixed	Node<K, V>	Node<K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#makeBlack(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#param0	rewritable	Node<K, V>	Node<? extends K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#lookup(java.lang.Comparable,@primitive.int)#return	rewritable	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#makeBlack(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#param0	rewritable	Node<K, V>	Node<K, V>
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap#makeRed(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#param0	rewritable	Node	Node
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap#mapIterator()#return	fixed	MapIterator<K, V>	MapIterator<K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#nextGreater(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#local:child@676	rewritable	Node<K, V>	Node<? extends K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#nextGreater(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#local:parent@675	fixed	Node<K, V>	Node<K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#nextGreater(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#local:rval@661	fixed	Node<K, V>	Node<K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#nextGreater(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#param0	fixed	Node<K, V>	Node<K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#nextGreater(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#return	fixed	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#nextGreater(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#local:child@676	rewritable	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#nextGreater(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#local:parent@675	rewritable	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#nextGreater(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#local:rval@661	rewritable	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#nextGreater(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#param0	rewritable	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#nextGreater(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#return	rewritable	Node<K, V>	Node<K, V>
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap#nextKey(java.lang.Comparable)#local:node@307	fixed	Node<K, V>	Node<K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#nextSmaller(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#local:child@710	rewritable	Node<K, V>	Node<? extends K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#nextSmaller(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#local:parent@709	fixed	Node<K, V>	Node<K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#nextSmaller(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#local:rval@695	fixed	Node<K, V>	Node<K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#nextSmaller(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#param0	fixed	Node<K, V>	Node<K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#nextSmaller(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#return	fixed	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#nextSmaller(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#local:child@710	rewritable	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#nextSmaller(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#local:parent@709	rewritable	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#nextSmaller(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#local:rval@695	rewritable	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#nextSmaller(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#param0	rewritable	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#nextSmaller(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#return	rewritable	Node<K, V>	Node<K, V>
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap#orderedMapIterator()#return	fixed	OrderedMapIterator<K, V>	OrderedMapIterator<K, V>
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap#previousKey(java.lang.Comparable)#local:node@321	fixed	Node<K, V>	Node<K, V>
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap#putAll(java.util.Map)#local:entry@207	rewritable	Map.Entry	Map.Entry
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap#putAll(java.util.Map)#local:it@205	rewritable	Iterator	Iterator
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap#putAll(java.util.Map)#param0	fixed	Map<? extends K, ? extends V>	Map<? extends K, ? extends V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#rootNode	fixed	Node<K, V>[]	Node<K, V>[]
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#rotateLeft(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#local:rightChild@928	fixed	Node<K, V>	Node<K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#rotateLeft(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#param0	fixed	Node<K, V>	Node<K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#rotateRight(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#local:leftChild@956	fixed	Node<K, V>	Node<K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#rotateRight(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#param0	fixed	Node<K, V>	Node<K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#swapPosition(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#local:xFormerLeftChild@1198	fixed	Node<K, V>	Node<K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#swapPosition(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#local:xFormerParent@1197	fixed	Node<K, V>	Node<K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#swapPosition(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#local:xFormerRightChild@1199	fixed	Node<K, V>	Node<K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#swapPosition(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#local:yFormerLeftChild@1201	fixed	Node<K, V>	Node<K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#swapPosition(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#local:yFormerParent@1200	fixed	Node<K, V>	Node<K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#swapPosition(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#local:yFormerRightChild@1202	fixed	Node<K, V>	Node<K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#swapPosition(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#param0	fixed	Node<K, V>	Node<K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#swapPosition(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#param1	fixed	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#rootNode	rewritable	Node<K, V>[]	Node<K, V>[]
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#rotateLeft(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#local:rightChild@928	rewritable	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#rotateLeft(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#param0	rewritable	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#rotateRight(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#local:leftChild@956	rewritable	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#rotateRight(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#param0	rewritable	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#swapPosition(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#local:xFormerLeftChild@1198	rewritable	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#swapPosition(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#local:xFormerParent@1197	rewritable	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#swapPosition(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#local:xFormerRightChild@1199	rewritable	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#swapPosition(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#local:yFormerLeftChild@1201	rewritable	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#swapPosition(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#local:yFormerParent@1200	rewritable	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#swapPosition(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#local:yFormerRightChild@1202	rewritable	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#swapPosition(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#param0	rewritable	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#swapPosition(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#param1	rewritable	Node<K, V>	Node<K, V>
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap#values()#return	fixed	Set<V>	Set<V>
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap#valuesSet	rewritable	Set<V>	Set<V>
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap.EntryView#<init>(org.apache.commons.collections15.bidimap.TreeBidiMap,@primitive.int,@primitive.int)#param0	rewritable	TreeBidiMap	TreeBidiMap
@@ -1042,28 +1042,28 @@ decl	org.apache.commons.collections15.bidimap.TreeBidiMap.Inverse#putAll(java.ut
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap.Inverse#putAll(java.util.Map)#param0	fixed	Map<? extends V, ? extends K>	Map<? extends V, ? extends K>
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap.Inverse#values()#return	fixed	Set<K>	Set<K>
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap.Inverse#valuesSet	rewritable	Set	Set
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap.Node#copyColor(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#param0	rewritable	Node<K, V>	Node<? extends K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap.Node#copyColor(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#param0	rewritable	Node<K, V>	Node<K, V>
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap.Node#equals(java.lang.Object)#local:e@1965	rewritable	Map.Entry	Map.Entry
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap.Node#getData(@primitive.int)#return	fixed	Comparable	Comparable
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap.Node#getLeft(@primitive.int)#return	fixed	Node<K, V>	Node<K, V>
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap.Node#getParent(@primitive.int)#return	fixed	Node<K, V>	Node<K, V>
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap.Node#getRight(@primitive.int)#return	fixed	Node<K, V>	Node<K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap.Node#leftNode	fixed	Node<K, V>[]	Node<K, V>[]
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap.Node#parentNode	fixed	Node<K, V>[]	Node<K, V>[]
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap.Node#rightNode	fixed	Node<K, V>[]	Node<K, V>[]
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap.Node#setLeft(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#param0	fixed	Node<K, V>	Node<K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap.Node#setParent(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#param0	fixed	Node<K, V>	Node<K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap.Node#setRight(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#param0	fixed	Node<K, V>	Node<K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap.Node#swapColors(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#param0	rewritable	Node<K, V>	Node<? extends K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap.Node#leftNode	rewritable	Node<K, V>[]	Node<K, V>[]
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap.Node#parentNode	rewritable	Node<K, V>[]	Node<K, V>[]
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap.Node#rightNode	rewritable	Node<K, V>[]	Node<K, V>[]
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap.Node#setLeft(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#param0	rewritable	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap.Node#setParent(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#param0	rewritable	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap.Node#setRight(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#param0	rewritable	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap.Node#swapColors(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#param0	rewritable	Node<K, V>	Node<K, V>
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap.View#<init>(org.apache.commons.collections15.bidimap.TreeBidiMap,@primitive.int,@primitive.int)#param0	rewritable	TreeBidiMap	TreeBidiMap
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap.View#iterator()#return	fixed	Iterator	Iterator
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap.View#main	rewritable	TreeBidiMap	TreeBidiMap
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap.ViewIterator#<init>(org.apache.commons.collections15.bidimap.TreeBidiMap,@primitive.int,@primitive.int)#param0	fixed	TreeBidiMap	TreeBidiMap
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap.ViewIterator#<init>(org.apache.commons.collections15.bidimap.TreeBidiMap,@primitive.int,@primitive.int)#param0	rewritable	TreeBidiMap	TreeBidiMap
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap.ViewIterator#lastReturnedNode	rewritable	Node	Node
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap.ViewIterator#main	rewritable	TreeBidiMap	TreeBidiMap
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap.ViewIterator#nextNode	rewritable	Node	Node
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap.ViewIterator#previousNode	rewritable	Node	Node
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap.ViewMapIterator#<init>(org.apache.commons.collections15.bidimap.TreeBidiMap,@primitive.int)#param0	fixed	TreeBidiMap	TreeBidiMap
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap.ViewMapIterator#<init>(org.apache.commons.collections15.bidimap.TreeBidiMap,@primitive.int)#param0	rewritable	TreeBidiMap	TreeBidiMap
 decl	org.apache.commons.collections15.bidimap.UnmodifiableBidiMap#<init>(org.apache.commons.collections15.BidiMap)#param0	rewritable	BidiMap<K, V>	BidiMap<K, V>
 decl	org.apache.commons.collections15.bidimap.UnmodifiableBidiMap#decorate(org.apache.commons.collections15.BidiMap)#param0	rewritable	BidiMap<K, V>	BidiMap<K, V>
 decl	org.apache.commons.collections15.bidimap.UnmodifiableBidiMap#decorate(org.apache.commons.collections15.BidiMap)#return	rewritable	BidiMap<K, V>	BidiMap<K, V>
@@ -3015,7 +3015,7 @@ variance	org.apache.commons.collections15.bidimap.TreeBidiMap#K	o
 variance	org.apache.commons.collections15.bidimap.TreeBidiMap#V	o
 variance	org.apache.commons.collections15.bidimap.TreeBidiMap.Inverse#K	o
 variance	org.apache.commons.collections15.bidimap.TreeBidiMap.Inverse#V	o
-variance	org.apache.commons.collections15.bidimap.TreeBidiMap.Node#K	+
+variance	org.apache.commons.collections15.bidimap.TreeBidiMap.Node#K	o
 variance	org.apache.commons.collections15.bidimap.TreeBidiMap.Node#V	o
 variance	org.apache.commons.collections15.bidimap.TreeBidiMap.View#K	*
 variance	org.apache.commons.collections15.bidimap.TreeBidiMap.View#V	*
