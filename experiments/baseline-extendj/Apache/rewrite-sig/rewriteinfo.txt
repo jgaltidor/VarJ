@@ -53,15 +53,6 @@ analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/bidimap/AbstractSortedBidiMapDecorator.java|-1|-1|-1|-1| | 
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/bidimap/DualHashBidiMap.java|-1|-1|-1|-1| | 
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/bidimap/DualTreeBidiMap.java|-1|-1|-1|-1| | 
-analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/bidimap/TreeBidiMap.java|676|13|676|22|Node<K, V>|Node<? extends K, V>
-analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/bidimap/TreeBidiMap.java|710|13|710|22|Node<K, V>|Node<? extends K, V>
-analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/bidimap/TreeBidiMap.java|841|85|841|94|Node<K, V>|Node<? extends K, V>
-analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/bidimap/TreeBidiMap.java|902|90|902|99|Node<K, V>|Node<? extends K, V>
-analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/bidimap/TreeBidiMap.java|917|91|917|100|Node<K, V>|Node<? extends K, V>
-analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/bidimap/TreeBidiMap.java|989|17|989|26|Node<K, V>|Node<? extends K, V>
-analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/bidimap/TreeBidiMap.java|1014|17|1014|26|Node<K, V>|Node<? extends K, V>
-analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/bidimap/TreeBidiMap.java|1865|39|1865|48|Node<K, V>|Node<? extends K, V>
-analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/bidimap/TreeBidiMap.java|1916|38|1916|47|Node<K, V>|Node<? extends K, V>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/bidimap/TreeBidiMap.java|-1|-1|-1|-1| | 
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/BoundedCollection.java|-1|-1|-1|-1| | 
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/BeanMap.java|188|13|188|28|Iterator<String>|Iterator<? extends String>

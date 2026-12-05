@@ -67,6 +67,11 @@ class UnsafeRewriteRegressionTest
 		// erasures differ. Fixed; overridesGetTheSameRewrite checks the rewrites.
 		"bridge       | sig    | ",
 		"bridge       | bodies | ",
+		// A nested class's private members used from enclosing and sibling
+		// classes (code review, 2026-12-04). Fixed;
+		// privateMembersUsedAnywhereInTheTopLevelClass checks the rewrites.
+		"nestedprivate | sig    | ",
+		"nestedprivate | bodies | ",
 	})
 	void rewriteThenCompile(String input, String mode, String expectedErrors) throws Exception {
 		Path rewritten = rewrite(input, mode);
@@ -196,6 +201,26 @@ class UnsafeRewriteRegressionTest
 			"19: Src<? extends Number>",
 			"25: Dst<? super Number>",
 			"25: Src<? extends Number>"), edits());
+	}
+
+	/**
+	 * Node's and Leaf's private members are used through other instances from
+	 * an enclosing class and from a sibling two levels out, so in signature
+	 * analysis their K is invariant and fill and fillLeaf stay fixed; Box's
+	 * private member is used only through "this", so Box's K is still
+	 * covariant. Method-body analysis sees that fill and fillLeaf only write,
+	 * so it gives them "? super String", which compiles.
+	 */
+	@Test
+	void privateMembersUsedAnywhereInTheTopLevelClass() throws Exception {
+		rewrite("nestedprivate", "sig");
+		assertEquals(Arrays.asList(
+			"43: Box<? extends String>"), edits());
+		rewrite("nestedprivate", "bodies");
+		assertEquals(Arrays.asList(
+			"18: Node<? super String>",
+			"30: Leaf<? super String>",
+			"43: Box<? extends String>"), edits());
 	}
 
 	/** The rewrites in the -m file, as "line: new type", by line. */
