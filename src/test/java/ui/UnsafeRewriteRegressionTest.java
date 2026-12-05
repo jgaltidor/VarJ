@@ -80,6 +80,10 @@ class UnsafeRewriteRegressionTest
 		// declaredTogetherChangeTogether checks the rewrites.
 		"shareddecl   | sig    | ",
 		"shareddecl   | bodies | ",
+		// A parameter used in parentheses as a qualifier, (p).m() (2026-12-05).
+		// Fixed; parenthesizedQualifiers checks the rewrites.
+		"parens       | sig    | ",
+		"parens       | bodies | ",
 	})
 	void rewriteThenCompile(String input, String mode, String expectedErrors) throws Exception {
 		Path rewritten = rewrite(input, mode);
@@ -266,6 +270,21 @@ class UnsafeRewriteRegressionTest
 			"18: Node<? super String>",
 			"30: Leaf<? super String>",
 			"43: Box<? extends String>"), edits());
+	}
+
+	/**
+	 * Method-body analysis sees the uses of a parameter in parentheses, (p).m(),
+	 * (p).f and for (x : (p)), as it sees p.m(), p.f and for (x : p): each
+	 * parameter gets the wildcard its uses allow, not "?".
+	 */
+	@Test
+	void parenthesizedQualifiers() throws Exception {
+		rewrite("parens", "bodies");
+		assertEquals(Arrays.asList(
+			"10: List<? super Number>",
+			"15: Box<? extends Number>",
+			"20: Box<? super Number>",
+			"25: List<? extends Number>"), edits());
 	}
 
 	/** The rewrites in the -m file, as "line: new type", by line. */
