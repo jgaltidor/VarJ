@@ -8,11 +8,7 @@ Versions before 1.0.0 are only in git: the `VarLang_0_1` to `VarLang_0_15` tags 
 
 ## [Unreleased]
 
-### Fixed
-
-- **Private members of nested classes used from enclosing classes.** A private member used only through `this` doesn't constrain its class's type parameters. VarJ looked for other uses only in the member's own class, but Java lets the whole top-level class use it: enclosing classes at any depth, and their other nested classes. Missing those uses could make a variance too general and the rewrite fail to compile (`docs/known-unsafe-rewrites.md`, issue 6; `src/test/resources/knownissues/nestedprivate/`). In the paper's libraries, Apache's `TreeBidiMap.Node#K` changes from `+` to `o`, and signature analysis makes 9 fewer rewrites (`experiments/explained-differences.md`, section 7).
-
-## [1.0.0] - 2026-12-02
+## [1.0.0] - 2026-12-04
 
 The modernized VarJ: the 2014 analysis on the ExtendJ compiler, with a Gradle build, a devcontainer, a `varj` command, tests and CI. The roadmap (`docs/roadmap.md`) has the plan and the decisions behind it; each change below links to its pull request.
 
@@ -52,6 +48,7 @@ The modernized VarJ: the 2014 analysis on the ExtendJ compiler, with a Gradle bu
   - Ambiguous overloads: a parameter of an overloaded method or constructor is generalized only if every competing overload is more specific (Guava `Futures.compose`) ([#10]).
   - Calls that ExtendJ can't resolve, which had no influence edges ([#10]).
   - Overrides missed when the erasures differ (JScience `Interpolator.Linear`) ([#10]).
+  - Private members of nested classes used from enclosing classes: VarJ looked for uses through other instances only in the member's own class, but Java lets the whole top-level class use them, so a variance could come out too general (Apache `TreeBidiMap.Node`) ([#29]).
 - The rewrite-then-compile check read sources as ISO-8859-1 instead of UTF-8 and stopped type-checking after syntax errors, which hid errors ([#10]).
 - A Gradle deprecation warning from `build.gradle` (the `exceptionFormat` assignment) ([#19]).
 - **Compiler warnings in VarJ's own code**: Gson's deprecated `new JsonParser().parse(String)` is replaced with `JsonParser.parseString(String)`, which it calls, so parsing is unchanged; unused imports and an unused field are removed; and javac's `-Xlint:all` fall-through and `serialVersionUID` warnings are fixed without changing behavior. The warnings left are in `extendj/` and the generated compiler ([#23]).
@@ -84,3 +81,4 @@ The modernized VarJ: the 2014 analysis on the ExtendJ compiler, with a Gradle bu
 [#21]: https://github.com/jgaltidor/VarJ/pull/21
 [#23]: https://github.com/jgaltidor/VarJ/pull/23
 [#27]: https://github.com/jgaltidor/VarJ/pull/27
+[#29]: https://github.com/jgaltidor/VarJ/pull/29
