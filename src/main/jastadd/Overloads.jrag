@@ -23,7 +23,8 @@ import java.util.Set;
  * - Strictly more specific: ExtendJ's MethodDecl.moreSpecificThan, on the
  *   original signatures, comparing this method as seen from the same type as
  *   the competitor. For a fixed-arity and a varargs method, Java prefers the
- *   fixed-arity one whenever it applies, so it counts as more specific.
+ *   fixed-arity one whenever it applies, so it counts as more specific
+ *   (hasVarargsParameter, not ExtendJ's isVariableArity: unsafe rewrite 7).
  *
  * Constructors follow the same rule; they aren't inherited, so a
  * constructor's competitors are the other constructors of its class.
@@ -114,8 +115,57 @@ aspect Overloads
 
 	/** True if a call could have both methods applicable (see mayTakeSameArguments). */
 	public boolean MethodDecl.arityMayCompete(MethodDecl c) {
-		return mayTakeSameArguments(paramTypes(), isVariableArity(),
-			c.paramTypes(), c.isVariableArity());
+		return mayTakeSameArguments(paramTypes(), hasVarargsParameter(),
+			c.paramTypes(), c.hasVarargsParameter());
+	}
+
+	// Varargs: ExtendJ's hasVarargsParameter() (the last parameter is a
+	// varargs parameter), not isVariableArity(), which is true only for the
+	// synthetic copy ExtendJ makes for variable arity invocation
+	// (variableArityDecl()) and false for the method as declared: unsafe
+	// rewrite 7.
+
+	/** For two varargs methods or constructors: true if a is less specific
+	 *  than b, that is, some parameter of a (the varargs element type filling
+	 *  the shorter list) isn't a subtype of b's at the same position. ExtendJ's
+	 *  lessSpecificThan, variable arity case; ExtendJ's own takes that case
+	 *  only for its synthetic copies (see hasVarargsParameter). */
+	public static boolean ASTNode.varargsLessSpecific(TypeDecl[] a, TypeDecl[] b) {
+		int numA = a.length;
+		int numB = b.length;
+		int num = Math.min(numA, numB);
+		for (int i = 0; i < num - 1; i++) {
+			if (!fitsForSpecificity(a[i], b[i])) {
+				return true;
+			}
+		}
+		TypeDecl lastA = a[numA - 1].componentType();
+		TypeDecl lastB = b[numB - 1].componentType();
+		if (numA <= numB) {
+			for (int i = num - 1; i < numB - 1; i++) {
+				if (!fitsForSpecificity(lastA, b[i])) {
+					return true;
+				}
+			}
+		} else {
+			for (int i = num - 1; i < numA - 1; i++) {
+				if (!fitsForSpecificity(a[i], lastB)) {
+					return true;
+				}
+			}
+		}
+		return !fitsForSpecificity(lastA, lastB);
+	}
+
+	/** ExtendJ's test in lessSpecificThan. */
+	private static boolean ASTNode.fitsForSpecificity(TypeDecl t1, TypeDecl t2) {
+		return t1.subtype(t2) || t1.withinBounds(t2);
+	}
+
+	/** True if a beats b for two varargs callees: b is less specific than a,
+	 *  and a isn't less specific than b. */
+	public static boolean ASTNode.varargsMoreSpecific(TypeDecl[] a, TypeDecl[] b) {
+		return varargsLessSpecific(b, a) && !varargsLessSpecific(a, b);
 	}
 
 	public TypeDecl[] MethodDecl.paramTypes() {
@@ -194,8 +244,11 @@ aspect Overloads
 
 	/** True if this method wins over m wherever both apply. */
 	public boolean MethodDecl.beatsInOverloadResolution(MethodDecl m) {
-		if (isVariableArity() != m.isVariableArity()) {
-			return !isVariableArity(); // the fixed-arity method is chosen first
+		if (hasVarargsParameter() != m.hasVarargsParameter()) {
+			return !hasVarargsParameter(); // the fixed-arity method is chosen first
+		}
+		if (hasVarargsParameter()) {
+			return varargsMoreSpecific(unparameterized().paramTypes(), m.unparameterized().paramTypes());
 		}
 		return moreSpecificThan(m);
 	}
@@ -206,13 +259,18 @@ aspect Overloads
 	syn lazy boolean ConstructorDecl.parametersMayGeneralize() {
 		boolean result = true;
 		for (ConstructorDecl c : hostType().constructors()) {
-			if (c == this || !mayTakeSameArguments(paramTypes(), isVariableArity(),
-					c.paramTypes(), c.isVariableArity())) {
+			if (c == this || !mayTakeSameArguments(paramTypes(), hasVarargsParameter(),
+					c.paramTypes(), c.hasVarargsParameter())) {
 				continue;
 			}
-			boolean beats = c.isVariableArity() != isVariableArity()
-				? !c.isVariableArity() // the fixed-arity constructor is chosen first
-				: c.moreSpecificThan(this);
+			boolean beats;
+			if (c.hasVarargsParameter() != hasVarargsParameter()) {
+				beats = !c.hasVarargsParameter(); // the fixed-arity constructor is chosen first
+			} else if (hasVarargsParameter()) {
+				beats = varargsMoreSpecific(c.unparameterized().paramTypes(), unparameterized().paramTypes());
+			} else {
+				beats = c.moreSpecificThan(this);
+			}
 			if (!beats) {
 				result = false;
 				break;
