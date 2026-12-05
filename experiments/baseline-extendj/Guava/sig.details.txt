@@ -73,8 +73,8 @@ decl	com.google.common.base.Predicates#alwaysFalse()#return	rewritable	Predicate
 decl	com.google.common.base.Predicates#alwaysTrue()#return	fixed	Predicate<T>	Predicate<T>
 decl	com.google.common.base.Predicates#and(Predicate[])#param0	fixed	Predicate<? super T>	Predicate<? super T>
 decl	com.google.common.base.Predicates#and(Predicate[])#return	rewritable	Predicate<T>	Predicate<? super T>
-decl	com.google.common.base.Predicates#and(com.google.common.base.Predicate,com.google.common.base.Predicate)#param0	rewritable	Predicate<? super T>	Predicate<? super T>
-decl	com.google.common.base.Predicates#and(com.google.common.base.Predicate,com.google.common.base.Predicate)#param1	rewritable	Predicate<? super T>	Predicate<? super T>
+decl	com.google.common.base.Predicates#and(com.google.common.base.Predicate,com.google.common.base.Predicate)#param0	fixed	Predicate<? super T>	Predicate<? super T>
+decl	com.google.common.base.Predicates#and(com.google.common.base.Predicate,com.google.common.base.Predicate)#param1	fixed	Predicate<? super T>	Predicate<? super T>
 decl	com.google.common.base.Predicates#and(com.google.common.base.Predicate,com.google.common.base.Predicate)#return	rewritable	Predicate<T>	Predicate<? super T>
 decl	com.google.common.base.Predicates#and(java.lang.Iterable)#param0	fixed	Iterable<? extends Predicate<? super T>>	Iterable<? extends Predicate<? super T>>
 decl	com.google.common.base.Predicates#and(java.lang.Iterable)#return	rewritable	Predicate<T>	Predicate<? super T>
@@ -105,8 +105,8 @@ decl	com.google.common.base.Predicates#not(com.google.common.base.Predicate)#ret
 decl	com.google.common.base.Predicates#notNull()#return	rewritable	Predicate<T>	Predicate<? super T>
 decl	com.google.common.base.Predicates#or(Predicate[])#param0	fixed	Predicate<? super T>	Predicate<? super T>
 decl	com.google.common.base.Predicates#or(Predicate[])#return	rewritable	Predicate<T>	Predicate<? super T>
-decl	com.google.common.base.Predicates#or(com.google.common.base.Predicate,com.google.common.base.Predicate)#param0	rewritable	Predicate<? super T>	Predicate<? super T>
-decl	com.google.common.base.Predicates#or(com.google.common.base.Predicate,com.google.common.base.Predicate)#param1	rewritable	Predicate<? super T>	Predicate<? super T>
+decl	com.google.common.base.Predicates#or(com.google.common.base.Predicate,com.google.common.base.Predicate)#param0	fixed	Predicate<? super T>	Predicate<? super T>
+decl	com.google.common.base.Predicates#or(com.google.common.base.Predicate,com.google.common.base.Predicate)#param1	fixed	Predicate<? super T>	Predicate<? super T>
 decl	com.google.common.base.Predicates#or(com.google.common.base.Predicate,com.google.common.base.Predicate)#return	rewritable	Predicate<T>	Predicate<? super T>
 decl	com.google.common.base.Predicates#or(java.lang.Iterable)#param0	fixed	Iterable<? extends Predicate<? super T>>	Iterable<? extends Predicate<? super T>>
 decl	com.google.common.base.Predicates#or(java.lang.Iterable)#return	rewritable	Predicate<T>	Predicate<? super T>
@@ -1296,7 +1296,7 @@ decl	com.google.common.collect.ImmutableListMultimap#replaceValues(java.lang.Obj
 decl	com.google.common.collect.ImmutableListMultimap#replaceValues(java.lang.Object,java.lang.Iterable)#return	rewritable	ImmutableList<V>	ImmutableList<V>
 decl	com.google.common.collect.ImmutableListMultimap.Builder#build()#return	rewritable	ImmutableListMultimap<K, V>	ImmutableListMultimap<K, V>
 decl	com.google.common.collect.ImmutableListMultimap.Builder#put(java.lang.Object,java.lang.Object)#return	rewritable	Builder<K, V>	Builder<K, V>
-decl	com.google.common.collect.ImmutableListMultimap.Builder#putAll(com.google.common.collect.Multimap)#param0	rewritable	Multimap<? extends K, ? extends V>	Multimap<? extends K, ? extends V>
+decl	com.google.common.collect.ImmutableListMultimap.Builder#putAll(com.google.common.collect.Multimap)#param0	fixed	Multimap<? extends K, ? extends V>	Multimap<? extends K, ? extends V>
 decl	com.google.common.collect.ImmutableListMultimap.Builder#putAll(com.google.common.collect.Multimap)#return	rewritable	Builder<K, V>	Builder<K, V>
 decl	com.google.common.collect.ImmutableListMultimap.Builder#putAll(java.lang.Object,Object[])#return	rewritable	Builder<K, V>	Builder<K, V>
 decl	com.google.common.collect.ImmutableListMultimap.Builder#putAll(java.lang.Object,java.lang.Iterable)#param1	fixed	Iterable<? extends V>	Iterable<? extends V>
@@ -1370,7 +1370,7 @@ decl	com.google.common.collect.ImmutableMultimap.Builder#build()#return	rewritab
 decl	com.google.common.collect.ImmutableMultimap.Builder#builderMultimap	rewritable	Multimap<K, V>	Multimap<K, V>
 decl	com.google.common.collect.ImmutableMultimap.Builder#put(java.lang.Object,java.lang.Object)#return	rewritable	Builder<K, V>	Builder<K, V>
 decl	com.google.common.collect.ImmutableMultimap.Builder#putAll(com.google.common.collect.Multimap)#local:entry@193	rewritable	Map.Entry<? extends K, ? extends Collection<? extends V>>	Map.Entry<? extends K, ? extends Collection<? extends V>>
-decl	com.google.common.collect.ImmutableMultimap.Builder#putAll(com.google.common.collect.Multimap)#param0	rewritable	Multimap<? extends K, ? extends V>	Multimap<? extends K, ? extends V>
+decl	com.google.common.collect.ImmutableMultimap.Builder#putAll(com.google.common.collect.Multimap)#param0	fixed	Multimap<? extends K, ? extends V>	Multimap<? extends K, ? extends V>
 decl	com.google.common.collect.ImmutableMultimap.Builder#putAll(com.google.common.collect.Multimap)#return	rewritable	Builder<K, V>	Builder<K, V>
 decl	com.google.common.collect.ImmutableMultimap.Builder#putAll(java.lang.Object,Object[])#return	rewritable	Builder<K, V>	Builder<K, V>
 decl	com.google.common.collect.ImmutableMultimap.Builder#putAll(java.lang.Object,java.lang.Iterable)#local:valueList@166	rewritable	Collection<V>	Collection<V>
@@ -1518,7 +1518,7 @@ decl	com.google.common.collect.ImmutableSetMultimap.Builder#build()#return	rewri
 decl	com.google.common.collect.ImmutableSetMultimap.Builder#builderMultimap	rewritable	Multimap<K, V>	Multimap<K, V>
 decl	com.google.common.collect.ImmutableSetMultimap.Builder#put(java.lang.Object,java.lang.Object)#return	rewritable	Builder<K, V>	Builder<K, V>
 decl	com.google.common.collect.ImmutableSetMultimap.Builder#putAll(com.google.common.collect.Multimap)#local:entry@228	rewritable	Map.Entry<? extends K, ? extends Collection<? extends V>>	Map.Entry<? extends K, ? extends Collection<? extends V>>
-decl	com.google.common.collect.ImmutableSetMultimap.Builder#putAll(com.google.common.collect.Multimap)#param0	rewritable	Multimap<? extends K, ? extends V>	Multimap<? extends K, ? extends V>
+decl	com.google.common.collect.ImmutableSetMultimap.Builder#putAll(com.google.common.collect.Multimap)#param0	fixed	Multimap<? extends K, ? extends V>	Multimap<? extends K, ? extends V>
 decl	com.google.common.collect.ImmutableSetMultimap.Builder#putAll(com.google.common.collect.Multimap)#return	rewritable	Builder<K, V>	Builder<K, V>
 decl	com.google.common.collect.ImmutableSetMultimap.Builder#putAll(java.lang.Object,Object[])#return	rewritable	Builder<K, V>	Builder<K, V>
 decl	com.google.common.collect.ImmutableSetMultimap.Builder#putAll(java.lang.Object,java.lang.Iterable)#local:collection@200	rewritable	Collection<V>	Collection<V>
@@ -1695,7 +1695,7 @@ decl	com.google.common.collect.ImmutableSortedSet#tailSetImpl(java.lang.Object)#
 decl	com.google.common.collect.ImmutableSortedSet#unsafeCompare(java.util.Comparator,java.lang.Object,java.lang.Object)#local:unsafeComparator@661	rewritable	Comparator<Object>	Comparator<? super Object>
 decl	com.google.common.collect.ImmutableSortedSet#unsafeCompare(java.util.Comparator,java.lang.Object,java.lang.Object)#param0	rewritable	Comparator<?>	Comparator<?>
 decl	com.google.common.collect.ImmutableSortedSet#withExplicitOrder(java.lang.Object,Object[])#return	rewritable	ImmutableSortedSet<E>	ImmutableSortedSet<E>
-decl	com.google.common.collect.ImmutableSortedSet#withExplicitOrder(java.util.List)#param0	rewritable	List<E>	List<E>
+decl	com.google.common.collect.ImmutableSortedSet#withExplicitOrder(java.util.List)#param0	fixed	List<E>	List<E>
 decl	com.google.common.collect.ImmutableSortedSet#withExplicitOrder(java.util.List)#return	rewritable	ImmutableSortedSet<E>	ImmutableSortedSet<E>
 decl	com.google.common.collect.ImmutableSortedSet.Builder#<init>(java.util.Comparator)#param0	rewritable	Comparator<? super E>	Comparator<? super E>
 decl	com.google.common.collect.ImmutableSortedSet.Builder#add(Object[])#return	rewritable	Builder<E>	Builder<E>
@@ -2929,7 +2929,7 @@ decl	com.google.common.collect.Ordering#compound(java.lang.Iterable)#return	rewr
 decl	com.google.common.collect.Ordering#compound(java.util.Comparator)#param0	fixed	Comparator<? super U>	Comparator<? super U>
 decl	com.google.common.collect.Ordering#compound(java.util.Comparator)#return	rewritable	Ordering<U>	Ordering<? super U>
 decl	com.google.common.collect.Ordering#explicit(java.lang.Object,Object[])#return	rewritable	Ordering<T>	Ordering<? super T>
-decl	com.google.common.collect.Ordering#explicit(java.util.List)#param0	rewritable	List<T>	List<T>
+decl	com.google.common.collect.Ordering#explicit(java.util.List)#param0	fixed	List<T>	List<T>
 decl	com.google.common.collect.Ordering#explicit(java.util.List)#return	rewritable	Ordering<T>	Ordering<? super T>
 decl	com.google.common.collect.Ordering#from(com.google.common.collect.Ordering)#param0	fixed	Ordering<T>	Ordering<T>
 decl	com.google.common.collect.Ordering#from(com.google.common.collect.Ordering)#return	rewritable	Ordering<T>	Ordering<? super T>

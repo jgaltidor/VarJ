@@ -7,7 +7,6 @@ analyzed_libs/jscience-4.3/src/org/jscience/mathematics/function/Polynomial.java
 analyzed_libs/jscience-4.3/src/org/jscience/mathematics/function/Polynomial.java|166|14|166|35|FastMap.Entry<Term, R>|FastMap.Entry<? extends Term, R>
 analyzed_libs/jscience-4.3/src/org/jscience/mathematics/function/Polynomial.java|166|14|166|35|FastMap.Entry<Term, R>|FastMap.Entry<? extends Term, R>
 analyzed_libs/jscience-4.3/src/org/jscience/mathematics/function/Polynomial.java|174|21|174|42|FastMap.Entry<Term, R>|FastMap.Entry<? extends Term, R>
-analyzed_libs/jscience-4.3/src/org/jscience/mathematics/function/Polynomial.java|194|14|194|35|FastMap.Entry<Term, R>|FastMap.Entry<? extends Term, R>
 analyzed_libs/jscience-4.3/src/org/jscience/mathematics/function/Polynomial.java|220|14|220|31|Map.Entry<Term, R>|Map.Entry<? extends Term, R>
 analyzed_libs/jscience-4.3/src/org/jscience/mathematics/function/Polynomial.java|223|18|223|35|Map.Entry<Term, R>|Map.Entry<? extends Term, R>
 analyzed_libs/jscience-4.3/src/org/jscience/mathematics/function/Polynomial.java|285|18|285|35|Map.Entry<Term, R>|Map.Entry<? extends Term, R>
@@ -19,7 +18,6 @@ analyzed_libs/jscience-4.3/src/org/jscience/mathematics/function/Polynomial.java
 analyzed_libs/jscience-4.3/src/org/jscience/mathematics/function/RationalFunction.java|-1|-1|-1|-1| | 
 analyzed_libs/jscience-4.3/src/org/jscience/mathematics/function/Interpolator.java|-1|-1|-1|-1| | 
 analyzed_libs/jscience-4.3/src/org/jscience/mathematics/function/Term.java|-1|-1|-1|-1| | 
-analyzed_libs/jscience-4.3/src/org/jscience/mathematics/function/Function.java|178|40|178|56|List<Variable<X>>|List<? extends Variable<X>>
 analyzed_libs/jscience-4.3/src/org/jscience/mathematics/function/Function.java|-1|-1|-1|-1| | 
 analyzed_libs/jscience-4.3/src/org/jscience/mathematics/number/LargeInteger.java|58|25|58|45|Configurable<Integer>|Configurable<? extends Integer>
 analyzed_libs/jscience-4.3/src/org/jscience/mathematics/number/LargeInteger.java|-1|-1|-1|-1| | 
@@ -46,11 +44,6 @@ analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/Vector.java|167|4
 analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/Vector.java|-1|-1|-1|-1| | 
 analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/DenseVector.java|-1|-1|-1|-1| | 
 analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/SparseVector.java|112|21|112|33|Map<Index, F>|Map<? extends Index, ? extends F>
-analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/SparseVector.java|160|14|160|36|FastMap.Entry<Index, F>|FastMap.Entry<? extends Index, F>
-analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/SparseVector.java|194|14|194|36|FastMap.Entry<Index, F>|FastMap.Entry<? extends Index, F>
-analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/SparseVector.java|212|14|212|36|FastMap.Entry<Index, F>|FastMap.Entry<? extends Index, F>
-analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/SparseVector.java|228|14|228|36|FastMap.Entry<Index, F>|FastMap.Entry<? extends Index, F>
-analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/SparseVector.java|240|14|240|36|FastMap.Entry<Index, F>|FastMap.Entry<? extends Index, F>
 analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/SparseVector.java|-1|-1|-1|-1| | 
 analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/Matrix.java|455|43|455|55|Comparator<F>|Comparator<? super F>
 analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/Matrix.java|-1|-1|-1|-1| | 
@@ -61,10 +54,8 @@ analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/SparseMatrix.java
 analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/SparseMatrix.java|357|18|357|40|FastMap.Entry<Index, F>|FastMap.Entry<? extends Index, F>
 analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/SparseMatrix.java|376|14|376|36|FastMap.Entry<Index, F>|FastMap.Entry<? extends Index, F>
 analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/SparseMatrix.java|376|14|376|36|FastMap.Entry<Index, F>|FastMap.Entry<? extends Index, F>
-analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/SparseMatrix.java|415|18|415|40|FastMap.Entry<Index, F>|FastMap.Entry<? extends Index, F>
 analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/SparseMatrix.java|463|18|463|40|FastMap.Entry<Index, F>|FastMap.Entry<? extends Index, F>
 analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/SparseMatrix.java|463|18|463|40|FastMap.Entry<Index, F>|FastMap.Entry<? extends Index, F>
-analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/SparseMatrix.java|485|18|485|40|FastMap.Entry<Index, F>|FastMap.Entry<? extends Index, F>
 analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/SparseMatrix.java|-1|-1|-1|-1| | 
 analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/LUDecomposition.java|129|9|129|25|Comparator<Field>|Comparator<? super Field>
 analyzed_libs/jscience-4.3/src/org/jscience/mathematics/vector/LUDecomposition.java|187|19|187|35|Comparator<Field>|Comparator<? super Field>

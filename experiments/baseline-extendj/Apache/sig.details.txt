@@ -124,7 +124,7 @@ decl	org.apache.commons.collections15.ClosureUtils#whileClosure(org.apache.commo
 decl	org.apache.commons.collections15.ClosureUtils#whileClosure(org.apache.commons.collections15.Predicate,org.apache.commons.collections15.Closure)#param1	rewritable	Closure<? super T>	Closure<? super T>
 decl	org.apache.commons.collections15.ClosureUtils#whileClosure(org.apache.commons.collections15.Predicate,org.apache.commons.collections15.Closure)#return	rewritable	Closure<T>	Closure<? super T>
 decl	org.apache.commons.collections15.CollectionUtils#EMPTY_COLLECTION	rewritable	Collection	Collection
-decl	org.apache.commons.collections15.CollectionUtils#addAll(java.util.Collection,Object[])#param0	fixed	Collection<E>	Collection<E>
+decl	org.apache.commons.collections15.CollectionUtils#addAll(java.util.Collection,Object[])#param0	rewritable	Collection<E>	Collection<E>
 decl	org.apache.commons.collections15.CollectionUtils#addAll(java.util.Collection,java.util.Enumeration)#param0	fixed	Collection<E>	Collection<E>
 decl	org.apache.commons.collections15.CollectionUtils#addAll(java.util.Collection,java.util.Enumeration)#param1	fixed	Enumeration<? extends E>	Enumeration<? extends E>
 decl	org.apache.commons.collections15.CollectionUtils#addAll(java.util.Collection,java.util.Iterator)#param0	fixed	Collection<E>	Collection<E>
@@ -1178,8 +1178,8 @@ decl	org.apache.commons.collections15.collection.CompositeCollection#addAll(java
 decl	org.apache.commons.collections15.collection.CompositeCollection#addComposited(Collection[])#local:list@337	rewritable	ArrayList	ArrayList
 decl	org.apache.commons.collections15.collection.CompositeCollection#addComposited(Collection[])#param0	fixed	Collection<? extends E>	Collection<? extends E>
 decl	org.apache.commons.collections15.collection.CompositeCollection#addComposited(java.util.Collection)#param0	fixed	Collection<? extends E>	Collection<? extends E>
-decl	org.apache.commons.collections15.collection.CompositeCollection#addComposited(java.util.Collection,java.util.Collection)#param0	rewritable	Collection<? extends E>	Collection<? extends E>
-decl	org.apache.commons.collections15.collection.CompositeCollection#addComposited(java.util.Collection,java.util.Collection)#param1	rewritable	Collection<? extends E>	Collection<? extends E>
+decl	org.apache.commons.collections15.collection.CompositeCollection#addComposited(java.util.Collection,java.util.Collection)#param0	fixed	Collection<? extends E>	Collection<? extends E>
+decl	org.apache.commons.collections15.collection.CompositeCollection#addComposited(java.util.Collection,java.util.Collection)#param1	fixed	Collection<? extends E>	Collection<? extends E>
 decl	org.apache.commons.collections15.collection.CompositeCollection#all	rewritable	Collection<E>[]	Collection<E>[]
 decl	org.apache.commons.collections15.collection.CompositeCollection#containsAll(java.util.Collection)#local:it@243	rewritable	Iterator	Iterator
 decl	org.apache.commons.collections15.collection.CompositeCollection#containsAll(java.util.Collection)#param0	fixed	Collection<?>	Collection<?>
@@ -2802,8 +2802,8 @@ decl	org.apache.commons.collections15.set.CompositeSet#addComposited(java.util.C
 decl	org.apache.commons.collections15.set.CompositeSet#addComposited(java.util.Collection)#local:intersects@79	rewritable	Collection	Collection
 decl	org.apache.commons.collections15.set.CompositeSet#addComposited(java.util.Collection)#local:set@78	rewritable	Set	Set
 decl	org.apache.commons.collections15.set.CompositeSet#addComposited(java.util.Collection)#param0	fixed	Collection<? extends E>	Collection<? extends E>
-decl	org.apache.commons.collections15.set.CompositeSet#addComposited(java.util.Collection,java.util.Collection)#param0	rewritable	Collection<? extends E>	Collection<? extends E>
-decl	org.apache.commons.collections15.set.CompositeSet#addComposited(java.util.Collection,java.util.Collection)#param1	rewritable	Collection<? extends E>	Collection<? extends E>
+decl	org.apache.commons.collections15.set.CompositeSet#addComposited(java.util.Collection,java.util.Collection)#param0	fixed	Collection<? extends E>	Collection<? extends E>
+decl	org.apache.commons.collections15.set.CompositeSet#addComposited(java.util.Collection,java.util.Collection)#param1	fixed	Collection<? extends E>	Collection<? extends E>
 decl	org.apache.commons.collections15.set.CompositeSet#equals(java.lang.Object)#local:set@153	rewritable	Set	Set
 decl	org.apache.commons.collections15.set.CompositeSet#hashCode()#local:i@166	rewritable	Iterator	Iterator
 decl	org.apache.commons.collections15.set.CompositeSet#remove(java.lang.Object)#local:i@140	rewritable	Iterator	Iterator

@@ -72,6 +72,14 @@ class UnsafeRewriteRegressionTest
 		// privateMembersUsedAnywhereInTheTopLevelClass checks the rewrites.
 		"nestedprivate | sig    | ",
 		"nestedprivate | bodies | ",
+		// Varargs overloads: the overload rule didn't see varargs methods as
+		// varargs (2026-12-04). Fixed; varargsOverloads checks the rewrites.
+		"varargs      | sig    | ",
+		"varargs      | bodies | ",
+		// Variables declared together share their type (2026-12-04). Fixed;
+		// declaredTogetherChangeTogether checks the rewrites.
+		"shareddecl   | sig    | ",
+		"shareddecl   | bodies | ",
 	})
 	void rewriteThenCompile(String input, String mode, String expectedErrors) throws Exception {
 		Path rewritten = rewrite(input, mode);
@@ -201,6 +209,43 @@ class UnsafeRewriteRegressionTest
 			"19: Src<? extends Number>",
 			"25: Dst<? super Number>",
 			"25: Src<? extends Number>"), edits());
+	}
+
+	/**
+	 * A varargs method never beats a fixed-arity one: the fixed-arity m stays
+	 * fixed, or m(ints, ints) would move to it from the varargs m. A
+	 * fixed-arity method beats a varargs one, so the varargs n's first
+	 * parameter is generalized; between two varargs methods, the more specific
+	 * one's competitor (v with Iterable) is.
+	 */
+	@ParameterizedTest(name = "{0}")
+	@CsvSource({"sig", "bodies"})
+	void varargsOverloads(String mode) throws Exception {
+		rewrite("varargs", mode);
+		assertEquals(Arrays.asList(
+			"22: Iterator<? extends Number>",
+			"28: Iterator<? extends Number>"), edits());
+	}
+
+	/**
+	 * a can't change (List.add), so b, declared with it, can't either, nor
+	 * other, which flows to b; c and d both can, so they change together
+	 * (one edit, listed once per variable). Fields p and q likewise stay
+	 * fixed.
+	 */
+	@ParameterizedTest(name = "{0}")
+	@CsvSource({"sig", "bodies"})
+	void declaredTogetherChangeTogether(String mode) throws Exception {
+		rewrite("shareddecl", mode);
+		java.util.List<String> expected = new ArrayList<>(Arrays.asList(
+			"19: Iterator<? extends Number>",
+			"19: Iterator<? extends Number>",
+			"20: Iterator<? extends Number>",
+			"20: Iterator<? extends Number>"));
+		if (mode.equals("bodies")) {
+			expected.add(0, "12: List<? super Iterator<Number>>"); // f's all: only add is called
+		}
+		assertEquals(expected, edits());
 	}
 
 	/**

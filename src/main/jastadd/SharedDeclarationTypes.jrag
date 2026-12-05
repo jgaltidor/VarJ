@@ -1,0 +1,44 @@
+import java.util.Collections;
+
+/**
+ * Unsafe rewrite 8 (docs/known-unsafe-rewrites.md): variables declared
+ * together (List<T> a = x, b = y; for (Entry<K, V> e = h, end = t; ...))
+ * share one written type, so a rewrite of one changes the others' types too.
+ * Each declarator gets an influence edge to every other declarator of its
+ * declaration, in both directions: they're rewritable together or not at all,
+ * and they get the same new type.
+ */
+aspect SharedDeclarationTypes
+{
+	/** The other declarators of the declaration this one belongs to. */
+	inh java.util.List<InfluenceNode> Declarator.otherDeclarators();
+	eq Program.getChild().otherDeclarators() = Collections.<InfluenceNode>emptyList();
+
+	eq VarDeclStmt.getDeclarator(int index).otherDeclarators() {
+		java.util.List<InfluenceNode> others = new java.util.ArrayList<InfluenceNode>();
+		for (int i = 0; i < getNumDeclarator(); i++) {
+			if (i != index) {
+				others.add(getDeclarator(i).sourceDecl());
+			}
+		}
+		return others;
+	}
+
+	eq FieldDecl.getDeclarator(int index).otherDeclarators() {
+		java.util.List<InfluenceNode> others = new java.util.ArrayList<InfluenceNode>();
+		for (int i = 0; i < getNumDeclarator(); i++) {
+			if (i != index) {
+				others.add(getDeclarator(i).sourceDecl());
+			}
+		}
+		return others;
+	}
+
+	VariableDeclarator contributes Collections.singleton(sourceDecl())
+		to InfluenceNode.assignedTo()
+		for each otherDeclarators();
+
+	FieldDeclarator contributes Collections.singleton(sourceDecl())
+		to InfluenceNode.assignedTo()
+		for each otherDeclarators();
+}
