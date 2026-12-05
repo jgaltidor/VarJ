@@ -281,7 +281,10 @@ aspect AnalyzeMethodBody
 				return Collections.<MemberAccess>singletonList(access);
 			}
 		}
-		else if(v == param && !isQualifier() && hasDestinationNode()) {
+		// The collection of an enhanced for (for (E x : p)) doesn't flow to the loop
+		// variable: x receives an element, and an element of Collection<? extends E>
+		// is an E. Only the iterator() call bounds p (EnhancedForStmt below).
+		else if(v == param && !isQualifier() && !isEnhancedForExpr() && hasDestinationNode()) {
 			AssigningVar access = new AssigningVar(uvar,
 				destinationNode().sourceDecl());
 			return Collections.<MemberAccess>singletonList(access);
@@ -296,6 +299,16 @@ aspect AnalyzeMethodBody
 			node = node.getParent();
 		}
 		return ((Expr) node).isLeftChildOfDot();
+	}
+
+	/** True if this access is an enhanced for's collection, possibly in parentheses: p in for (E x : p). */
+	syn boolean Access.isEnhancedForExpr() {
+		ASTNode node = this;
+		while (node.getParent() instanceof ParExpr) {
+			node = node.getParent();
+		}
+		ASTNode parent = node.getParent();
+		return parent instanceof EnhancedForStmt && ((EnhancedForStmt) parent).getExpr() == node;
 	}
 
 	/** Retrieving inner class accesses */
