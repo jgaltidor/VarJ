@@ -84,6 +84,10 @@ class UnsafeRewriteRegressionTest
 		// Fixed; parenthesizedQualifiers checks the rewrites.
 		"parens       | sig    | ",
 		"parens       | bodies | ",
+		// Not an unsafe rewrite: an enhanced for's collection doesn't flow to its
+		// loop variable (2026-12-05); enhancedForElements checks the rewrites.
+		"enhancedfor  | sig    | ",
+		"enhancedfor  | bodies | ",
 	})
 	void rewriteThenCompile(String input, String mode, String expectedErrors) throws Exception {
 		Path rewritten = rewrite(input, mode);
@@ -285,6 +289,20 @@ class UnsafeRewriteRegressionTest
 			"15: Box<? extends Number>",
 			"20: Box<? super Number>",
 			"25: List<? extends Number>"), edits());
+	}
+
+	/**
+	 * An enhanced for's loop variable receives an element of the collection, so
+	 * iterating over a parameter bounds it only by the iterator() call, also in
+	 * parentheses; a parameter also assigned to a list it adds to keeps its type.
+	 * Signature analysis changes nothing.
+	 */
+	@Test
+	void enhancedForElements() throws Exception {
+		rewrite("enhancedfor", "bodies");
+		assertEquals(Arrays.asList(
+			"11: List<? extends Box<Number>>",
+			"20: List<? extends Box<Number>>"), edits());
 	}
 
 	/** The rewrites in the -m file, as "line: new type", by line. */
