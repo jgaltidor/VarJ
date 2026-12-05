@@ -263,6 +263,7 @@ analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/CollectionUtils.java|504|18|504|28|Iterator<E>|Iterator<? extends E>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/CollectionUtils.java|541|43|541|53|Iterable<E>|Iterable<? extends E>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/CollectionUtils.java|543|18|543|28|Iterator<E>|Iterator<? extends E>
+analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/CollectionUtils.java|664|48|664|60|Collection<E>|Collection<? super E>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/CollectionUtils.java|-1|-1|-1|-1| | 
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/Factory.java|-1|-1|-1|-1| | 
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/Bag.java|-1|-1|-1|-1| | 

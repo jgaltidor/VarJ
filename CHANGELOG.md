@@ -8,6 +8,10 @@ Versions before 1.0.0 are only in git: the `VarLang_0_1` to `VarLang_0_15` tags 
 
 ## [Unreleased]
 
+### Fixed
+
+- **Two unsafe rewrites** (`docs/known-unsafe-rewrites.md`, issues 7 and 8; reduced examples in `src/test/resources/knownissues/varargs/` and `shareddecl/`). The overload rule didn't see varargs methods as varargs (it used ExtendJ's `isVariableArity()`, which is true only for ExtendJ's synthetic copies), so a fixed-arity method could be generalized past a varargs overload and take over its calls; varargs methods that a fixed-arity overload beats can now be generalized. And variables declared together (`List<T> a, b;`) share one written type but were rewritten one at a time, so a rewrite of one changed the others; now they're rewritten together or not at all. Results change in Apache, Guava and JScience (`experiments/explained-differences.md`, section 8).
+
 ## [1.0.0] - 2026-12-04
 
 The modernized VarJ: the 2014 analysis on the ExtendJ compiler, with a Gradle build, a devcontainer, a `varj` command, tests and CI. The roadmap (`docs/roadmap.md`) has the plan and the decisions behind it; each change below links to its pull request.

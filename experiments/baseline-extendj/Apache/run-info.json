@@ -1,6 +1,6 @@
 {
  "tool": "VarJ (ExtendJ)",
- "commit": "7768ad2b745f18945c3616ad8391e8ba9f8efc70",
+ "commit": "45652c0bdee2879fa725ff904f3ff4061e90324f",
  "dirty": false,
  "classLibrary": "jdk7",
  "jdk": "openjdk version \"1.8.0_512\""

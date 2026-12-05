@@ -637,7 +637,7 @@ decl	org.jscience.mathematics.function.Function#divide(org.jscience.mathematics.
 decl	org.jscience.mathematics.function.Function#divide(org.jscience.mathematics.function.Function)#return	fixed	Function<X, Y>	Function<X, Y>
 decl	org.jscience.mathematics.function.Function#evaluate(Object[])#local:vars@166	rewritable	List<Variable<X>>	List<Variable<X>>
 decl	org.jscience.mathematics.function.Function#evaluate(Object[],java.util.List,@primitive.int)#local:var@180	rewritable	Variable<X>	Variable<X>
-decl	org.jscience.mathematics.function.Function#evaluate(Object[],java.util.List,@primitive.int)#param1	rewritable	List<Variable<X>>	List<? extends Variable<X>>
+decl	org.jscience.mathematics.function.Function#evaluate(Object[],java.util.List,@primitive.int)#param1	fixed	List<Variable<X>>	List<Variable<X>>
 decl	org.jscience.mathematics.function.Function#evaluate(java.lang.Object)#local:vars@138	rewritable	List<Variable<X>>	List<Variable<X>>
 decl	org.jscience.mathematics.function.Function#evaluate(java.lang.Object)#local:x@141	rewritable	Variable<X>	Variable<X>
 decl	org.jscience.mathematics.function.Function#getVariable(java.lang.String)#local:v@119	rewritable	Variable<X>	Variable<X>
@@ -777,7 +777,7 @@ decl	org.jscience.mathematics.function.Polynomial#minus(org.jscience.mathematics
 decl	org.jscience.mathematics.function.Polynomial#newInstance()#local:p@440	rewritable	Polynomial	Polynomial
 decl	org.jscience.mathematics.function.Polynomial#newInstance()#return	rewritable	Polynomial<R>	Polynomial<R>
 decl	org.jscience.mathematics.function.Polynomial#opposite()#local:e@194	fixed	FastMap.Entry<Term, R>	FastMap.Entry<Term, R>
-decl	org.jscience.mathematics.function.Polynomial#opposite()#local:end@195	rewritable	FastMap.Entry<Term, R>	FastMap.Entry<? extends Term, R>
+decl	org.jscience.mathematics.function.Polynomial#opposite()#local:end@195	fixed	FastMap.Entry<Term, R>	FastMap.Entry<Term, R>
 decl	org.jscience.mathematics.function.Polynomial#opposite()#local:result@193	rewritable	Polynomial<R>	Polynomial<R>
 decl	org.jscience.mathematics.function.Polynomial#opposite()#return	fixed	Polynomial<R>	Polynomial<R>
 decl	org.jscience.mathematics.function.Polynomial#plus(org.jscience.mathematics.function.Function)#param0	fixed	Function<R, R>	Function<R, R>
@@ -1132,7 +1132,7 @@ decl	org.jscience.mathematics.vector.SparseMatrix#adjoint()#return	rewritable	Sp
 decl	org.jscience.mathematics.vector.SparseMatrix#cofactor(@primitive.int,@primitive.int)#local:M@408	rewritable	SparseMatrix<F>	SparseMatrix<F>
 decl	org.jscience.mathematics.vector.SparseMatrix#cofactor(@primitive.int,@primitive.int)#local:V@413	rewritable	SparseVector<F>	SparseVector<F>
 decl	org.jscience.mathematics.vector.SparseMatrix#cofactor(@primitive.int,@primitive.int)#local:e@415	fixed	FastMap.Entry<Index, F>	FastMap.Entry<Index, F>
-decl	org.jscience.mathematics.vector.SparseMatrix#cofactor(@primitive.int,@primitive.int)#local:end@415	rewritable	FastMap.Entry<Index, F>	FastMap.Entry<? extends Index, F>
+decl	org.jscience.mathematics.vector.SparseMatrix#cofactor(@primitive.int,@primitive.int)#local:end@415	fixed	FastMap.Entry<Index, F>	FastMap.Entry<Index, F>
 decl	org.jscience.mathematics.vector.SparseMatrix#cofactor(@primitive.int,@primitive.int)#local:row@412	rewritable	SparseVector<F>	SparseVector<F>
 decl	org.jscience.mathematics.vector.SparseMatrix#copy()#local:M@498	rewritable	SparseMatrix<F>	SparseMatrix<F>
 decl	org.jscience.mathematics.vector.SparseMatrix#copy()#local:row@499	rewritable	SparseVector<F>	SparseVector<F>
@@ -1200,8 +1200,8 @@ decl	org.jscience.mathematics.vector.SparseMatrix#valueOf(org.jscience.mathemati
 decl	org.jscience.mathematics.vector.SparseMatrix#valueOf(org.jscience.mathematics.vector.Matrix,org.jscience.mathematics.structure.Field)#return	rewritable	SparseMatrix<F>	SparseMatrix<F>
 decl	org.jscience.mathematics.vector.SparseMatrix#valueOf(org.jscience.mathematics.vector.Matrix,org.jscience.mathematics.structure.Field,javolution.util.FastComparator)#local:M@178	rewritable	SparseMatrix<F>	SparseMatrix<F>
 decl	org.jscience.mathematics.vector.SparseMatrix#valueOf(org.jscience.mathematics.vector.Matrix,org.jscience.mathematics.structure.Field,javolution.util.FastComparator)#local:rowi@180	rewritable	SparseVector<F>	SparseVector<F>
-decl	org.jscience.mathematics.vector.SparseMatrix#valueOf(org.jscience.mathematics.vector.Matrix,org.jscience.mathematics.structure.Field,javolution.util.FastComparator)#param0	rewritable	Matrix<F>	Matrix<F>
-decl	org.jscience.mathematics.vector.SparseMatrix#valueOf(org.jscience.mathematics.vector.Matrix,org.jscience.mathematics.structure.Field,javolution.util.FastComparator)#param2	rewritable	FastComparator<? super F>	FastComparator<? super F>
+decl	org.jscience.mathematics.vector.SparseMatrix#valueOf(org.jscience.mathematics.vector.Matrix,org.jscience.mathematics.structure.Field,javolution.util.FastComparator)#param0	fixed	Matrix<F>	Matrix<F>
+decl	org.jscience.mathematics.vector.SparseMatrix#valueOf(org.jscience.mathematics.vector.Matrix,org.jscience.mathematics.structure.Field,javolution.util.FastComparator)#param2	fixed	FastComparator<? super F>	FastComparator<? super F>
 decl	org.jscience.mathematics.vector.SparseMatrix#valueOf(org.jscience.mathematics.vector.Matrix,org.jscience.mathematics.structure.Field,javolution.util.FastComparator)#return	rewritable	SparseMatrix<F>	SparseMatrix<F>
 decl	org.jscience.mathematics.vector.SparseMatrix#valueOf(org.jscience.mathematics.vector.Vector,org.jscience.mathematics.structure.Field)#local:M@88	rewritable	SparseMatrix<F>	SparseMatrix<F>
 decl	org.jscience.mathematics.vector.SparseMatrix#valueOf(org.jscience.mathematics.vector.Vector,org.jscience.mathematics.structure.Field)#local:row@90	rewritable	SparseVector<F>	SparseVector<F>
@@ -1210,7 +1210,7 @@ decl	org.jscience.mathematics.vector.SparseMatrix#valueOf(org.jscience.mathemati
 decl	org.jscience.mathematics.vector.SparseMatrix#vectorization()#local:V@480	rewritable	SparseVector<F>	SparseVector<F>
 decl	org.jscience.mathematics.vector.SparseMatrix#vectorization()#local:column@484	rewritable	SparseVector<F>	SparseVector<F>
 decl	org.jscience.mathematics.vector.SparseMatrix#vectorization()#local:e@485	fixed	FastMap.Entry<Index, F>	FastMap.Entry<Index, F>
-decl	org.jscience.mathematics.vector.SparseMatrix#vectorization()#local:end@485	rewritable	FastMap.Entry<Index, F>	FastMap.Entry<? extends Index, F>
+decl	org.jscience.mathematics.vector.SparseMatrix#vectorization()#local:end@485	fixed	FastMap.Entry<Index, F>	FastMap.Entry<Index, F>
 decl	org.jscience.mathematics.vector.SparseMatrix#vectorization()#return	rewritable	SparseVector<F>	SparseVector<F>
 decl	org.jscience.mathematics.vector.SparseMatrix.#Anonymous#cleanup(org.jscience.mathematics.vector.SparseMatrix)#param0	fixed	SparseMatrix	SparseMatrix
 decl	org.jscience.mathematics.vector.SparseMatrix.#Anonymous#create()#return	fixed	SparseMatrix	SparseMatrix
@@ -1224,22 +1224,22 @@ decl	org.jscience.mathematics.vector.SparseVector#newInstance(@primitive.int,org
 decl	org.jscience.mathematics.vector.SparseVector#newInstance(@primitive.int,org.jscience.mathematics.structure.Field)#return	rewritable	SparseVector<F>	SparseVector<F>
 decl	org.jscience.mathematics.vector.SparseVector#opposite()#local:V@193	rewritable	SparseVector<F>	SparseVector<F>
 decl	org.jscience.mathematics.vector.SparseVector#opposite()#local:e@194	fixed	FastMap.Entry<Index, F>	FastMap.Entry<Index, F>
-decl	org.jscience.mathematics.vector.SparseVector#opposite()#local:n@194	rewritable	FastMap.Entry<Index, F>	FastMap.Entry<? extends Index, F>
+decl	org.jscience.mathematics.vector.SparseVector#opposite()#local:n@194	fixed	FastMap.Entry<Index, F>	FastMap.Entry<Index, F>
 decl	org.jscience.mathematics.vector.SparseVector#opposite()#return	fixed	SparseVector<F>	SparseVector<F>
 decl	org.jscience.mathematics.vector.SparseVector#plus(org.jscience.mathematics.vector.SparseVector)#local:V@210	rewritable	SparseVector<F>	SparseVector<F>
 decl	org.jscience.mathematics.vector.SparseVector#plus(org.jscience.mathematics.vector.SparseVector)#local:e@212	fixed	FastMap.Entry<Index, F>	FastMap.Entry<Index, F>
 decl	org.jscience.mathematics.vector.SparseVector#plus(org.jscience.mathematics.vector.SparseVector)#local:entry@215	fixed	FastMap.Entry<Index, F>	FastMap.Entry<Index, F>
-decl	org.jscience.mathematics.vector.SparseVector#plus(org.jscience.mathematics.vector.SparseVector)#local:n@212	rewritable	FastMap.Entry<Index, F>	FastMap.Entry<? extends Index, F>
+decl	org.jscience.mathematics.vector.SparseVector#plus(org.jscience.mathematics.vector.SparseVector)#local:n@212	fixed	FastMap.Entry<Index, F>	FastMap.Entry<Index, F>
 decl	org.jscience.mathematics.vector.SparseVector#plus(org.jscience.mathematics.vector.SparseVector)#param0	fixed	SparseVector<F>	SparseVector<F>
 decl	org.jscience.mathematics.vector.SparseVector#plus(org.jscience.mathematics.vector.SparseVector)#return	rewritable	SparseVector<F>	SparseVector<F>
 decl	org.jscience.mathematics.vector.SparseVector#plus(org.jscience.mathematics.vector.Vector)#param0	fixed	Vector<F>	Vector<F>
 decl	org.jscience.mathematics.vector.SparseVector#plus(org.jscience.mathematics.vector.Vector)#return	fixed	SparseVector<F>	SparseVector<F>
 decl	org.jscience.mathematics.vector.SparseVector#times(org.jscience.mathematics.structure.Field)#local:V@227	rewritable	SparseVector<F>	SparseVector<F>
 decl	org.jscience.mathematics.vector.SparseVector#times(org.jscience.mathematics.structure.Field)#local:e@228	fixed	FastMap.Entry<Index, F>	FastMap.Entry<Index, F>
-decl	org.jscience.mathematics.vector.SparseVector#times(org.jscience.mathematics.structure.Field)#local:n@228	rewritable	FastMap.Entry<Index, F>	FastMap.Entry<? extends Index, F>
+decl	org.jscience.mathematics.vector.SparseVector#times(org.jscience.mathematics.structure.Field)#local:n@228	fixed	FastMap.Entry<Index, F>	FastMap.Entry<Index, F>
 decl	org.jscience.mathematics.vector.SparseVector#times(org.jscience.mathematics.structure.Field)#return	fixed	SparseVector<F>	SparseVector<F>
 decl	org.jscience.mathematics.vector.SparseVector#times(org.jscience.mathematics.vector.Vector)#local:e@240	fixed	FastMap.Entry<Index, F>	FastMap.Entry<Index, F>
-decl	org.jscience.mathematics.vector.SparseVector#times(org.jscience.mathematics.vector.Vector)#local:n@240	rewritable	FastMap.Entry<Index, F>	FastMap.Entry<? extends Index, F>
+decl	org.jscience.mathematics.vector.SparseVector#times(org.jscience.mathematics.vector.Vector)#local:n@240	fixed	FastMap.Entry<Index, F>	FastMap.Entry<Index, F>
 decl	org.jscience.mathematics.vector.SparseVector#times(org.jscience.mathematics.vector.Vector)#param0	fixed	Vector<F>	Vector<F>
 decl	org.jscience.mathematics.vector.SparseVector#valueOf(@primitive.int,org.jscience.mathematics.structure.Field,@primitive.int,org.jscience.mathematics.structure.Field)#local:V@98	rewritable	SparseVector<F>	SparseVector<F>
 decl	org.jscience.mathematics.vector.SparseVector#valueOf(@primitive.int,org.jscience.mathematics.structure.Field,@primitive.int,org.jscience.mathematics.structure.Field)#return	rewritable	SparseVector<F>	SparseVector<F>
@@ -1248,7 +1248,7 @@ decl	org.jscience.mathematics.vector.SparseVector#valueOf(@primitive.int,org.jsc
 decl	org.jscience.mathematics.vector.SparseVector#valueOf(@primitive.int,org.jscience.mathematics.structure.Field,java.util.Map)#return	rewritable	SparseVector<F>	SparseVector<F>
 decl	org.jscience.mathematics.vector.SparseVector#valueOf(org.jscience.mathematics.vector.SparseVector,org.jscience.mathematics.structure.Field,javolution.util.FastComparator)#local:V@159	rewritable	SparseVector<F>	SparseVector<F>
 decl	org.jscience.mathematics.vector.SparseVector#valueOf(org.jscience.mathematics.vector.SparseVector,org.jscience.mathematics.structure.Field,javolution.util.FastComparator)#local:e@160	fixed	FastMap.Entry<Index, F>	FastMap.Entry<Index, F>
-decl	org.jscience.mathematics.vector.SparseVector#valueOf(org.jscience.mathematics.vector.SparseVector,org.jscience.mathematics.structure.Field,javolution.util.FastComparator)#local:n@160	rewritable	FastMap.Entry<Index, F>	FastMap.Entry<? extends Index, F>
+decl	org.jscience.mathematics.vector.SparseVector#valueOf(org.jscience.mathematics.vector.SparseVector,org.jscience.mathematics.structure.Field,javolution.util.FastComparator)#local:n@160	fixed	FastMap.Entry<Index, F>	FastMap.Entry<Index, F>
 decl	org.jscience.mathematics.vector.SparseVector#valueOf(org.jscience.mathematics.vector.SparseVector,org.jscience.mathematics.structure.Field,javolution.util.FastComparator)#param0	fixed	SparseVector<F>	SparseVector<F>
 decl	org.jscience.mathematics.vector.SparseVector#valueOf(org.jscience.mathematics.vector.SparseVector,org.jscience.mathematics.structure.Field,javolution.util.FastComparator)#param2	fixed	FastComparator<? super F>	FastComparator<? super F>
 decl	org.jscience.mathematics.vector.SparseVector#valueOf(org.jscience.mathematics.vector.SparseVector,org.jscience.mathematics.structure.Field,javolution.util.FastComparator)#return	rewritable	SparseVector<F>	SparseVector<F>

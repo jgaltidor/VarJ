@@ -124,7 +124,7 @@ decl	org.apache.commons.collections15.ClosureUtils#whileClosure(org.apache.commo
 decl	org.apache.commons.collections15.ClosureUtils#whileClosure(org.apache.commons.collections15.Predicate,org.apache.commons.collections15.Closure)#param1	rewritable	Closure<? super T>	Closure<? super T>
 decl	org.apache.commons.collections15.ClosureUtils#whileClosure(org.apache.commons.collections15.Predicate,org.apache.commons.collections15.Closure)#return	rewritable	Closure<T>	Closure<? super T>
 decl	org.apache.commons.collections15.CollectionUtils#EMPTY_COLLECTION	rewritable	Collection	Collection
-decl	org.apache.commons.collections15.CollectionUtils#addAll(java.util.Collection,Object[])#param0	fixed	Collection<E>	Collection<E>
+decl	org.apache.commons.collections15.CollectionUtils#addAll(java.util.Collection,Object[])#param0	rewritable	Collection<E>	Collection<? super E>
 decl	org.apache.commons.collections15.CollectionUtils#addAll(java.util.Collection,java.util.Enumeration)#param0	fixed	Collection<E>	Collection<E>
 decl	org.apache.commons.collections15.CollectionUtils#addAll(java.util.Collection,java.util.Enumeration)#param1	fixed	Enumeration<? extends E>	Enumeration<? extends E>
 decl	org.apache.commons.collections15.CollectionUtils#addAll(java.util.Collection,java.util.Iterator)#param0	fixed	Collection<E>	Collection<E>

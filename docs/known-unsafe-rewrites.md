@@ -1,6 +1,6 @@
 # Known unsafe rewrites
 
-VarJ's rewrites are meant to make code more general while keeping it compiling. The experiment harness's rewrite-then-compile check (Phase 6) found four kinds of rewrites that break compilation (the fourth only after the check was fixed to type-check JScience, 2026-12-01); code review found two more (issues 5 and 6). All of them come from the 2014 analysis, not from the ExtendJ port. Each one has a reduced example in `src/test/resources/knownissues/`, which `ui.UnsafeRewriteRegressionTest` checks. All of them are fixed, and the test checks that they stay fixed.
+VarJ's rewrites are meant to make code more general while keeping it compiling. The experiment harness's rewrite-then-compile check (Phase 6) found four kinds of rewrites that break compilation (the fourth only after the check was fixed to type-check JScience, 2026-12-01); code review found two more (issues 5 and 6), and a review of the overload rule's results on the libraries two more (issues 7 and 8, 2026-12-04). Issues 1 to 6 and 8 come from the 2014 analysis; issue 7 is in the 2026 overload rule (issue 3's fix), from an ExtendJ API that doesn't mean what its name says. Each one has a reduced example in `src/test/resources/knownissues/`, which `ui.UnsafeRewriteRegressionTest` checks. All of them are fixed, and the test checks that they stay fixed.
 
 | Issue | Analysis | Found in | Status |
 |---|---|---|---|
@@ -10,6 +10,8 @@ VarJ's rewrites are meant to make code more general while keeping it compiling. 
 | 4. Missed override (erasures differ) | method bodies | JScience (`Interpolator.java:57`) | **fixed** (branch `unsafe-rewrite-fixes`) |
 | 5. Overloads and overrides VarJ didn't look for (local and anonymous classes; intersection bounds; constructors) | both | code review (reduced examples; not seen in the libraries) | **fixed** (branch `unsafe-rewrite-fixes`) |
 | 6. A nested class's private members used from enclosing classes | signatures | code review (reduced example; changes one variance in Apache, whose rewrites happened to compile) | **fixed** (branch `private-uses-enclosing`) |
+| 7. The overload rule didn't see varargs methods as varargs | both | review of the overload rule's results (reduced example; in the libraries the affected rewrites happened to compile) | **fixed** (branch `unsafe-rewrite-fixes-2`) |
+| 8. Variables declared together share their type | both | the same review (reduced example; JScience's 8 affected rewrites happened to compile) | **fixed** (branch `unsafe-rewrite-fixes-2`) |
 
 **The principle behind the fixes (decided 2026-12-01).** VarJ's refactoring makes code more general *in a type-safe way*: a fix may give up rewrites, but it must not let VarJ make a rewrite that breaks compilation. Where a fix has to give up something, prefer giving up return-type generalizations: a method whose return type stays more specific is no less reusable, since its callers can still use the result anywhere they could before. Generalizing parameter types is what makes a method accept more arguments.
 
@@ -21,8 +23,9 @@ On top of the variance and influence analyses, a declaration is rewritten only i
 
 1. **Directly indexed arrays (issue 1, implemented).** In method-body analysis, if the value of a parameter's member is indexed directly (`p.get(k)[i]`, `p.f[i]`) and its type is the parameter's array type argument, that type argument gets no wildcard.
 2. **Conditional branches (issue 2, implemented).** A declaration whose type determines the type of a reference-typed branch of a conditional expression `c ? a : b` (the declarations in `nodesAffectingType()` of `a` or `b`) is not generalized. Typically this keeps the return type of a method called in a branch as it is.
-3. **Overloads (issue 3, implemented).** A parameter of an overloaded method or constructor may be generalized only if every competing overload is strictly more specific than it. In each overload set, only the least specific method's (or constructor's) parameters can change. Competing overloads are looked for in the host type, its subtypes (including local and anonymous classes), and type variables with an intersection bound (issue 5). Overloads that can never take the same arguments don't compete (different numbers of parameters without varargs, or a position where one parameter is primitive and the other a reference type the primitive's box class isn't a subtype of).
+3. **Overloads (issue 3, implemented).** A parameter of an overloaded method or constructor may be generalized only if every competing overload is strictly more specific than it. In each overload set, only the least specific method's (or constructor's) parameters can change. Competing overloads are looked for in the host type, its subtypes (including local and anonymous classes), and type variables with an intersection bound (issue 5). Overloads that can never take the same arguments don't compete (different numbers of parameters without varargs, or a position where one parameter is primitive and the other a reference type the primitive's box class isn't a subtype of). A fixed-arity method beats a varargs one, and a varargs method never beats a fixed-arity one (issue 7).
 4. **Unresolved calls (implemented).** If ExtendJ can't resolve a method or constructor call, the declarations whose types determine the types of its arguments or its receiver are not generalized.
+5. **Variables declared together (issue 8, implemented).** Variables declared in one declaration (`List<T> a, b;`, `for (Entry<K, V> e = h, end = t; ...)`) and fields declared together are generalized together or not at all.
 
 Sections 1 to 3 and "Unresolved calls" below define them precisely and explain why they're sound.
 
@@ -235,6 +238,44 @@ Method-body analysis wasn't affected in the example: it gives `fill` the type `N
 **Fix (done 2026-12-04):** look for uses in the top-level type around the member (`hostType().topLevelType()`), which covers every class that can access it. It corrects an existing rule rather than adding one. A member used only through `this` everywhere is still skipped: in the example, `Box`'s private `put` is called only as `this.item = k`, so `Box`'s `K` stays covariant and `read(Box<String> b)` still becomes `Box<? extends String>`.
 
 **Effect.** In the reduced example, `Node`'s and `Leaf`'s `K` are invariant and the rewritten code compiles (`ui.UnsafeRewriteRegressionTest.privateMembersUsedAnywhereInTheTopLevelClass`, `ui.ShowVarianceTest.privateMembersUsedAnywhereInTheTopLevelClass`). In the paper's libraries one variance changes: Apache's `TreeBidiMap.Node#K`, whose private `setLeft`, `getLeft` and similar methods are called through other nodes from `TreeBidiMap` 113 times, goes from `+` to `o`. VarJ's 9 rewrites to `Node<? extends K, V>` in signature analysis are gone. They happened to compile, because `TreeBidiMap` never passes those nodes to a method that writes a `K` (`experiments/explained-differences.md`, section 7).
+
+## 7. The overload rule didn't see varargs methods as varargs (fixed)
+
+Found 2026-12-04 in a review of the overload rule's results on the libraries. Example (`knownissues/varargs/`):
+
+```java
+static String  m(Iterator<Number> a, Iterator<Number> b) { ... return "fixed"; }
+static Integer m(Iterator<? extends Number>... cs)       { return cs.length; }
+static void call(Iterator<Integer> ints) { Integer r = m(ints, ints); }
+```
+
+`m(ints, ints)` calls the varargs `m`: `Iterator<Integer>` isn't an `Iterator<Number>`. VarJ generalized the fixed-arity `m` to `m(Iterator<? extends Number>, Iterator<? extends Number>)`. Java tries fixed-arity methods before varargs ones (JLS 15.12.2), so the call moves to it: `String cannot be converted to Integer`. Had the call ignored the result, it would have compiled and silently run the other method.
+
+**The bug.** The overload rule (issue 3) is right about this case on paper: between a fixed-arity and a varargs method, the fixed-arity one wins, so a varargs overload never beats a fixed-arity method and must keep it fixed. But it asked ExtendJ's `MethodDecl.isVariableArity()`, which in this ExtendJ is true only for the synthetic copy ExtendJ makes for variable arity invocation (`variableArityDecl()`), never for a method as declared. So every varargs method looked fixed-arity. Two consequences: the unsafe rewrite above (`moreSpecificThan` between methods with different numbers of parameters is false, and the arity check let them compete only through the fixed-arity view), and lost rewrites the other way: a varargs method's parameters stayed fixed even when a fixed-arity overload beats it.
+
+**Fix (done 2026-12-04):** the rule uses `hasVarargsParameter()` (the last parameter is a varargs parameter), for methods and constructors. Two varargs methods are compared with the variable arity case of ExtendJ's `lessSpecificThan` (`varargsMoreSpecific` in `Overloads.jrag`), since ExtendJ's own takes that case only for its synthetic copies. No rule changes, only what the rule is told.
+
+**Effect.** In the example the fixed-arity `m` stays fixed; the varargs `n(Iterator<Number> a, Iterator<Number>... rest)`, which the fixed-arity `n(Iterator<Number>, List<Number>)` beats, gets `Iterator<? extends Number> a` (`ui.UnsafeRewriteRegressionTest.varargsOverloads`). In the libraries, 17 parameters go from rewritable to fixed or the reverse (`experiments/explained-differences.md`, section 8); in method-body analysis one rewrite is lost in JScience and one gained in Apache. The lost one happened to compile.
+
+## 8. Variables declared together share their type (fixed)
+
+Found 2026-12-04 in the same review. Example (`knownissues/shareddecl/`):
+
+```java
+static Number f(Iterator<Number> src, Iterator<Number> other, List<Iterator<Number>> all) {
+    Iterator<Number> a = src, b = other;
+    all.add(a);
+    return b.next();
+}
+```
+
+`a` can't change: it's passed to `List<Iterator<Number>>.add`. `b` can, and so can `other`, whose value flows to `b`. VarJ rewrote `b`, but `a` and `b` share the written type `Iterator<Number>`, so the rewrite changed `a` too: `Iterator<? extends Number> a = src, b = other;`, and `all.add(a)` fails (`no suitable method found for add(Iterator<CAP#1>)`).
+
+**The bug.** Each declarator is its own influence node, but its type is a copy of the declaration's (ExtendJ's `Declarator.getTypeAccess()`), so writing one declarator's new type rewrites the text all of them share. VarJ checked each declarator on its own.
+
+**Fix (done 2026-12-04):** each declarator gets an influence edge to every other declarator of its declaration, in both directions (`SharedDeclarationTypes.jrag`), for local variables, `for` initializers and fields. Then they're in one strongly connected component: rewritable together or not at all, and with the same declared type they get the same new type. Simply skipping the shared text when one declarator can't change wouldn't be sound: a declaration whose value flows into the other declarator (here `other`, into `b`) would be rewritten on the assumption that `b` changes too.
+
+**Effect.** In the example nothing in `f` changes, while `g`'s `c` and `d` (both of which can change) are rewritten together (`ui.UnsafeRewriteRegressionTest.declaredTogetherChangeTogether`). In the libraries, JScience loses 8 rewrites, all `for (FastMap.Entry<...> e = head(), end = tail(); ...)` loops where `e` flows to the class library; they happened to compile (`experiments/explained-differences.md`, section 8).
 
 ## Lessons learned (2026-12-01 design discussion)
 
