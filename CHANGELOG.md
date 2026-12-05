@@ -8,11 +8,7 @@ Versions before 1.0.0 are only in git: the `VarLang_0_1` to `VarLang_0_15` tags 
 
 ## [Unreleased]
 
-### Fixed
-
-- **Two unsafe rewrites** (`docs/known-unsafe-rewrites.md`, issues 7 and 8; reduced examples in `src/test/resources/knownissues/varargs/` and `shareddecl/`). The overload rule didn't see varargs methods as varargs (it used ExtendJ's `isVariableArity()`, which is true only for ExtendJ's synthetic copies), so a fixed-arity method could be generalized past a varargs overload and take over its calls; varargs methods that a fixed-arity overload beats can now be generalized. And variables declared together (`List<T> a, b;`) share one written type but were rewritten one at a time, so a rewrite of one changed the others; now they're rewritten together or not at all. Results change in Apache, Guava and JScience (`experiments/explained-differences.md`, section 8).
-
-## [1.0.0] - 2026-12-04
+## [1.0.0] - 2026-12-05
 
 The modernized VarJ: the 2014 analysis on the ExtendJ compiler, with a Gradle build, a devcontainer, a `varj` command, tests and CI. The roadmap (`docs/roadmap.md`) has the plan and the decisions behind it; each change below links to its pull request.
 
@@ -53,6 +49,8 @@ The modernized VarJ: the 2014 analysis on the ExtendJ compiler, with a Gradle bu
   - Calls that ExtendJ can't resolve, which had no influence edges ([#10]).
   - Overrides missed when the erasures differ (JScience `Interpolator.Linear`) ([#10]).
   - Private members of nested classes used from enclosing classes: VarJ looked for uses through other instances only in the member's own class, but Java lets the whole top-level class use them, so a variance could come out too general (Apache `TreeBidiMap.Node`) ([#29]).
+  - Varargs overloads: the overload rule didn't see varargs methods as varargs (ExtendJ's `isVariableArity()` is true only for its synthetic copies), so a fixed-arity method could be generalized past a varargs overload and take over its calls (`docs/known-unsafe-rewrites.md`, issue 7) ([#31]).
+  - Variables declared together (`List<T> a, b;`) share one written type but were rewritten one at a time, so a rewrite of one changed the others; now they're rewritten together or not at all (issue 8). With these two fixes, results change in Apache, Guava and JScience (`experiments/explained-differences.md`, section 8) ([#31]).
 - The rewrite-then-compile check read sources as ISO-8859-1 instead of UTF-8 and stopped type-checking after syntax errors, which hid errors ([#10]).
 - A Gradle deprecation warning from `build.gradle` (the `exceptionFormat` assignment) ([#19]).
 - **Compiler warnings in VarJ's own code**: Gson's deprecated `new JsonParser().parse(String)` is replaced with `JsonParser.parseString(String)`, which it calls, so parsing is unchanged; unused imports and an unused field are removed; and javac's `-Xlint:all` fall-through and `serialVersionUID` warnings are fixed without changing behavior. The warnings left are in `extendj/` and the generated compiler ([#23]).
@@ -86,3 +84,4 @@ The modernized VarJ: the 2014 analysis on the ExtendJ compiler, with a Gradle bu
 [#23]: https://github.com/jgaltidor/VarJ/pull/23
 [#27]: https://github.com/jgaltidor/VarJ/pull/27
 [#29]: https://github.com/jgaltidor/VarJ/pull/29
+[#31]: https://github.com/jgaltidor/VarJ/pull/31
