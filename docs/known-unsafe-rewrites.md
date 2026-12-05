@@ -1,6 +1,6 @@
 # Known unsafe rewrites
 
-VarJ's rewrites are meant to make code more general while keeping it compiling. The experiment harness's rewrite-then-compile check (Phase 6) found four kinds of rewrites that break compilation (the fourth only after the check was fixed to type-check JScience, 2026-12-01); code review found two more (issues 5 and 6), and a review of the overload rule's results on the libraries two more (issues 7 and 8, 2026-12-04). Issues 1 to 6 and 8 come from the 2014 analysis; issue 7 is in the 2026 overload rule (issue 3's fix), from an ExtendJ API that doesn't mean what its name says. Each one has a reduced example in `src/test/resources/knownissues/`, which `ui.UnsafeRewriteRegressionTest` checks. All of them are fixed, and the test checks that they stay fixed.
+VarJ's rewrites are meant to make code more general while keeping it compiling. The experiment harness's rewrite-then-compile check (Phase 6) found four kinds of rewrites that break compilation (the fourth only after the check was fixed to type-check JScience, 2026-12-01); code review found two more (issues 5 and 6), a review of the overload rule's results on the libraries two more (issues 7 and 8, 2026-12-04), and a review of the method-body rules one more (issue 9, 2026-12-05). Issues 1 to 6, 8 and 9 come from the 2014 analysis; issue 7 is in the 2026 overload rule (issue 3's fix), from an ExtendJ API that doesn't mean what its name says. Each one has a reduced example in `src/test/resources/knownissues/`, which `ui.UnsafeRewriteRegressionTest` checks. All of them are fixed, and the test checks that they stay fixed.
 
 | Issue | Analysis | Found in | Status |
 |---|---|---|---|
@@ -12,6 +12,7 @@ VarJ's rewrites are meant to make code more general while keeping it compiling. 
 | 6. A nested class's private members used from enclosing classes | signatures | code review (reduced example; changes one variance in Apache, whose rewrites happened to compile) | **fixed** (branch `private-uses-enclosing`) |
 | 7. The overload rule didn't see varargs methods as varargs | both | review of the overload rule's results (reduced example; in the libraries the affected rewrites happened to compile) | **fixed** (branch `unsafe-rewrite-fixes-2`) |
 | 8. Variables declared together share their type | both | the same review (reduced example; JScience's 8 affected rewrites happened to compile) | **fixed** (branch `unsafe-rewrite-fixes-2`) |
+| 9. A parameter used in parentheses, `(p).m()` | method bodies | review of the method-body rules (reduced example; not in the libraries) | **fixed** (branch `parenthesized-qualifier`) |
 
 **The principle behind the fixes (decided 2026-12-01).** VarJ's refactoring makes code more general *in a type-safe way*: a fix may give up rewrites, but it must not let VarJ make a rewrite that breaks compilation. Where a fix has to give up something, prefer giving up return-type generalizations: a method whose return type stays more specific is no less reusable, since its callers can still use the result anywhere they could before. Generalizing parameter types is what makes a method accept more arguments.
 
@@ -276,6 +277,24 @@ static Number f(Iterator<Number> src, Iterator<Number> other, List<Iterator<Numb
 **Fix (done 2026-12-04):** each declarator gets an influence edge to every other declarator of its declaration, in both directions (`SharedDeclarationTypes.jrag`), for local variables, `for` initializers and fields. Then they're in one strongly connected component: rewritable together or not at all, and with the same declared type they get the same new type. Simply skipping the shared text when one declarator can't change wouldn't be sound: a declaration whose value flows into the other declarator (here `other`, into `b`) would be rewritten on the assumption that `b` changes too.
 
 **Effect.** In the example nothing in `f` changes, while `g`'s `c` and `d` (both of which can change) are rewritten together (`ui.UnsafeRewriteRegressionTest.declaredTogetherChangeTogether`). In the libraries, JScience loses 8 rewrites, all `for (FastMap.Entry<...> e = head(), end = tail(); ...)` loops where `e` flows to the class library; they happened to compile (`experiments/explained-differences.md`, section 8).
+
+## 9. A parameter used in parentheses (fixed)
+
+Found 2026-12-05 in a review of the method-body rules. Example (`knownissues/parens/`):
+
+```java
+static void fill(List<Number> xs, Number n) {
+    (xs).add(n);
+}
+```
+
+**The rule.** Method-body analysis bounds each type argument of a parameter's type by how the body uses the parameter (`AnalyzeMethodBody.jrag`): each member accessed through it (`p.m(...)`, `p.f`, `p.new D()`), an enhanced `for` over it (`iterator()`), and where its value flows. Here `add` writes an `E`, so `xs` can be `List<? super Number>` at most.
+
+**The bug.** VarJ recognized a member access only when the parameter is the qualifier itself (`immediatelyQualifiedBy`: the qualifier is a `VarAccess` of the parameter), and an enhanced `for` only when the iterated expression is. In `(xs).add(n)` the qualifier is a `ParExpr`, so the call wasn't seen; nor did `xs` count as a value flowing anywhere. Nothing bounded the type argument, which became `?`: `fill(List<?> xs, Number n)`, and `(xs).add(n)` fails (`no suitable method found for add(Number)`). The same held for `(b).value` (read or written) and `for (Number x : (xs))`.
+
+**Fix (done 2026-12-05):** the rules look through parentheses (ExtendJ's `unwrapParens()`): a parenthesized parameter used as a qualifier, or as an enhanced `for`'s expression, is a use like the parameter itself, and isn't counted again as a value flowing somewhere. It corrects an existing rule rather than adding one.
+
+**Effect.** In the example each parameter gets the wildcard its uses allow (`List<? super Number>`, `Box<? extends Number>`, `Box<? super Number>`, `List<? extends Number>`), and the rewritten code compiles (`ui.UnsafeRewriteRegressionTest.parenthesizedQualifiers`). No library in the paper uses a parameter this way: their results don't change.
 
 ## Lessons learned (2026-12-01 design discussion)
 

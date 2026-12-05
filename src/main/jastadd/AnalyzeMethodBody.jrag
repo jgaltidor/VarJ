@@ -187,7 +187,9 @@ aspect AnalyzeMethodBody
 	}
 
 	// Remember that paramDecl can only appear either by itself
-	// or as the left-most expression of a dot expression.
+	// or as the left-most expression of a dot expression, possibly in
+	// parentheses: (p).m() is a use of p like p.m() (unsafe rewrite 9,
+	// docs/known-unsafe-rewrites.md).
 
 	eq MethodAccess.getMemberAccesses(UVar uvar) {
 		java.util.List<MemberAccess> accesses = ASTUtils.createList();
@@ -254,7 +256,7 @@ aspect AnalyzeMethodBody
 
 	syn lazy boolean Access.immediatelyQualifiedBy(Variable v) {
 		if(isQualified()) {
-			Expr qualifierExpr = qualifier();
+			Expr qualifierExpr = qualifier().unwrapParens();
 			if(qualifierExpr instanceof VarAccess) {
 				return ((VarAccess) qualifierExpr).decl() == v;
 			}
@@ -287,7 +289,14 @@ aspect AnalyzeMethodBody
 		return Collections.emptyList();
 	}
 
-	syn boolean Access.isQualifier() = isLeftChildOfDot();
+	/** True if this access is a qualifier, possibly in parentheses: p in p.m() or (p).m(). */
+	syn boolean Access.isQualifier() {
+		ASTNode node = this;
+		while (node.getParent() instanceof ParExpr) {
+			node = node.getParent();
+		}
+		return ((Expr) node).isLeftChildOfDot();
+	}
 
 	/** Retrieving inner class accesses */
 	eq ClassInstanceExpr.getMemberAccesses(UVar uvar) {
@@ -312,7 +321,7 @@ aspect AnalyzeMethodBody
 		// First, get all accesses from subtrees
 		accesses.addAll(super.getMemberAccesses(uvar));
 		// Now gather accesses from this node
-		Expr expr = getExpr();
+		Expr expr = getExpr().unwrapParens();
 		if(expr instanceof VarAccess) {
 			VarAccess varaccess = (VarAccess) expr;
 			ParameterDeclaration param = uvar.getParam();

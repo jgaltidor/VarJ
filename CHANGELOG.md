@@ -8,6 +8,10 @@ Versions before 1.0.0 are only in git: the `VarLang_0_1` to `VarLang_0_15` tags 
 
 ## [Unreleased]
 
+### Fixed
+
+- Method-body analysis now sees a parameter used in parentheses as a qualifier, `(p).m()`, `(p).f`, or as an enhanced `for`'s expression, `for (x : (p))`, as it sees `p.m()`, `p.f` and `for (x : p)`. It used to miss those uses and could give the parameter's type argument `?`, which broke compilation (unsafe rewrite 9, `docs/known-unsafe-rewrites.md`). The paper's libraries' results don't change.
+
 ## [1.0.0] - 2026-12-05
 
 The modernized VarJ: the 2014 analysis on the ExtendJ compiler, with a Gradle build, a devcontainer, a `varj` command, tests and CI. The roadmap (`docs/roadmap.md`) has the plan and the decisions behind it; each change below links to its pull request.
