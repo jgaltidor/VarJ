@@ -154,18 +154,26 @@ analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/SetConstraints/SetConstraints.ja
 analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/SetConstraints/SetConstraints.java|-1|-1|-1|-1| | 
 analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/LtConstraint.java|-1|-1|-1|-1| | 
 analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/CtConstraint.java|-1|-1|-1|-1| | 
+analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/ConstraintSystem.java|126|30|126|59|Collection<Constraint<V, Info>>|Collection<? extends Constraint<V, Info>>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/ConstraintSystem.java|176|39|176|68|Collection<Constraint<V, Info>>|Collection<? extends Constraint<V, Info>>
 analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/ConstraintSystem.java|201|6|201|33|Iterator<Constraint<V, Info>>|Iterator<? extends Constraint<V, Info>>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/ConstraintSystem.java|229|35|229|64|Collection<Constraint<V, Info>>|Collection<? extends Constraint<V, Info>>
 analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/ConstraintSystem.java|231|2|231|18|NonIterableSet<V>|NonIterableSet<? super V>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/ConstraintSystem.java|292|27|292|56|Collection<Constraint<V, Info>>|Collection<? extends Constraint<V, Info>>
 analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/ConstraintSystem.java|292|62|292|74|Relation<V, V>|Relation<? super V, ? super V>
 analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/ConstraintSystem.java|292|81|292|93|Relation<V, V>|Relation<? super V, ? super V>
 analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/ConstraintSystem.java|293|6|293|22|NonIterableSet<V>|NonIterableSet<? super V>
 analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/ConstraintSystem.java|313|44|313|56|Relation<V, V>|Relation<? super V, V>
 analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/ConstraintSystem.java|313|63|313|75|Relation<V, V>|Relation<? super V, ? super V>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/ConstraintSystem.java|324|62|324|91|Collection<Constraint<V, Info>>|Collection<? extends Constraint<V, Info>>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/ConstraintSystem.java|335|36|335|65|Collection<Constraint<V, Info>>|Collection<? extends Constraint<V, Info>>
 analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/ConstraintSystem.java|340|2|340|24|NonIterableMap<V, int[]>|NonIterableMap<? super V, int[]>
 analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/ConstraintSystem.java|361|2|361|18|NonIterableSet<V>|NonIterableSet<? super V>
 analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/ConstraintSystem.java|376|6|376|22|NonIterableSet<V>|NonIterableSet<? super V>
 analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/ConstraintSystem.java|378|10|378|37|Iterator<Constraint<V, Info>>|Iterator<? extends Constraint<V, Info>>
 analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/ConstraintSystem.java|404|39|404|61|NonIterableMap<V, int[]>|NonIterableMap<? super V, int[]>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/ConstraintSystem.java|416|37|416|66|Collection<Constraint<V, Info>>|Collection<? extends Constraint<V, Info>>
+analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/ConstraintSystem.java|494|40|494|69|Collection<Constraint<V, Info>>|Collection<? extends Constraint<V, Info>>
 analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/ConstraintSystem.java|535|25|535|41|SolReader<V, Info>|SolReader<? super V, Info>
 analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/ConstraintSystem.java|549|2|549|18|SolReader<V, Info>|SolReader<? super V, Info>
 analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/ConstraintSystem.java|629|13|629|35|NonIterableMap<V, int[]>|NonIterableMap<? super V, int[]>

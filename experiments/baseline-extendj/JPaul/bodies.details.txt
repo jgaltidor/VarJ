@@ -12,7 +12,7 @@ decl	jpaul.Constraints.ConstraintSystem#buildSolverStructs(java.util.Collection)
 decl	jpaul.Constraints.ConstraintSystem#buildSolverStructs(java.util.Collection)#local:scc_v@439	rewritable	SCComponent<V>	SCComponent<V>
 decl	jpaul.Constraints.ConstraintSystem#buildSolverStructs(java.util.Collection)#local:scc_w@442	rewritable	SCComponent<V>	SCComponent<V>
 decl	jpaul.Constraints.ConstraintSystem#buildSolverStructs(java.util.Collection)#local:v2scc@426	rewritable	Map<V, SCComponent<V>>	Map<V, SCComponent<V>>
-decl	jpaul.Constraints.ConstraintSystem#buildSolverStructs(java.util.Collection)#param0	rewritable	Collection<Constraint<V, Info>>	Collection<Constraint<V, Info>>
+decl	jpaul.Constraints.ConstraintSystem#buildSolverStructs(java.util.Collection)#param0	rewritable	Collection<Constraint<V, Info>>	Collection<? extends Constraint<V, Info>>
 decl	jpaul.Constraints.ConstraintSystem#c2versions	rewritable	NonIterableMap<Constraint<V, Info>, int[]>	NonIterableMap<? super Constraint<V, Info>, int[]>
 decl	jpaul.Constraints.ConstraintSystem#changeOut(jpaul.Constraints.Var,jpaul.Constraints.Var,jpaul.DataStructs.Relation,jpaul.DataStructs.Relation)#param2	rewritable	Relation<V, V>	Relation<? super V, V>
 decl	jpaul.Constraints.ConstraintSystem#changeOut(jpaul.Constraints.Var,jpaul.Constraints.Var,jpaul.DataStructs.Relation,jpaul.DataStructs.Relation)#param3	rewritable	Relation<V, V>	Relation<? super V, ? super V>
@@ -35,7 +35,7 @@ decl	jpaul.Constraints.ConstraintSystem#debugUniqueVars()#return	rewritable	Coll
 decl	jpaul.Constraints.ConstraintSystem#dependencies(java.util.Collection)#local:c@498	rewritable	Constraint<V, Info>	Constraint<V, Info>
 decl	jpaul.Constraints.ConstraintSystem#dependencies(java.util.Collection)#local:succs@495	rewritable	Relation<V, V>	Relation<V, V>
 decl	jpaul.Constraints.ConstraintSystem#dependencies(java.util.Collection)#local:vertices@496	rewritable	Set<V>	Set<V>
-decl	jpaul.Constraints.ConstraintSystem#dependencies(java.util.Collection)#param0	rewritable	Collection<Constraint<V, Info>>	Collection<Constraint<V, Info>>
+decl	jpaul.Constraints.ConstraintSystem#dependencies(java.util.Collection)#param0	rewritable	Collection<Constraint<V, Info>>	Collection<? extends Constraint<V, Info>>
 decl	jpaul.Constraints.ConstraintSystem#dependencies(java.util.Collection)#return	rewritable	Relation<V, V>	Relation<V, V>
 decl	jpaul.Constraints.ConstraintSystem#eliminateEmpty(java.util.Collection)#local:c@341	rewritable	Constraint<V, Info>	Constraint<V, Info>
 decl	jpaul.Constraints.ConstraintSystem#eliminateEmpty(java.util.Collection)#local:c@379	rewritable	Constraint<V, Info>	Constraint<V, Info>
@@ -44,16 +44,16 @@ decl	jpaul.Constraints.ConstraintSystem#eliminateEmpty(java.util.Collection)#loc
 decl	jpaul.Constraints.ConstraintSystem#eliminateEmpty(java.util.Collection)#local:ltc@381	rewritable	LtConstraint<V, Info>	LtConstraint<V, Info>
 decl	jpaul.Constraints.ConstraintSystem#eliminateEmpty(java.util.Collection)#local:newEmptyVars@376	rewritable	NonIterableSet<V>	NonIterableSet<? super V>
 decl	jpaul.Constraints.ConstraintSystem#eliminateEmpty(java.util.Collection)#local:v2incCount@340	rewritable	NonIterableMap<V, int[]>	NonIterableMap<? super V, int[]>
-decl	jpaul.Constraints.ConstraintSystem#eliminateEmpty(java.util.Collection)#param0	rewritable	Collection<Constraint<V, Info>>	Collection<Constraint<V, Info>>
+decl	jpaul.Constraints.ConstraintSystem#eliminateEmpty(java.util.Collection)#param0	rewritable	Collection<Constraint<V, Info>>	Collection<? extends Constraint<V, Info>>
 decl	jpaul.Constraints.ConstraintSystem#execute(jpaul.Constraints.Constraint)#param0	rewritable	Constraint<V, Info>	Constraint<V, Info>
 decl	jpaul.Constraints.ConstraintSystem#fillInSD(java.util.Collection,jpaul.DataStructs.Relation,jpaul.DataStructs.Relation,jpaul.DataStructs.NonIterableSet)#local:c@294	rewritable	Constraint<V, Info>	Constraint<V, Info>
 decl	jpaul.Constraints.ConstraintSystem#fillInSD(java.util.Collection,jpaul.DataStructs.Relation,jpaul.DataStructs.Relation,jpaul.DataStructs.NonIterableSet)#local:ltc@296	rewritable	LtConstraint<V, Info>	LtConstraint<V, Info>
-decl	jpaul.Constraints.ConstraintSystem#fillInSD(java.util.Collection,jpaul.DataStructs.Relation,jpaul.DataStructs.Relation,jpaul.DataStructs.NonIterableSet)#param0	rewritable	Collection<Constraint<V, Info>>	Collection<Constraint<V, Info>>
+decl	jpaul.Constraints.ConstraintSystem#fillInSD(java.util.Collection,jpaul.DataStructs.Relation,jpaul.DataStructs.Relation,jpaul.DataStructs.NonIterableSet)#param0	rewritable	Collection<Constraint<V, Info>>	Collection<? extends Constraint<V, Info>>
 decl	jpaul.Constraints.ConstraintSystem#fillInSD(java.util.Collection,jpaul.DataStructs.Relation,jpaul.DataStructs.Relation,jpaul.DataStructs.NonIterableSet)#param1	rewritable	Relation<V, V>	Relation<? super V, ? super V>
 decl	jpaul.Constraints.ConstraintSystem#fillInSD(java.util.Collection,jpaul.DataStructs.Relation,jpaul.DataStructs.Relation,jpaul.DataStructs.NonIterableSet)#param2	rewritable	Relation<V, V>	Relation<? super V, ? super V>
 decl	jpaul.Constraints.ConstraintSystem#fillInSD(java.util.Collection,jpaul.DataStructs.Relation,jpaul.DataStructs.Relation,jpaul.DataStructs.NonIterableSet)#param3	rewritable	NonIterableSet<V>	NonIterableSet<? super V>
 decl	jpaul.Constraints.ConstraintSystem#findAllVars(java.util.Collection)#local:c@128	rewritable	Constraint<V, Info>	Constraint<V, Info>
-decl	jpaul.Constraints.ConstraintSystem#findAllVars(java.util.Collection)#param0	rewritable	Collection<Constraint<V, Info>>	Collection<Constraint<V, Info>>
+decl	jpaul.Constraints.ConstraintSystem#findAllVars(java.util.Collection)#param0	rewritable	Collection<Constraint<V, Info>>	Collection<? extends Constraint<V, Info>>
 decl	jpaul.Constraints.ConstraintSystem#sameInputs(jpaul.Constraints.Constraint)#local:ins@590	rewritable	Collection<V>	Collection<V>
 decl	jpaul.Constraints.ConstraintSystem#sameInputs(jpaul.Constraints.Constraint)#param0	fixed	Constraint<V, Info>	Constraint<V, Info>
 decl	jpaul.Constraints.ConstraintSystem#scc2rules	rewritable	Relation<SCComponent<V>, Constraint<V, Info>>	Relation<SCComponent<V>, Constraint<V, Info>>
@@ -75,17 +75,17 @@ decl	jpaul.Constraints.ConstraintSystem#unifyMutuallySmaller(java.util.Collectio
 decl	jpaul.Constraints.ConstraintSystem#unifyMutuallySmaller(java.util.Collection)#local:ltc@181	rewritable	LtConstraint<V, Info>	LtConstraint<V, Info>
 decl	jpaul.Constraints.ConstraintSystem#unifyMutuallySmaller(java.util.Collection)#local:ltc@204	rewritable	LtConstraint<V, Info>	LtConstraint<V, Info>
 decl	jpaul.Constraints.ConstraintSystem#unifyMutuallySmaller(java.util.Collection)#local:scc@187	rewritable	SCComponent<V>	SCComponent<V>
-decl	jpaul.Constraints.ConstraintSystem#unifyMutuallySmaller(java.util.Collection)#param0	rewritable	Collection<Constraint<V, Info>>	Collection<Constraint<V, Info>>
+decl	jpaul.Constraints.ConstraintSystem#unifyMutuallySmaller(java.util.Collection)#param0	rewritable	Collection<Constraint<V, Info>>	Collection<? extends Constraint<V, Info>>
 decl	jpaul.Constraints.ConstraintSystem#unifySingleLt(java.util.Collection,@primitive.boolean)#local:bad@231	rewritable	NonIterableSet<V>	NonIterableSet<? super V>
 decl	jpaul.Constraints.ConstraintSystem#unifySingleLt(java.util.Collection,@primitive.boolean)#local:d2s@234	rewritable	Relation<V, V>	Relation<V, V>
 decl	jpaul.Constraints.ConstraintSystem#unifySingleLt(java.util.Collection,@primitive.boolean)#local:s2d@233	rewritable	Relation<V, V>	Relation<V, V>
 decl	jpaul.Constraints.ConstraintSystem#unifySingleLt(java.util.Collection,@primitive.boolean)#local:sources@252	rewritable	Collection<V>	Collection<V>
 decl	jpaul.Constraints.ConstraintSystem#unifySingleLt(java.util.Collection,@primitive.boolean)#local:wToUnify@237	rewritable	WorkSet<V>	WorkSet<V>
-decl	jpaul.Constraints.ConstraintSystem#unifySingleLt(java.util.Collection,@primitive.boolean)#param0	rewritable	Collection<Constraint<V, Info>>	Collection<Constraint<V, Info>>
+decl	jpaul.Constraints.ConstraintSystem#unifySingleLt(java.util.Collection,@primitive.boolean)#param0	rewritable	Collection<Constraint<V, Info>>	Collection<? extends Constraint<V, Info>>
 decl	jpaul.Constraints.ConstraintSystem#updateConstraints(java.util.Collection)#local:c2@327	rewritable	Constraint<V, Info>	Constraint<V, Info>
 decl	jpaul.Constraints.ConstraintSystem#updateConstraints(java.util.Collection)#local:c@326	rewritable	Constraint<V, Info>	Constraint<V, Info>
 decl	jpaul.Constraints.ConstraintSystem#updateConstraints(java.util.Collection)#local:cs2@325	rewritable	Collection<Constraint<V, Info>>	Collection<Constraint<V, Info>>
-decl	jpaul.Constraints.ConstraintSystem#updateConstraints(java.util.Collection)#param0	rewritable	Collection<Constraint<V, Info>>	Collection<Constraint<V, Info>>
+decl	jpaul.Constraints.ConstraintSystem#updateConstraints(java.util.Collection)#param0	rewritable	Collection<Constraint<V, Info>>	Collection<? extends Constraint<V, Info>>
 decl	jpaul.Constraints.ConstraintSystem#updateConstraints(java.util.Collection)#return	rewritable	Collection<Constraint<V, Info>>	Collection<Constraint<V, Info>>
 decl	jpaul.Constraints.ConstraintSystem#v2rules	rewritable	Relation<V, Constraint<V, Info>>	Relation<V, Constraint<V, Info>>
 decl	jpaul.Constraints.ConstraintSystem#v2version	rewritable	NonIterableMap<V, int[]>	NonIterableMap<? super V, int[]>
@@ -642,7 +642,7 @@ decl	jpaul.Graphs.ArcBasedDiGraph#<init>(java.util.Collection)#param0	fixed	Coll
 decl	jpaul.Graphs.ArcBasedDiGraph#<init>(jpaul.DataStructs.Relation)#param0	fixed	Relation<Vertex, Vertex>	Relation<Vertex, Vertex>
 decl	jpaul.Graphs.ArcBasedDiGraph#edgeColl2Relation(java.util.Collection)#local:arc@46	fixed	Pair<Vertex, Vertex>	Pair<Vertex, Vertex>
 decl	jpaul.Graphs.ArcBasedDiGraph#edgeColl2Relation(java.util.Collection)#local:succs@45	rewritable	Relation<Vertex, Vertex>	Relation<Vertex, Vertex>
-decl	jpaul.Graphs.ArcBasedDiGraph#edgeColl2Relation(java.util.Collection)#param0	rewritable	Collection<Pair<Vertex, Vertex>>	Collection<Pair<Vertex, Vertex>>
+decl	jpaul.Graphs.ArcBasedDiGraph#edgeColl2Relation(java.util.Collection)#param0	fixed	Collection<Pair<Vertex, Vertex>>	Collection<Pair<Vertex, Vertex>>
 decl	jpaul.Graphs.ArcBasedDiGraph#edgeColl2Relation(java.util.Collection)#return	rewritable	Relation<Vertex, Vertex>	Relation<Vertex, Vertex>
 decl	jpaul.Graphs.ArcBasedDiGraph#getForwardNavigator()#return	rewritable	ForwardNavigator<Vertex>	ForwardNavigator<Vertex>
 decl	jpaul.Graphs.ArcBasedDiGraph#getRoots()#return	rewritable	Set<Vertex>	Set<Vertex>

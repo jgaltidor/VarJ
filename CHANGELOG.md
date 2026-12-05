@@ -20,6 +20,7 @@ The modernized VarJ: the 2014 analysis on the ExtendJ compiler, with a Gradle bu
 - **The analysis is evaluated in phases after compilation** (`PhasedEvaluation.jrag`). This fixes JastAdd 2.3's per-iteration caching inside circular attributes and made the analysis about 4 times faster ([#7]). The attribute audit then made it about 25 times faster again: all the paper's libraries run in under a minute, down from 16 minutes ([#12]).
 - **Each declaration is counted once** in the statistics, so the numbers differ from the paper's; see `experiments/explained-differences.md` ([#7]).
 - The README is rewritten for users ([#8]).
+- **Method-body analysis: an enhanced `for`'s collection doesn't flow to its loop variable.** A parameter iterated by `for (E x : p)` is bounded only by the implicit `iterator()` call; it was also compared with the loop variable's type, which kept its type arguments as written, though the loop variable receives an element, not `p`. JPaul gets 8 more rewrites with `--bodies` (`experiments/explained-differences.md`, section 9) ([#33]).
 - Gson 2.15.0 (from 2.11.0) and, for the tests, JUnit 5.14.5 (from 5.10.5) ([#17], [#18]).
 
 ### Added
@@ -87,3 +88,4 @@ The modernized VarJ: the 2014 analysis on the ExtendJ compiler, with a Gradle bu
 [#29]: https://github.com/jgaltidor/VarJ/pull/29
 [#31]: https://github.com/jgaltidor/VarJ/pull/31
 [#32]: https://github.com/jgaltidor/VarJ/pull/32
+[#33]: https://github.com/jgaltidor/VarJ/pull/33
