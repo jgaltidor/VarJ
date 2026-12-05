@@ -266,14 +266,19 @@ aspect AnalyzeSig
 		typeDecl().varBounds(tv, strategy);
 
 
+	// A private member used only through "this" doesn't constrain its class's
+	// type parameters. Java lets the whole top-level class around a member use
+	// it (JLS 6.6.1): enclosing classes, at any depth, and their other nested
+	// classes. So other uses are looked for in the top-level type, not only in
+	// the member's own class.
 	syn lazy boolean MemberDecl.isPrivateThis() = false;
 	
 	// Checked per declarator in FieldDecl.varBounds.
 	syn lazy boolean FieldDeclarator.isPrivateThis() =
-		isPrivate() && !hostType().quantifiesWithNonThis(this);
+		isPrivate() && !hostType().topLevelType().quantifiesWithNonThis(this);
 
 	eq MethodDecl.isPrivateThis() =
-		isPrivate() && !hostType().quantifiesWithNonThis(this);
+		isPrivate() && !hostType().topLevelType().quantifiesWithNonThis(this);
 
 
 	syn lazy boolean ASTNode.quantifiesWithNonThis(ASTNode member) {

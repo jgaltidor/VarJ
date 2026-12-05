@@ -59,6 +59,22 @@ class ShowVarianceTest
 		assertTrue(r.output.contains("VarJ failed:") && r.output.contains("pass them with -cp"), r.output);
 	}
 
+	/**
+	 * A nested class's private members used through other instances anywhere
+	 * in the top-level class constrain its type parameters (Node: from the
+	 * enclosing class; Leaf: from a sibling of its enclosing class). Used only
+	 * through "this", they don't (Box). See docs/known-unsafe-rewrites.md, issue 6.
+	 */
+	@Test
+	void privateMembersUsedAnywhereInTheTopLevelClass() throws Exception {
+		Result r = varjVariance("nestedprivate.Outer.Node", "nestedprivate.Outer.Middle.Leaf",
+			"nestedprivate.Outer.Box", TestSupport.RESOURCES.resolve("knownissues/nestedprivate").toString());
+		assertEquals(0, r.exit, r.output);
+		assertTrue(r.output.contains("nestedprivate.Outer.Node<K>\n  K: o (invariant)\n"), r.output);
+		assertTrue(r.output.contains("nestedprivate.Outer.Middle.Leaf<K>\n  K: o (invariant)\n"), r.output);
+		assertTrue(r.output.contains("nestedprivate.Outer.Box<K>\n  K: + (covariant)\n"), r.output);
+	}
+
 	@Test
 	void reportsUnknownTypesAndOptions() throws Exception {
 		Result r = varjVariance("java.util.Nope");

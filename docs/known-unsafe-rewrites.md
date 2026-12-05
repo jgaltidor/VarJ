@@ -1,6 +1,6 @@
 # Known unsafe rewrites
 
-VarJ's rewrites are meant to make code more general while keeping it compiling. The experiment harness's rewrite-then-compile check (Phase 6) found four kinds of rewrites that break compilation (the fourth only after the check was fixed to type-check JScience, 2026-12-01). All four come from the 2014 analysis, not from the ExtendJ port. Each one has a reduced example in `src/test/resources/knownissues/`, which `ui.UnsafeRewriteRegressionTest` checks. All of them are fixed, and the test checks that they stay fixed.
+VarJ's rewrites are meant to make code more general while keeping it compiling. The experiment harness's rewrite-then-compile check (Phase 6) found four kinds of rewrites that break compilation (the fourth only after the check was fixed to type-check JScience, 2026-12-01); code review found two more (issues 5 and 6). All of them come from the 2014 analysis, not from the ExtendJ port. Each one has a reduced example in `src/test/resources/knownissues/`, which `ui.UnsafeRewriteRegressionTest` checks. All of them are fixed, and the test checks that they stay fixed.
 
 | Issue | Analysis | Found in | Status |
 |---|---|---|---|
@@ -9,6 +9,7 @@ VarJ's rewrites are meant to make code more general while keeping it compiling. 
 | 3. Ambiguous overload | signatures | Guava (`Futures.java:398`) | **fixed** (branch `unsafe-rewrite-fixes`) |
 | 4. Missed override (erasures differ) | method bodies | JScience (`Interpolator.java:57`) | **fixed** (branch `unsafe-rewrite-fixes`) |
 | 5. Overloads and overrides VarJ didn't look for (local and anonymous classes; intersection bounds; constructors) | both | code review (reduced examples; not seen in the libraries) | **fixed** (branch `unsafe-rewrite-fixes`) |
+| 6. A nested class's private members used from enclosing classes | signatures | code review (reduced example; changes one variance in Apache, whose rewrites happened to compile) | **fixed** (branch `private-uses-enclosing`) |
 
 **The principle behind the fixes (decided 2026-12-01).** VarJ's refactoring makes code more general *in a type-safe way*: a fix may give up rewrites, but it must not let VarJ make a rewrite that breaks compilation. Where a fix has to give up something, prefer giving up return-type generalizations: a method whose return type stays more specific is no less reusable, since its callers can still use the result anywhere they could before. Generalizing parameter types is what makes a method accept more arguments.
 
@@ -207,6 +208,34 @@ In method-body analysis, `A.m` became `List<? extends Number>`, which made `m(in
 
 **Constructors (fixed).** Overloaded constructors can become ambiguous the same way (`new Ctor(b)` with `Ctor(Src<Number>)` and `Ctor(Dst<Integer>)`, where `Src` is covariant and `Dst` contravariant, so both parameters take wildcards by definition-site variance alone). Constructor parameters get their wildcards that way, for example `NullComparator(Comparator<T>)` in Apache. Fix: the overload rule applies to constructors too (`ConstructorDecl.parametersMayGeneralize()`). Constructors aren't inherited, so a constructor's competitors are the other constructors of its class. In the example both stay fixed; with `Ctor2(Src<Number>)` and the strictly more specific `Ctor2(SubSrc<Number>)`, the first is still generalized (`ui.UnsafeRewriteRegressionTest.overloadsAndOverridesInEveryScope`).
 
+## 6. A nested class's private members used from enclosing classes (fixed)
+
+Found 2026-12-04 in a code review. Example (`knownissues/nestedprivate/`):
+
+```java
+public class Outer {
+    static class Node<K> {
+        private K key;
+        private void set(K k) { key = k; }
+        K get() { return key; }
+    }
+
+    void fill(Node<String> n) {
+        n.set("x");                 // a private method, through another instance
+    }
+}
+```
+
+**The rule.** A private member used only through `this` can't be reached from outside the object, so it doesn't constrain its class's type parameters (the paper's treatment of private members; `--allprivate` turns it off). VarJ decides "used only through `this`" by looking for a qualified use (`x.f`, `x.m()`, where `x` isn't `this`) of the member (`isPrivateThis`, `quantifiesWithNonThis` in `AnalyzeSig.jrag`).
+
+**The bug.** VarJ looked for such uses only in the member's own class body. But Java lets the whole top-level class around a member use it (JLS 6.6.1): enclosing classes at any depth, and their other nested classes. So `set` counted as used only through `this`, `Node`'s `K` came out covariant (`get` returns it), and signature analysis rewrote `fill(Node<String> n)` to `fill(Node<? extends String> n)`. Then `n.set("x")` fails: `String cannot be converted to CAP#1`. The example also has the case two levels out: `Outer.Middle.Writer` writes `Leaf`'s private field, where `Leaf` is `Outer.Middle.Leaf`.
+
+Method-body analysis wasn't affected in the example: it gives `fill` the type `Node<? super String>` from how `n` is used, which compiles.
+
+**Fix (done 2026-12-04):** look for uses in the top-level type around the member (`hostType().topLevelType()`), which covers every class that can access it. It corrects an existing rule rather than adding one. A member used only through `this` everywhere is still skipped: in the example, `Box`'s private `put` is called only as `this.item = k`, so `Box`'s `K` stays covariant and `read(Box<String> b)` still becomes `Box<? extends String>`.
+
+**Effect.** In the reduced example, `Node`'s and `Leaf`'s `K` are invariant and the rewritten code compiles (`ui.UnsafeRewriteRegressionTest.privateMembersUsedAnywhereInTheTopLevelClass`, `ui.ShowVarianceTest.privateMembersUsedAnywhereInTheTopLevelClass`). In the paper's libraries one variance changes: Apache's `TreeBidiMap.Node#K`, whose private `setLeft`, `getLeft` and similar methods are called through other nodes from `TreeBidiMap` 113 times, goes from `+` to `o`. VarJ's 9 rewrites to `Node<? extends K, V>` in signature analysis are gone. They happened to compile, because `TreeBidiMap` never passes those nodes to a method that writes a `K` (`experiments/explained-differences.md`, section 7).
+
 ## Lessons learned (2026-12-01 design discussion)
 
 - **An influence edge makes declarations change together, not compatibly.** Each declaration's wildcards are still chosen from its own variance, so two declarations rewritten "together" can still end up with incompatible types (different wildcard kinds; a type argument nested in the supertype).
@@ -221,6 +250,8 @@ In method-body analysis, `A.m` became `List<? extends Number>`, which made `m(in
 - **Check what the compiler couldn't resolve.** Soundness arguments that rely on influence edges assume every call is resolved. ExtendJ silently treats some valid calls as unresolved, which removes their edges; the overload rule exposed it.
 - **Make sure a check can fail.** The compile check "passed" JScience for months without type-checking it: an encoding mismatch turned its sources into syntax errors, and javac stops before type-checking after syntax errors. Checking the originals' error kinds exposed it, and fixing it found issue 4.
 - **Test ideas with javac on small cases first.** Each claim above was checked by compiling a few lines (and the bytecode, for the silent case) before deciding.
+- **A rule about access must use Java's scope of access (issue 6, 2026-12-04).** "Private" means "accessible in the whole top-level class", not "accessible in its own class body". A rule that searches a smaller scope than the language grants misses uses, and missed uses make variances too general, which is unsound. When a rule depends on who can see a member, take the scope from the JLS (6.6.1), not from the member's class.
+- **The libraries don't exercise every rule.** Issue 6 changed a variance in Apache, but its 9 rewrites compiled, so the compile check couldn't find it. Writing the smallest program the rule gets wrong found it.
 
 ### A rewrite that compiles but calls a different method (2026-12-01, code review)
 

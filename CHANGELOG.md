@@ -8,6 +8,10 @@ Versions before 1.0.0 are only in git: the `VarLang_0_1` to `VarLang_0_15` tags 
 
 ## [Unreleased]
 
+### Fixed
+
+- **Private members of nested classes used from enclosing classes.** A private member used only through `this` doesn't constrain its class's type parameters. VarJ looked for other uses only in the member's own class, but Java lets the whole top-level class use it: enclosing classes at any depth, and their other nested classes. Missing those uses could make a variance too general and the rewrite fail to compile (`docs/known-unsafe-rewrites.md`, issue 6; `src/test/resources/knownissues/nestedprivate/`). In the paper's libraries, Apache's `TreeBidiMap.Node#K` changes from `+` to `o`, and signature analysis makes 9 fewer rewrites (`experiments/explained-differences.md`, section 7).
+
 ## [1.0.0] - 2026-12-02
 
 The modernized VarJ: the 2014 analysis on the ExtendJ compiler, with a Gradle build, a devcontainer, a `varj` command, tests and CI. The roadmap (`docs/roadmap.md`) has the plan and the decisions behind it; each change below links to its pull request.
