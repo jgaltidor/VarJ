@@ -138,7 +138,6 @@ analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/Relation.java|485|22|485|32|Iter
 analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/Relation.java|497|41|497|57|EntryVisitor<K, V>|EntryVisitor<? super K, ? super V>
 analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/Relation.java|-1|-1|-1|-1| | 
 analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/MapFactory.java|-1|-1|-1|-1| | 
-analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/AbstractMapEntry.java|39|2|39|15|Map.Entry<K, V>|Map.Entry<? extends K, V>
 analyzed_libs/jpaul-2.5.1/src/jpaul/DataStructs/AbstractMapEntry.java|-1|-1|-1|-1| | 
 analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/SolReader.java|-1|-1|-1|-1| | 
 analyzed_libs/jpaul-2.5.1/src/jpaul/Constraints/SolAccessor.java|-1|-1|-1|-1| | 

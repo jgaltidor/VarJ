@@ -1,6 +1,6 @@
 # Known unsafe rewrites
 
-VarJ's rewrites are meant to make code more general while keeping it compiling. The experiment harness's rewrite-then-compile check (Phase 6) found four kinds of rewrites that break compilation (the fourth only after the check was fixed to type-check JScience, 2026-12-01); code review found two more (issues 5 and 6), a review of the overload rule's results on the libraries two more (issues 7 and 8, 2026-12-04), and a review of the method-body rules one more (issue 9, 2026-12-05). Issues 1 to 6, 8 and 9 come from the 2014 analysis; issue 7 is in the 2026 overload rule (issue 3's fix), from an ExtendJ API that doesn't mean what its name says. Each one has a reduced example in `src/test/resources/knownissues/`, which `ui.UnsafeRewriteRegressionTest` checks. All of them are fixed, and the test checks that they stay fixed.
+VarJ's rewrites are meant to make code more general while keeping it compiling. The experiment harness's rewrite-then-compile check (Phase 6) found four kinds of rewrites that break compilation (the fourth only after the check was fixed to type-check JScience, 2026-12-01); code review found two more (issues 5 and 6), a review of the overload rule's results on the libraries two more (issues 7 and 8, 2026-12-04), a review of the method-body rules one more (issue 9, 2026-12-05), and work on generic calls one more (issue 10, 2026-12-06). Issues 1 to 6, 8, 9 and 10 come from the 2014 analysis; issue 7 is in the 2026 overload rule (issue 3's fix), from an ExtendJ API that doesn't mean what its name says. Each one has a reduced example in `src/test/resources/knownissues/`, which `ui.UnsafeRewriteRegressionTest` checks. All of them are fixed, and the test checks that they stay fixed.
 
 | Issue | Analysis | Found in | Status |
 |---|---|---|---|
@@ -13,6 +13,7 @@ VarJ's rewrites are meant to make code more general while keeping it compiling. 
 | 7. The overload rule didn't see varargs methods as varargs | both | review of the overload rule's results (reduced example; in the libraries the affected rewrites happened to compile) | **fixed** (branch `unsafe-rewrite-fixes-2`) |
 | 8. Variables declared together share their type | both | the same review (reduced example; JScience's 8 affected rewrites happened to compile) | **fixed** (branch `unsafe-rewrite-fixes-2`) |
 | 9. A parameter used in parentheses, `(p).m()` | method bodies | review of the method-body rules (reduced example; not in the libraries) | **fixed** (branch `parenthesized-qualifier`) |
+| 10. A value passed to a parameter whose type is a type variable | both | work on generic calls (reduced example; not in the libraries) | **fixed** (branch `type-variable-params`) |
 
 **The principle behind the fixes (decided 2026-12-01).** VarJ's refactoring makes code more general *in a type-safe way*: a fix may give up rewrites, but it must not let VarJ make a rewrite that breaks compilation. Where a fix has to give up something, prefer giving up return-type generalizations: a method whose return type stays more specific is no less reusable, since its callers can still use the result anywhere they could before. Generalizing parameter types is what makes a method accept more arguments.
 
@@ -27,6 +28,7 @@ On top of the variance and influence analyses, a declaration is rewritten only i
 3. **Overloads (issue 3, implemented).** A parameter of an overloaded method or constructor may be generalized only if every competing overload is strictly more specific than it. In each overload set, only the least specific method's (or constructor's) parameters can change. Competing overloads are looked for in the host type, its subtypes (including local and anonymous classes), and type variables with an intersection bound (issue 5). Overloads that can never take the same arguments don't compete (different numbers of parameters without varargs, or a position where one parameter is primitive and the other a reference type the primitive's box class isn't a subtype of). A fixed-arity method beats a varargs one, and a varargs method never beats a fixed-arity one (issue 7).
 4. **Unresolved calls (implemented).** If ExtendJ can't resolve a method or constructor call, the declarations whose types determine the types of its arguments or its receiver are not generalized.
 5. **Variables declared together (issue 8, implemented).** Variables declared in one declaration (`List<T> a, b;`, `for (Entry<K, V> e = h, end = t; ...)`) and fields declared together are generalized together or not at all.
+6. **Parameters whose type is a type variable (issue 10, implemented).** A method's or constructor's parameter whose type is a type variable (`T t`) is not generalized; so neither is a declaration whose value is passed to it. VarJ already kept an instance method's such parameters (and returns) because of overriding; this extends the rule to static methods and constructors.
 
 Sections 1 to 3 and "Unresolved calls" below define them precisely and explain why they're sound.
 
@@ -116,7 +118,7 @@ Suppose `m(LFut<Number>)` is generalized to `m(LFut<? extends Number>)`. It's st
 | After, the call uses the result | `m(LFut<? extends Number>)`, which now applies and is more specific | **error:** `Integer cannot be converted to String` |
 | After, the call ignores the result | `m(LFut<? extends Number>)` | **compiles, but runs the other method** (confirmed in the bytecode) |
 
-The silent case is the worse one: a refactoring must not change which code runs. Generalizing only the least specific method can't do this: it can gain only calls that no other overload accepted.
+The silent case is the worse one: a refactoring must not change which code runs. Generalizing only the least specific method can't do this: it can gain only calls that no other overload accepted. The example is a test input (`knownissues/overloadtakeover/`): VarJ keeps `m(LFut<Number>)` fixed, and the rewritten code compiles.
 
 Why it's sound (no call that compiled resolves differently): let M be the least specific method, generalized to M*. A call that chose a competitor M′ still does: M′ is unchanged and applicable, and its parameter types fit M's parameters, so they fit M*'s more general ones, which keeps M′ more specific than M*. A call that chose M had no applicable competitor (one would have won), and competitors don't change, so it chooses M*. Two methods can't both be least specific. Arguments to overloaded calls are already covered by the influence edges: an argument's declaration is generalized only if the chosen parameter can take the new type, and a more general argument type fits fewer parameter types, not more. Like all of VarJ's guarantees, this assumes the analyzed code is the whole program (closed world).
 
@@ -295,6 +297,28 @@ static void fill(List<Number> xs, Number n) {
 **Fix (done 2026-12-05):** the rules look through parentheses (ExtendJ's `unwrapParens()`): a parenthesized parameter used as a qualifier, or as an enhanced `for`'s expression, is a use like the parameter itself, and isn't counted again as a value flowing somewhere. It corrects an existing rule rather than adding one.
 
 **Effect.** In the example each parameter gets the wildcard its uses allow (`List<? super Number>`, `Box<? extends Number>`, `Box<? super Number>`, `List<? extends Number>`), and the rewritten code compiles (`ui.UnsafeRewriteRegressionTest.parenthesizedQualifiers`). No library in the paper uses a parameter this way: their results don't change.
+
+## 10. A value passed to a parameter whose type is a type variable (fixed)
+
+Found 2026-12-06. Example (`knownissues/typevarparams/`), with a read-only, so covariant, `Box<T>` (`T get()`):
+
+```java
+static <T> Box<T> wrap(T t) { return new Box<T>(t); }
+static Box<String> s = new Box<String>("s");
+static Box<Box<String>> f() { return wrap(s); }
+```
+
+VarJ rewrote all three: `wrap`'s return to `Box<? extends T>`, `s` to `Box<? extends String>`, and `f`'s return to `Box<? extends Box<String>>`. Then `wrap(s)` infers `T = Box<CAP#1>`, where `CAP#1` is some subtype of `String`, and `Box<CAP#1>` isn't a `Box<String>`, so `f` fails (`incompatible types: Box<CAP#1> cannot be converted to Box<? extends Box<String>>`, under both Java 7 and Java 8). The same happened through a diamond (`new Box<>(inner)`), with type arguments given at the call (`new Box<Box<String>>(a)`, `TypeVarParams.<Box<String>>wrap(b)`), and with no result at all: `both(c, l)` with `<T> void both(T x, List<T> xs)` and `l` a `List<Box<String>>`.
+
+**The bug.** The influence graph saw that `s` flows to `f`'s return (`wrap`'s return type depends on its parameter) and checked that `f`'s return can change. It can, but a rewrite generalizes only a declaration's top-level type arguments: `f`'s return becomes `Box<? extends Box<String>>`, while the value now has the type `Box<Box<CAP#1>>`, which only `Box<? extends Box<? extends String>>` would accept. When a parameter's type is a type variable, an argument's whole type, with its new wildcards, becomes that variable's type argument, so the wildcards land inside every type the variable appears in. The graph's edges say "this declaration's type must change too", not "must change in the position the value lands in". With explicit type arguments or another parameter (`List<T>`) fixing the variable, the argument must fit a type that doesn't change at all.
+
+**Fix (done 2026-12-06):** a method's or constructor's parameter whose type is a type variable keeps its type (`ParameterDeclaration.rewriteCheck`, condition 6 above). VarJ already did this for instance methods, because of overriding. Now it's every method and constructor. A declaration whose value is passed to such a parameter reaches a node that fails the rewrite check, so it isn't rewritten either.
+
+A parameter whose type only contains the variable inside a type argument (`Src<T> src`, `Src<? extends T> src`) is still generalized. There, the argument's new wildcard is taken by the parameter's own rewrite (`Src<? extends T>`), or, if the parameter can't change, the argument is kept by the influence edge as before. The example's `rebox`, `copy` and `sinkOf` check that these calls still compile after rewriting.
+
+**Why not generalize the nested types instead.** The other way to fix the example is to rewrite `f`'s return to `Box<? extends Box<? extends String>>`. That type accepts the value, but it changes what code reading `f`'s value gets: `f().get()` would be a `Box<? extends String>`, no longer a `Box<String>`, so a use like `List<Box<String>>.add(f().get())` would fail. VarJ's rules rely on a top-level wildcard keeping every member's result a subtype of its old type; a nested one doesn't, so it would need influence edges from nested positions to wherever member results flow. That's a precision extension, not a fix.
+
+**Effect.** In the example, `s`, `inner`, `a`, `b` and `c` keep their types, while the destinations (`f`, `take`, `outer`, ...) and the calls through `Src<T>` parameters still change (`ui.UnsafeRewriteRegressionTest.typeVariableParametersKeepTheirTypes`). The libraries' rewrites happened to compile before; the rule costs 4 rewrites in Apache, 3 in Guava and 1 in JPaul, in both modes, all locals whose `getKey()` or `getValue()` result is passed to such a parameter: `DSUtil.checkEq(E, E)`, `EqualPredicate.getInstance(T)`, and constructors called with type arguments (`new DefaultMapEntry<K, V>(e.getKey(), e.getValue())`). Those rewrites were safe: `e.getKey()` returns a capture of `K`, which still fits `K`. The rule gives them up to stay simple (`experiments/explained-differences.md`, section 10).
 
 ## Lessons learned (2026-12-01 design discussion)
 

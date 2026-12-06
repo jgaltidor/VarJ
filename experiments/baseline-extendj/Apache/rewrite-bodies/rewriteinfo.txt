@@ -320,8 +320,6 @@ analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/map/StaticBucketMap.java|-1|-1|-1|-1| | 
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/map/FastTreeMap.java|-1|-1|-1|-1| | 
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/map/AbstractMapDecorator.java|-1|-1|-1|-1| | 
-analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/map/AbstractReferenceMap.java|501|13|501|37|Iterator<Map.Entry<K, V>>|Iterator<? extends Map.Entry<K, V>>
-analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/map/AbstractReferenceMap.java|503|17|503|31|Map.Entry<K, V>|Map.Entry<? extends K, V>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/map/AbstractReferenceMap.java|-1|-1|-1|-1| | 
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/map/MultiKeyMap.java|266|34|266|76|AbstractHashedMap.HashEntry<MultiKey<K>, V>|AbstractHashedMap.HashEntry<? extends MultiKey<K>, ?>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/map/MultiKeyMap.java|-1|-1|-1|-1| | 
@@ -402,8 +400,6 @@ analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/TransformerUtils.java|261|25|261|41|Transformer<I, O>|Transformer<? super I, ? extends O>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/TransformerUtils.java|285|25|285|41|Transformer<I, O>|Transformer<? super I, ? extends O>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/TransformerUtils.java|305|25|305|41|Transformer<I, O>|Transformer<? super I, ? extends O>
-analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/TransformerUtils.java|316|14|316|72|Iterator<Map.Entry<I, Transformer<? super I, ? extends O>>>|Iterator<? extends Map.Entry<I, Transformer<? super I, ? extends O>>>
-analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/TransformerUtils.java|317|13|317|61|Map.Entry<I, Transformer<? super I, ? extends O>>|Map.Entry<? extends I, Transformer<? super I, ? extends O>>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/TransformerUtils.java|331|19|331|44|Transformer<Class, Object>|Transformer<? super Class, ? extends Object>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/TransformerUtils.java|346|19|346|44|Transformer<Class, Object>|Transformer<? super Class, ? extends Object>
 analyzed_libs/collections-generic-4.01/src/java/org/apache/commons/collections15/TransformerUtils.java|359|25|359|41|Transformer<I, O>|Transformer<? super I, ? extends O>

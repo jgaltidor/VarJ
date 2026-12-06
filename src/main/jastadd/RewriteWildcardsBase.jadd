@@ -111,21 +111,27 @@ aspect RewriteWildcardsBase
 		(!isStatic() && type().isTypeVariable()) ?
 			false : minimalRewriteCheck(this);
 
-	/** Checking if param's type is a type variable
-	  * because of overriding.
+	/** A method's or constructor's parameter whose type is a type variable
+	  * keeps its type: an instance method's because of overriding; and any
+	  * one's because an argument's whole type, with its new wildcards, becomes
+	  * that type variable's type argument (inferred, or given at the call), so
+	  * the wildcards land inside the types the variable appears in, such as
+	  * the result's: wrap(s) with <T> Box<T> wrap(T t), new Box<>(s),
+	  * new Box<Box<String>>(s). Unsafe rewrite 10, docs/known-unsafe-rewrites.md.
 	  */
 	eq ParameterDeclaration.rewriteCheck(RewriteStrategy strategy) {
 		if(isMethodParam()) {
 			MethodDecl meth = (MethodDecl) enclosingBodyDecl();
-			return (!meth.isStatic() && type().isTypeVariable()) ?
+			return type().isTypeVariable() ?
 				false : minimalRewriteCheck(this)
 				        // unsafe rewrite 3: see Overloads.jrag
 				        && meth.parametersMayGeneralize();
 		}
 		else if (enclosingBodyDecl() instanceof ConstructorDecl) {
-			// unsafe rewrite 5 (constructors): see Overloads.jrag
-			return minimalRewriteCheck(this)
-				&& ((ConstructorDecl) enclosingBodyDecl()).parametersMayGeneralize();
+			return type().isTypeVariable() ?
+				false : minimalRewriteCheck(this)
+				        // unsafe rewrite 5 (constructors): see Overloads.jrag
+				        && ((ConstructorDecl) enclosingBodyDecl()).parametersMayGeneralize();
 		}
 		else return minimalRewriteCheck(this);
 	}

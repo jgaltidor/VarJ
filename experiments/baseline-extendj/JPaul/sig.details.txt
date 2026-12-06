@@ -166,7 +166,7 @@ decl	jpaul.Constraints.SetConstraints.SetConstraints#addEquality(jpaul.Constrain
 decl	jpaul.Constraints.SetConstraints.SetConstraints#addEquality(jpaul.Constraints.SetConstraints.SVar,jpaul.Constraints.SetConstraints.SVar)#param1	rewritable	SVar<T>	SVar<T>
 decl	jpaul.Constraints.SetConstraints.SetConstraints#addInclusion(jpaul.Constraints.SetConstraints.SVar,jpaul.Constraints.SetConstraints.SVar)#param0	rewritable	SVar<T>	SVar<T>
 decl	jpaul.Constraints.SetConstraints.SetConstraints#addInclusion(jpaul.Constraints.SetConstraints.SVar,jpaul.Constraints.SetConstraints.SVar)#param1	rewritable	SVar<T>	SVar<T>
-decl	jpaul.DataStructs.AbstractMapEntry#equals(java.lang.Object)#local:e2@39	rewritable	Map.Entry<K, V>	Map.Entry<? extends K, V>
+decl	jpaul.DataStructs.AbstractMapEntry#equals(java.lang.Object)#local:e2@39	fixed	Map.Entry<K, V>	Map.Entry<K, V>
 decl	jpaul.DataStructs.ArraySet#<init>(java.util.Collection)#param0	fixed	Collection<T>	Collection<T>
 decl	jpaul.DataStructs.ArraySet#<init>(java.util.Collection,@primitive.boolean)#local:collDistinctElements@101	rewritable	Collection<T>	Collection<T>
 decl	jpaul.DataStructs.ArraySet#<init>(java.util.Collection,@primitive.boolean)#param0	fixed	Collection<T>	Collection<T>

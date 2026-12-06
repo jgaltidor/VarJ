@@ -2979,7 +2979,7 @@ decl	com.google.common.collect.RegularImmutableList#equals(java.lang.Object)#loc
 decl	com.google.common.collect.RegularImmutableList#iterator()#return	fixed	UnmodifiableIterator<E>	UnmodifiableIterator<E>
 decl	com.google.common.collect.RegularImmutableList#listIterator(@primitive.int)#return	fixed	UnmodifiableListIterator<E>	UnmodifiableListIterator<E>
 decl	com.google.common.collect.RegularImmutableList#subList(@primitive.int,@primitive.int)#return	fixed	ImmutableList<E>	ImmutableList<E>
-decl	com.google.common.collect.RegularImmutableMap#<init>(Entry[])#local:entry@60	rewritable	Entry<K, V>	Entry<? extends K, V>
+decl	com.google.common.collect.RegularImmutableMap#<init>(Entry[])#local:entry@60	fixed	Entry<K, V>	Entry<K, V>
 decl	com.google.common.collect.RegularImmutableMap#<init>(Entry[])#local:existing@65	fixed	LinkedEntry<K, V>	LinkedEntry<K, V>
 decl	com.google.common.collect.RegularImmutableMap#<init>(Entry[])#local:linkedEntry@67	fixed	LinkedEntry<K, V>	LinkedEntry<K, V>
 decl	com.google.common.collect.RegularImmutableMap#<init>(Entry[])#param0	fixed	Entry<?, ?>	Entry<?, ?>
@@ -3350,8 +3350,8 @@ decl	com.google.common.collect.StandardTable.CellSet#iterator()#return	fixed	Ite
 decl	com.google.common.collect.StandardTable.CellSet#remove(java.lang.Object)#local:cell@294	rewritable	Cell<?, ?, ?>	Cell<?, ?, ?>
 decl	com.google.common.collect.StandardTable.Column#createEntrySet()#return	rewritable	Set<Entry<R, V>>	Set<Entry<R, V>>
 decl	com.google.common.collect.StandardTable.Column#keySet()#return	fixed	Set<R>	Set<R>
-decl	com.google.common.collect.StandardTable.Column#removePredicate(com.google.common.base.Predicate)#local:entry@480	rewritable	Entry<R, Map<C, V>>	Entry<? extends R, Map<C, V>>
-decl	com.google.common.collect.StandardTable.Column#removePredicate(com.google.common.base.Predicate)#local:iterator@477	rewritable	Iterator<Entry<R, Map<C, V>>>	Iterator<? extends Entry<R, Map<C, V>>>
+decl	com.google.common.collect.StandardTable.Column#removePredicate(com.google.common.base.Predicate)#local:entry@480	fixed	Entry<R, Map<C, V>>	Entry<R, Map<C, V>>
+decl	com.google.common.collect.StandardTable.Column#removePredicate(com.google.common.base.Predicate)#local:iterator@477	fixed	Iterator<Entry<R, Map<C, V>>>	Iterator<Entry<R, Map<C, V>>>
 decl	com.google.common.collect.StandardTable.Column#removePredicate(com.google.common.base.Predicate)#local:map@481	rewritable	Map<C, V>	Map<C, V>
 decl	com.google.common.collect.StandardTable.Column#removePredicate(com.google.common.base.Predicate)#param0	rewritable	Predicate<? super Entry<R, V>>	Predicate<? super Entry<R, V>>
 decl	com.google.common.collect.StandardTable.Column#values()#return	fixed	Collection<V>	Collection<V>
