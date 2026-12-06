@@ -88,11 +88,20 @@ class UnsafeRewriteRegressionTest
 		// loop variable (2026-12-05); enhancedForElements checks the rewrites.
 		"enhancedfor  | sig    | ",
 		"enhancedfor  | bodies | ",
+		// A value passed to a parameter whose type is a type variable became a
+		// nested type argument of the call's result (2026-12-06). Fixed;
+		// typeVariableParametersKeepTheirTypes checks the rewrites.
+		"typevarparams | sig    | ",
+		"typevarparams | bodies | ",
+		// Why only the least specific overload's parameters change: the
+		// overload rule's motivating example (issue 3).
+		"overloadtakeover | sig    | ",
+		"overloadtakeover | bodies | ",
 	})
 	void rewriteThenCompile(String input, String mode, String expectedErrors) throws Exception {
 		Path rewritten = rewrite(input, mode);
 		List<String> errors = TestSupport.javacErrors(rewritten, Files.createTempDirectory(out, "classes"),
-			JAVAC_OPTIONS);
+			javacOptions(input));
 		String[] expected = expectedErrors == null ? new String[0] : expectedErrors.split(";");
 		assertEquals(expected.length, errors.size(), "javac errors in the rewritten sources: " + errors);
 		for (int i = 0; i < expected.length; i++) {
@@ -305,6 +314,43 @@ class UnsafeRewriteRegressionTest
 			"20: List<? extends Box<Number>>"), edits());
 	}
 
+	/**
+	 * Arguments passed to a parameter whose type is a type variable keep their
+	 * types: s, inner, a, b and c (lines 29, 35, 43, 45, 50) aren't rewritten,
+	 * though Box is covariant. The destinations still change at their top level,
+	 * and parameters with T inside a type argument (rebox, copy, sinkOf) still
+	 * change, as do their arguments. With --bodies, take's parameter becomes
+	 * Box<?> (take doesn't use it).
+	 */
+	@ParameterizedTest(name = "{0}")
+	@CsvSource({"sig", "bodies"})
+	void typeVariableParametersKeepTheirTypes(String mode) throws Exception {
+		rewrite("typevarparams", mode);
+		List<String> expected = new ArrayList<>(Arrays.asList(
+			"28: Box<? extends T>",
+			"30: Box<? extends Box<String>>",
+			"31: Box<? extends Box<String>>",
+			"36: Box<? extends Box<String>>",
+			"37: Box<? extends Box<String>>",
+			"44: Box<? extends Box<String>>",
+			"46: Box<? extends Box<String>>",
+			"58: Box<? extends T>",
+			"59: Box<? extends String>",
+			"60: Box<? extends T>",
+			"61: Src<? extends String>",
+			"61: Box<? extends String>",
+			"62: Sink<? super T>",
+			"62: Src<? extends T>",
+			"63: Src<? extends String>",
+			"63: Sink<? super String>"));
+		if (mode.equals("bodies")) {
+			expected.set(2, "31: Box<?>");
+			expected.remove("62: Src<? extends T>"); // sinkOf doesn't use src
+			expected.remove("63: Src<? extends String>");
+		}
+		assertEquals(expected, edits());
+	}
+
 	/** The rewrites in the -m file, as "line: new type", by line. */
 	private List<String> edits() throws Exception {
 		List<String> edits = new ArrayList<>();
@@ -321,11 +367,19 @@ class UnsafeRewriteRegressionTest
 	private static final List<String> JAVAC_OPTIONS = Arrays.asList("-source", "1.6", "-target", "1.6",
 		"-bootclasspath", TestSupport.jdk7rt());
 
+	/** Java 6, except for the inputs that need Java 7 (typevarparams' diamond). */
+	private static List<String> javacOptions(String input) {
+		if (!input.equals("typevarparams")) {
+			return JAVAC_OPTIONS;
+		}
+		return Arrays.asList("-source", "1.7", "-target", "1.7", "-bootclasspath", TestSupport.jdk7rt());
+	}
+
 	/** Checks that the input compiles, rewrites it, and returns the -d directory. */
 	private Path rewrite(String input, String mode) throws Exception {
 		Path inputs = TestSupport.RESOURCES.resolve("knownissues");
 		assertEquals(Collections.emptyList(), TestSupport.javacErrors(inputs.resolve(input),
-			Files.createTempDirectory(out, "classes"), JAVAC_OPTIONS), "the original doesn't compile");
+			Files.createTempDirectory(out, "classes"), javacOptions(input)), "the original doesn't compile");
 
 		Path rewritten = Files.createTempDirectory(out, "rewritten");
 		List<String> args = Arrays.asList("RewriteAllSources", "-m", out.resolve("log.txt").toString(),

@@ -19,6 +19,7 @@ The correctness criterion is that rewritten code still compiles: more wildcards 
 | Rewrite then compile | every library, both modes: pass (0 new errors) | — | [unsafe rewrites](#4-rewrites-that-dont-compile) (all fixed) |
 | All libraries vs. before the varargs and declared-together fixes | JPaul, Trove | 17 parameters (Apache, Guava, JScience) and 9 JScience locals change status; JScience loses 8 rewrites (sig) and 9 (bodies), Apache gains 1 (bodies) | [varargs, declared together](#8-varargs-overloads-and-variables-declared-together) |
 | JPaul bodies vs. before the enhanced `for` change | everything else (other libraries, signature analysis) | 9 parameters get `Collection<? extends ...>` (8 more rewrites), 1 becomes fixed | [enhanced `for`](#9-an-enhanced-fors-collection-doesnt-flow-to-its-loop-variable) |
+| All libraries vs. before the type-variable parameter rule | JScience, Trove; every variance | 8 locals become fixed: Apache 4, Guava 3, JPaul 1 fewer rewrites, both modes | [type-variable parameters](#10-parameters-whose-type-is-a-type-variable) |
 | Apache sig vs. before 2026-12-04 | everything but one variance and its rewrites | `TreeBidiMap.Node#K` (`+` to `o`), 9 fewer rewrites | [private members](#7-a-nested-classs-private-members-used-from-enclosing-classes) |
 | Rewrites vs. legacy and before 2026-12-01 | — | 0 to 35 fewer rewrites per library and mode (none in JScience signatures, 2 in Trove); 3 more in Guava (method bodies) | [safety rules](#6-rewrites-given-up-by-the-safety-rules) |
 
@@ -139,3 +140,16 @@ Only JPaul's method-body results change; the other libraries and signature analy
 - 9 parameters iterated by an enhanced `for` now take `? extends`: eight `Collection<Constraint<V, Info>>` parameters in `ConstraintSystem` (`buildSolverStructs`, `dependencies`, `eliminateEmpty`, `fillInSD`, `findAllVars`, `unifyMutuallySmaller`, `unifySingleLt`, `updateConstraints`) become `Collection<? extends Constraint<V, Info>>`, and `ArcBasedDiGraph.edgeColl2Relation`'s `Collection<Pair<Vertex, Vertex>>` could become `Collection<? extends Pair<Vertex, Vertex>>`.
 - That last parameter becomes fixed instead: now that it can take a wildcard, its influence edge to the loop variable `arc` holds, and `arc`'s value flows to `Relation.add`, whose parameter type is a type variable, so it can't change. Its type was the same before and after, so no rewrite is lost.
 - Totals (bodies): `totalRewritten` (`cls`) 148 to 156, `totalRewritablePDecls` 861 to 860, `totalFlowsTo` 12,562 to 12,612, `totalRewritableFlowsTo` 402 to 406.
+
+## 10. Parameters whose type is a type variable
+
+The fix for unsafe rewrite 10 (2026-12-06, branch `type-variable-params`; `docs/known-unsafe-rewrites.md`): a parameter whose type is a type variable now keeps its type in static methods and constructors too, not only in instance methods, so a declaration whose value is passed to one isn't rewritten. The reference run was updated with JAVA8_HOME set to JDK 8, as before; every library's rewritten sources still compile with no new errors in both modes. JScience's and Trove's results don't change (only `runningTime`), and no variance changes.
+
+Eight locals go from rewritable to fixed, the same in both modes. Each is a `Map.Entry` (or an iterator over them) whose `getKey()` or `getValue()` result is passed to such a parameter:
+- Apache: `TransformerUtils.switchMapTransformer`'s `it` and `entry` (`EqualPredicate.getInstance(entry.getKey())`, a static `<T> Predicate<T> getInstance(T)`), and `AbstractReferenceMap.ReferenceEntrySet.toArray`'s `iterator` and `e` (`new DefaultMapEntry<K, V>(e.getKey(), e.getValue())`).
+- Guava: `RegularImmutableMap`'s constructor's `entry` (`new LinkedEntry<K, V>(key, entry.getValue(), existing)`), and `StandardTable.Column.removePredicate`'s `iterator` and `entry` (`new ImmutableEntry<R, V>(entry.getKey(), value)`).
+- JPaul: `AbstractMapEntry.equals`'s `e2` (`DSUtil.checkEq(this.getKey(), e2.getKey())`, a static `<E> boolean checkEq(E, E)`).
+
+These rewrites compiled: the value passed is a capture of `K` (or `V`), which fits the parameter. The rule gives them up because it doesn't look at the argument's type, to stay simple.
+
+Totals (both modes): Apache `totalRewritablePDecls` and `totalRewritten` (`cls`) down 4 (sig 2,116 to 2,112 and 291 to 287; bodies 2,001 to 1,997 and 304 to 300); Guava down 3 (sig 2,645 to 2,642 and 254 to 251; bodies 2,568 to 2,565 and 284 to 281); JPaul down 1 (sig 873 to 872 and 112 to 111; bodies 860 to 859 and 156 to 155).
