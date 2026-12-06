@@ -672,8 +672,8 @@ decl	org.apache.commons.collections15.TransformerUtils#nopTransformer()#return	r
 decl	org.apache.commons.collections15.TransformerUtils#nullTransformer()#return	rewritable	Transformer	Transformer
 decl	org.apache.commons.collections15.TransformerUtils#stringValueTransformer()#return	rewritable	Transformer<T, String>	Transformer<? super T, ? extends String>
 decl	org.apache.commons.collections15.TransformerUtils#switchMapTransformer(java.util.Map)#local:def@311	rewritable	Transformer<? super I, ? extends O>	Transformer<? super I, ? extends O>
-decl	org.apache.commons.collections15.TransformerUtils#switchMapTransformer(java.util.Map)#local:entry@317	rewritable	Map.Entry<I, Transformer<? super I, ? extends O>>	Map.Entry<? extends I, Transformer<? super I, ? extends O>>
-decl	org.apache.commons.collections15.TransformerUtils#switchMapTransformer(java.util.Map)#local:it@316	rewritable	Iterator<Map.Entry<I, Transformer<? super I, ? extends O>>>	Iterator<? extends Map.Entry<I, Transformer<? super I, ? extends O>>>
+decl	org.apache.commons.collections15.TransformerUtils#switchMapTransformer(java.util.Map)#local:entry@317	fixed	Map.Entry<I, Transformer<? super I, ? extends O>>	Map.Entry<I, Transformer<? super I, ? extends O>>
+decl	org.apache.commons.collections15.TransformerUtils#switchMapTransformer(java.util.Map)#local:it@316	fixed	Iterator<Map.Entry<I, Transformer<? super I, ? extends O>>>	Iterator<Map.Entry<I, Transformer<? super I, ? extends O>>>
 decl	org.apache.commons.collections15.TransformerUtils#switchMapTransformer(java.util.Map)#local:preds@307	rewritable	Predicate[]	Predicate[]
 decl	org.apache.commons.collections15.TransformerUtils#switchMapTransformer(java.util.Map)#local:trs@306	rewritable	Transformer[]	Transformer[]
 decl	org.apache.commons.collections15.TransformerUtils#switchMapTransformer(java.util.Map)#param0	rewritable	Map<I, Transformer<? super I, ? extends O>>	Map<I, Transformer<? super I, ? extends O>>
@@ -2212,8 +2212,8 @@ decl	org.apache.commons.collections15.map.AbstractReferenceMap.ReferenceEntry#re
 decl	org.apache.commons.collections15.map.AbstractReferenceMap.ReferenceEntry#refValue	fixed	Reference<V>	Reference<V>
 decl	org.apache.commons.collections15.map.AbstractReferenceMap.ReferenceEntry#toReference(@primitive.int,java.lang.Object,@primitive.int)#return	rewritable	Reference<T>	Reference<T>
 decl	org.apache.commons.collections15.map.AbstractReferenceMap.ReferenceEntrySet#<init>(org.apache.commons.collections15.map.AbstractHashedMap)#param0	rewritable	AbstractHashedMap<K, V>	AbstractHashedMap<K, V>
-decl	org.apache.commons.collections15.map.AbstractReferenceMap.ReferenceEntrySet#toArray(Object[])#local:e@503	rewritable	Map.Entry<K, V>	Map.Entry<? extends K, V>
-decl	org.apache.commons.collections15.map.AbstractReferenceMap.ReferenceEntrySet#toArray(Object[])#local:iterator@501	rewritable	Iterator<Map.Entry<K, V>>	Iterator<? extends Map.Entry<K, V>>
+decl	org.apache.commons.collections15.map.AbstractReferenceMap.ReferenceEntrySet#toArray(Object[])#local:e@503	fixed	Map.Entry<K, V>	Map.Entry<K, V>
+decl	org.apache.commons.collections15.map.AbstractReferenceMap.ReferenceEntrySet#toArray(Object[])#local:iterator@501	fixed	Iterator<Map.Entry<K, V>>	Iterator<Map.Entry<K, V>>
 decl	org.apache.commons.collections15.map.AbstractReferenceMap.ReferenceEntrySet#toArray(Object[])#local:list@500	rewritable	ArrayList<Map.Entry<K, V>>	ArrayList<Map.Entry<K, V>>
 decl	org.apache.commons.collections15.map.AbstractReferenceMap.ReferenceEntrySetIterator#<init>(org.apache.commons.collections15.map.AbstractReferenceMap)#param0	rewritable	AbstractReferenceMap<K, V>	AbstractReferenceMap<K, V>
 decl	org.apache.commons.collections15.map.AbstractReferenceMap.ReferenceEntrySetIterator#next()#return	fixed	ReferenceEntry<K, V>	ReferenceEntry<K, V>

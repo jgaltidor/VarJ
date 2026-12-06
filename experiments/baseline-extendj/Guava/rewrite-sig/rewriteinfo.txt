@@ -254,7 +254,6 @@ analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/TreeMultis
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/ForwardingSet.java|-1|-1|-1|-1| | 
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/ImmutableList.java|-1|-1|-1|-1| | 
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/HashMultimap.java|-1|-1|-1|-1| | 
-analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/RegularImmutableMap.java|60|7|60|17|Entry<K, V>|Entry<? extends K, V>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/RegularImmutableMap.java|142|10|142|20|Entry<K, V>|Entry<? extends K, V>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/RegularImmutableMap.java|-1|-1|-1|-1| | 
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/LinkedHashMultiset.java|-1|-1|-1|-1| | 
@@ -288,8 +287,6 @@ analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/ImmutableS
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/ImmutableSortedSet.java|661|5|661|22|Comparator<Object>|Comparator<? super Object>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/ImmutableSortedSet.java|-1|-1|-1|-1| | 
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/SingletonImmutableList.java|-1|-1|-1|-1| | 
-analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/StandardTable.java|477|7|477|35|Iterator<Entry<R, Map<C, V>>>|Iterator<? extends Entry<R, Map<C, V>>>
-analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/StandardTable.java|480|9|480|27|Entry<R, Map<C, V>>|Entry<? extends R, Map<C, V>>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/StandardTable.java|516|9|516|30|Predicate<Entry<R, V>>|Predicate<? super Entry<R, V>>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/StandardTable.java|615|9|615|30|Predicate<Entry<R, V>>|Predicate<? super Entry<R, V>>
 analyzed_libs/guava-libraries-read-only/src/com/google/common/collect/StandardTable.java|645|9|645|27|Iterator<Map<C, V>>|Iterator<? extends Map<C, V>>
