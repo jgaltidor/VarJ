@@ -1,0 +1,60 @@
+import java.util.Set;
+
+/**
+ * Values stored into array elements (unsafe rewrite 12,
+ * docs/known-unsafe-rewrites.md): in a[i] = v, v flows to the array's
+ * declaration, whose element type must accept v's type after rewriting.
+ *
+ * The destination of an assignment to an array element is the declaration of
+ * the indexed array: a in a[i], this.a[i], x.a[i], (a)[i] and a[i][j], and the
+ * method's return in m()[i]. VarJ took the declaration left of the whole
+ * qualified name instead (this in this.a[i], x in x.a[i], none in m()[i]), so
+ * such a store had no influence edge. Method-body analysis bounds a
+ * parameter's use-site variables by the element type
+ * (AnalyzeMethodBody.jrag, AssigningVar).
+ *
+ * When the indexed array has no declaration (a cast or a conditional
+ * expression: ((Box<T>[]) o)[i] = v, (c ? a : b)[i] = v, or a call ExtendJ
+ * can't resolve), the declarations whose types determine the stored value's
+ * type are not generalized. Like UnresolvedCalls, the set is a lazy
+ * attribute, evaluated after phase 3 of Program.evaluateInPhases().
+ */
+aspect ArrayElementStores
+{
+	/** An array element's destination is the indexed array's declaration. */
+	eq ArrayAccess.destDecl() = prevExpr().destDecl();
+
+	eq ParExpr.destDecl() = getExpr().destDecl();
+
+	/** A method's return, in m()[i] = v. */
+	eq MethodAccess.destDecl() =
+		decl() instanceof UnknownMethodDecl ? null : decl();
+
+	/** The source declarations whose types determine the type of a value
+	 *  stored into an element of an array that has no declaration. */
+	syn lazy Set<InfluenceNode> Program.untrackedArrayStoreNodes() {
+		Set<InfluenceNode> nodes = ASTUtils.createSet();
+		for (CompilationUnit unit : ASTUtils.getDefaultProgramQuery().getSrcCompilationUnits(this)) {
+			unit.collectUntrackedArrayStoreNodes(nodes);
+		}
+		return nodes;
+	}
+
+	public void ASTNode.collectUntrackedArrayStoreNodes(Set<InfluenceNode> nodes) {
+		for (int i = 0; i < getNumChild(); i++) {
+			getChild(i).collectUntrackedArrayStoreNodes(nodes);
+		}
+	}
+
+	public void AssignExpr.collectUntrackedArrayStoreNodes(Set<InfluenceNode> nodes) {
+		if (getDest().isArrayAccess() && getDest().destDecl() == null) {
+			addNodesAffectingType(getSource(), nodes);
+		}
+		super.collectUntrackedArrayStoreNodes(nodes);
+	}
+
+	/** True if this declaration's type determines the type of a value stored
+	 *  into an element of an array that has no declaration. */
+	syn boolean InfluenceNode.affectsUntrackedArrayStore() =
+		program().untrackedArrayStoreNodes().contains(sourceDecl());
+}

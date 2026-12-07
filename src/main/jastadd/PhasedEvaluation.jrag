@@ -34,7 +34,8 @@ import java.util.Set;
  *    source, then their transitive closures (reachableINodes,
  *    Reachability.jrag).
  * Then the inputs of the rewrite check that need the whole program
- * (conditionalBranchNodes, unresolvedCallNodes, parametersMayGeneralize).
+ * (conditionalBranchNodes, unresolvedCallNodes, untrackedArrayStoreNodes,
+ * parametersMayGeneralize).
  * The tools then read these cached values. The rewrite check (isRewritable)
  * is no longer circular, and the only fixpoints left are the variance
  * analysis (VVar.eval, varBoundClosure) and typedefClosure.
@@ -77,6 +78,7 @@ aspect PhasedEvaluation
 		// Inputs of the rewrite check (isRewritable).
 		conditionalBranchNodes();
 		unresolvedCallNodes();
+		untrackedArrayStoreNodes();
 		for (CompilationUnit unit : units) {
 			unit.precomputeOverloads();
 		}

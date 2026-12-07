@@ -1,6 +1,6 @@
 # Known unsafe rewrites
 
-VarJ's rewrites are meant to make code more general while keeping it compiling. The experiment harness's rewrite-then-compile check (Phase 6) found four kinds of rewrites that break compilation (the fourth only after the check was fixed to type-check JScience, 2026-12-01); code review found two more (issues 5 and 6), a review of the overload rule's results on the libraries two more (issues 7 and 8, 2026-12-04), a review of the method-body rules one more (issue 9, 2026-12-05), work on generic calls one more (issue 10, 2026-12-06), and code using Java 8 features one more (issue 11, 2026-12-06). Issues 1 to 6, 8, 9 and 10 come from the 2014 analysis; issue 11 from Java 8–11 features that the 2014 analysis predates; issue 7 is in the 2026 overload rule (issue 3's fix), from an ExtendJ API that doesn't mean what its name says. Each one has a reduced example in `src/test/resources/knownissues/`, which `ui.UnsafeRewriteRegressionTest` checks. All of them are fixed, and the test checks that they stay fixed.
+VarJ's rewrites are meant to make code more general while keeping it compiling. The experiment harness's rewrite-then-compile check (Phase 6) found four kinds of rewrites that break compilation (the fourth only after the check was fixed to type-check JScience, 2026-12-01); code review found two more (issues 5 and 6), a review of the overload rule's results on the libraries two more (issues 7 and 8, 2026-12-04), a review of the method-body rules one more (issue 9, 2026-12-05), work on generic calls one more (issue 10, 2026-12-06), code using Java 8 features one more (issue 11, 2026-12-06), and running VarJ on a Java 8 library one more (issue 12, 2026-12-07). Issues 1 to 6, 8, 9, 10 and 12 come from the 2014 analysis; issue 11 from Java 8–11 features that the 2014 analysis predates; issue 7 is in the 2026 overload rule (issue 3's fix), from an ExtendJ API that doesn't mean what its name says. Each one has a reduced example in `src/test/resources/knownissues/`, which `ui.UnsafeRewriteRegressionTest` checks. All of them are fixed, and the test checks that they stay fixed.
 
 | Issue | Analysis | Found in | Status |
 |---|---|---|---|
@@ -15,6 +15,7 @@ VarJ's rewrites are meant to make code more general while keeping it compiling. 
 | 9. A parameter used in parentheses, `(p).m()` | method bodies | review of the method-body rules (reduced example; not in the libraries) | **fixed** (branch `parenthesized-qualifier`) |
 | 10. A value passed to a parameter whose type is a type variable | both | work on generic calls (reduced example; not in the libraries) | **fixed** (branch `type-variable-params`) |
 | 11. Lambdas, method references and `var` locals | both | reduced examples (Java 8 to 11; not in the libraries, which are Java 5–7) | **guarded** (branch `java8-guards`) |
+| 12. A value stored into an array element | method bodies (and signatures, for some forms) | Apache Commons Collections 4.6.0 (`TreeBidiMap.java:736`, `CompositeMap.java:206`; in the paper's libraries the affected rewrites happened to compile) | **fixed** (branch `array-element-store`) |
 
 **The principle behind the fixes (decided 2026-12-01).** VarJ's refactoring makes code more general *in a type-safe way*: a fix may give up rewrites, but it must not let VarJ make a rewrite that breaks compilation. Where a fix has to give up something, prefer giving up return-type generalizations: a method whose return type stays more specific is no less reusable, since its callers can still use the result anywhere they could before. Generalizing parameter types is what makes a method accept more arguments.
 
@@ -31,6 +32,7 @@ On top of the variance and influence analyses, a declaration is rewritten only i
 5. **Variables declared together (issue 8, implemented).** Variables declared in one declaration (`List<T> a, b;`, `for (Entry<K, V> e = h, end = t; ...)`) and fields declared together are generalized together or not at all.
 6. **Parameters whose type is a type variable (issue 10, implemented).** A method's or constructor's parameter whose type is a type variable (`T t`) is not generalized; so neither is a declaration whose value is passed to it. VarJ already kept an instance method's such parameters (and returns) because of overriding; this extends the rule to static methods and constructors.
 7. **Java 8–11 features (issue 11, implemented).** A declaration whose type a lambda, a method reference or a `var` local reads is not generalized (rules L, M and V in section 11).
+8. **Array elements (issue 12, implemented).** A value stored into an array element, `a[i] = v`, flows to the indexed array's declaration (`a` in `a[i]`, `this.a[i]` and `x.a[i]`, the method's return in `m()[i]`), and method-body analysis bounds a parameter stored there by the array's element type. If the array has no declaration (a cast or a conditional expression), the declarations that determine `v`'s type are not generalized.
 
 Sections 1 to 3 and "Unresolved calls" below define them precisely and explain why they're sound.
 
@@ -352,6 +354,31 @@ VarJ rewrote `x` to `Box<? extends String>`: its value flows to the lambda's res
 **Stats.** A `var` local's type isn't written, and a lambda parameter's must match its target, so neither is counted as a declaration (`isPDecl`).
 
 **Effect.** In the examples, only declarations no feature reads still change: `result`'s return and `plain`'s parameter in `lambdas`, nothing in `methodrefs` or `varlocals` (`ui.UnsafeRewriteRegressionTest`: `lambdasKeepTheirTypes`, `methodReferencesKeepTheirTypes`, `varLocalsInitializersKeepTheirTypes`). The tests analyze these examples against JDK 8's class library, compile `lambdas` and `methodrefs` as Java 8, and `varlocals` as Java 11 with the JDK running Gradle. The features can't appear in Java 7 code, so the libraries' results don't change.
+
+## 12. A value stored into an array element (fixed)
+
+Found 2026-12-07 by running VarJ with `--bodies` on Apache Commons Collections 4.6.0, a Java 8 library: four of its rewrites don't compile, in `TreeBidiMap` (3) and `CompositeMap` (1). The bug is in the 2014 analysis: the code is Java 5. Reduced (`knownissues/arraystore/`):
+
+```java
+class ArrayStore<K, V> {
+    Map<K, V>[] maps;
+
+    Set<K> plain(Map<K, V> m) {   // --bodies: Map<K, ?> m
+        maps[0] = m;              // error: Map<K,CAP#1> cannot be converted to Map<K,V>
+        return m.keySet();
+    }
+}
+```
+
+**The rule.** Method-body analysis bounds each type argument of a parameter by how the body uses the parameter, including where its value flows: assigned to `d`, it's bounded by `d`'s type (`AssigningVar` in `AnalyzeMethodBody.jrag`). Here only `keySet()` should leave `V` free; the store into `maps` should keep it.
+
+**The bugs.** Two, one in each analysis's inputs:
+- *Method bodies:* the destination of `maps[0] = m` is `maps`, whose type `Map<K, V>[]` isn't a parameterized type, and `AssigningVar` bounded only by parameterized types. So nothing bounded `V`, which became `?`. The same held for a variable-arity argument (the parameter's type is an array).
+- *Both analyses:* the destination of an array element was taken from the left of the whole qualified name, not from the array: `this` in `this.boxes[0] = b`, `other` in `other.boxes[0] = b`, nothing in `getBoxes()[0] = b` or a cast. With no influence edge from `b` to the array, signature analysis also rewrote a `Box<Number> b` (covariant `Box`) stored into an array that can't change: `Box<CAP#1> cannot be converted to Box<Number>`.
+
+**Fix (done 2026-12-07):** the destination of an array element is the indexed array's declaration: `boxes` in `boxes[i]`, `this.boxes[i]`, `other.boxes[i]`, `(boxes)[i]` and `boxes[i][j]`, and the method's return in `getBoxes()[i]` (`ArrayElementStores.jrag`). `AssigningVar` bounds by the destination's element type, as it bounds by a parameterized type. When the array has no declaration (`((Box<Number>[]) o)[0] = b`, `(c ? a : b)[0] = v`, or a call ExtendJ can't resolve), the declarations that determine the stored value's type are not generalized (condition 8 above), as with unresolved calls. The fix corrects existing rules; the fallback is the only new one, for stores the influence graph can't follow.
+
+**Effect.** In the example, the `Map` parameters keep their types with `--bodies`, the `Box` parameters stored into an array that can't change keep theirs in both analyses, and `local`'s `b` still changes along with the local array it's stored into (`ui.UnsafeRewriteRegressionTest.arrayElementStoresFitTheElementType`). In Commons Collections 4.6.0, `TreeBidiMap.Node`'s `setLeft`, `setParent` and `setRight` and `CompositeMap.addComposited` keep their types, and the two files' rewrites compile. In the paper's libraries only Apache's method-body results change: `TreeBidiMap.Node#K` goes from `+` to `o` (`Node`'s own setters store a `Node<K, V>` parameter into its arrays), which loses 4 rewrites that happened to compile, and 2 parameters passed to `ChainedClosure.getInstance` gain `? super T` (`experiments/explained-differences.md`, section 11).
 
 ## Lessons learned (2026-12-01 design discussion)
 
