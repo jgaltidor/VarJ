@@ -106,6 +106,10 @@ class UnsafeRewriteRegressionTest
 		"methodrefs   | bodies | ",
 		"varlocals    | sig    | ",
 		"varlocals    | bodies | ",
+		// A value stored into an array element, a[i] = v (2026-12-07; issue 12).
+		// Fixed; arrayElementStoresFitTheElementType checks the rewrites.
+		"arraystore   | sig    | ",
+		"arraystore   | bodies | ",
 	})
 	void rewriteThenCompile(String input, String mode, String expectedErrors) throws Exception {
 		Path rewritten = rewrite(input, mode);
@@ -396,6 +400,22 @@ class UnsafeRewriteRegressionTest
 	void varLocalsInitializersKeepTheirTypes(String mode) throws Exception {
 		rewrite("varlocals", mode);
 		assertEquals(Collections.emptyList(), edits());
+	}
+
+	/**
+	 * A value stored into an array element keeps a type the element type
+	 * accepts: with --bodies the Map parameters keep their V, and in both
+	 * analyses the Box parameters stored into fixed, into an array cast from
+	 * Object, or into a conditional's array keep their types. Only local's b
+	 * changes, along with the local array it's stored into.
+	 */
+	@ParameterizedTest(name = "{0}")
+	@CsvSource({"sig", "bodies"})
+	void arrayElementStoresFitTheElementType(String mode) throws Exception {
+		rewrite("arraystore", mode);
+		assertEquals(Arrays.asList(
+			"34: Box<? extends Number>",
+			"34: Box<? extends Number>[]"), edits());
 	}
 
 	/** The rewrites in the -m file, as "line: new type", by line. */

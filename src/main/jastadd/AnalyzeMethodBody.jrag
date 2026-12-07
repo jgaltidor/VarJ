@@ -503,19 +503,32 @@ aspect AnalyzeMethodBody
 		}
 
 		public java.util.List<VExpr> varBounds(AnalysisStrategy strategy) {
-			// return Collections.<VExpr>singletonList(uvar.getDVar());
+			// A value stored into an array element (a[i] = p) or passed as a
+			// variable-arity argument lands in the destination's element type:
+			// bound by it (unsafe rewrite 12, ArrayElementStores.jrag).
 			TypeDecl destType = dest.type();
+			while(destType.isArrayDecl()) {
+				destType = destType.componentType();
+			}
 			if(destType.isParameterizedType() && !destType.isRawType()) {
 				// Optimization: Generate less restrictive bound if
 				// destination's type and uvar's parameterdecl's type
 				// are of the same generic type.
 				Access access = dest.getTypeAccess();
+				while(access instanceof ArrayTypeAccess) {
+					access = ((ArrayTypeAccess) access).getAccess();
+				}
 				if(access.isParTypeAccess()) {
 					ParTypeAccess paccess = (ParTypeAccess) access;
 					GenericTypeDecl destGTD = (GenericTypeDecl)
 						paccess.genericDecl().sourceTypeDecl();
-					GenericTypeDecl paramGTD = (GenericTypeDecl)
-						uvar.getParam().type().sourceTypeDecl();
+					// A variable-arity parameter's use-site variables are its
+					// element type's.
+					TypeDecl paramType = uvar.getParam().type();
+					while(paramType.isArrayDecl()) {
+						paramType = paramType.componentType();
+					}
+					GenericTypeDecl paramGTD = (GenericTypeDecl) paramType.sourceTypeDecl();
 					VExpr bound;
 					if(destGTD == paramGTD) {
 						// optimization that is no longer conversative even with

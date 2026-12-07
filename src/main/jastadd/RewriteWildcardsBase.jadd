@@ -146,6 +146,8 @@ aspect RewriteWildcardsBase
 		       !node.affectsConditionalBranchType() &&
 		       // calls ExtendJ can't resolve: see UnresolvedCalls.jrag
 		       !node.affectsUnresolvedCall() &&
+		       // unsafe rewrite 12: see ArrayElementStores.jrag
+		       !node.affectsUntrackedArrayStore() &&
 		       // lambdas, method references, var: see NewerJavaFeatures.jrag
 		       !node.affectsNewerJavaFeature();
 	}

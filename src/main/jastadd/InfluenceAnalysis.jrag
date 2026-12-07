@@ -54,8 +54,10 @@ aspect InfluenceAnalysis
 	syn lazy InfluenceNode Expr.destDecl() =
 		varDecl() == null ? null : varDecl().asInfluenceNode();
 
+	// An array element's destination is the indexed array's declaration
+	// (ArrayElementStores.jrag).
 	eq Dot.destDecl() =
-		isArrayAccess() ? getLeft().destDecl() : super.destDecl();
+		isArrayAccess() ? lastAccess().destDecl() : super.destDecl();
 
 	syn lazy boolean Expr.hasDestinationNode() = (destinationNode() != null);
 
