@@ -1,6 +1,6 @@
 # Known unsafe rewrites
 
-VarJ's rewrites are meant to make code more general while keeping it compiling. The experiment harness's rewrite-then-compile check (Phase 6) found four kinds of rewrites that break compilation (the fourth only after the check was fixed to type-check JScience, 2026-12-01); code review found two more (issues 5 and 6), a review of the overload rule's results on the libraries two more (issues 7 and 8, 2026-12-04), a review of the method-body rules one more (issue 9, 2026-12-05), work on generic calls one more (issue 10, 2026-12-06), code using Java 8 features one more (issue 11, 2026-12-06), and running VarJ on a Java 8 library one more (issue 12, 2026-12-07). Issues 1 to 6, 8, 9, 10 and 12 come from the 2014 analysis; issue 11 from Java 8–11 features that the 2014 analysis predates; issue 7 is in the 2026 overload rule (issue 3's fix), from an ExtendJ API that doesn't mean what its name says. Each one has a reduced example in `src/test/resources/knownissues/`, which `ui.UnsafeRewriteRegressionTest` checks. All of them are fixed, and the test checks that they stay fixed.
+VarJ's rewrites are meant to make code more general while keeping it compiling. The experiment harness's rewrite-then-compile check (Phase 6) found four kinds of rewrites that break compilation (the fourth only after the check was fixed to type-check JScience, 2026-12-01); code review found two more (issues 5 and 6), a review of the overload rule's results on the libraries two more (issues 7 and 8, 2026-12-04), a review of the method-body rules one more (issue 9, 2026-12-05), work on generic calls one more (issue 10, 2026-12-06), code using Java 8 features one more (issue 11, 2026-12-06), running VarJ on a Java 8 library one more (issue 12, 2026-12-07), and code from Guava 33.8.0 one more (issue 13, 2026-12-07). Issues 1 to 6, 8, 9, 10 and 12 come from the 2014 analysis; issues 11 and 13 from Java 8–11 features that the 2014 analysis predates; issue 7 is in the 2026 overload rule (issue 3's fix), from an ExtendJ API that doesn't mean what its name says. Each one has a reduced example in `src/test/resources/knownissues/`, which `ui.UnsafeRewriteRegressionTest` checks. All of them are fixed, and the test checks that they stay fixed.
 
 | Issue | Analysis | Found in | Status |
 |---|---|---|---|
@@ -16,6 +16,7 @@ VarJ's rewrites are meant to make code more general while keeping it compiling. 
 | 10. A value passed to a parameter whose type is a type variable | both | work on generic calls (reduced example; not in the libraries) | **fixed** (branch `type-variable-params`) |
 | 11. Lambdas, method references and `var` locals | both | reduced examples (Java 8 to 11; not in the libraries, which are Java 5–7) | **guarded** (branch `java8-guards`) |
 | 12. A value stored into an array element | method bodies (and signatures, for some forms) | Apache Commons Collections 4.6.0 (`TreeBidiMap.java:736`, `CompositeMap.java:206`; in the paper's libraries the affected rewrites happened to compile) | **fixed** (branch `array-element-store`) |
+| 13. A functional interface's method, implemented by a lambda or a method reference | both | Guava 33.8.0 (`RemovalListeners.java:44`, `CollectSpliterators.java:445`; Java 8, not in the paper's libraries) | **guarded** (branch `functional-interface-methods`) |
 
 **The principle behind the fixes (decided 2026-12-01).** VarJ's refactoring makes code more general *in a type-safe way*: a fix may give up rewrites, but it must not let VarJ make a rewrite that breaks compilation. Where a fix has to give up something, prefer giving up return-type generalizations: a method whose return type stays more specific is no less reusable, since its callers can still use the result anywhere they could before. Generalizing parameter types is what makes a method accept more arguments.
 
@@ -33,6 +34,7 @@ On top of the variance and influence analyses, a declaration is rewritten only i
 6. **Parameters whose type is a type variable (issue 10, implemented).** A method's or constructor's parameter whose type is a type variable (`T t`) is not generalized; so neither is a declaration whose value is passed to it. VarJ already kept an instance method's such parameters (and returns) because of overriding; this extends the rule to static methods and constructors.
 7. **Java 8–11 features (issue 11, implemented).** A declaration whose type a lambda, a method reference or a `var` local reads is not generalized (rules L, M and V in section 11).
 8. **Array elements (issue 12, implemented).** A value stored into an array element, `a[i] = v`, flows to the indexed array's declaration (`a` in `a[i]`, `this.a[i]` and `x.a[i]`, the method's return in `m()[i]`), and method-body analysis bounds a parameter stored there by the array's element type. If the array has no declaration (a cast or a conditional expression), the declarations that determine `v`'s type are not generalized.
+9. **Functional interface methods (issue 13, implemented).** The parameters of the method a lambda or method reference implements (its target type's abstract methods) are not generalized (rule F in section 13). Their returns still may be.
 
 Sections 1 to 3 and "Unresolved calls" below define them precisely and explain why they're sound.
 
@@ -379,6 +381,36 @@ class ArrayStore<K, V> {
 **Fix (done 2026-12-07):** the destination of an array element is the indexed array's declaration: `boxes` in `boxes[i]`, `this.boxes[i]`, `other.boxes[i]`, `(boxes)[i]` and `boxes[i][j]`, and the method's return in `getBoxes()[i]` (`ArrayElementStores.jrag`). `AssigningVar` bounds by the destination's element type, as it bounds by a parameterized type. When the array has no declaration (`((Box<Number>[]) o)[0] = b`, `(c ? a : b)[0] = v`, or a call ExtendJ can't resolve), the declarations that determine the stored value's type are not generalized (condition 8 above), as with unresolved calls. The fix corrects existing rules; the fallback is the only new one, for stores the influence graph can't follow.
 
 **Effect.** In the example, the `Map` parameters keep their types with `--bodies`, the `Box` parameters stored into an array that can't change keep theirs in both analyses, and `local`'s `b` still changes along with the local array it's stored into (`ui.UnsafeRewriteRegressionTest.arrayElementStoresFitTheElementType`). In Commons Collections 4.6.0, `TreeBidiMap.Node`'s `setLeft`, `setParent` and `setRight` and `CompositeMap.addComposited` keep their types, and the two files' rewrites compile. In the paper's libraries only Apache's method-body results change: `TreeBidiMap.Node#K` goes from `+` to `o` (`Node`'s own setters store a `Node<K, V>` parameter into its arrays), which loses 4 rewrites that happened to compile, and 2 parameters passed to `ChainedClosure.getInstance` gain `? super T` (`experiments/explained-differences.md`, section 11).
+
+## 13. A functional interface's method (guarded)
+
+Found 2026-12-07 in code from Guava 33.8.0: `RemovalListeners.asynchronous` (an explicitly typed lambda) and `CollectSpliterators` (four constructor references, `FlatMapSpliteratorOfObject::new`). Reduced (`knownissues/functionalmethods/`, with a read-only, so covariant, `Box<T>`):
+
+```java
+interface Listener<K> { void on(Box<K> box); }   // rewritten: Box<? extends K> box
+
+static <K> Listener<K> explicit() {
+	return (Box<K> box) -> System.out.println(box.get());
+	// error: incompatible parameter types in lambda expression
+}
+static <K> Listener<K> implicit(Sink<K> sink) {
+	return box -> sink.put(box);   // error: Box<CAP#1> cannot be converted to Box<K>
+}
+```
+
+A lambda or method reference implements its functional interface's method without a method declaration of its own, so nothing ties it to that method's parameters the way overriding ties a method to the one it overrides (`VirtualMethods.jrag`). Issue 11's guards keep a lambda's target type (L1), the declaration that holds or receives the lambda, not the interface method's own declarations; and a method reference's method (M2), not the method it implements. So `on`'s parameter was generalized, and nothing implementing it fit any more: an explicitly typed lambda's parameter types must equal the function type's (JLS 15.27.3); an implicitly typed lambda's parameters take the function type's, so its body sees the new types (`sink.put(box)` above); and a referenced method or constructor must accept the function type's parameters as arguments (JLS 15.13.1: `invalid method reference`; for `Holder::new`, javac 8 says `bad return type in lambda expression` and later versions `invalid constructor reference`). A class implementing the interface, by contrast, overrides the method, and its parameters change together with the interface's.
+
+**Fix (done 2026-12-07):** another guard in `NewerJavaFeatures.jrag` (condition 9 above):
+
+- **F. Functional interface methods.** For each lambda, method reference and constructor reference, the parameters of its target type's abstract methods, where they're declared in the sources. All of them: a function type can merge methods with the same signature from several interfaces (`interface Both<T> extends Left<T>, Right<T>`), each declared in its own interface.
+
+**Why it's sound.** The function type a lambda or method reference is checked against is its target type's method, with the target's type arguments substituted. Its parameter types are what L1 and M1 didn't already keep: the target type's declaration is kept, but the interface's method is declared elsewhere. With F, both are kept, so the parameter types the check compares don't change. An overriding method in a class is tied to the interface method by the existing overriding rules, so it keeps its parameters too (`Printer` in the example).
+
+**Returns still change.** A lambda's results only need to be assignable to the function type's result, and a referenced method's return compatible with it in an assignment context (JLS 15.27.3, 15.13.2). A rewrite makes the return type more general, a supertype of the old one, so every result that fit still fits. F gives up only the parameters, which a lambda or a referenced method reads. In the example `Maker.make`'s `Box<T>` still becomes `Box<? extends T>`, and its lambda still compiles. (Generalizing returns made one constructor reference in an early version of the example compile by accident: with a covariant `Holder`, `Holder::new` inferred `Holder<CAP#1>`, which fit `Factory.make`'s new `Holder<? extends T>` return. The example's `Holder` is invariant, so it fails without F in both analyses, as Guava's did.)
+
+**Not covered:** a lambda whose target is an intersection type (`(Listener<K> & Serializable) box -> ...`): its target isn't an interface, and F skips it. ExtendJ doesn't read intersection casts (it reports `no field named Serializable is accessible`), so VarJ can't analyze such code anyway.
+
+**Effect.** In the example, the parameters of `Listener.on` (and `Printer.on`), `Named.on`, `Factory.make`, `Left.on` and `Right.on` keep their types, and only `Maker.make`'s return changes (`ui.UnsafeRewriteRegressionTest.functionalInterfaceMethodsKeepTheirParameters`). Without F, both analyses rewrite the parameters of `Listener.on`, `Named.on`, `Factory.make` and `Printer.on`, and 4 lambdas and references fail to compile. `Left.on` and `Right.on` weren't rewritten even without F, so for them F is defensive. The features can't appear in Java 7 code, so the libraries' results don't change.
 
 ## Lessons learned (2026-12-01 design discussion)
 
