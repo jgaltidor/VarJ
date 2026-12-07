@@ -8,7 +8,7 @@ Versions before 1.0.0 are only in git: the `VarLang_0_1` to `VarLang_0_15` tags 
 
 ## [Unreleased]
 
-## [1.0.0] - 2026-12-05
+## [1.0.0] - 2026-12-06
 
 The modernized VarJ: the 2014 analysis on the ExtendJ compiler, with a Gradle build, a devcontainer, a `varj` command, tests and CI. The roadmap (`docs/roadmap.md`) has the plan and the decisions behind it; each change below links to its pull request.
 
@@ -55,6 +55,7 @@ The modernized VarJ: the 2014 analysis on the ExtendJ compiler, with a Gradle bu
   - Variables declared together (`List<T> a, b;`) share one written type but were rewritten one at a time, so a rewrite of one changed the others; now they're rewritten together or not at all (issue 8). With these two fixes, results change in Apache, Guava and JScience (`experiments/explained-differences.md`, section 8) ([#31]).
   - Parameters used in parentheses: method-body analysis missed `(p).m()`, `(p).f` and `for (x : (p))` as uses of `p`, so the parameter's type argument could become `?` (issue 9). The libraries' results don't change ([#32]).
   - Values passed to a parameter whose type is a type variable: a generic method's or constructor's argument (`wrap(s)` with `<T> Box<T> wrap(T t)`, `new Box<>(s)`, `new Box<Box<String>>(s)`) could be generalized, putting its new wildcard inside the call's result type, where the destination's rewrite doesn't reach. Such parameters now keep their types in static methods and constructors, as in instance methods (issue 10). Apache, Guava and JPaul lose 4, 3 and 1 rewrites (`experiments/explained-differences.md`, section 10) ([#35]).
+  - Code using Java 8–11 features: VarJ doesn't model lambdas, method references or `var`, so it could generalize a declaration whose type a lambda's result, a method reference's method or their target type depends on, and javac rejected the rewrite. Now it keeps the declarations these features read: a lambda's target type, results and explicit parameters, a method reference's target type, method and qualifier, and a `var` local's initializer (issue 11). `var` locals and lambda parameters are no longer counted as declarations in the stats. The libraries' results don't change ([#36]).
 - The rewrite-then-compile check read sources as ISO-8859-1 instead of UTF-8 and stopped type-checking after syntax errors, which hid errors ([#10]).
 - A Gradle deprecation warning from `build.gradle` (the `exceptionFormat` assignment) ([#19]).
 - **Compiler warnings in VarJ's own code**: Gson's deprecated `new JsonParser().parse(String)` is replaced with `JsonParser.parseString(String)`, which it calls, so parsing is unchanged; unused imports and an unused field are removed; and javac's `-Xlint:all` fall-through and `serialVersionUID` warnings are fixed without changing behavior. The warnings left are in `extendj/` and the generated compiler ([#23]).
@@ -93,3 +94,4 @@ The modernized VarJ: the 2014 analysis on the ExtendJ compiler, with a Gradle bu
 [#33]: https://github.com/jgaltidor/VarJ/pull/33
 [#34]: https://github.com/jgaltidor/VarJ/pull/34
 [#35]: https://github.com/jgaltidor/VarJ/pull/35
+[#36]: https://github.com/jgaltidor/VarJ/pull/36

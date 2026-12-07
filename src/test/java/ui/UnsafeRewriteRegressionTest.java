@@ -97,11 +97,19 @@ class UnsafeRewriteRegressionTest
 		// overload rule's motivating example (issue 3).
 		"overloadtakeover | sig    | ",
 		"overloadtakeover | bodies | ",
+		// Java 8–11 features (2026-12-06; issue 11): lambdas, method references
+		// and var locals, analyzed against JDK 8's class library. Fixed;
+		// lambdasKeepTheirTypes and the next two tests check the rewrites.
+		"lambdas      | sig    | ",
+		"lambdas      | bodies | ",
+		"methodrefs   | sig    | ",
+		"methodrefs   | bodies | ",
+		"varlocals    | sig    | ",
+		"varlocals    | bodies | ",
 	})
 	void rewriteThenCompile(String input, String mode, String expectedErrors) throws Exception {
 		Path rewritten = rewrite(input, mode);
-		List<String> errors = TestSupport.javacErrors(rewritten, Files.createTempDirectory(out, "classes"),
-			javacOptions(input));
+		List<String> errors = javacErrors(input, rewritten);
 		String[] expected = expectedErrors == null ? new String[0] : expectedErrors.split(";");
 		assertEquals(expected.length, errors.size(), "javac errors in the rewritten sources: " + errors);
 		for (int i = 0; i < expected.length; i++) {
@@ -351,6 +359,45 @@ class UnsafeRewriteRegressionTest
 		assertEquals(expected, edits());
 	}
 
+	/**
+	 * The declarations that determine a lambda's target type or the types of
+	 * its results keep their types: result's x, blockResult's y and its return,
+	 * replace's b and l, and target's size. result's return and plain's
+	 * parameter, which no lambda reads, still change.
+	 */
+	@ParameterizedTest(name = "{0}")
+	@CsvSource({"sig", "bodies"})
+	void lambdasKeepTheirTypes(String mode) throws Exception {
+		rewrite("lambdas", mode);
+		assertEquals(Arrays.asList(
+			"15: Src<? extends Box<String>>",
+			"41: Box<? extends String>"), edits());
+	}
+
+	/**
+	 * A method reference's method (boxed's return, size's parameter), target
+	 * type (supplier's, sizer's and getter's returns) and qualifier (getter's
+	 * q) keep their types: nothing changes.
+	 */
+	@ParameterizedTest(name = "{0}")
+	@CsvSource({"sig", "bodies"})
+	void methodReferencesKeepTheirTypes(String mode) throws Exception {
+		rewrite("methodrefs", mode);
+		assertEquals(Collections.emptyList(), edits());
+	}
+
+	/**
+	 * What determines a var local's type keeps its type: field (read's b),
+	 * boxes (loop's b), p (local's q). A var local's type isn't written, so
+	 * nothing changes.
+	 */
+	@ParameterizedTest(name = "{0}")
+	@CsvSource({"sig", "bodies"})
+	void varLocalsInitializersKeepTheirTypes(String mode) throws Exception {
+		rewrite("varlocals", mode);
+		assertEquals(Collections.emptyList(), edits());
+	}
+
 	/** The rewrites in the -m file, as "line: new type", by line. */
 	private List<String> edits() throws Exception {
 		List<String> edits = new ArrayList<>();
@@ -367,19 +414,34 @@ class UnsafeRewriteRegressionTest
 	private static final List<String> JAVAC_OPTIONS = Arrays.asList("-source", "1.6", "-target", "1.6",
 		"-bootclasspath", TestSupport.jdk7rt());
 
-	/** Java 6, except for the inputs that need Java 7 (typevarparams' diamond). */
-	private static List<String> javacOptions(String input) {
-		if (!input.equals("typevarparams")) {
-			return JAVAC_OPTIONS;
+	/** The inputs that use Java 8 features, analyzed against JDK 8's class library. */
+	private static final List<String> JAVA8_INPUTS = Arrays.asList("lambdas", "methodrefs", "varlocals");
+
+	/**
+	 * javac's errors in an input's sources: as Java 6 against JDK 7's class
+	 * library, except typevarparams (its diamond: Java 7), lambdas and
+	 * methodrefs (Java 8, with the tests' JDK 8), and varlocals (Java 11, with
+	 * the JDK running Gradle).
+	 */
+	private List<String> javacErrors(String input, Path dir) throws Exception {
+		Path classes = Files.createTempDirectory(out, "classes");
+		if (input.equals("varlocals")) {
+			return TestSupport.newJavacErrors(dir, classes);
 		}
-		return Arrays.asList("-source", "1.7", "-target", "1.7", "-bootclasspath", TestSupport.jdk7rt());
+		List<String> options = JAVAC_OPTIONS;
+		if (input.equals("typevarparams")) {
+			options = Arrays.asList("-source", "1.7", "-target", "1.7", "-bootclasspath", TestSupport.jdk7rt());
+		} else if (JAVA8_INPUTS.contains(input)) {
+			options = Arrays.asList("-source", "1.8", "-target", "1.8");
+		}
+		return TestSupport.javacErrors(dir, classes, options);
 	}
 
 	/** Checks that the input compiles, rewrites it, and returns the -d directory. */
 	private Path rewrite(String input, String mode) throws Exception {
 		Path inputs = TestSupport.RESOURCES.resolve("knownissues");
-		assertEquals(Collections.emptyList(), TestSupport.javacErrors(inputs.resolve(input),
-			Files.createTempDirectory(out, "classes"), javacOptions(input)), "the original doesn't compile");
+		assertEquals(Collections.emptyList(), javacErrors(input, inputs.resolve(input)),
+			"the original doesn't compile");
 
 		Path rewritten = Files.createTempDirectory(out, "rewritten");
 		List<String> args = Arrays.asList("RewriteAllSources", "-m", out.resolve("log.txt").toString(),
@@ -388,7 +450,8 @@ class UnsafeRewriteRegressionTest
 			args = new java.util.ArrayList<>(args);
 			args.add(1, "--bodies");
 		}
-		TestSupport.runTool(inputs, out, args);
+		TestSupport.runTool(inputs, out, args,
+			JAVA8_INPUTS.contains(input) ? TestSupport.jdk8rt() : TestSupport.jdk7rt());
 		return rewritten;
 	}
 }

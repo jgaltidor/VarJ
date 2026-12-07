@@ -140,6 +140,9 @@ test {
   dependsOn 'fetchJdk7Rt'
   systemProperty 'varj.jdk7rt', jdk7Rt
   systemProperty 'varj.root', projectDir
+  // The JDK running Gradle (17 or newer): its javac compiles the inputs that
+  // use Java 10's var, which the tests' JDK 8 javac can't.
+  systemProperty 'varj.newjdk', System.getProperty('java.home')
   // Files the tests read outside src/test/resources, so that Gradle reruns
   // them when these change.
   inputs.dir('experiments/baseline-legacy/test')

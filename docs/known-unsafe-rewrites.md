@@ -1,6 +1,6 @@
 # Known unsafe rewrites
 
-VarJ's rewrites are meant to make code more general while keeping it compiling. The experiment harness's rewrite-then-compile check (Phase 6) found four kinds of rewrites that break compilation (the fourth only after the check was fixed to type-check JScience, 2026-12-01); code review found two more (issues 5 and 6), a review of the overload rule's results on the libraries two more (issues 7 and 8, 2026-12-04), a review of the method-body rules one more (issue 9, 2026-12-05), and work on generic calls one more (issue 10, 2026-12-06). Issues 1 to 6, 8, 9 and 10 come from the 2014 analysis; issue 7 is in the 2026 overload rule (issue 3's fix), from an ExtendJ API that doesn't mean what its name says. Each one has a reduced example in `src/test/resources/knownissues/`, which `ui.UnsafeRewriteRegressionTest` checks. All of them are fixed, and the test checks that they stay fixed.
+VarJ's rewrites are meant to make code more general while keeping it compiling. The experiment harness's rewrite-then-compile check (Phase 6) found four kinds of rewrites that break compilation (the fourth only after the check was fixed to type-check JScience, 2026-12-01); code review found two more (issues 5 and 6), a review of the overload rule's results on the libraries two more (issues 7 and 8, 2026-12-04), a review of the method-body rules one more (issue 9, 2026-12-05), work on generic calls one more (issue 10, 2026-12-06), and code using Java 8 features one more (issue 11, 2026-12-06). Issues 1 to 6, 8, 9 and 10 come from the 2014 analysis; issue 11 from Java 8–11 features that the 2014 analysis predates; issue 7 is in the 2026 overload rule (issue 3's fix), from an ExtendJ API that doesn't mean what its name says. Each one has a reduced example in `src/test/resources/knownissues/`, which `ui.UnsafeRewriteRegressionTest` checks. All of them are fixed, and the test checks that they stay fixed.
 
 | Issue | Analysis | Found in | Status |
 |---|---|---|---|
@@ -14,6 +14,7 @@ VarJ's rewrites are meant to make code more general while keeping it compiling. 
 | 8. Variables declared together share their type | both | the same review (reduced example; JScience's 8 affected rewrites happened to compile) | **fixed** (branch `unsafe-rewrite-fixes-2`) |
 | 9. A parameter used in parentheses, `(p).m()` | method bodies | review of the method-body rules (reduced example; not in the libraries) | **fixed** (branch `parenthesized-qualifier`) |
 | 10. A value passed to a parameter whose type is a type variable | both | work on generic calls (reduced example; not in the libraries) | **fixed** (branch `type-variable-params`) |
+| 11. Lambdas, method references and `var` locals | both | reduced examples (Java 8 to 11; not in the libraries, which are Java 5–7) | **guarded** (branch `java8-guards`) |
 
 **The principle behind the fixes (decided 2026-12-01).** VarJ's refactoring makes code more general *in a type-safe way*: a fix may give up rewrites, but it must not let VarJ make a rewrite that breaks compilation. Where a fix has to give up something, prefer giving up return-type generalizations: a method whose return type stays more specific is no less reusable, since its callers can still use the result anywhere they could before. Generalizing parameter types is what makes a method accept more arguments.
 
@@ -29,6 +30,7 @@ On top of the variance and influence analyses, a declaration is rewritten only i
 4. **Unresolved calls (implemented).** If ExtendJ can't resolve a method or constructor call, the declarations whose types determine the types of its arguments or its receiver are not generalized.
 5. **Variables declared together (issue 8, implemented).** Variables declared in one declaration (`List<T> a, b;`, `for (Entry<K, V> e = h, end = t; ...)`) and fields declared together are generalized together or not at all.
 6. **Parameters whose type is a type variable (issue 10, implemented).** A method's or constructor's parameter whose type is a type variable (`T t`) is not generalized; so neither is a declaration whose value is passed to it. VarJ already kept an instance method's such parameters (and returns) because of overriding; this extends the rule to static methods and constructors.
+7. **Java 8–11 features (issue 11, implemented).** A declaration whose type a lambda, a method reference or a `var` local reads is not generalized (rules L, M and V in section 11).
 
 Sections 1 to 3 and "Unresolved calls" below define them precisely and explain why they're sound.
 
@@ -319,6 +321,37 @@ A parameter whose type only contains the variable inside a type argument (`Src<T
 **Why not generalize the nested types instead.** The other way to fix the example is to rewrite `f`'s return to `Box<? extends Box<? extends String>>`. That type accepts the value, but it changes what code reading `f`'s value gets: `f().get()` would be a `Box<? extends String>`, no longer a `Box<String>`, so a use like `List<Box<String>>.add(f().get())` would fail. VarJ's rules rely on a top-level wildcard keeping every member's result a subtype of its old type; a nested one doesn't, so it would need influence edges from nested positions to wherever member results flow. That's a precision extension, not a fix.
 
 **Effect.** In the example, `s`, `inner`, `a`, `b` and `c` keep their types, while the destinations (`f`, `take`, `outer`, ...) and the calls through `Src<T>` parameters still change (`ui.UnsafeRewriteRegressionTest.typeVariableParametersKeepTheirTypes`). The libraries' rewrites happened to compile before; the rule costs 4 rewrites in Apache, 3 in Guava and 1 in JPaul, in both modes, all locals whose `getKey()` or `getValue()` result is passed to such a parameter: `DSUtil.checkEq(E, E)`, `EqualPredicate.getInstance(T)`, and constructors called with type arguments (`new DefaultMapEntry<K, V>(e.getKey(), e.getValue())`). Those rewrites were safe: `e.getKey()` returns a capture of `K`, which still fits `K`. The rule gives them up to stay simple (`experiments/explained-differences.md`, section 10).
+
+## 11. Lambdas, method references and `var` locals (guarded)
+
+Found 2026-12-06 by running VarJ on Java 8 code. VarJ reads Java 8 to 11, but its rules model the features of Java 7 and older: the influence graph follows values through arguments, assignments, returns and enhanced `for` loops, and has no node for a lambda's result or a method reference. Examples (`knownissues/lambdas/`, `knownissues/methodrefs/`, with a read-only, so covariant, `Box<T>`):
+
+```java
+static Src<Box<String>> result(Box<String> x) {        // Src<R> { R get(); }
+    Src<Box<String>> s = () -> x;
+    return s;
+}
+static Box<String> boxed() { return new Box<String>("a"); }
+static Src<Box<String>> supplier() { return MethodRefs::boxed; }
+```
+
+VarJ rewrote `x` to `Box<? extends String>`: its value flows to the lambda's result, which VarJ doesn't see, and the lambda no longer fits its function type, whose result is `Box<String>` (`bad return type in lambda expression`). Likewise `boxed`'s return (`bad return type in method reference`), a lambda with a block body, and a lambda passed to a class-library method (`l.replaceAll(e -> b)`, where `UnaryOperator<E>` takes `E` from `l`'s type). Java 8's javac rejects all four rewrites.
+
+**Fix (done 2026-12-06):** rather than model these features, VarJ keeps the declarations they read (`NewerJavaFeatures.jrag`, condition 7 above). "The declarations that determine an expression's type" are `nodesAffectingType()`, as for conditional branches.
+
+- **L. Lambdas.** For each lambda: (1) the declarations that determine its target type, from its context: its destination (`destinationNode()`: the variable it initializes or is assigned to, the method it returns from, the parameter it's passed to); as an argument, also the declarations that determine the types of the call's receiver and all its arguments, which decide the parameter's type; and if the method or constructor is generic, or the call is a diamond, the call's own context, by the same rules, since its inference can use the call's target type. (2) The declarations that determine the types of its results: its expression body, or each value its block body returns (not nested lambdas' or classes'). (3) Its explicitly typed parameters, whose types must match the target's.
+- **M. Method references** (`expr::m`, `Type::m`, `C::new`): (1) their target type, as for a lambda; (2) the method or constructor referred to: its return and its parameters; (3) for `expr::m`, the declarations that determine `expr`'s type, which decide the method referred to.
+- **V. `var` locals** (also in an enhanced `for`): the local, and the declarations that determine the type of its initializer (or of the `for`'s expression).
+
+**Why it's sound.** A rewrite changes only the declared types of rewritten declarations. The rules of Java 7 keep a rewrite type-correct where values flow along influence edges, and where declarations are used through their members. These features read a declaration's type without an edge. A lambda's or method reference's function type comes from its target type, which its context determines (L1, M1); its body is then checked against it: its parameters must match (L3), its results must fit the function type's result (L2), and a referenced method's signature must fit it (M2, M3). Keeping every declaration that feeds these, none of the types the check compares changes. A `var` local's type is its initializer's: VarJ assumes each declaration it reaches takes its own new type, but a `var` local would take its initializer's new type, which may differ (capture). V keeps the initializer's declarations, so the local's type doesn't change. Keeping a declaration's type never breaks compilation.
+
+**Needed and defensive.** Without the guards, four rewrites in the examples fail (`result`, `blockResult`, `replace`, `supplier`). The other guarded cases compile with or without them (a lambda's target by itself, a referenced method's parameter, a method reference's qualifier, `var` locals, `knownissues/varlocals/`): those guards are defensive, kept until a precise rule shows they can go.
+
+**Not adopted: a rule for Java 8's inference of generic calls.** Keeping every inferred generic call's arguments, and its target for a poly expression, would give up many rewrites. The examples that seemed to need it fail under Java 7's javac too: they were issue 10. No example is known where a rewrite that Java 7's inference accepts fails under Java 8's; if one turns up, it gets its own rule.
+
+**Stats.** A `var` local's type isn't written, and a lambda parameter's must match its target, so neither is counted as a declaration (`isPDecl`).
+
+**Effect.** In the examples, only declarations no feature reads still change: `result`'s return and `plain`'s parameter in `lambdas`, nothing in `methodrefs` or `varlocals` (`ui.UnsafeRewriteRegressionTest`: `lambdasKeepTheirTypes`, `methodReferencesKeepTheirTypes`, `varLocalsInitializersKeepTheirTypes`). The tests analyze these examples against JDK 8's class library, compile `lambdas` and `methodrefs` as Java 8, and `varlocals` as Java 11 with the JDK running Gradle. The features can't appear in Java 7 code, so the libraries' results don't change.
 
 ## Lessons learned (2026-12-01 design discussion)
 
