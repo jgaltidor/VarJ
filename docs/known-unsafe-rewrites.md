@@ -410,7 +410,7 @@ A lambda or method reference implements its functional interface's method withou
 
 **Not covered:** a lambda whose target is an intersection type (`(Listener<K> & Serializable) box -> ...`): its target isn't an interface, and F skips it. ExtendJ doesn't read intersection casts (it reports `no field named Serializable is accessible`), so VarJ can't analyze such code anyway.
 
-**Effect.** In the example, the parameters of `Listener.on` (and `Printer.on`), `Named.on`, `Factory.make`, `Left.on` and `Right.on` keep their types, and only `Maker.make`'s return changes (`ui.UnsafeRewriteRegressionTest.functionalInterfaceMethodsKeepTheirParameters`). Without F, both analyses rewrite the parameters of `Listener.on`, `Named.on`, `Factory.make` and `Printer.on`, and 4 lambdas and references fail to compile. `Left.on` and `Right.on` weren't rewritten even without F, so for them F is defensive. The features can't appear in Java 7 code, so the libraries' results don't change.
+**Effect.** In the example, the parameters of `Listener.on` (and `Printer.on`), `Named.on`, `Factory.make`, `Left.on` and `Right.on` keep their types, and only `Maker.make`'s return changes (`ui.UnsafeRewriteRegressionTest.functionalInterfaceMethodsKeepTheirParameters`). Without F, both analyses rewrite the parameters of `Listener.on`, `Named.on`, `Factory.make` and `Printer.on`, and 4 lambdas and references fail to compile. `Left.on` and `Right.on` weren't rewritten even without F: `Both` inherits both, neither more specific than the other, so the overload rule (condition 3) keeps them. For them F is defensive. The features can't appear in Java 7 code, so the libraries' results don't change.
 
 ## Lessons learned (2026-12-01 design discussion)
 
