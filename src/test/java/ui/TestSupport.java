@@ -40,6 +40,43 @@ final class TestSupport
 		return rt;
 	}
 
+	/** JDK 8's rt.jar, from the JDK running the tests: the class library for
+	 *  the inputs that use Java 8 features. */
+	static String jdk8rt() {
+		File rt = jdkHome().resolve("jre/lib/rt.jar").toFile();
+		assertTrue(rt.isFile(), "the tests must run on JDK 8: no " + rt);
+		return rt.toString();
+	}
+
+	/**
+	 * The javac errors in the .java files under dir, compiled at --release 11
+	 * by the JDK running Gradle (varj.newjdk), for the inputs that use var.
+	 */
+	static List<String> newJavacErrors(Path dir, Path classesDir) throws IOException, InterruptedException {
+		String home = System.getProperty("varj.newjdk");
+		assertTrue(home != null && Paths.get(home, "bin", "javac").toFile().isFile(), "no JDK 10+ javac: " + home);
+		List<String> cmd = new ArrayList<>(Arrays.asList(Paths.get(home, "bin", "javac").toString(), "-nowarn",
+			"--release", "11", "-d", classesDir.toString()));
+		try (Stream<Path> s = Files.walk(dir)) {
+			s.filter(f -> f.toString().endsWith(".java")).sorted().forEach(f -> cmd.add(f.toString()));
+		}
+		Path log = Files.createTempFile(classesDir, "javac", ".log");
+		Process p = new ProcessBuilder(cmd).redirectErrorStream(true).redirectOutput(log.toFile()).start();
+		p.waitFor();
+		TreeSet<String> errors = new TreeSet<>();
+		for (String line : Files.readAllLines(log, StandardCharsets.UTF_8)) {
+			int e = line.indexOf(": error: ");
+			if (e > 0) {
+				String[] loc = line.substring(0, e).split(":");
+				errors.add(dir.relativize(Paths.get(loc[0])) + ":" + loc[1] + ": " + line.substring(e + 9));
+			}
+		}
+		if (errors.isEmpty() && p.exitValue() != 0) {
+			errors.add("javac failed: " + read(log));
+		}
+		return new ArrayList<>(errors);
+	}
+
 	/** The JDK running the tests (for JDK 8, java.home is its jre/ directory). */
 	static Path jdkHome() {
 		Path home = Paths.get(System.getProperty("java.home"));
@@ -53,12 +90,18 @@ final class TestSupport
 	 */
 	static void runTool(Path workDir, Path logDir, List<String> toolAndArgs)
 			throws IOException, InterruptedException {
+		runTool(workDir, logDir, toolAndArgs, jdk7rt());
+	}
+
+	/** Like runTool, analyzing against the given class library. */
+	static void runTool(Path workDir, Path logDir, List<String> toolAndArgs, String classLibrary)
+			throws IOException, InterruptedException {
 		String tool = toolAndArgs.get(0);
 		List<String> cmd = new ArrayList<>();
 		cmd.add(jdkHome().resolve("bin").resolve("java").toString());
 		cmd.addAll(Arrays.asList("-ea", "-cp", System.getProperty("java.class.path"), "ui." + tool));
 		if (!tool.equals("TexTable")) {
-			cmd.addAll(Arrays.asList("-j", "-bootclasspath", "-j", jdk7rt()));
+			cmd.addAll(Arrays.asList("-j", "-bootclasspath", "-j", classLibrary));
 		}
 		cmd.addAll(toolAndArgs.subList(1, toolAndArgs.size()));
 		Path log = Files.createTempFile(logDir, tool, ".log");

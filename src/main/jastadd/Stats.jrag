@@ -244,10 +244,13 @@ aspect Stats
 	}
 	
 	/** Returns true if node is a declaration declared with a
-	  * parameterized type from source */
+	  * parameterized type from source. Not a var local, whose type isn't
+	  * written, nor a lambda's parameter, whose type must match the lambda's
+	  * target: neither is VarJ's to choose (NewerJavaFeatures.jrag). */
 	syn boolean ASTNode.isPDecl() = false;
 	eq InfluenceNode.isPDecl() =
-		isFromSource() && type().containsParameterizedType();
+		isFromSource() && !getTypeAccess().isVar() && !isExplicitLambdaParameter(this)
+		&& type().containsParameterizedType();
 	
 	syn int ASTNode.numDecls() = 0;
 	eq InfluenceNode.numDecls() = 1;

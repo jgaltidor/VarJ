@@ -1,0 +1,200 @@
+import java.util.Set;
+
+/**
+ * Guards for Java 8–11 features (docs/known-unsafe-rewrites.md, issue 11).
+ * VarJ's rules cover the features of Java 7 and older: the influence graph has
+ * no node for a lambda's result or a method reference, so a rewrite could
+ * break code that uses them. Rather than model these features, VarJ keeps the
+ * declarations they read as they are:
+ *
+ *  L. Lambdas: the declarations that determine a lambda's target type (its
+ *     context, addTargetNodes) and the types of its results, and its
+ *     explicitly typed parameters, whose types must match the target's.
+ *     A lambda's parameters aren't counted as declarations in the stats
+ *     (isPDecl), nor are var locals: their types aren't VarJ's to choose.
+ *  M. Method references (expr::m, Type::m, C::new): their target type, as
+ *     for a lambda; the method or constructor referred to (its return and its
+ *     parameters); and for expr::m, the declarations that determine expr's
+ *     type.
+ *  V. var locals (also in an enhanced for): the local, and the declarations
+ *     that determine its initializer's (or the for's expression's) type.
+ *
+ * The features can't appear in Java 7 code, so results on it don't change.
+ * Like ConditionalBranches, the set is a lazy attribute, evaluated after phase
+ * 3 of Program.evaluateInPhases().
+ */
+aspect NewerJavaFeatures
+{
+	/** The source declarations that a lambda, a method reference or a var
+	 *  local reads the type of. */
+	syn lazy Set<InfluenceNode> Program.newerJavaFeatureNodes() {
+		Set<InfluenceNode> nodes = ASTUtils.createSet();
+		for (CompilationUnit unit : ASTUtils.getDefaultProgramQuery().getSrcCompilationUnits(this)) {
+			unit.collectNewerJavaFeatureNodes(nodes);
+		}
+		return nodes;
+	}
+
+	/** True if a lambda, a method reference or a var local reads this
+	 *  declaration's type. */
+	syn boolean InfluenceNode.affectsNewerJavaFeature() =
+		program().newerJavaFeatureNodes().contains(sourceDecl());
+
+	public void ASTNode.collectNewerJavaFeatureNodes(Set<InfluenceNode> nodes) {
+		for (int i = 0; i < getNumChild(); i++) {
+			getChild(i).collectNewerJavaFeatureNodes(nodes);
+		}
+	}
+
+	// L. Lambdas.
+	public void LambdaExpr.collectNewerJavaFeatureNodes(Set<InfluenceNode> nodes) {
+		addTargetNodes(this, nodes);
+		if (getLambdaParameters() instanceof DeclaredLambdaParameters) {
+			DeclaredLambdaParameters params = (DeclaredLambdaParameters) getLambdaParameters();
+			for (int i = 0; i < params.getNumParameter(); i++) {
+				nodes.add(params.getParameter(i).sourceDecl());
+			}
+		}
+		if (getLambdaBody() instanceof ExprLambdaBody) {
+			addNodesAffectingType(((ExprLambdaBody) getLambdaBody()).getExpr(), nodes);
+		} else {
+			((BlockLambdaBody) getLambdaBody()).getBlock().addLambdaResultNodes(nodes);
+		}
+		super.collectNewerJavaFeatureNodes(nodes);
+	}
+
+	/** The declarations that determine the types of the values a lambda's
+	 *  block body returns: not those of nested lambdas or classes. */
+	public void ASTNode.addLambdaResultNodes(Set<InfluenceNode> nodes) {
+		for (int i = 0; i < getNumChild(); i++) {
+			getChild(i).addLambdaResultNodes(nodes);
+		}
+	}
+	public void LambdaExpr.addLambdaResultNodes(Set<InfluenceNode> nodes) { }
+	public void TypeDecl.addLambdaResultNodes(Set<InfluenceNode> nodes) { }
+	public void ReturnStmt.addLambdaResultNodes(Set<InfluenceNode> nodes) {
+		if (hasResult()) {
+			addNodesAffectingType(getResult(), nodes);
+		}
+	}
+
+	/** True for an explicitly typed lambda parameter. (ExtendJ's
+	 *  enclosingLambda() is also set inside a lambda's body.) */
+	syn boolean ParameterDeclaration.isExplicitLambdaParameter() =
+		getParent() != null && getParent().getParent() instanceof DeclaredLambdaParameters;
+
+	/** For InfluenceNode's equations, which JastAdd copies into each class. */
+	public static boolean ASTNode.isExplicitLambdaParameter(Object node) {
+		return node instanceof ParameterDeclaration && ((ParameterDeclaration) node).isExplicitLambdaParameter();
+	}
+
+	// M. Method references.
+	public void MethodReference.collectNewerJavaFeatureNodes(Set<InfluenceNode> nodes) {
+		addTargetNodes(this, nodes);
+		TypeDecl target = targetType();
+		if (target.isFunctionalInterface()) {
+			addMethodNodes(targetMethod(target.functionDescriptor()), nodes);
+		}
+		super.collectNewerJavaFeatureNodes(nodes);
+	}
+
+	public void ExprMethodReference.collectNewerJavaFeatureNodes(Set<InfluenceNode> nodes) {
+		addNodesAffectingType(getExpr(), nodes);
+		super.collectNewerJavaFeatureNodes(nodes);
+	}
+
+	public void ConstructorReference.collectNewerJavaFeatureNodes(Set<InfluenceNode> nodes) {
+		addTargetNodes(this, nodes);
+		super.collectNewerJavaFeatureNodes(nodes);
+	}
+
+	public void ClassReference.collectNewerJavaFeatureNodes(Set<InfluenceNode> nodes) {
+		TypeDecl target = targetType();
+		if (target.isFunctionalInterface()) {
+			ConstructorDecl c = targetConstructor(target.functionDescriptor());
+			for (int i = 0; i < c.getNumParameter(); i++) {
+				nodes.add(c.getParameter(i).sourceDecl());
+			}
+		}
+		super.collectNewerJavaFeatureNodes(nodes);
+	}
+
+	/** A referenced method's return and parameters. */
+	public static void ASTNode.addMethodNodes(MethodDecl m, Set<InfluenceNode> nodes) {
+		if (m.isUnknown()) {
+			return;
+		}
+		nodes.add(m.sourceDecl());
+		for (int i = 0; i < m.getNumParameter(); i++) {
+			nodes.add(m.getParameter(i).sourceDecl());
+		}
+	}
+
+	// V. var locals.
+	public void VarDeclStmt.collectNewerJavaFeatureNodes(Set<InfluenceNode> nodes) {
+		if (getTypeAccess().isVar()) {
+			for (int i = 0; i < getNumDeclarator(); i++) {
+				nodes.add(getDeclarator(i).sourceDecl());
+				if (getDeclarator(i).hasInit()) {
+					addNodesAffectingType(getDeclarator(i).getInit(), nodes);
+				}
+			}
+		}
+		super.collectNewerJavaFeatureNodes(nodes);
+	}
+
+	public void EnhancedForStmt.collectNewerJavaFeatureNodes(Set<InfluenceNode> nodes) {
+		if (getVariableDecl().getTypeAccess().isVar()) {
+			nodes.add(getVariableDecl().sourceDecl());
+			addNodesAffectingType(getExpr(), nodes);
+		}
+		super.collectNewerJavaFeatureNodes(nodes);
+	}
+
+	/**
+	 * The declarations that determine a lambda's or method reference's target
+	 * type, from its context: its destination (a variable it initializes or is
+	 * assigned to, a method's return, the parameter it's passed to;
+	 * destinationNode() sees through parentheses and conditional branches);
+	 * as a call's argument, also the declarations that determine the types of
+	 * the call's receiver and of all its arguments, which decide the
+	 * parameter's type; and if the call is to a generic method or constructor,
+	 * or is a diamond, the call's own context, since its inference can use
+	 * the call's target type.
+	 */
+	public static void ASTNode.addTargetNodes(Expr e, Set<InfluenceNode> nodes) {
+		InfluenceNode dest = e.destinationNode();
+		if (dest != null) {
+			nodes.add(dest.sourceDecl());
+		}
+		ASTNode p = e.getParent();
+		while (p instanceof List || p instanceof Opt || p instanceof ParExpr || p instanceof ConditionalExpr) {
+			p = p.getParent();
+		}
+		if (p instanceof MethodAccess) {
+			MethodAccess call = (MethodAccess) p;
+			for (int i = 0; i < call.getNumArg(); i++) {
+				addNodesAffectingType(call.getArg(i), nodes);
+			}
+			if (call.isQualified()) {
+				addNodesAffectingType(call.qualifier(), nodes);
+			}
+			if (call.decl() instanceof GenericMethodDecl) {
+				addTargetNodes(call, nodes);
+			}
+		} else if (p instanceof ClassInstanceExpr) {
+			ClassInstanceExpr call = (ClassInstanceExpr) p;
+			for (int i = 0; i < call.getNumArg(); i++) {
+				addNodesAffectingType(call.getArg(i), nodes);
+			}
+			if (call.getAccess().isDiamond() || call.decl() instanceof GenericConstructorDecl) {
+				addTargetNodes(call, nodes);
+			}
+		} else if (p instanceof ConstructorAccess) {
+			ConstructorAccess call = (ConstructorAccess) p;
+			for (int i = 0; i < call.getNumArg(); i++) {
+				addNodesAffectingType(call.getArg(i), nodes);
+			}
+		}
+	}
+}
