@@ -947,9 +947,9 @@ decl	com.google.common.collect.EnumBiMap#create(java.util.Map)#local:bimap@68	re
 decl	com.google.common.collect.EnumBiMap#create(java.util.Map)#param0	rewritable	Map<K, V>	Map<K, V>
 decl	com.google.common.collect.EnumBiMap#create(java.util.Map)#return	rewritable	EnumBiMap<K, V>	EnumBiMap<K, V>
 decl	com.google.common.collect.EnumBiMap#inferKeyType(java.util.Map)#param0	rewritable	Map<K, ?>	Map<K, ?>
-decl	com.google.common.collect.EnumBiMap#inferKeyType(java.util.Map)#return	rewritable	Class<K>	Class<K>
+decl	com.google.common.collect.EnumBiMap#inferKeyType(java.util.Map)#return	fixed	Class<K>	Class<K>
 decl	com.google.common.collect.EnumBiMap#inferValueType(java.util.Map)#param0	rewritable	Map<?, V>	Map<?, V>
-decl	com.google.common.collect.EnumBiMap#inferValueType(java.util.Map)#return	rewritable	Class<V>	Class<V>
+decl	com.google.common.collect.EnumBiMap#inferValueType(java.util.Map)#return	fixed	Class<V>	Class<V>
 decl	com.google.common.collect.EnumBiMap#keyType	rewritable	Class<K>	Class<K>
 decl	com.google.common.collect.EnumBiMap#keyType()#return	rewritable	Class<K>	Class<K>
 decl	com.google.common.collect.EnumBiMap#valueType	rewritable	Class<V>	Class<V>
@@ -1225,7 +1225,7 @@ decl	com.google.common.collect.ImmutableList#construct(Object[])#return	rewritab
 decl	com.google.common.collect.ImmutableList#copyFromCollection(java.util.Collection)#local:list@296	rewritable	ImmutableList<E>	ImmutableList<E>
 decl	com.google.common.collect.ImmutableList#copyFromCollection(java.util.Collection)#param0	fixed	Collection<? extends E>	Collection<? extends E>
 decl	com.google.common.collect.ImmutableList#copyFromCollection(java.util.Collection)#return	fixed	ImmutableList<E>	ImmutableList<E>
-decl	com.google.common.collect.ImmutableList#copyOf(Object[])#return	rewritable	ImmutableList<E>	ImmutableList<E>
+decl	com.google.common.collect.ImmutableList#copyOf(Object[])#return	fixed	ImmutableList<E>	ImmutableList<E>
 decl	com.google.common.collect.ImmutableList#copyOf(java.lang.Iterable)#param0	fixed	Iterable<? extends E>	Iterable<? extends E>
 decl	com.google.common.collect.ImmutableList#copyOf(java.lang.Iterable)#return	rewritable	ImmutableList<E>	ImmutableList<E>
 decl	com.google.common.collect.ImmutableList#copyOf(java.util.Collection)#local:list@256	fixed	ImmutableList<E>	ImmutableList<E>
@@ -2078,7 +2078,7 @@ decl	com.google.common.collect.ListMultimap#replaceValues(java.lang.Object,java.
 decl	com.google.common.collect.Lists#addAllImpl(java.util.List,@primitive.int,java.lang.Iterable)#local:listIterator@905	rewritable	ListIterator<E>	ListIterator<E>
 decl	com.google.common.collect.Lists#addAllImpl(java.util.List,@primitive.int,java.lang.Iterable)#param0	rewritable	List<E>	List<E>
 decl	com.google.common.collect.Lists#addAllImpl(java.util.List,@primitive.int,java.lang.Iterable)#param2	rewritable	Iterable<? extends E>	Iterable<? extends E>
-decl	com.google.common.collect.Lists#asList(java.lang.Object,Object[])#return	rewritable	List<E>	List<E>
+decl	com.google.common.collect.Lists#asList(java.lang.Object,Object[])#return	fixed	List<E>	List<E>
 decl	com.google.common.collect.Lists#asList(java.lang.Object,java.lang.Object,Object[])#return	rewritable	List<E>	List<E>
 decl	com.google.common.collect.Lists#charactersOf(java.lang.CharSequence)#return	rewritable	List<Character>	List<Character>
 decl	com.google.common.collect.Lists#charactersOf(java.lang.String)#return	rewritable	ImmutableList<Character>	ImmutableList<Character>
@@ -2093,9 +2093,9 @@ decl	com.google.common.collect.Lists#listIteratorImpl(java.util.List,@primitive.
 decl	com.google.common.collect.Lists#listIteratorImpl(java.util.List,@primitive.int)#return	rewritable	ListIterator<E>	ListIterator<E>
 decl	com.google.common.collect.Lists#newArrayList()#return	rewritable	ArrayList<E>	ArrayList<E>
 decl	com.google.common.collect.Lists#newArrayList(Object[])#local:list@93	rewritable	ArrayList<E>	ArrayList<E>
-decl	com.google.common.collect.Lists#newArrayList(Object[])#return	rewritable	ArrayList<E>	ArrayList<E>
+decl	com.google.common.collect.Lists#newArrayList(Object[])#return	fixed	ArrayList<E>	ArrayList<E>
 decl	com.google.common.collect.Lists#newArrayList(java.lang.Iterable)#param0	fixed	Iterable<? extends E>	Iterable<? extends E>
-decl	com.google.common.collect.Lists#newArrayList(java.lang.Iterable)#return	rewritable	ArrayList<E>	ArrayList<E>
+decl	com.google.common.collect.Lists#newArrayList(java.lang.Iterable)#return	fixed	ArrayList<E>	ArrayList<E>
 decl	com.google.common.collect.Lists#newArrayList(java.util.Iterator)#local:list@137	rewritable	ArrayList<E>	ArrayList<E>
 decl	com.google.common.collect.Lists#newArrayList(java.util.Iterator)#param0	fixed	Iterator<? extends E>	Iterator<? extends E>
 decl	com.google.common.collect.Lists#newArrayList(java.util.Iterator)#return	fixed	ArrayList<E>	ArrayList<E>
@@ -2114,7 +2114,7 @@ decl	com.google.common.collect.Lists#subListImpl(java.util.List,@primitive.int,@
 decl	com.google.common.collect.Lists#subListImpl(java.util.List,@primitive.int,@primitive.int)#return	rewritable	List<E>	List<E>
 decl	com.google.common.collect.Lists#transform(java.util.List,com.google.common.base.Function)#param0	rewritable	List<F>	List<F>
 decl	com.google.common.collect.Lists#transform(java.util.List,com.google.common.base.Function)#param1	rewritable	Function<? super F, ? extends T>	Function<? super F, ? extends T>
-decl	com.google.common.collect.Lists#transform(java.util.List,com.google.common.base.Function)#return	rewritable	List<T>	List<T>
+decl	com.google.common.collect.Lists#transform(java.util.List,com.google.common.base.Function)#return	fixed	List<T>	List<T>
 decl	com.google.common.collect.Lists.#Anonymous#listIterator(@primitive.int)#return	fixed	ListIterator<E>	ListIterator<E>
 decl	com.google.common.collect.Lists.#Anonymous#listIterator(@primitive.int)#return	fixed	ListIterator<E>	ListIterator<E>
 decl	com.google.common.collect.Lists.AbstractListWrapper#<init>(java.util.List)#param0	rewritable	List<E>	List<E>
@@ -3088,7 +3088,7 @@ decl	com.google.common.collect.Sets#immutableEnumSet(java.lang.Iterable)#return	
 decl	com.google.common.collect.Sets#intersection(java.util.Set,java.util.Set)#local:inSet2@612	fixed	Predicate<Object>	Predicate<Object>
 decl	com.google.common.collect.Sets#intersection(java.util.Set,java.util.Set)#param0	fixed	Set<E>	Set<E>
 decl	com.google.common.collect.Sets#intersection(java.util.Set,java.util.Set)#param1	rewritable	Set<?>	Set<?>
-decl	com.google.common.collect.Sets#intersection(java.util.Set,java.util.Set)#return	rewritable	SetView<E>	SetView<E>
+decl	com.google.common.collect.Sets#intersection(java.util.Set,java.util.Set)#return	fixed	SetView<E>	SetView<E>
 decl	com.google.common.collect.Sets#makeComplementByHand(java.util.Collection,java.lang.Class)#local:result@375	rewritable	EnumSet<E>	EnumSet<E>
 decl	com.google.common.collect.Sets#makeComplementByHand(java.util.Collection,java.lang.Class)#param0	fixed	Collection<E>	Collection<E>
 decl	com.google.common.collect.Sets#makeComplementByHand(java.util.Collection,java.lang.Class)#param1	rewritable	Class<E>	Class<E>
@@ -3127,7 +3127,7 @@ decl	com.google.common.collect.Sets#symmetricDifference(java.util.Set,java.util.
 decl	com.google.common.collect.Sets#union(java.util.Set,java.util.Set)#local:set2minus1@553	rewritable	Set<? extends E>	Set<? extends E>
 decl	com.google.common.collect.Sets#union(java.util.Set,java.util.Set)#param0	rewritable	Set<? extends E>	Set<? extends E>
 decl	com.google.common.collect.Sets#union(java.util.Set,java.util.Set)#param1	rewritable	Set<? extends E>	Set<? extends E>
-decl	com.google.common.collect.Sets#union(java.util.Set,java.util.Set)#return	rewritable	SetView<E>	SetView<E>
+decl	com.google.common.collect.Sets#union(java.util.Set,java.util.Set)#return	fixed	SetView<E>	SetView<E>
 decl	com.google.common.collect.Sets.#Anonymous#containsAll(java.util.Collection)#param0	fixed	Collection<?>	Collection<?>
 decl	com.google.common.collect.Sets.#Anonymous#immutableCopy()#return	rewritable	ImmutableSet<E>	ImmutableSet<E>
 decl	com.google.common.collect.Sets.#Anonymous#iterator()#return	fixed	Iterator<E>	Iterator<E>
