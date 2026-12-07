@@ -18,6 +18,12 @@ import java.util.Set;
  *     type.
  *  V. var locals (also in an enhanced for): the local, and the declarations
  *     that determine its initializer's (or the for's expression's) type.
+ *  F. Functional interface methods (issue 13): the parameters of the method
+ *     a lambda or method reference implements, its target type's abstract
+ *     methods. An implicitly typed lambda's parameters take their types,
+ *     an explicitly typed one's must equal them, and a referenced method or
+ *     constructor must accept them. Their returns may change: a result only
+ *     needs to be assignable to the function type's result.
  *
  * The features can't appear in Java 7 code, so results on it don't change.
  * Like ConditionalBranches, the set is a lazy attribute, evaluated after phase
@@ -49,6 +55,7 @@ aspect NewerJavaFeatures
 	// L. Lambdas.
 	public void LambdaExpr.collectNewerJavaFeatureNodes(Set<InfluenceNode> nodes) {
 		addTargetNodes(this, nodes);
+		addFunctionalMethodNodes(targetType(), nodes);
 		if (getLambdaParameters() instanceof DeclaredLambdaParameters) {
 			DeclaredLambdaParameters params = (DeclaredLambdaParameters) getLambdaParameters();
 			for (int i = 0; i < params.getNumParameter(); i++) {
@@ -92,6 +99,7 @@ aspect NewerJavaFeatures
 	public void MethodReference.collectNewerJavaFeatureNodes(Set<InfluenceNode> nodes) {
 		addTargetNodes(this, nodes);
 		TypeDecl target = targetType();
+		addFunctionalMethodNodes(target, nodes);
 		if (target.isFunctionalInterface()) {
 			addMethodNodes(targetMethod(target.functionDescriptor()), nodes);
 		}
@@ -105,6 +113,7 @@ aspect NewerJavaFeatures
 
 	public void ConstructorReference.collectNewerJavaFeatureNodes(Set<InfluenceNode> nodes) {
 		addTargetNodes(this, nodes);
+		addFunctionalMethodNodes(targetType(), nodes);
 		super.collectNewerJavaFeatureNodes(nodes);
 	}
 
@@ -127,6 +136,23 @@ aspect NewerJavaFeatures
 		nodes.add(m.sourceDecl());
 		for (int i = 0; i < m.getNumParameter(); i++) {
 			nodes.add(m.getParameter(i).sourceDecl());
+		}
+	}
+
+	// F. Functional interface methods.
+	/** The parameters of a functional interface's abstract methods: all of
+	 *  them, since a function type can merge several methods with the same
+	 *  signature (interface Both extends Left, Right), each declared in its
+	 *  own interface. Their sourceDecl() is the declaration in the sources
+	 *  also when the target type is parameterized. */
+	public static void ASTNode.addFunctionalMethodNodes(TypeDecl target, Set<InfluenceNode> nodes) {
+		if (!(target instanceof InterfaceDecl) || !target.isFunctionalInterface()) {
+			return;
+		}
+		for (MethodDecl m : ((InterfaceDecl) target).collectAbstractMethods()) {
+			for (int i = 0; i < m.getNumParameter(); i++) {
+				nodes.add(m.getParameter(i).sourceDecl());
+			}
 		}
 	}
 

@@ -110,6 +110,11 @@ class UnsafeRewriteRegressionTest
 		// Fixed; arrayElementStoresFitTheElementType checks the rewrites.
 		"arraystore   | sig    | ",
 		"arraystore   | bodies | ",
+		// A functional interface's method, implemented by a lambda or a method
+		// reference (2026-12-07; issue 13). Fixed;
+		// functionalInterfaceMethodsKeepTheirParameters checks the rewrites.
+		"functionalmethods | sig    | ",
+		"functionalmethods | bodies | ",
 	})
 	void rewriteThenCompile(String input, String mode, String expectedErrors) throws Exception {
 		Path rewritten = rewrite(input, mode);
@@ -418,6 +423,19 @@ class UnsafeRewriteRegressionTest
 			"34: Box<? extends Number>[]"), edits());
 	}
 
+	/**
+	 * The parameters of the methods lambdas and method references implement
+	 * keep their types: Listener.on (and Printer.on, which overrides it),
+	 * Named.on, Factory.make, Left.on and Right.on. Maker.make's return still
+	 * changes.
+	 */
+	@ParameterizedTest(name = "{0}")
+	@CsvSource({"sig", "bodies"})
+	void functionalInterfaceMethodsKeepTheirParameters(String mode) throws Exception {
+		rewrite("functionalmethods", mode);
+		assertEquals(Arrays.asList("85: Box<? extends T>"), edits());
+	}
+
 	/** The rewrites in the -m file, as "line: new type", by line. */
 	private List<String> edits() throws Exception {
 		List<String> edits = new ArrayList<>();
@@ -435,12 +453,13 @@ class UnsafeRewriteRegressionTest
 		"-bootclasspath", TestSupport.jdk7rt());
 
 	/** The inputs that use Java 8 features, analyzed against JDK 8's class library. */
-	private static final List<String> JAVA8_INPUTS = Arrays.asList("lambdas", "methodrefs", "varlocals");
+	private static final List<String> JAVA8_INPUTS = Arrays.asList("lambdas", "methodrefs", "varlocals",
+		"functionalmethods");
 
 	/**
 	 * javac's errors in an input's sources: as Java 6 against JDK 7's class
-	 * library, except typevarparams (its diamond: Java 7), lambdas and
-	 * methodrefs (Java 8, with the tests' JDK 8), and varlocals (Java 11, with
+	 * library, except typevarparams (its diamond: Java 7), lambdas,
+	 * methodrefs and functionalmethods (Java 8, with the tests' JDK 8), and varlocals (Java 11, with
 	 * the JDK running Gradle).
 	 */
 	private List<String> javacErrors(String input, Path dir) throws Exception {
