@@ -94,7 +94,7 @@ The aspects follow the analysis pipeline (CLAUDE.md, "Architecture", has more de
 | Test | Checks |
 |---|---|
 | `EndToEndTest` | The legacy `test.sh`: each tool on `src/test/resources/unittests/`, compared with `experiments/baseline-legacy/test/`. Differences from the legacy tool are listed, with reasons, in `src/test/resources/baseline-differences.json`. |
-| `UnsafeRewriteRegressionTest` | The reduced examples in `src/test/resources/knownissues/`: the rewritten code compiles. Each example is a directory there (`varargsarguments`: unsafe rewrite 15). The Java 8 examples (`lambdas`, `methodrefs`, `functionalmethods`, `nestedinference`, `varlocals`) are analyzed against the test JDK's (JDK 8's) class library; `varlocals` is compiled at `--release 11` by the JDK running Gradle (`varj.newjdk`). |
+| `UnsafeRewriteRegressionTest` | The reduced examples in `src/test/resources/knownissues/`: the rewritten code compiles. Each example is a directory there (`varargsarguments`: unsafe rewrite 15; `parseerrors`: 16). The Java 8 examples (`lambdas`, `methodrefs`, `functionalmethods`, `nestedinference`, `parseerrors`, `varlocals`) are analyzed against the test JDK's (JDK 8's) class library; `varlocals` is compiled at `--release 11` by the JDK running Gradle (`varj.newjdk`). |
 | `LibraryRegressionTest` | The harness's `check` on each paper library with a reference run (JScience, Apache, Guava, Trove, JPaul): the results match `experiments/baseline-extendj/`. |
 | `CommandLineTest`, `ShowVarianceTest` | The `varj` commands and the rewriting tools' options. |
 

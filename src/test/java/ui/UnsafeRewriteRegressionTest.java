@@ -125,6 +125,11 @@ class UnsafeRewriteRegressionTest
 		// checks the rewrites.
 		"varargsarguments | sig    | ",
 		"varargsarguments | bodies | ",
+		// A file ExtendJ can't parse: Java 8's type annotations in type
+		// arguments (2026-12-08; issue 16). Fixed;
+		// filesThatDontParseKeepTheirTypes checks the rewrites.
+		"parseerrors  | sig    | ",
+		"parseerrors  | bodies | ",
 	})
 	void rewriteThenCompile(String input, String mode, String expectedErrors) throws Exception {
 		Path rewritten = rewrite(input, mode);
@@ -478,6 +483,18 @@ class UnsafeRewriteRegressionTest
 			"24: Source<? extends Object>"), edits());
 	}
 
+	/**
+	 * No declaration in a file with syntax errors is generalized
+	 * (Annotated.java, whose type annotations ExtendJ can't parse), nor one
+	 * that flows to it (Clean.passes); Clean.alone still is.
+	 */
+	@ParameterizedTest(name = "{0}")
+	@CsvSource({"sig", "bodies"})
+	void filesThatDontParseKeepTheirTypes(String mode) throws Exception {
+		rewrite("parseerrors", mode);
+		assertEquals(Arrays.asList("8: Iterator<? extends String>"), edits());
+	}
+
 	/** The rewrites in the -m file, as "line: new type", by line. */
 	private List<String> edits() throws Exception {
 		List<String> edits = new ArrayList<>();
@@ -496,12 +513,12 @@ class UnsafeRewriteRegressionTest
 
 	/** The inputs that use Java 8 features, analyzed against JDK 8's class library. */
 	private static final List<String> JAVA8_INPUTS = Arrays.asList("lambdas", "methodrefs", "varlocals",
-		"functionalmethods", "nestedinference");
+		"functionalmethods", "nestedinference", "parseerrors");
 
 	/**
 	 * javac's errors in an input's sources: as Java 6 against JDK 7's class
 	 * library, except typevarparams (its diamond: Java 7), lambdas,
-	 * methodrefs, functionalmethods and nestedinference (Java 8, with the
+	 * methodrefs, functionalmethods, nestedinference and parseerrors (Java 8, with the
 	 * tests' JDK 8), and varlocals (Java 11, with
 	 * the JDK running Gradle).
 	 */
