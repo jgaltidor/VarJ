@@ -141,6 +141,8 @@ aspect RewriteWildcardsBase
 	
 	public static boolean ASTNode.minimalRewriteCheck(InfluenceNode node) {
 		return node.isFromSource() &&
+		       // unsafe rewrite 16: see ParseErrors.jrag
+		       !node.inFileWithParseErrors() &&
 		       node.getTypeAccess().inferredTypeKeepsMethodVars() &&
 		       // unsafe rewrite 2: see ConditionalBranches.jrag
 		       !node.affectsConditionalBranchType() &&

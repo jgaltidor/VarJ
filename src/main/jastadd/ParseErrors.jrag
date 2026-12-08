@@ -1,0 +1,19 @@
+/**
+ * Files that didn't parse (docs/known-unsafe-rewrites.md, unsafe rewrite
+ * 16): no declaration in a compilation unit with syntax errors is
+ * generalized, nor any declaration that reaches one. ExtendJ's parser
+ * recovers from a syntax error by inventing or skipping tokens, so the tree
+ * VarJ analyzes and rewrites isn't the source: for Java 8's type
+ * annotations in type arguments, which ExtendJ can't parse,
+ * Iterator<Iterator<@Nullable String>> was rewritten to
+ * Iterator<? extends Iterator<Nullable<String>>>, dropping the annotation
+ * and naming a type that doesn't exist.
+ */
+aspect ParseErrors
+{
+	/** True if this declaration is in a source file with syntax errors. */
+	syn boolean InfluenceNode.inFileWithParseErrors() {
+		CompilationUnit unit = compilationUnit();
+		return unit != null && !unit.parseErrors().isEmpty();
+	}
+}

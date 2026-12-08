@@ -19,6 +19,7 @@ VarJ's rewrites are meant to make code more general while keeping it compiling. 
 | 13. A functional interface's method, implemented by a lambda or a method reference | both | Guava 33.8.0 (`RemovalListeners.java:44`, `CollectSpliterators.java:445`; Java 8, not in the paper's libraries) | **guarded** (branch `functional-interface-methods`) |
 | 14. A generic method's call passed to another generic call (Java 8's inference) | both | Guava 33.8.0 (`MultimapBuilder.java:333`; the paper's libraries have no such call whose return VarJ rewrote) | **fixed** (branch `nested-inference`) |
 | 15. Arguments after the first element of a variable arity invocation | both | a reduced example with a varargs call (Java 5) | **fixed** (branch `varargs-arguments`) |
+| 16. Files that don't parse (Java 8's type annotations in type arguments) | both | a reduced example with a type-use annotation (Java 8) | **fixed** (branch `parse-errors`) |
 
 **The principle behind the fixes (decided 2026-12-01).** VarJ's refactoring makes code more general *in a type-safe way*: a fix may give up rewrites, but it must not let VarJ make a rewrite that breaks compilation. Where a fix has to give up something, prefer giving up return-type generalizations: a method whose return type stays more specific is no less reusable, since its callers can still use the result anywhere they could before. Generalizing parameter types is what makes a method accept more arguments.
 
@@ -463,6 +464,24 @@ javac rejects the rewritten call: "method first in class VarargsArguments cannot
 **Why it's sound.** Each argument at position n-1 or later is assigned to an element of the varargs array, whose element type is the parameter's; the edge makes the argument's declaration change only together with the parameter, exactly as for position n-1. The varargs parameter itself is never generalized (issue 7), so those arguments keep their types.
 
 **Effect.** In the example, `callFirst`'s `b` and `c`, `callLead`'s `b` and `c`, and the arguments of `new VarargsArguments(a, b)` and `super(a, b)` keep their types; `lead`'s fixed parameter `x` and the `a` passed to it are still generalized.
+
+## 16. Files that don't parse (fixed)
+
+Found 2026-12-08 in a reduced example with a Java 8 type-use annotation (`knownissues/parseerrors/`):
+
+```java
+@Target(ElementType.TYPE_USE) @interface Nullable {}
+static Object nested(Iterator<Iterator<@Nullable String>> it) { ... }
+// rewritten to Iterator<? extends Iterator<Nullable<String>>>
+```
+
+ExtendJ's `java11` parser doesn't accept a type annotation in a type argument (`Iterator<@Nullable String>`) or a qualified type (`java.util.@Nullable Iterator<String>`): it reports "unexpected token "@"". VarJ said so ("the compiler reported errors") but went on, and the parser's error recovery had invented and skipped tokens, so the tree VarJ rewrote wasn't the source. The rewrite dropped the annotation and named a type `Nullable<String>` that doesn't exist. Other declarations of the file were rewritten too, and any syntax error could have the same effect.
+
+**Fix (done 2026-12-08):** no declaration in a compilation unit with syntax errors is generalized, nor any declaration that reaches one (`ParseErrors.jrag`, in `minimalRewriteCheck`). Files with only semantic errors (ExtendJ reports some on code javac accepts) are analyzed and rewritten as before.
+
+**Why it's sound.** A file that parsed is analyzed from its own text; a file that didn't keeps every declaration, and since every node a declaration reaches must pass the check, nothing outside it changes in a way that depends on it.
+
+**Effect.** In the example, nothing in `Annotated.java` changes (before: both of its methods), `Clean.passes`, whose parameter flows to `Annotated.plain`, keeps its type, and `Clean.alone` is still generalized. The paper's libraries all parse, so their results don't change. VarJ still can't analyze code with type annotations in type arguments; it now leaves those files alone.
 
 ## Lessons learned (2026-12-01 design discussion)
 
