@@ -8,7 +8,7 @@ Versions before 1.0.0 are only in git: the `VarLang_0_1` to `VarLang_0_15` tags 
 
 ## [Unreleased]
 
-## [1.0.0] - 2026-12-07
+## [1.0.0] - 2026-12-08
 
 The modernized VarJ: the 2014 analysis on the ExtendJ compiler, with a Gradle build, a devcontainer, a `varj` command, tests and CI. The roadmap (`docs/roadmap.md`) has the plan and the decisions behind it; each change below links to its pull request.
 
@@ -59,6 +59,7 @@ The modernized VarJ: the 2014 analysis on the ExtendJ compiler, with a Gradle bu
   - Values stored into array elements: `a[i] = p` didn't bound a parameter's type arguments in method-body analysis, because the destination's type is an array, so `p` could get a wildcard the element type doesn't accept; and the store's destination was taken from the left of a qualified name (`this` in `this.a[i]`), so it had no influence edge in either analysis. Now the destination is the indexed array's declaration, `p` is bounded by its element type, and a value stored into an array with no declaration (a cast, a conditional) keeps its type (issue 12). Apache's method-body results change: `TreeBidiMap.Node#K` becomes invariant, 4 rewrites fewer and 2 new (`experiments/explained-differences.md`, section 11) ([#37]).
   - Functional interface methods: a lambda or method reference implements its target type's method without a declaration of its own, so VarJ could generalize that method's parameters, and the lambda or reference no longer fit (an explicitly typed lambda's parameters must equal them, an implicitly typed one's body sees them, a referenced method must accept them). Now they keep their types; returns can still change (issue 13). The libraries' results don't change ([#38]).
   - Generic calls passed to generic calls: Java 8 infers a generic method's call together with the generic call it's an argument of, and javac can't do that once the inner method's return type has a wildcard (`take(lists())`, also in Java 5–7 code compiled as Java 8, such as `take2(pair(), "s")`). Now such a method's return keeps its type (issue 14). No rewrite in the paper's libraries changes; 6 returns in Apache and 9 in Guava go from rewritable to fixed, and the unit tests lose the 2 rewrites of `Lists.idItr` (`experiments/explained-differences.md`, section 12) ([#39]).
+  - Arguments in a variable arity invocation: every argument from position n-1 on flows to the varargs parameter, for methods and constructors; those after position n-1 flowed nowhere and could be generalized past what the parameter accepts (unsafe rewrite 15) ([#40]).
 - The rewrite-then-compile check read sources as ISO-8859-1 instead of UTF-8 and stopped type-checking after syntax errors, which hid errors ([#10]).
 - A Gradle deprecation warning from `build.gradle` (the `exceptionFormat` assignment) ([#19]).
 - **Compiler warnings in VarJ's own code**: Gson's deprecated `new JsonParser().parse(String)` is replaced with `JsonParser.parseString(String)`, which it calls, so parsing is unchanged; unused imports and an unused field are removed; and javac's `-Xlint:all` fall-through and `serialVersionUID` warnings are fixed without changing behavior. The warnings left are in `extendj/` and the generated compiler ([#23]).
@@ -101,3 +102,4 @@ The modernized VarJ: the 2014 analysis on the ExtendJ compiler, with a Gradle bu
 [#37]: https://github.com/jgaltidor/VarJ/pull/37
 [#38]: https://github.com/jgaltidor/VarJ/pull/38
 [#39]: https://github.com/jgaltidor/VarJ/pull/39
+[#40]: https://github.com/jgaltidor/VarJ/pull/40
