@@ -11,6 +11,8 @@ static <T> void addAndLog(Iterator<? extends T> itr, List<T> dest)    // after
 
 VarJ is the tool from the OOPSLA 2014 paper [*Refactoring Java Generics by Inferring Wildcards, In Practice*](http://dl.acm.org/citation.cfm?doid=2660193.2660203) by [John Altidor](https://jgaltidor.github.io/) and [Yannis Smaragdakis](https://yanniss.github.io/). It's written as [JastAdd](https://jastadd.org) aspects woven into the [ExtendJ](https://extendj.org) Java compiler.
 
+**For current Java, and in an IDE.** [wildj](https://github.com/jgaltidor/wildj) reimplements VarJ's analysis on the Eclipse JDT compiler, so it reads current Java (it gives up rewrites near the newer features it has no rules for yet), and [wildj-ide](https://github.com/jgaltidor/wildj-ide) is an Eclipse plugin built on it, on the [Eclipse Marketplace](https://marketplace.eclipse.org/content/wildj). They are separate projects: VarJ stays the paper's artifact, and the results in this repository are VarJ's.
+
 > **The 2014 version.** The paper's artifact-evaluation guide describes VarJ as it was in 2014. That version is at the `VarJ-oopsla14-aec` and `VarJ-pre-modernization` tags; see [`docs/oopsla14-artifact/`](docs/oopsla14-artifact/). The tools and expected results on `main` differ from it.
 
 ## Quick start
