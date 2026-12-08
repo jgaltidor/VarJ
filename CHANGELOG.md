@@ -8,6 +8,9 @@ Versions before 1.0.0 are only in git: the `VarLang_0_1` to `VarLang_0_15` tags 
 
 ## [Unreleased]
 
+### Changed
+- The README points to wildj, VarJ's analysis reimplemented on Eclipse JDT for current Java, and wildj-ide, its Eclipse plugin.
+
 ## [1.0.0] - 2026-12-08
 
 The modernized VarJ: the 2014 analysis on the ExtendJ compiler, with a Gradle build, a devcontainer, a `varj` command, tests and CI. The roadmap (`docs/roadmap.md`) has the plan and the decisions behind it; each change below links to its pull request.
