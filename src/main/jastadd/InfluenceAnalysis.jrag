@@ -307,30 +307,41 @@ aspect InfluenceAnalysis
 	syn List<ParameterDeclaration> MethodAccess.formalParameterList() =
 		decl().getParameterList();
 
-	syn lazy ParameterDeclaration MethodAccess.getParameter(int index) {
-		MethodDecl meth = decl();
-		int numParams = meth.getNumParameter();
-		if(numParams == 0 || index >= numParams) {
+	// The parameter an argument flows to. In a variable arity invocation,
+	// every argument from position n-1 on flows to the varargs parameter;
+	// before unsafe rewrite 15, those after position n-1 flowed nowhere and
+	// could be generalized past what the parameter accepts. ExtendJ's
+	// isVariableArity() is true only for its synthetic copy of a varargs
+	// method, so hasVarargsParameter() is asked too (unsafe rewrite 7).
+	syn lazy ParameterDeclaration MethodAccess.getParameter(int index) =
+		argumentParameter(decl().getParameterList(),
+			decl().isVariableArity() || decl().hasVarargsParameter(),
+			invokesVariableArityAsArray(), index);
+
+	syn lazy ParameterDeclaration ConstructorAccess.getParameter(int index) =
+		argumentParameter(decl().getParameterList(),
+			decl().isVariableArity() || decl().hasVarargsParameter(),
+			invokesVariableArityAsArray(), index);
+
+	syn lazy ParameterDeclaration ClassInstanceExpr.getParameter(int index) =
+		argumentParameter(decl().getParameterList(),
+			decl().isVariableArity() || decl().hasVarargsParameter(),
+			invokesVariableArityAsArray(), index);
+
+	/** The parameter in {@code params} that the argument at {@code index}
+	 *  flows to: the varargs parameter for every index from n-1 on, in a
+	 *  variable arity invocation; null past the parameters otherwise. */
+	public static ParameterDeclaration ASTNode.argumentParameter(
+			List<ParameterDeclaration> params, boolean varargs, boolean asArray,
+			int index) {
+		int numParams = params.getNumChild();
+		if (numParams == 0) {
 			return null;
 		}
-		int minNumArgs = (!meth.isVariableArity() || invokesVariableArityAsArray()) ?
-			numParams : Math.max(0, numParams-1);
-		return index < minNumArgs ?
-			meth.getParameter(index) : meth.getParameter(numParams-1);
-	}
-
-	syn lazy ParameterDeclaration ConstructorAccess.getParameter(int index) {
-		ConstructorDecl con = decl();
-		int numParams = con.getNumParameter();
-		return (numParams == 0 || index >= numParams) ?
-			null : con.getParameter(index);
-	}
-
-	syn lazy ParameterDeclaration ClassInstanceExpr.getParameter(int index) {
-		ConstructorDecl con = decl();
-		int numParams = con.getNumParameter();
-		return (numParams == 0 || index >= numParams) ?
-			null : con.getParameter(index);
+		if (varargs && !asArray && index >= numParams - 1) {
+			return params.getChild(numParams - 1);
+		}
+		return index < numParams ? params.getChild(index) : null;
 	}
 
 

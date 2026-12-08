@@ -175,3 +175,9 @@ Fifteen returns go from "rewritable" to "fixed" with the same type, the same in 
 Totals (both modes, `cls`): Apache `totalRewritablePDecls` down 6 (sig 2,112 to 2,106; bodies 2,066 to 2,060); Guava down 9 (sig 2,642 to 2,633; bodies 2,565 to 2,556).
 
 In VarJ's unit tests (`EndToEndTest`, against the legacy baseline), the rule removes the 2 rewrites of `Lists.idItr`'s parameter and return, in both modes (`src/test/resources/baseline-differences.json`). `idItr(idItr(...))` calls it as an argument of a generic call, and its parameter flows to its return. The rewrite compiled: the inner call's `T` comes from its argument, and the outer call doesn't need another one. The rule gives it up to stay simple, since telling such calls from the failing ones would mean reproducing Java 8's inference.
+
+## 13. Arguments of variable arity invocations
+
+The fix for unsafe rewrite 15 (2026-12-08, branch `varargs-arguments`; `docs/known-unsafe-rewrites.md`): in a variable arity invocation, every argument from position n-1 on flows to the varargs parameter, for methods and constructors; before, only the argument at position n-1 did. The reference run was updated with JAVA8_HOME set to JDK 8, as before. No rewrite, variance or per-item declaration changes in any library, in either analysis; Apache's, JScience's and Trove's results don't change (only `runningTime`).
+
+The only change is one more influence edge, from a declaration passed after position n-1 of a varargs call to the varargs parameter, which wasn't rewritable anyway: `totalFlowsTo` (`cls`) Guava method-body analysis 709,240 to 709,241, JPaul signatures 11,978 to 11,979 and method bodies 12,612 to 12,613. The averages the comparison table shows round the same.

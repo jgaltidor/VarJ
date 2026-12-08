@@ -18,6 +18,7 @@ VarJ's rewrites are meant to make code more general while keeping it compiling. 
 | 12. A value stored into an array element | method bodies (and signatures, for some forms) | Apache Commons Collections 4.6.0 (`TreeBidiMap.java:736`, `CompositeMap.java:206`; in the paper's libraries the affected rewrites happened to compile) | **fixed** (branch `array-element-store`) |
 | 13. A functional interface's method, implemented by a lambda or a method reference | both | Guava 33.8.0 (`RemovalListeners.java:44`, `CollectSpliterators.java:445`; Java 8, not in the paper's libraries) | **guarded** (branch `functional-interface-methods`) |
 | 14. A generic method's call passed to another generic call (Java 8's inference) | both | Guava 33.8.0 (`MultimapBuilder.java:333`; the paper's libraries have no such call whose return VarJ rewrote) | **fixed** (branch `nested-inference`) |
+| 15. Arguments after the first element of a variable arity invocation | both | a reduced example with a varargs call (Java 5) | **fixed** (branch `varargs-arguments`) |
 
 **The principle behind the fixes (decided 2026-12-01).** VarJ's refactoring makes code more general *in a type-safe way*: a fix may give up rewrites, but it must not let VarJ make a rewrite that breaks compilation. Where a fix has to give up something, prefer giving up return-type generalizations: a method whose return type stays more specific is no less reusable, since its callers can still use the result anywhere they could before. Generalizing parameter types is what makes a method accept more arguments.
 
@@ -441,6 +442,27 @@ static void java7() {
 **Why it's sound.** javac's failure needs a wildcard in the inner method's return type, put there by a rewrite, while the inner call's type arguments are inferred together with the outer call's. A call with explicit type arguments isn't inferred, a return type that doesn't mention the method's type parameters makes the call a standalone expression (JLS 15.12) with a proper type, and an outer call that infers nothing gives the inner call a target type without inference variables: in each case javac captures the wildcard of a type it already knows, as for any rewritten return. The rule keeps every other return as it is. It doesn't keep the outer call's parameter: a parameter that becomes `Src<? extends List<V>>` takes the unchanged `Src<List<V>>` as Guava's original code did. The inner call's arguments and the declarations they come from are left to the other rules, as for any call.
 
 **Effect.** In the example, the returns of `lists`, `pair`, `parens`, `diamond` and `box` keep their types, and three returns still change: `explicit` (called with type arguments), `fixed` (`<X> Src<List<String>> fixed(X x)`, a standalone call) and `plain` (passed to a method that isn't generic) (`ui.UnsafeRewriteRegressionTest.nestedInferenceKeepsTheInnerReturn`). With `--bodies`, VarJ didn't rewrite `pair` even before the rule: its value flows to `take2`'s unused `src`, which method-body analysis would make `Src<?>`, a rewrite VarJ refuses because it drops `V`. The rule gives up rewrites that compiled: in VarJ's unit tests, `Lists.idItr`'s parameter and return (`idItr(idItr(...))`, whose inner `T` its argument fixes, and the outer call doesn't push it), the only legacy rewrites a fix has removed (`src/test/resources/baseline-differences.json`, "rewrites"). In the paper's libraries no rewrite changes, in either analysis; 6 returns in Apache and 9 in Guava go from rewritable to fixed with the same type (`experiments/explained-differences.md`, section 12).
+
+## 15. Arguments after the first element of a variable arity invocation (fixed)
+
+Found 2026-12-08 in a reduced example with a varargs call. Reduced (`knownissues/varargsarguments/`):
+
+```java
+static Object first(Source<Object>... xs) { return xs[0].get(); }
+static Object callFirst(Source<Object> a, Source<Object> b) {
+	return first(a, b);   // b was rewritten to Source<? extends Object>
+}
+```
+
+javac rejects the rewritten call: "method first in class VarargsArguments cannot be applied to given types". `b` is an element of `first`'s array, whose element type `Source<Object>` doesn't accept a `Source<? extends Object>`.
+
+**The bug.** An argument flows to the parameter it's passed to (the influence graph's edge from the argument's declaration to the parameter). In a variable arity invocation, `MethodAccess.getParameter(i)` mapped only position n-1 to the varargs parameter: it returned null for any position past the number of parameters, before looking at varargs. So in `first(a, b)` only `a` was connected; `b` flowed nowhere and was generalized by its own uses. Constructor calls (`new`, `super(...)`, `this(...)`) didn't handle varargs at all.
+
+**Fix (done 2026-12-08):** in a variable arity invocation, every argument from position n-1 on flows to the varargs parameter, for methods and constructors (`argumentParameter` in `InfluenceAnalysis.jrag`). An array passed in the varargs position (`first(all)`) is the parameter itself, as before. Whether a method is varargs is asked with `hasVarargsParameter()` as well as ExtendJ's `isVariableArity()`, which is true only for ExtendJ's synthetic copy of a varargs method (issue 7).
+
+**Why it's sound.** Each argument at position n-1 or later is assigned to an element of the varargs array, whose element type is the parameter's; the edge makes the argument's declaration change only together with the parameter, exactly as for position n-1. The varargs parameter itself is never generalized (issue 7), so those arguments keep their types.
+
+**Effect.** In the example, `callFirst`'s `b` and `c`, `callLead`'s `b` and `c`, and the arguments of `new VarargsArguments(a, b)` and `super(a, b)` keep their types; `lead`'s fixed parameter `x` and the `a` passed to it are still generalized.
 
 ## Lessons learned (2026-12-01 design discussion)
 

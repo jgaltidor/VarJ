@@ -120,6 +120,11 @@ class UnsafeRewriteRegressionTest
 		// nestedInferenceKeepsTheInnerReturn checks the rewrites.
 		"nestedinference | sig    | ",
 		"nestedinference | bodies | ",
+		// Arguments after position n-1 in a variable arity invocation
+		// (2026-12-08; issue 15). Fixed; varargsArgumentsFlowToTheVarargsParameter
+		// checks the rewrites.
+		"varargsarguments | sig    | ",
+		"varargsarguments | bodies | ",
 	})
 	void rewriteThenCompile(String input, String mode, String expectedErrors) throws Exception {
 		Path rewritten = rewrite(input, mode);
@@ -456,6 +461,21 @@ class UnsafeRewriteRegressionTest
 			"74: Src<? extends List<V>>",
 			"84: Src<? extends List<String>>",
 			"94: Src<? extends List<V>>"), edits());
+	}
+
+	/**
+	 * Every argument from position n-1 on in a variable arity invocation
+	 * flows to the varargs parameter, so callFirst's b and c, callLead's b and
+	 * c, and the arguments of new and super() keep their types. lead's fixed
+	 * parameter x, and the a passed to it, are still generalized.
+	 */
+	@ParameterizedTest(name = "{0}")
+	@CsvSource({"sig", "bodies"})
+	void varargsArgumentsFlowToTheVarargsParameter(String mode) throws Exception {
+		rewrite("varargsarguments", mode);
+		assertEquals(Arrays.asList(
+			"23: Source<? extends Object>",
+			"24: Source<? extends Object>"), edits());
 	}
 
 	/** The rewrites in the -m file, as "line: new type", by line. */
