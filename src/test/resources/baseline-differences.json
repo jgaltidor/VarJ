@@ -1,22 +1,40 @@
 {
   "comment": [
     "Explained differences between the current tools and experiments/baseline-legacy/test/ (the legacy test.sh outputs).",
-    "Each entry overrides a value in the baseline's stats JSON before the tests compare. See experiments/explained-differences.md."
+    "Each \"stats\" entry overrides a value in the baseline's stats JSON before the tests compare; each \"rewrites\" entry lists edits (rewrite log lines) the baseline made that the current tools don't, by pair and mode. See experiments/explained-differences.md."
   ],
   "stats": {
     "sig": {
-      "reason": "Each declaration is counted once (Stats.jrag, Phase 6): Seller<P> owner in the member type Seller.Inventory was counted in both Seller and Seller.Inventory.",
+      "reason": "Each declaration is counted once (Stats.jrag, Phase 6): Seller<P> owner in the member type Seller.Inventory was counted in both Seller and Seller.Inventory. Unsafe rewrite 14's rule keeps idItr's return and parameter in Lists.java (see rewrites): 2 rewritable and rewritten declarations fewer, and 10 fewer rewritable flows.",
       "clsStats": {
-        "totalPDecls": 66, "totalRewritablePDecls": 65, "totalRewritten": 23,
-        "totalVDecls": 24, "totalRewritableVDecls": 23, "totalRewrittenVDecls": 23
+        "totalPDecls": 66, "totalRewritablePDecls": 63, "totalRewritten": 21,
+        "totalVDecls": 24, "totalRewritableVDecls": 21, "totalRewrittenVDecls": 21,
+        "totalRewritableFlowsTo": 19
       }
     },
     "bodies": {
       "reason": "Same as sig.",
       "clsStats": {
-        "totalPDecls": 66, "totalRewritablePDecls": 65, "totalRewritten": 34,
-        "totalVDecls": 24, "totalRewritableVDecls": 23, "totalRewrittenVDecls": 23
+        "totalPDecls": 66, "totalRewritablePDecls": 63, "totalRewritten": 32,
+        "totalVDecls": 24, "totalRewritableVDecls": 21, "totalRewrittenVDecls": 21,
+        "totalRewritableFlowsTo": 28
       }
+    }
+  },
+  "rewrites": {
+    "2_sig": {
+      "reason": "Unsafe rewrite 14's rule (docs/known-unsafe-rewrites.md): idItr's return is kept, because idItr(idItr(...)) calls it as an argument of a call that infers its type arguments, and so is its parameter, which flows to the return. The rewrite compiled; the rule gives it up to stay simple (experiments/explained-differences.md, section 12).",
+      "removed": [
+        "unittests/Lists.java|86|20|86|30|Iterator<T>|Iterator<? extends T>",
+        "unittests/Lists.java|86|38|86|48|Iterator<T>|Iterator<? extends T>"
+      ]
+    },
+    "2_bodies": {
+      "reason": "Same as 2_sig.",
+      "removed": [
+        "unittests/Lists.java|86|20|86|30|Iterator<T>|Iterator<? extends T>",
+        "unittests/Lists.java|86|38|86|48|Iterator<T>|Iterator<? extends T>"
+      ]
     }
   }
 }

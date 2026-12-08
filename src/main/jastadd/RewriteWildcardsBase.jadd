@@ -149,7 +149,9 @@ aspect RewriteWildcardsBase
 		       // unsafe rewrite 12: see ArrayElementStores.jrag
 		       !node.affectsUntrackedArrayStore() &&
 		       // lambdas, method references, var: see NewerJavaFeatures.jrag
-		       !node.affectsNewerJavaFeature();
+		       !node.affectsNewerJavaFeature() &&
+		       // unsafe rewrite 14: see NestedInference.jrag
+		       !node.affectsNestedInference();
 	}
 
 	syn boolean Access.inferredTypeKeepsMethodVars() =

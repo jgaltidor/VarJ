@@ -1,0 +1,89 @@
+import java.util.Set;
+
+/**
+ * Unsafe rewrite 14 (docs/known-unsafe-rewrites.md): a generic method's call
+ * passed to another generic call. When a call is a poly expression (JLS
+ * 15.12: a generic method called without type arguments, whose return type
+ * mentions its own type parameters) and an argument of a call that infers
+ * its own type arguments (a generic method or constructor called without
+ * type arguments, or a diamond), Java 8 infers both calls' type arguments
+ * together. If the inner method's return type has a wildcard, inference must
+ * capture it while the type arguments are still unknown, and javac gives up
+ * ("cannot infer type-variable(s)"). Java 7's inference, which typed the
+ * inner call by itself, accepted such rewrites, but Java 7 code is compiled
+ * as Java 8 or later today. So the inner method's return is not generalized.
+ *
+ * The set is a lazy attribute, evaluated after phase 3 of
+ * Program.evaluateInPhases(), outside any circular evaluation.
+ */
+aspect NestedInference
+{
+	/** The source methods whose returns a call nested in an inferred call
+	 *  reads. */
+	syn lazy Set<InfluenceNode> Program.nestedInferenceNodes() {
+		Set<InfluenceNode> nodes = ASTUtils.createSet();
+		for (CompilationUnit unit : ASTUtils.getDefaultProgramQuery().getSrcCompilationUnits(this)) {
+			unit.collectNestedInferenceNodes(nodes);
+		}
+		return nodes;
+	}
+
+	/** True if this declaration is the return of a generic method called as
+	 *  an argument of a call that infers its type arguments. */
+	syn boolean InfluenceNode.affectsNestedInference() =
+		program().nestedInferenceNodes().contains(sourceDecl());
+
+	public void ASTNode.collectNestedInferenceNodes(Set<InfluenceNode> nodes) {
+		for (int i = 0; i < getNumChild(); i++) {
+			getChild(i).collectNestedInferenceNodes(nodes);
+		}
+	}
+
+	/** isPolyExpression() is false for a call with type arguments
+	 *  (ParMethodAccess) and for a method whose return type doesn't mention
+	 *  its own type parameters. */
+	public void MethodAccess.collectNestedInferenceNodes(Set<InfluenceNode> nodes) {
+		if (invocationContext() && isPolyExpression() && enclosingCallInfers(this)) {
+			MethodDecl m = decl();
+			if (!m.isUnknown()) {
+				nodes.add(m.sourceDecl());
+			}
+		}
+		super.collectNestedInferenceNodes(nodes);
+	}
+
+	/**
+	 * True if the call that has e as an argument (through parentheses,
+	 * conditional branches and a qualified name) infers its type arguments:
+	 * a generic method or constructor called without type arguments, or a
+	 * diamond. A call's decl() is the generic method instantiated with the
+	 * inferred type arguments (ParMethodDecl), or, in a parameterized type, a
+	 * copy (MethodDeclSubstituted): original() is the generic declaration.
+	 * A raw call (RawMethodDecl) infers nothing.
+	 */
+	public static boolean ASTNode.enclosingCallInfers(Expr e) {
+		ASTNode p = e.getParent();
+		while (p instanceof Dot && ((Dot) p).getRight() == e) {
+			e = (Expr) p;
+			p = p.getParent();
+		}
+		while (p instanceof List || p instanceof Opt || p instanceof ParExpr || p instanceof ConditionalExpr) {
+			p = p.getParent();
+		}
+		if (p instanceof ClassInstanceExpr) {
+			ClassInstanceExpr call = (ClassInstanceExpr) p;
+			return call.getAccess().isDiamond() ||
+			       (!(call instanceof ParClassInstanceExpr) && call.decl().original() instanceof GenericConstructorDecl);
+		}
+		if (p instanceof MethodAccess) {
+			MethodDecl m = ((MethodAccess) p).decl();
+			return !(p instanceof ParMethodAccess) && !(m instanceof RawMethodDecl) &&
+			       m.original() instanceof GenericMethodDecl;
+		}
+		if (p instanceof ConstructorAccess) {
+			return !(p instanceof ParConstructorAccess) &&
+			       ((ConstructorAccess) p).decl().original() instanceof GenericConstructorDecl;
+		}
+		return false;
+	}
+}

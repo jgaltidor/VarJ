@@ -1,6 +1,6 @@
 # Known unsafe rewrites
 
-VarJ's rewrites are meant to make code more general while keeping it compiling. The experiment harness's rewrite-then-compile check (Phase 6) found four kinds of rewrites that break compilation (the fourth only after the check was fixed to type-check JScience, 2026-12-01); code review found two more (issues 5 and 6), a review of the overload rule's results on the libraries two more (issues 7 and 8, 2026-12-04), a review of the method-body rules one more (issue 9, 2026-12-05), work on generic calls one more (issue 10, 2026-12-06), code using Java 8 features one more (issue 11, 2026-12-06), running VarJ on a Java 8 library one more (issue 12, 2026-12-07), and code from Guava 33.8.0 one more (issue 13, 2026-12-07). Issues 1 to 6, 8, 9, 10 and 12 come from the 2014 analysis; issues 11 and 13 from Java 8–11 features that the 2014 analysis predates; issue 7 is in the 2026 overload rule (issue 3's fix), from an ExtendJ API that doesn't mean what its name says. Each one has a reduced example in `src/test/resources/knownissues/`, which `ui.UnsafeRewriteRegressionTest` checks. All of them are fixed, and the test checks that they stay fixed.
+VarJ's rewrites are meant to make code more general while keeping it compiling. The experiment harness's rewrite-then-compile check (Phase 6) found four kinds of rewrites that break compilation (the fourth only after the check was fixed to type-check JScience, 2026-12-01); code review found two more (issues 5 and 6), a review of the overload rule's results on the libraries two more (issues 7 and 8, 2026-12-04), a review of the method-body rules one more (issue 9, 2026-12-05), work on generic calls one more (issue 10, 2026-12-06), code using Java 8 features one more (issue 11, 2026-12-06), running VarJ on a Java 8 library one more (issue 12, 2026-12-07), code from Guava 33.8.0 one more (issue 13, 2026-12-07), and more code from it one more (issue 14, 2026-12-07). Issues 1 to 6, 8, 9, 10 and 12 come from the 2014 analysis; issues 11 and 13 from Java 8–11 features that the 2014 analysis predates; issue 14 from Java 8's type inference, which also applies to Java 5–7 code compiled as Java 8 or later; issue 7 is in the 2026 overload rule (issue 3's fix), from an ExtendJ API that doesn't mean what its name says. Each one has a reduced example in `src/test/resources/knownissues/`, which `ui.UnsafeRewriteRegressionTest` checks. All of them are fixed, and the test checks that they stay fixed.
 
 | Issue | Analysis | Found in | Status |
 |---|---|---|---|
@@ -17,6 +17,7 @@ VarJ's rewrites are meant to make code more general while keeping it compiling. 
 | 11. Lambdas, method references and `var` locals | both | reduced examples (Java 8 to 11; not in the libraries, which are Java 5–7) | **guarded** (branch `java8-guards`) |
 | 12. A value stored into an array element | method bodies (and signatures, for some forms) | Apache Commons Collections 4.6.0 (`TreeBidiMap.java:736`, `CompositeMap.java:206`; in the paper's libraries the affected rewrites happened to compile) | **fixed** (branch `array-element-store`) |
 | 13. A functional interface's method, implemented by a lambda or a method reference | both | Guava 33.8.0 (`RemovalListeners.java:44`, `CollectSpliterators.java:445`; Java 8, not in the paper's libraries) | **guarded** (branch `functional-interface-methods`) |
+| 14. A generic method's call passed to another generic call (Java 8's inference) | both | Guava 33.8.0 (`MultimapBuilder.java:333`; the paper's libraries have no such call whose return VarJ rewrote) | **fixed** (branch `nested-inference`) |
 
 **The principle behind the fixes (decided 2026-12-01).** VarJ's refactoring makes code more general *in a type-safe way*: a fix may give up rewrites, but it must not let VarJ make a rewrite that breaks compilation. Where a fix has to give up something, prefer giving up return-type generalizations: a method whose return type stays more specific is no less reusable, since its callers can still use the result anywhere they could before. Generalizing parameter types is what makes a method accept more arguments.
 
@@ -35,6 +36,7 @@ On top of the variance and influence analyses, a declaration is rewritten only i
 7. **Java 8–11 features (issue 11, implemented).** A declaration whose type a lambda, a method reference or a `var` local reads is not generalized (rules L, M and V in section 11).
 8. **Array elements (issue 12, implemented).** A value stored into an array element, `a[i] = v`, flows to the indexed array's declaration (`a` in `a[i]`, `this.a[i]` and `x.a[i]`, the method's return in `m()[i]`), and method-body analysis bounds a parameter stored there by the array's element type. If the array has no declaration (a cast or a conditional expression), the declarations that determine `v`'s type are not generalized.
 9. **Functional interface methods (issue 13, implemented).** The parameters of the method a lambda or method reference implements (its target type's abstract methods) are not generalized (rule F in section 13). Their returns still may be.
+10. **Generic calls passed to generic calls (issue 14, implemented).** The return of a generic method is not generalized if a call to it is a poly expression (a call without type arguments to a method whose return type mentions its own type parameters, JLS 15.12) and an argument of a call that infers its type arguments: a generic method or constructor called without type arguments, or a diamond.
 
 Sections 1 to 3 and "Unresolved calls" below define them precisely and explain why they're sound.
 
@@ -351,7 +353,7 @@ VarJ rewrote `x` to `Box<? extends String>`: its value flows to the lambda's res
 
 **Needed and defensive.** Without the guards, four rewrites in the examples fail (`result`, `blockResult`, `replace`, `supplier`). The other guarded cases compile with or without them (a lambda's target by itself, a referenced method's parameter, a method reference's qualifier, `var` locals, `knownissues/varlocals/`): those guards are defensive, kept until a precise rule shows they can go.
 
-**Not adopted: a rule for Java 8's inference of generic calls.** Keeping every inferred generic call's arguments, and its target for a poly expression, would give up many rewrites. The examples that seemed to need it fail under Java 7's javac too: they were issue 10. No example is known where a rewrite that Java 7's inference accepts fails under Java 8's; if one turns up, it gets its own rule.
+**Not adopted: a rule for Java 8's inference of generic calls.** Keeping every inferred generic call's arguments, and its target for a poly expression, would give up many rewrites. The examples that seemed to need it fail under Java 7's javac too: they were issue 10. No example is known where a rewrite that Java 7's inference accepts fails under Java 8's; if one turns up, it gets its own rule. (One did: issue 14, which has its own, narrower rule.)
 
 **Stats.** A `var` local's type isn't written, and a lambda parameter's must match its target, so neither is counted as a declaration (`isPDecl`).
 
@@ -411,6 +413,34 @@ A lambda or method reference implements its functional interface's method withou
 **Not covered:** a lambda whose target is an intersection type (`(Listener<K> & Serializable) box -> ...`): its target isn't an interface, and F skips it. ExtendJ doesn't read intersection casts (it reports `no field named Serializable is accessible`), so VarJ can't analyze such code anyway.
 
 **Effect.** In the example, the parameters of `Listener.on` (and `Printer.on`), `Named.on`, `Factory.make`, `Left.on` and `Right.on` keep their types, and only `Maker.make`'s return changes (`ui.UnsafeRewriteRegressionTest.functionalInterfaceMethodsKeepTheirParameters`). Without F, both analyses rewrite the parameters of `Listener.on`, `Named.on`, `Factory.make` and `Printer.on`, and 4 lambdas and references fail to compile. `Left.on` and `Right.on` weren't rewritten even without F: `Both` inherits both, neither more specific than the other, so the overload rule (condition 3) keeps them. For them F is defensive. The features can't appear in Java 7 code, so the libraries' results don't change.
+
+## 14. A generic method's call passed to another generic call (fixed)
+
+Found 2026-12-07 in code from Guava 33.8.0: `MultimapBuilder.java:333`, `Multimaps.newListMultimap(createMap(), LinkedListSupplier.instance())`, where VarJ rewrote `instance()`'s return from `Supplier<List<V>>` to `Supplier<? extends List<V>>`. Reduced (`knownissues/nestedinference/`, with a read-only, so covariant, `Src<T>`):
+
+```java
+static <V> Src<List<V>> lists() { ... }                   // rewritten: Src<? extends List<V>>
+static <V> List<V> take(Src<? extends List<V>> src) { ... }
+static <V> List<V> nested() {
+	return take(lists());   // error: cannot infer type-variable(s) V#1,CAP#1,V#2
+}
+
+static <V> Src<List<V>> pair() { ... }                    // rewritten: Src<? extends List<V>>
+static <V> void take2(Src<? extends List<V>> src, V v) { }
+static void java7() {
+	take2(pair(), "s");     // error: cannot infer type-variable(s) V#1,CAP#1,V#2
+}
+```
+
+**Java 8's inference.** Java 7 typed `lists()` by itself, as a standalone call: with nothing to infer `V` from, it became `Object`. Java 8 infers a poly expression's type arguments together with those of the call it's an argument of (JLS 18.5.2): `lists()`'s `V` is inferred from `take`'s parameter, and `take(lists())` compiles only as Java 8. With the rewritten return, inference must capture `? extends List<V>` while `V` is still an inference variable. javac then fixes the inner `V` to `Object` too early, as its message shows (`CAP#2 extends List<Object>`), and gives up when the outer call needs something else: `List<V>` for `take`, `String` for `take2`'s second argument. `take2(pair(), "s")` is valid Java 5–7 code, and its rewrite still compiles as Java 7 (javac 8's `-source 7`), but not as Java 8. javac can't compile at `-source 7` since JDK 20, so Java 7 code is usually compiled as Java 8 or later, and the rule applies to it too.
+
+**Which calls fail.** javac fails when the outer call pushes the inner call's type argument away from what the inner call would infer by itself. The example also fails through parentheses (`take((parens()))`), with a diamond (`new Holder<>(diamond())`, whose type argument comes from the target `Holder<String>`), and with the type variable itself as the type argument (`unbox(box())` with `<V> Box<V> box()` and `<V> V unbox(Box<? extends V> b)`, to a `String`). Arguments of the inner call don't settle it: `List<Object> h() { return take(listsOf("a")); }`, with `<V> Src<? extends List<V>> listsOf(V v)`, fails too. Telling the safe calls from the failing ones would mean reproducing Java 8's inference.
+
+**Fix (done 2026-12-07):** the return of a generic method called this way keeps its type (`NestedInference.jrag`, condition 10 above). The inner call is a poly expression in an invocation context (ExtendJ's `isPolyExpression()` and `invocationContext()`: a generic method called without type arguments, whose return type mentions its own type parameters), and the call it's an argument of, through parentheses, conditional branches and a qualified name, infers type arguments: a generic method or constructor called without type arguments, or a diamond.
+
+**Why it's sound.** javac's failure needs a wildcard in the inner method's return type, put there by a rewrite, while the inner call's type arguments are inferred together with the outer call's. A call with explicit type arguments isn't inferred, a return type that doesn't mention the method's type parameters makes the call a standalone expression (JLS 15.12) with a proper type, and an outer call that infers nothing gives the inner call a target type without inference variables: in each case javac captures the wildcard of a type it already knows, as for any rewritten return. The rule keeps every other return as it is. It doesn't keep the outer call's parameter: a parameter that becomes `Src<? extends List<V>>` takes the unchanged `Src<List<V>>` as Guava's original code did. The inner call's arguments and the declarations they come from are left to the other rules, as for any call.
+
+**Effect.** In the example, the returns of `lists`, `pair`, `parens`, `diamond` and `box` keep their types, and three returns still change: `explicit` (called with type arguments), `fixed` (`<X> Src<List<String>> fixed(X x)`, a standalone call) and `plain` (passed to a method that isn't generic) (`ui.UnsafeRewriteRegressionTest.nestedInferenceKeepsTheInnerReturn`). With `--bodies`, VarJ didn't rewrite `pair` even before the rule: its value flows to `take2`'s unused `src`, which method-body analysis would make `Src<?>`, a rewrite VarJ refuses because it drops `V`. The rule gives up rewrites that compiled: in VarJ's unit tests, `Lists.idItr`'s parameter and return (`idItr(idItr(...))`, whose inner `T` its argument fixes, and the outer call doesn't push it), the only legacy rewrites a fix has removed (`src/test/resources/baseline-differences.json`, "rewrites"). In the paper's libraries no rewrite changes, in either analysis; 6 returns in Apache and 9 in Guava go from rewritable to fixed with the same type (`experiments/explained-differences.md`, section 12).
 
 ## Lessons learned (2026-12-01 design discussion)
 

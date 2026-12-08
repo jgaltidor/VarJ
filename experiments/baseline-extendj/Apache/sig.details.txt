@@ -402,7 +402,7 @@ decl	org.apache.commons.collections15.ListUtils#intersection(java.util.List,java
 decl	org.apache.commons.collections15.ListUtils#intersection(java.util.List,java.util.List)#local:result@61	rewritable	ArrayList<E>	ArrayList<E>
 decl	org.apache.commons.collections15.ListUtils#intersection(java.util.List,java.util.List)#param0	rewritable	List<? extends E>	List<? extends E>
 decl	org.apache.commons.collections15.ListUtils#intersection(java.util.List,java.util.List)#param1	rewritable	List<? extends E>	List<? extends E>
-decl	org.apache.commons.collections15.ListUtils#intersection(java.util.List,java.util.List)#return	rewritable	List<E>	List<E>
+decl	org.apache.commons.collections15.ListUtils#intersection(java.util.List,java.util.List)#return	fixed	List<E>	List<E>
 decl	org.apache.commons.collections15.ListUtils#isEqualList(java.util.Collection,java.util.Collection)#local:it1@167	rewritable	Iterator<? extends E>	Iterator<? extends E>
 decl	org.apache.commons.collections15.ListUtils#isEqualList(java.util.Collection,java.util.Collection)#local:it2@168	rewritable	Iterator<? extends E>	Iterator<? extends E>
 decl	org.apache.commons.collections15.ListUtils#isEqualList(java.util.Collection,java.util.Collection)#param0	rewritable	Collection<? extends E>	Collection<? extends E>
@@ -432,7 +432,7 @@ decl	org.apache.commons.collections15.ListUtils#typedList(java.util.List,java.la
 decl	org.apache.commons.collections15.ListUtils#union(java.util.List,java.util.List)#local:result@125	rewritable	ArrayList<E>	ArrayList<E>
 decl	org.apache.commons.collections15.ListUtils#union(java.util.List,java.util.List)#param0	rewritable	List<? extends E>	List<? extends E>
 decl	org.apache.commons.collections15.ListUtils#union(java.util.List,java.util.List)#param1	rewritable	List<? extends E>	List<? extends E>
-decl	org.apache.commons.collections15.ListUtils#union(java.util.List,java.util.List)#return	rewritable	List<E>	List<E>
+decl	org.apache.commons.collections15.ListUtils#union(java.util.List,java.util.List)#return	fixed	List<E>	List<E>
 decl	org.apache.commons.collections15.ListUtils#unmodifiableList(java.util.List)#param0	rewritable	List<E>	List<E>
 decl	org.apache.commons.collections15.ListUtils#unmodifiableList(java.util.List)#return	rewritable	List<E>	List<E>
 decl	org.apache.commons.collections15.MapUtils#EMPTY_MAP	rewritable	Map	Map
@@ -958,13 +958,13 @@ decl	org.apache.commons.collections15.bidimap.TreeBidiMap#doToString(@primitive.
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap#entrySet	rewritable	Set	Set
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap#entrySet()#return	fixed	Set<Map.Entry<K, V>>	Set<Map.Entry<K, V>>
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap#getGrandParent(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#param0	rewritable	Node<K, V>	Node<K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#getGrandParent(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#return	rewritable	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#getGrandParent(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#return	fixed	Node<K, V>	Node<K, V>
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap#getLeftChild(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#param0	fixed	Node<K, V>	Node<K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#getLeftChild(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#return	rewritable	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#getLeftChild(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#return	fixed	Node<K, V>	Node<K, V>
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap#getParent(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#param0	fixed	Node<K, V>	Node<K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#getParent(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#return	rewritable	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#getParent(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#return	fixed	Node<K, V>	Node<K, V>
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap#getRightChild(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#param0	fixed	Node<K, V>	Node<K, V>
-decl	org.apache.commons.collections15.bidimap.TreeBidiMap#getRightChild(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#return	rewritable	Node<K, V>	Node<K, V>
+decl	org.apache.commons.collections15.bidimap.TreeBidiMap#getRightChild(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#return	fixed	Node<K, V>	Node<K, V>
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap#greatestNode(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#local:rval@773	rewritable	Node<K, V>	Node<K, V>
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap#greatestNode(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#param0	rewritable	Node<K, V>	Node<K, V>
 decl	org.apache.commons.collections15.bidimap.TreeBidiMap#greatestNode(org.apache.commons.collections15.bidimap.TreeBidiMap.Node,@primitive.int)#return	rewritable	Node<K, V>	Node<K, V>

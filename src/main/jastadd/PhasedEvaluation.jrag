@@ -35,6 +35,7 @@ import java.util.Set;
  *    Reachability.jrag).
  * Then the inputs of the rewrite check that need the whole program
  * (conditionalBranchNodes, unresolvedCallNodes, untrackedArrayStoreNodes,
+ * nestedInferenceNodes,
  * parametersMayGeneralize).
  * The tools then read these cached values. The rewrite check (isRewritable)
  * is no longer circular, and the only fixpoints left are the variance
@@ -79,6 +80,7 @@ aspect PhasedEvaluation
 		conditionalBranchNodes();
 		unresolvedCallNodes();
 		untrackedArrayStoreNodes();
+		nestedInferenceNodes();
 		for (CompilationUnit unit : units) {
 			unit.precomputeOverloads();
 		}

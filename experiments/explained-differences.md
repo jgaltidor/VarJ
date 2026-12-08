@@ -163,3 +163,15 @@ The fix for unsafe rewrite 12 (2026-12-07, branch `array-element-store`; `docs/k
 - **Two new rewrites.** `ChainedClosure.getInstance(Closure<? super T>, Closure<? super T>)` stores its parameters into an array (`new Closure[]{closure1, closure2}`), and `PredicateUtils.eitherPredicate` and `neitherPredicate` do the same with theirs. Their use-site variables are now bounded by the array's element type, `? super T`, which they already have, so they can't change: their status goes from "fixed" to "rewritable" with the same type. They no longer hold back what's passed to them, so `ClosureUtils.chainedClosure(Closure<T>, Closure<T>)`'s parameters become `Closure<? super T>`.
 
 Totals (Apache, method-body analysis, `cls`): `totalRewritten` 300 to 298, `totalRewritablePDecls` 1,997 to 2,066, `totalVDecls` 1,078 to 994, `totalRewritableVDecls` 666 to 658, `totalRewrittenVDecls` 285 to 281, `totalCoVar` and `totalCoVarParams` 37 to 36, `totalInVarParams` 327 to 328, `totalOverSpecified` 142 to 118, `totalFlowsTo` 237,656 to 189,858, `totalRewritableFlowsTo` 913 to 916.
+
+## 12. Generic calls passed to generic calls
+
+The fix for unsafe rewrite 14 (2026-12-07, branch `nested-inference`; `docs/known-unsafe-rewrites.md`): the return of a generic method keeps its type when a call to it is a poly expression and an argument of a call that infers its type arguments, because Java 8 infers the two calls together and javac can't capture a wildcard in the inner return type while doing so. The reference run was updated with JAVA8_HOME set to JDK 8, as before. No rewrite changes in any library, in either analysis, and no variance changes; JScience's, Trove's and JPaul's results don't change (only `runningTime`).
+
+Fifteen returns go from "rewritable" to "fixed" with the same type, the same in both modes. None was rewritten: its type has no type argument VarJ could generalize. Each is called as an argument of a generic call:
+- Apache (6): `ListUtils.intersection` and `union`, and `TreeBidiMap`'s `getGrandParent`, `getLeftChild`, `getParent` and `getRightChild` (in `TreeBidiMap`, for example, `getParent(getParent(node, index), index)`).
+- Guava (9): `EnumBiMap.inferKeyType` and `inferValueType`, `ImmutableList.copyOf(Object[])`, `Lists.asList(Object, Object[])`, `Lists.newArrayList(Object[])` and `newArrayList(Iterable)`, `Lists.transform`, and `Sets.intersection` and `union`.
+
+Totals (both modes, `cls`): Apache `totalRewritablePDecls` down 6 (sig 2,112 to 2,106; bodies 2,066 to 2,060); Guava down 9 (sig 2,642 to 2,633; bodies 2,565 to 2,556).
+
+In VarJ's unit tests (`EndToEndTest`, against the legacy baseline), the rule removes the 2 rewrites of `Lists.idItr`'s parameter and return, in both modes (`src/test/resources/baseline-differences.json`). `idItr(idItr(...))` calls it as an argument of a generic call, and its parameter flows to its return. The rewrite compiled: the inner call's `T` comes from its argument, and the outer call doesn't need another one. The rule gives it up to stay simple, since telling such calls from the failing ones would mean reproducing Java 8's inference.

@@ -123,12 +123,42 @@ class EndToEndTest
 		run(args);
 
 		// The legacy tool's log order varies between runs: compare sorted lines.
-		assertEquals(sortedLines(baseline.resolve("rewriteinfo" + name + ".txt")), sortedLines(log),
-			"rewrite log");
+		List<String> expectedLog = new ArrayList<>(sortedLines(baseline.resolve("rewriteinfo" + name + ".txt")));
 		// The legacy tool wrote unittests/X.java; paths are now relative to the input.
-		assertEquals(javaSources(baseline.resolve("rewrittenSources" + name).resolve("unittests")),
-			javaSources(dir), "rewritten sources");
+		Map<String, String> expectedSources =
+			javaSources(baseline.resolve("rewrittenSources" + name).resolve("unittests"));
+		removeExplainedRewrites(name, expectedLog, expectedSources);
+		assertEquals(expectedLog, sortedLines(log), "rewrite log");
+		assertEquals(expectedSources, javaSources(dir), "rewritten sources");
 		assertCompiles(dir);
+	}
+
+	/**
+	 * Applies the explained differences in baseline-differences.json's
+	 * "rewrites" for one pair and mode: each listed edit (a rewrite log line)
+	 * is removed from the expected log, and undone in the expected rewritten
+	 * sources, by replacing the first occurrence of its new type with its old
+	 * type on its line.
+	 */
+	static void removeExplainedRewrites(String name, List<String> log, Map<String, String> sources)
+			throws IOException {
+		JsonObject rewrites = parse(resources.resolve("baseline-differences.json"))
+			.getAsJsonObject().getAsJsonObject("rewrites");
+		if (rewrites == null || !rewrites.has(name)) {
+			return;
+		}
+		for (JsonElement e : rewrites.getAsJsonObject(name).getAsJsonArray("removed")) {
+			String edit = e.getAsString();
+			assertTrue(log.remove(edit), "not in the baseline's rewrite log: " + edit);
+			String[] f = edit.split("\\|");
+			String file = f[0].substring("unittests/".length());
+			String[] lines = sources.get(file).split("\n", -1);
+			int i = Integer.parseInt(f[1]) - 1;
+			assertTrue(lines[i].contains(f[6]), "not on line " + f[1] + " of " + file + ": " + f[6]);
+			lines[i] = lines[i].replaceFirst(java.util.regex.Pattern.quote(f[6]),
+				java.util.regex.Matcher.quoteReplacement(f[5]));
+			sources.put(file, String.join("\n", lines));
+		}
 	}
 
 	static Stream<Arguments> rewrite() {

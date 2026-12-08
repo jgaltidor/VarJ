@@ -115,6 +115,11 @@ class UnsafeRewriteRegressionTest
 		// functionalInterfaceMethodsKeepTheirParameters checks the rewrites.
 		"functionalmethods | sig    | ",
 		"functionalmethods | bodies | ",
+		// A generic method's call passed to another generic call, inferred
+		// together under Java 8 (2026-12-07; issue 14). Fixed;
+		// nestedInferenceKeepsTheInnerReturn checks the rewrites.
+		"nestedinference | sig    | ",
+		"nestedinference | bodies | ",
 	})
 	void rewriteThenCompile(String input, String mode, String expectedErrors) throws Exception {
 		Path rewritten = rewrite(input, mode);
@@ -436,6 +441,23 @@ class UnsafeRewriteRegressionTest
 		assertEquals(Arrays.asList("85: Box<? extends T>"), edits());
 	}
 
+	/**
+	 * The returns of generic methods called as arguments of calls that infer
+	 * their type arguments keep their types: lists, pair, parens, diamond and
+	 * box. A call with type arguments (explicit), a return type that doesn't
+	 * mention the method's type parameters (fixed) and a call passed to a
+	 * method that isn't generic (plain) still change.
+	 */
+	@ParameterizedTest(name = "{0}")
+	@CsvSource({"sig", "bodies"})
+	void nestedInferenceKeepsTheInnerReturn(String mode) throws Exception {
+		rewrite("nestedinference", mode);
+		assertEquals(Arrays.asList(
+			"74: Src<? extends List<V>>",
+			"84: Src<? extends List<String>>",
+			"94: Src<? extends List<V>>"), edits());
+	}
+
 	/** The rewrites in the -m file, as "line: new type", by line. */
 	private List<String> edits() throws Exception {
 		List<String> edits = new ArrayList<>();
@@ -454,12 +476,13 @@ class UnsafeRewriteRegressionTest
 
 	/** The inputs that use Java 8 features, analyzed against JDK 8's class library. */
 	private static final List<String> JAVA8_INPUTS = Arrays.asList("lambdas", "methodrefs", "varlocals",
-		"functionalmethods");
+		"functionalmethods", "nestedinference");
 
 	/**
 	 * javac's errors in an input's sources: as Java 6 against JDK 7's class
 	 * library, except typevarparams (its diamond: Java 7), lambdas,
-	 * methodrefs and functionalmethods (Java 8, with the tests' JDK 8), and varlocals (Java 11, with
+	 * methodrefs, functionalmethods and nestedinference (Java 8, with the
+	 * tests' JDK 8), and varlocals (Java 11, with
 	 * the JDK running Gradle).
 	 */
 	private List<String> javacErrors(String input, Path dir) throws Exception {
