@@ -9,6 +9,7 @@ Versions before 1.0.0 are only in git: the `VarLang_0_1` to `VarLang_0_15` tags 
 ## [Unreleased]
 
 ### Changed
+- CI's `ci` job passes when every other job passed or was skipped, and `main`'s ruleset requires it before a merge. Changes to docs alone now skip CI's jobs, not the whole workflow, so the check still reports.
 - The README points to wildj, VarJ's analysis reimplemented on Eclipse JDT for current Java, and wildj-ide, its Eclipse plugin.
 
 ## [1.0.0] - 2026-12-08

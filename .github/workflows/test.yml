@@ -3,40 +3,59 @@
 # which checks every library with a reference run (all but Java) against
 # experiments/baseline-extendj/.
 #
-# It runs only when a change touches something the tests build or read: the
-# implementation, the build, the test inputs and reference results, the
-# scripts CI runs, and this file. Changes to docs and other Markdown files
-# alone skip it. To run it anyway, use "Run workflow" on the Actions tab.
+# Every pull request and push to main runs the workflow, but its jobs run
+# only when the change touches something the build or the tests read (the
+# list in the changes job); for changes to Markdown files alone they're
+# skipped. The ci job passes when every other job passed or was skipped: it's
+# the check that main's "Require PRs on main" ruleset requires before a merge
+# (a skipped job counts as passing; a workflow skipped by a paths filter
+# reports no check at all, so a required check would wait forever). To run
+# every job anyway, use "Run workflow" on the Actions tab.
 name: test
 
 on:
   pull_request:
-    paths: &paths
-      - 'src/**'
-      - 'extendj'
-      - 'build.gradle'
-      - 'settings.gradle'
-      - 'gradle/**'
-      - 'gradlew'
-      - 'analyzed_libs/**'
-      - 'experiments/**'
-      - 'examples/**'
-      - 'scripts/demo.sh'
-      - 'scripts/demo-app.sh'
-      - 'scripts/experiments.py'
-      - 'tools/fetch-jdk7-rt.sh'
-      - '.github/workflows/test.yml'
-      - '!**/*.md'
   push:
     branches: [main]
-    paths: *paths
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
+  # Whether the change touches code: the files that changed between the base
+  # (the pull request's base, or the commit before a push) and this commit.
+  # Everything runs on "Run workflow", or when the base can't be fetched.
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      code: ${{ steps.diff.outputs.code }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - id: diff
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          code=true
+          if [ "$EVENT" != workflow_dispatch ] && [ -n "$BASE" ] \
+              && [ "$BASE" != 0000000000000000000000000000000000000000 ] \
+              && git fetch -q --depth=1 origin "$BASE"; then
+            code=false
+            while read -r file; do
+              case "$file" in
+                *.md) ;;
+                src/*|extendj|build.gradle|settings.gradle|gradle/*|gradlew|analyzed_libs/*|experiments/*|examples/*|scripts/demo.sh|scripts/demo-app.sh|scripts/experiments.py|tools/fetch-jdk7-rt.sh|.github/workflows/test.yml) code=true ;;
+              esac
+            done < <(git diff --name-only "$BASE" HEAD)
+          fi
+          echo "code=$code" | tee -a "$GITHUB_OUTPUT"
+
   test:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
@@ -97,3 +116,19 @@ jobs:
           path: |
             build/reports/tests/test
             build/test-results/test
+
+  # The check main's ruleset requires: it fails if any job failed or was
+  # cancelled, and passes if each passed or was skipped.
+  ci:
+    if: always()
+    needs: [changes, test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "Results: $RESULTS"
+          case " $RESULTS " in
+            *" failure "*|*" cancelled "*) exit 1 ;;
+          esac
