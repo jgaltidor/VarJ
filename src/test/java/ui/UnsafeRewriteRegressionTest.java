@@ -130,6 +130,10 @@ class UnsafeRewriteRegressionTest
 		// filesThatDontParseKeepTheirTypes checks the rewrites.
 		"parseerrors  | sig    | ",
 		"parseerrors  | bodies | ",
+		// An enum constant's arguments (2026-12-11; issue 17). Fixed;
+		// enumConstantArgumentsFlowToTheConstructor checks the rewrites.
+		"enumconstants | sig    | ",
+		"enumconstants | bodies | ",
 	})
 	void rewriteThenCompile(String input, String mode, String expectedErrors) throws Exception {
 		Path rewritten = rewrite(input, mode);
@@ -493,6 +497,20 @@ class UnsafeRewriteRegressionTest
 	void filesThatDontParseKeepTheirTypes(String mode) throws Exception {
 		rewrite("parseerrors", mode);
 		assertEquals(Arrays.asList("8: Iterator<? extends String>"), edits());
+	}
+
+	/**
+	 * An enum constant's arguments flow to the enum's constructor: PLAIN,
+	 * BODY, FIRST and SECOND keep their types; FREE and Free's parameter,
+	 * which can change together, are generalized.
+	 */
+	@ParameterizedTest(name = "{0}")
+	@CsvSource({"sig", "bodies"})
+	void enumConstantArgumentsFlowToTheConstructor(String mode) throws Exception {
+		rewrite("enumconstants", mode);
+		assertEquals(Arrays.asList(
+			"32: Source<? extends Number>",
+			"63: Source<? extends Number>"), edits());
 	}
 
 	/** The rewrites in the -m file, as "line: new type", by line. */

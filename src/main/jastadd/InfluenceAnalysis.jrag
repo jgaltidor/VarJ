@@ -38,6 +38,51 @@ aspect InfluenceAnalysis
 
 	eq ClassInstanceExpr.getArg(int i).destinationNode() = getParameter(i);
 
+	// An enum constant's arguments (A(x)) are passed to the enum's
+	// constructor, as new E(x) would be; before unsafe rewrite 17 they flowed
+	// nowhere.
+	eq EnumConstant.getArg(int i).destinationNode() = enumConstantParameter(i);
+
+	/** The parameter of the enum's constructor that the argument at index i
+	 *  is passed to, as in argumentParameter; null if the constructor can't
+	 *  be found (UnresolvedCalls.jrag then keeps the argument's declarations). */
+	syn ParameterDeclaration EnumConstant.enumConstantParameter(int i) {
+		ConstructorDecl decl = enumConstructor();
+		if (decl == null) {
+			return null;
+		}
+		// ExtendJ resolves the constant to the constructor it transformed (with
+		// the name and ordinal as two more parameters), or for a variable arity
+		// invocation to a copy of that one.
+		ConstructorDecl transformed = decl.original();
+		for (ConstructorDecl c : hostType().constructors()) {
+			if (c.isOriginalEnumConstructor() && c.transformed() == transformed) {
+				boolean varargs = decl.isVariableArity() || c.hasVarargsParameter();
+				boolean asArray = c.hasVarargsParameter() && !decl.isVariableArity();
+				return argumentParameter(c.getParameterList(), varargs, asArray, i);
+			}
+		}
+		return null;
+	}
+
+	/** The constructor an enum constant calls: its initializer's, or with a
+	 *  class body (A(x) { ... }), the one the body's constructor calls. */
+	syn ConstructorDecl EnumConstant.enumConstructor() {
+		if (!hasInit() || !(getInit() instanceof ClassInstanceExpr)) {
+			return null;
+		}
+		ClassInstanceExpr init = (ClassInstanceExpr) getInit();
+		ConstructorDecl decl = init.decl();
+		if (init.hasTypeDecl()) {
+			if (!decl.hasConstructorInvocation() || !(decl.getConstructorInvocation() instanceof ExprStmt)
+					|| !(((ExprStmt) decl.getConstructorInvocation()).getExpr() instanceof ConstructorAccess)) {
+				return null;
+			}
+			decl = ((ConstructorAccess) ((ExprStmt) decl.getConstructorInvocation()).getExpr()).decl();
+		}
+		return decl;
+	}
+
 	eq AssignExpr.getSource().destinationNode() = getDest().destDecl();
 
 	eq VariableDeclarator.getInit().destinationNode() = this;

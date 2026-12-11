@@ -20,6 +20,7 @@ VarJ's rewrites are meant to make code more general while keeping it compiling. 
 | 14. A generic method's call passed to another generic call (Java 8's inference) | both | Guava 33.8.0 (`MultimapBuilder.java:333`; the paper's libraries have no such call whose return VarJ rewrote) | **fixed** (branch `nested-inference`) |
 | 15. Arguments after the first element of a variable arity invocation | both | a reduced example with a varargs call (Java 5) | **fixed** (branch `varargs-arguments`) |
 | 16. Files that don't parse (Java 8's type annotations in type arguments) | both | a reduced example with a type-use annotation (Java 8) | **fixed** (branch `parse-errors`) |
+| 17. An enum constant's arguments | both | a review of wildj, which shares the rule (reduced example; Java 5) | **fixed** (branch `enum-constant-arguments`) |
 
 **The principle behind the fixes (decided 2026-12-01).** VarJ's refactoring makes code more general *in a type-safe way*: a fix may give up rewrites, but it must not let VarJ make a rewrite that breaks compilation. Where a fix has to give up something, prefer giving up return-type generalizations: a method whose return type stays more specific is no less reusable, since its callers can still use the result anywhere they could before. Generalizing parameter types is what makes a method accept more arguments.
 
@@ -482,6 +483,28 @@ ExtendJ's `java11` parser doesn't accept a type annotation in a type argument (`
 **Why it's sound.** A file that parsed is analyzed from its own text; a file that didn't keeps every declaration, and since every node a declaration reaches must pass the check, nothing outside it changes in a way that depends on it.
 
 **Effect.** In the example, nothing in `Annotated.java` changes (before: both of its methods), `Clean.passes`, whose parameter flows to `Annotated.plain`, keeps its type, and `Clean.alone` is still generalized. The paper's libraries all parse, so their results don't change. VarJ still can't analyze code with type annotations in type arguments; it now leaves those files alone.
+
+## 17. An enum constant's arguments (fixed)
+
+Found 2026-12-11 in a review of wildj, which reimplements the rule (issue #45). Reduced (`knownissues/enumconstants/`):
+
+```java
+class Holder { static Source<Number> PLAIN = null; }
+enum Plain {
+	ONE(Holder.PLAIN);   // PLAIN was rewritten to Source<? extends Number>
+	Plain(Source<Number> s) { Registry.ALL.add(s); }   // a List<Source<Number>>
+}
+```
+
+javac rejects the rewritten constant: "incompatible types: Source<CAP#1> cannot be converted to Source<Number>". `PLAIN` is passed to `Plain`'s constructor, whose parameter can't change.
+
+**The bug.** An argument's destination (`destinationNode()`) is defined for method calls, `new`, `this(...)` and `super(...)`, but not for an enum constant, `ONE(x)`: ExtendJ keeps its arguments in the `EnumConstant` and calls the constructor through an `EnumInstanceExpr` whose arguments are copies, in a computed list the analysis doesn't visit. So an enum constant's arguments flowed nowhere, and a declaration passed only there was generalized by its own uses.
+
+**Fix (done 2026-12-11):** an enum constant's argument flows to the parameter of the enum's constructor it's passed to (`EnumConstant.getArg(i).destinationNode()` in `InfluenceAnalysis.jrag`), with varargs as in issue 15. ExtendJ resolves the constant to its transformed constructor (with the constant's name and ordinal as two more parameters), or for a variable arity invocation to a copy of it, and for a constant with a class body (`ONE(x) { ... }`) to the body's constructor, which calls the enum's; the rule maps each back to the constructor in the source. If it can't (ExtendJ couldn't resolve the constructor), the argument's declarations are kept, as for an unresolved call (`UnresolvedCalls.jrag`).
+
+**Why it's sound.** An enum constant's arguments are passed to the constructor as `new E(...)`'s would be (JLS 8.9.1), so the edge makes each argument's declaration change only together with the parameter, exactly as for a `new` expression; an argument whose parameter isn't known is never generalized.
+
+**Effect.** In the example, `PLAIN`, `BODY` (a constant with a class body) and `FIRST` and `SECOND` (a variable arity invocation) keep their types; `FREE`, passed to a constructor whose parameter is generalized with it, still is. The paper's libraries have no enum constant whose argument VarJ generalized.
 
 ## Lessons learned (2026-12-01 design discussion)
 

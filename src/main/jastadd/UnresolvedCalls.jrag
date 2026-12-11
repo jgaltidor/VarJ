@@ -61,6 +61,18 @@ aspect UnresolvedCalls
 		super.collectUnresolvedCallNodes(nodes);
 	}
 
+	// An enum constant whose constructor parameter can't be found for an
+	// argument (unsafe rewrite 17): that argument flows nowhere, so its
+	// declarations are kept, as for an unresolved call.
+	public void EnumConstant.collectUnresolvedCallNodes(Set<InfluenceNode> nodes) {
+		for (int i = 0; i < getNumArg(); i++) {
+			if (enumConstantParameter(i) == null) {
+				addNodesAffectingType(getArg(i), nodes);
+			}
+		}
+		super.collectUnresolvedCallNodes(nodes);
+	}
+
 	/** Adds the source declarations in e.nodesAffectingType(), unless e has a
 	 *  primitive type (which no rewrite can change). */
 	public static void ASTNode.addNodesAffectingType(Expr e, Set<InfluenceNode> nodes) {

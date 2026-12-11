@@ -8,6 +8,9 @@ Versions before 1.0.0 are only in git: the `VarLang_0_1` to `VarLang_0_15` tags 
 
 ## [Unreleased]
 
+### Fixed
+- An enum constant's arguments, `ONE(x)`, flow to the parameters of the enum's constructor, as `new E(x)`'s do (varargs, and constants with a class body, included); they flowed nowhere, so a declaration passed there could be generalized past what the parameter accepts (unsafe rewrite 17) ([#45]).
+
 ### Changed
 - CI's `ci` job passes when every other job passed or was skipped, and `main`'s ruleset requires it before a merge. Changes to docs alone now skip CI's jobs, not the whole workflow, so the check still reports.
 - The README points to wildj, VarJ's analysis reimplemented on Eclipse JDT for current Java, and wildj-ide, its Eclipse plugin.
@@ -109,3 +112,4 @@ The modernized VarJ: the 2014 analysis on the ExtendJ compiler, with a Gradle bu
 [#39]: https://github.com/jgaltidor/VarJ/pull/39
 [#40]: https://github.com/jgaltidor/VarJ/pull/40
 [#41]: https://github.com/jgaltidor/VarJ/pull/41
+[#45]: https://github.com/jgaltidor/VarJ/issues/45
