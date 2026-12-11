@@ -43,9 +43,12 @@ aspect UnresolvedCalls
 		super.collectUnresolvedCallNodes(nodes);
 	}
 
+	// With a class body, an argument whose parameter in the constructor the
+	// anonymous class calls can't be found flows nowhere (unsafe rewrite 18):
+	// its declarations are kept too.
 	public void ClassInstanceExpr.collectUnresolvedCallNodes(Set<InfluenceNode> nodes) {
-		if (decl() == unknownConstructor()) {
-			for (int i = 0; i < getNumArg(); i++) {
+		for (int i = 0; i < getNumArg(); i++) {
+			if (decl() == unknownConstructor() || hasTypeDecl() && getParameter(i) == null) {
 				addNodesAffectingType(getArg(i), nodes);
 			}
 		}
@@ -55,6 +58,18 @@ aspect UnresolvedCalls
 	public void ConstructorAccess.collectUnresolvedCallNodes(Set<InfluenceNode> nodes) {
 		if (decl() == unknownConstructor()) {
 			for (int i = 0; i < getNumArg(); i++) {
+				addNodesAffectingType(getArg(i), nodes);
+			}
+		}
+		super.collectUnresolvedCallNodes(nodes);
+	}
+
+	// An enum constant whose constructor parameter can't be found for an
+	// argument (unsafe rewrite 17): that argument flows nowhere, so its
+	// declarations are kept, as for an unresolved call.
+	public void EnumConstant.collectUnresolvedCallNodes(Set<InfluenceNode> nodes) {
+		for (int i = 0; i < getNumArg(); i++) {
+			if (enumConstantParameter(i) == null) {
 				addNodesAffectingType(getArg(i), nodes);
 			}
 		}

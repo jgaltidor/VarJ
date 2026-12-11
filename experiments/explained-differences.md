@@ -23,6 +23,7 @@ The correctness criterion is that rewritten code still compiles: more wildcards 
 | Apache bodies vs. before the array element fix | every other library; signature analysis | `TreeBidiMap.Node#K` (`+` to `o`), 73 declarations change status, 4 fewer and 2 new rewrites | [array elements](#11-values-stored-into-array-elements) |
 | Apache sig vs. before 2026-12-04 | everything but one variance and its rewrites | `TreeBidiMap.Node#K` (`+` to `o`), 9 fewer rewrites | [private members](#7-a-nested-classs-private-members-used-from-enclosing-classes) |
 | Rewrites vs. legacy and before 2026-12-01 | — | 0 to 35 fewer rewrites per library and mode (none in JScience signatures, 2 in Trove); 3 more in Guava (method bodies) | [safety rules](#6-rewrites-given-up-by-the-safety-rules) |
+| Apache vs. before the anonymous-class argument fix | every rewrite, variance and per-item line; every other library | `totalFlowsTo`: 67 fewer (`cls`), 1 fewer (`int`), both modes | [arguments of anonymous classes](#14-arguments-of-instance-creations-with-a-class-body) |
 
 The legacy baseline exists only for unittests, JPaul and Apache, since those are the libraries `docker/legacy/run-baseline.sh` ran. For the paper's Apache and JPaul rows, the paper's numbers equal the legacy baseline's (except `averageFlowsToSize`, which differs in the second decimal).
 
@@ -181,3 +182,9 @@ In VarJ's unit tests (`EndToEndTest`, against the legacy baseline), the rule rem
 The fix for unsafe rewrite 15 (2026-12-08, branch `varargs-arguments`; `docs/known-unsafe-rewrites.md`): in a variable arity invocation, every argument from position n-1 on flows to the varargs parameter, for methods and constructors; before, only the argument at position n-1 did. The reference run was updated with JAVA8_HOME set to JDK 8, as before. No rewrite, variance or per-item declaration changes in any library, in either analysis; Apache's, JScience's and Trove's results don't change (only `runningTime`).
 
 The only change is one more influence edge, from a declaration passed after position n-1 of a varargs call to the varargs parameter, which wasn't rewritable anyway: `totalFlowsTo` (`cls`) Guava method-body analysis 709,240 to 709,241, JPaul signatures 11,978 to 11,979 and method bodies 12,612 to 12,613. The averages the comparison table shows round the same.
+
+## 14. Arguments of instance creations with a class body
+
+The fixes for unsafe rewrites 17 and 18 (2026-12-11, branch `enum-constant-arguments`; `docs/known-unsafe-rewrites.md`): an enum constant's arguments flow to the enum's constructor, and an argument of `new C(x) { ... }` flows to the parameter of the constructor of `C` the anonymous class calls, not to the anonymous class's generated constructor. No rewrite, variance or per-item declaration changes in any library, in either analysis; only Apache's statistics change. JScience's, Guava's, Trove's and JPaul's results don't change.
+
+Apache had one edge into a generated parameter, from `Set.iterator()`'s return to the parameter of the anonymous class's constructor in `ListOrderedMap.ValuesView` (`new AbstractIteratorDecorator(...iterator()) { ... }`). That parameter was a dead end that 68 signature declarations (67 in classes, 1 in an interface) reached. The argument now flows to `AbstractIteratorDecorator`'s constructor parameter, which they already reached, so each reaches one node fewer: `totalFlowsTo` (`cls`) 183,559 to 183,492 (signatures) and 189,858 to 189,791 (method bodies); `int` 3,205 to 3,204 and 3,206 to 3,205.
