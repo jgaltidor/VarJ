@@ -1,6 +1,6 @@
 # VarJ Roadmap: ExtendJ Modernization
 
-Status: **done (2026-12-01).** Phases 0–7 and the follow-up work under "Next steps" are complete, released as `v1.0.0`.
+Status: **done (2026-12-01).** Phases 0–7 and the follow-up work under "Next steps" are complete, released as `v1.0.0`; `v1.0.1` (2026-12-11) fixes unsafe rewrites 17 and 18.
 
 ## Overview
 
