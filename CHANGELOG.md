@@ -8,6 +8,8 @@ Versions before 1.0.0 are only in git: the `VarLang_0_1` to `VarLang_0_15` tags 
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-11
+
 ### Fixed
 - An enum constant's arguments, `ONE(x)`, flow to the parameters of the enum's constructor, as `new E(x)`'s do (varargs, and constants with a class body, included); they flowed nowhere, so a declaration passed there could be generalized past what the parameter accepts (unsafe rewrite 17) ([#45]).
 - An argument of an instance creation with a class body, `new C(x) { ... }`, flows to the parameter of the constructor of `C` the anonymous class calls; it flowed to the anonymous class's generated constructor, which the analysis doesn't visit, so it could be generalized past what the parameter accepts (unsafe rewrite 18).
@@ -77,7 +79,8 @@ The modernized VarJ: the 2014 analysis on the ExtendJ compiler, with a Gradle bu
 
 - The Ant build, `test.sh`, the per-library shell scripts, the vendored JastAddJ, and Scala. They're at the `VarJ-pre-modernization` tag ([#3], [#4], [#5], [#8]).
 
-[Unreleased]: https://github.com/jgaltidor/VarJ/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/jgaltidor/VarJ/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/jgaltidor/VarJ/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/jgaltidor/VarJ/compare/VarJ-pre-modernization...v1.0.0
 [#1]: https://github.com/jgaltidor/VarJ/pull/1
 [#2]: https://github.com/jgaltidor/VarJ/pull/2
