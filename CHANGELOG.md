@@ -10,6 +10,7 @@ Versions before 1.0.0 are only in git: the `VarLang_0_1` to `VarLang_0_15` tags 
 
 ### Fixed
 - An enum constant's arguments, `ONE(x)`, flow to the parameters of the enum's constructor, as `new E(x)`'s do (varargs, and constants with a class body, included); they flowed nowhere, so a declaration passed there could be generalized past what the parameter accepts (unsafe rewrite 17) ([#45]).
+- An argument of an instance creation with a class body, `new C(x) { ... }`, flows to the parameter of the constructor of `C` the anonymous class calls; it flowed to the anonymous class's generated constructor, which the analysis doesn't visit, so it could be generalized past what the parameter accepts (unsafe rewrite 18).
 
 ### Changed
 - CI's `ci` job passes when every other job passed or was skipped, and `main`'s ruleset requires it before a merge. Changes to docs alone now skip CI's jobs, not the whole workflow, so the check still reports.

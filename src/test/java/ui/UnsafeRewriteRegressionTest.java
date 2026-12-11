@@ -134,6 +134,11 @@ class UnsafeRewriteRegressionTest
 		// enumConstantArgumentsFlowToTheConstructor checks the rewrites.
 		"enumconstants | sig    | ",
 		"enumconstants | bodies | ",
+		// Arguments of an instance creation with a class body (2026-12-11;
+		// issue 18). Fixed; anonymousClassArgumentsFlowToTheCalledConstructor
+		// checks the rewrites.
+		"anonymousarguments | sig    | ",
+		"anonymousarguments | bodies | ",
 	})
 	void rewriteThenCompile(String input, String mode, String expectedErrors) throws Exception {
 		Path rewritten = rewrite(input, mode);
@@ -511,6 +516,21 @@ class UnsafeRewriteRegressionTest
 		assertEquals(Arrays.asList(
 			"32: Source<? extends Number>",
 			"63: Source<? extends Number>"), edits());
+	}
+
+	/**
+	 * An argument of new C(x) { ... } flows to the constructor of C the
+	 * anonymous class calls: PLAIN, MANY_A, MANY_B and BOXED keep their
+	 * types; FREE and Free's parameter, and Box's parameter, are generalized.
+	 */
+	@ParameterizedTest(name = "{0}")
+	@CsvSource({"sig", "bodies"})
+	void anonymousClassArgumentsFlowToTheCalledConstructor(String mode) throws Exception {
+		rewrite("anonymousarguments", mode);
+		assertEquals(Arrays.asList(
+			"30: Source<? extends Number>",
+			"46: Source<? extends T>",
+			"56: Source<? extends Number>"), edits());
 	}
 
 	/** The rewrites in the -m file, as "line: new type", by line. */
