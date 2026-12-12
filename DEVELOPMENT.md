@@ -144,4 +144,4 @@ Differences from the paper or the legacy tool must be explained, not necessarily
    git push origin v1.2.3
    ```
 
-4. Optionally create a GitHub release from the tag, with the changelog section as its notes: `gh release create v1.2.3 --notes-from-tag` or `--notes-file`.
+4. Create a GitHub release from the tag, with the changelog section as its notes: `gh release create v1.2.3 --verify-tag --title "VarJ 1.2.3" --notes-file <notes>` (a `[#45]` link reference in the section becomes a plain `#45`, since the link's definition isn't part of it). It becomes the repository's Latest.
